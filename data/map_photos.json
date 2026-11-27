@@ -1,0 +1,197 @@
+{
+ "nota": "Fotos de pantalla de TTS enviadas el 22-nov (20 jpg 1512x2016). Emparejado por contenido visible vs piezas de cada mapa. 'segura' = contenido único; 'probable'/'dudosa' requieren confirmación del usuario. Las 19 fotos restantes/sobrantes (2,5,6,9,11,12,17,19) parecen mapas ts*. Revisión 2 (22-nov 18:40): solo las 2 'segura' son firmes; Saleucami descartado por posición de piezas; el resto sin confirmar.",
+ "fotos": [
+  "004c7564",
+  "025f81fc",
+  "19060749",
+  "262e1fc1",
+  "281a049b",
+  "7335fd5f",
+  "87b3af3a",
+  "8f36a73f",
+  "96ab51c7",
+  "9e027f14",
+  "a213b86f",
+  "ad5cd57b",
+  "bc7739d5",
+  "c361f122",
+  "c5418ada",
+  "c6a1cbfe",
+  "cdebb9fd",
+  "d2527931",
+  "d9822523",
+  "f335af9c"
+ ],
+ "pares": [
+  {
+   "mapa": "w2348764427",
+   "fotos": [
+    "025f81fc"
+   ],
+   "indices": [
+    1
+   ],
+   "confianza": "segura",
+   "motivo": "Hangar: única foto con suelo de hangar y pistas; coincide con 'Hangar Sabotaged' (Comms Building, Walkway, Fuel Storage)"
+  },
+  {
+   "mapa": "w2467744790",
+   "fotos": [
+    "d9822523"
+   ],
+   "indices": [
+    18
+   ],
+   "confianza": "segura",
+   "motivo": "Plataforma de aterrizaje abajo (Lambda-Class Shuttle) + arroyo diagonal (pieza River) + troncos caídos"
+  },
+  {
+   "mapa": "w2471535240_40",
+   "fotos": [
+    "c5418ada"
+   ],
+   "indices": [
+    14
+   ],
+   "confianza": "probable",
+   "motivo": "Nieve con montículos de hielo, edificios y vagones (Ice Mound, Train Cart)"
+  },
+  {
+   "mapa": "w3194945971_0",
+   "fotos": [
+    "a213b86f",
+    "c6a1cbfe"
+   ],
+   "indices": [
+    10,
+    15
+   ],
+   "confianza": "descartada",
+   "motivo": "Saleucami: desierto naranja con muros de asentamiento y vaporizadores; hay 2 fotos (A/B) pero no se puede saber cuál es A y cuál B sin comparar posiciones | Comparado por posiciones de piezas (22-nov): las variantes A/B son casi idénticas entre sí (árboles agrupados arriba-derecha) y ninguna de las dos fotos coincide con esa disposición; emparejamiento retirado."
+  },
+  {
+   "mapa": "w3194945971_1",
+   "fotos": [
+    "a213b86f",
+    "c6a1cbfe"
+   ],
+   "indices": [
+    10,
+    15
+   ],
+   "confianza": "descartada",
+   "motivo": "ídem | Comparado por posiciones de piezas (22-nov): las variantes A/B son casi idénticas entre sí (árboles agrupados arriba-derecha) y ninguna de las dos fotos coincide con esa disposición; emparejamiento retirado."
+  },
+  {
+   "mapa": "w3193935957_0",
+   "fotos": [
+    "262e1fc1"
+   ],
+   "indices": [
+    3
+   ],
+   "confianza": "probable",
+   "motivo": "Rodia: cráteres musgosos (charcas) y árboles; una sola foto para las variantes A y B"
+  },
+  {
+   "mapa": "w3193935957_1",
+   "fotos": [
+    "262e1fc1"
+   ],
+   "indices": [
+    3
+   ],
+   "confianza": "probable",
+   "motivo": "ídem"
+  },
+  {
+   "mapa": "w3196214575",
+   "fotos": [
+    "cdebb9fd"
+   ],
+   "indices": [
+    16
+   ],
+   "confianza": "probable",
+   "motivo": "Utapau: colinas de roca + complejo de edificios con tanques Bacta"
+  },
+  {
+   "mapa": "w3201239671",
+   "fotos": [
+    "8f36a73f"
+   ],
+   "indices": [
+    7
+   ],
+   "confianza": "dudosa",
+   "motivo": "Alderaan City Centre: 18 edificios; la foto 5 (baldosas con bancos y jardineras) es alternativa"
+  },
+  {
+   "mapa": "w3200852910_0",
+   "fotos": [
+    "004c7564",
+    "96ab51c7"
+   ],
+   "indices": [
+    0,
+    8
+   ],
+   "confianza": "dudosa",
+   "motivo": "Alderaan Old Plains: hierba con árboles/columnas; fotos 0 y 8 (A/B sin determinar)"
+  },
+  {
+   "mapa": "w3200852910_1",
+   "fotos": [
+    "004c7564",
+    "96ab51c7"
+   ],
+   "indices": [
+    0,
+    8
+   ],
+   "confianza": "dudosa",
+   "motivo": "ídem"
+  },
+  {
+   "mapa": "w3194489425_0",
+   "fotos": [
+    "c361f122"
+   ],
+   "indices": [
+    13
+   ],
+   "confianza": "dudosa",
+   "motivo": "Dagobah Bog: troncos caídos; la foto 13 es nieve/niebla y podría ser Snow #40; sin confirmar"
+  },
+  {
+   "mapa": "w1383007967",
+   "fotos": [
+    "281a049b"
+   ],
+   "indices": [
+    4
+   ],
+   "confianza": "dudosa",
+   "motivo": "Sullust River Assault: sin pista clara (foto 4 de roca roja es la candidata)"
+  }
+ ],
+ "revision3": {
+  "nota": "Mapas reconstruidos completos desde los archivos (22-nov 19:30). Cotejo visual de siluetas, solo como verificación (las fotos no son fuente).",
+  "coinciden": {
+   "w2348764427": "025f81fc (Hangar: dos pistas en cruz)",
+   "w2467744790": "d9822523 (río diagonal + plataforma)",
+   "w2471535240_40": "c5418ada (nieve, estructuras en diagonal)",
+   "w3196214575": "cdebb9fd (complejo de edificios + rocas; foto girada 180°)",
+   "w3201239671": "8f36a73f (torres altas)"
+  },
+  "probables": {
+   "w3193935957_0/_1": "262e1fc1 (charcas y edificio; foto girada 180°)",
+   "w3194489425_0": "d2527931 (pantano/bosque)",
+   "w3200852910_0/_1": "004c7564 y 96ab51c7 (campo con arboledas)",
+   "w1383007967": "281a049b (volcánico rojo)"
+  },
+  "sin_coincidir": {
+   "w3194945971_0/_1": "Saleucami: reconstruido (muros de asentamiento en anillo) no se parece a 19060749/a213b86f/c6a1cbfe; revisar"
+  }
+ }
+}

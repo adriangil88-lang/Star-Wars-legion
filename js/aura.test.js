@@ -1,0 +1,13 @@
+const D=require('../data/data.json'),E=require('./state.js'),CF=require('./cardfx.js');
+const ui=n=>D.units.findIndex(u=>u.name===n&&!u.dup_of);const so=D.commands.find(c=>c.name==='Standing Orders').i;
+const x=D.upgrades.find(u=>u.name==='Proven Tactician'&&!u.retired);
+const S=E.newGame(D,[{faction:'Rebel',units:[{id:ui('Rebel Officer'),upgrades:[x.i]},{id:ui('Rebel Troopers')},{id:ui('Rebel Troopers')}],hand:[so]},{faction:'Imperial',units:[{id:ui('Stormtroopers')}],hand:[so]}],5,{mission:true});
+const [o,n,f]=S.players[0].units.map(i=>S.units[i]);
+const put=(u,x0,y0)=>{u.deployed=true;u.minis.forEach((m,i)=>{m.x=x0+i*1.2;m.y=y0;m.ang=0})};
+put(o,30,10);put(n,30,12);put(f,50,30);S.players[1].units.forEach(i=>put(S.units[i],30,34));
+S.adv=S.adv||[null,null];S.round=1;S.pend=[];const ev=[];
+CF.startEnd(D,S,{rnd:()=>0.5},ev);
+const re=S.pend.filter(p=>p.eff==='reinf').map(p=>p.uid);
+let fails=0;const ok=(c,m)=>{if(!c){fails++;console.log('FALLO',m)}};
+ok(re.includes(n.uid),'Proven Tactician: Corps a Range 1 gana Reinforcements');ok(!re.includes(f.uid),'Proven Tactician: Corps lejos no la gana');ok(!re.includes(o.uid),'Proven Tactician: el propio Oficial (no Corps) no');
+console.log(fails?'FALLO':'ok',re);

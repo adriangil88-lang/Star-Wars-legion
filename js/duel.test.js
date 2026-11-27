@@ -1,0 +1,22 @@
+const D=require('../data/data.json'),E=require('./state.js'),AI=require('./ai.js'),C=require('./cards.js'),M=require('./mission.js');
+const r=AI.mk(11);const P=D.units.map((u,i)=>({u,i})).filter(x=>x.u.faction==='REBEL'&&x.u.img&&!x.u.dup_of&&(x.u.weapons||[]).length&&x.u.rank!=='Heavy');
+const cmd=P.filter(x=>x.u.rank==='Commander');
+const mk=f=>({faction:f,hand:AI.buildHand(D,f,r),units:[cmd[0],P[3],P[5],cmd[1]].map(x=>({id:x.i}))});
+let S=E.newGame(D,[mk('REBEL'),mk('REBEL')],3,{mission:'tp:SEIZE YOUR DESTINY',tpOwner:0});
+let n=0;while(S.phase!=='activation'&&n++<4000){let a=null;for(const p of[S.turn===null?0:S.turn,1-(S.turn===null?0:S.turn)]){a=AI.choose(D,S,p,'easy',r);if(a)break}if(!a)break;const res=E.apply(D,S,a);if(res.error)throw new Error(res.error);S=res.state}
+M.setD(D);
+const dg=S.mission.poi.find(q=>q.type==='Dueling Ground');
+const ids=Object.keys(S.units);const bl=ids.find(i=>S.units[i].owner===S.blue&&D.units[S.units[i].def].rank==='Commander');
+const rd=ids.find(i=>S.units[i].owner!==S.blue&&D.units[S.units[i].def].rank!=='Commander');
+const B=S.units[bl];B.deployed=true;B.defeated=false;B.minis.forEach((m,i)=>{m.dead=false;m.x=dg.x+(i?1.5:0);m.y=dg.y+3;m.ang=0});
+const R=S.units[rd];R.deployed=true;R.defeated=false;R.minis.forEach((m,i)=>{m.dead=false;m.x=4+i;m.y=4;m.ang=0});
+const c=M.contesting(D,S,dg);if(!c[B.owner].includes(bl))throw new Error('el Commander no contesta: '+JSON.stringify(c));
+const before=(S.pend||[]).length;C.push(S,{k:'units',p:R.owner,eff:'x',cand:[bl],min:1,max:1,data:{uid:rd}});
+if((S.pend||[]).length!==before)throw new Error('el efecto enemigo pudo elegir al contendiente');
+C.push(S,{k:'units',p:B.owner,eff:'x',cand:[rd],min:1,max:1,data:{uid:bl}});
+if((S.pend||[]).length!==before+1)throw new Error('el contendiente no pudo elegir');
+const b2=(S.pend||[]).length;C.push(S,{k:'choice',p:R.owner,eff:'demoralize',opts:[bl,'skip'],data:{uid:rd,left:1}});
+if((S.pend||[]).length!==b2)throw new Error('choice enemiga eligió al contendiente');
+C.push(S,{k:'choice',p:B.owner,eff:'demoralize',opts:[rd,'skip'],data:{uid:bl,left:1}});
+if((S.pend||[]).length!==b2+1)throw new Error('choice del contendiente bloqueada');
+console.log('duel ok');

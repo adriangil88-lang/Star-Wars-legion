@@ -1,0 +1,2 @@
+// Solo para tests: responde automáticamente a la elección de prioridad (Nov-2026) para que los tests antiguos sigan su camino
+module.exports=function(E){if(E.__prio)return E;const o=E.apply;E.__prio=true;E.apply=function(D,S,a){let g=0;while(a&&a.t!=='decide'&&S.pend&&S.pend.length&&['favRoll','prioChoice'].includes(S.pend[0].eff)&&g++<4){const pd=S.pend[0];const r=o.call(E,D,S,{t:'decide',p:pd.p,choice:pd.eff==='favRoll'?'keep':'me'});if(r.error)return r;S=r.state}return o.call(E,D,S,a)};return E};

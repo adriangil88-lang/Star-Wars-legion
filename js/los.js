@@ -1,0 +1,66 @@
+(function(root){
+const G=(typeof require!=='undefined')?require('./geometry.js'):root.Geo;
+// Mundo: {terrain:[{id,poly:[[x,y]..],h,type:'scatter'|'area'|'obstacle',blocks:true,cover:'light'|'heavy'|'none'}], blockers:[silueta de vehículos]}
+// Silueta: {x,y,shape(base),h,unit,id}. Alturas en pulgadas (A VERIFICAR: plantillas Small/Large; casco de vehículo por tamaño de base).
+const SIL_H={small:1.65,large:2.707}; // plantillas Small / Large (valores del mod de TTS: silhouetteHeight small=1.65, notched=2.707); los Vehículos usan la altura de su casco (campo sil, también del mod)
+function silHeight(m){ if(m.h)return m.h; return m.large?SIL_H.large:SIL_H.small }
+function inPoly(p,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+const TER=()=>(typeof require!=='undefined')?require('./terrain.js'):root.Terrain;
+function samples(m,z0,dense){ // puntos 3D de la silueta: centro y perímetro, a 3 alturas (z0 = elevación del terreno sobre el que se apoya)
+ z0=z0||0;const h=silHeight(m),out=[],sh=m.shape;
+ let ring=[];
+ const N=dense?16:8;
+ if(sh.t==='c'){for(let k=0;k<N;k++){const a=k*2*Math.PI/N;ring.push([sh.x+sh.r*Math.cos(a),sh.y+sh.r*Math.sin(a)])}}
+ else{ring=sh.pts.slice();if(dense)for(let k=0;k<sh.pts.length;k++){const p=sh.pts[k],q=sh.pts[(k+1)%sh.pts.length];ring.push([(p[0]+q[0])/2,(p[1]+q[1])/2])}}
+ ring.push([sh.x,sh.y]);
+ for(const p of ring)for(const z of [0.15,h/2,h])out.push([p[0],p[1],z0+z]);
+ return out}
+function blockedBy(a,b,tr){ // ¿el rayo a->b atraviesa el prisma de tr (poly, altura h)? Exacto: recorta el segmento 2D con el polígono (sin muestreo, no se cuela por muros finos)
+ const P=tr.poly,dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],ts=[0,1];
+ for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[j],q=P[i],ex=q[0]-p[0],ey=q[1]-p[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;
+  const t=((p[0]-a[0])*ey-(p[1]-a[1])*ex)/den,u=((p[0]-a[0])*dy-(p[1]-a[1])*dx)/den;if(t>0&&t<1&&u>=-1e-9&&u<=1+1e-9)ts.push(t)}
+ ts.sort((x,y)=>x-y);
+ for(let k=0;k+1<ts.length;k++){const t0=ts[k],t1=ts[k+1];if(t1-t0<1e-12)continue;const tm=(t0+t1)/2;
+  if(inPoly([a[0]+dx*tm,a[1]+dy*tm],P)&&Math.min(a[2]+dz*t0,a[2]+dz*t1)<tr.h)return true}
+ return false}
+function overlapsTerrain(m,tr){const s=m.shape;const pts=s.t==='c'?[[s.x,s.y]]:s.pts.concat([[s.x,s.y]]);return pts.some(p=>inPoly(p,tr.poly))}
+function touches(m,tr){const s=m.shape;if(overlapsTerrain(m,tr))return true;
+ // contacto de base con el borde del terreno
+ const P=tr.poly;let d=Infinity;for(let i=0;i<P.length;i++)d=Math.min(d,G.segDist([s.x,s.y],[s.x,s.y],P[i],P[(i+1)%P.length]));return d-(s.t==='c'?s.r:0)<=0.05}
+function distToTerrain(m,tr){const s=m.shape;if(overlapsTerrain(m,tr))return 0;const P=tr.poly;let d=Infinity;for(let i=0;i<P.length;i++)d=Math.min(d,G.segDist([s.x,s.y],[s.x,s.y],P[i],P[(i+1)%P.length]));return Math.max(0,d-(s.t==='c'?s.r:0))}
+// bloqueadores aplicables a un par: terreno que bloquea (área ignorada si A o B lo solapan), + vehículos ajenos a ambas unidades
+function relevantBlockers(A,B,W){const out=[];
+ for(const t of W.terrain||[]){if(t.blocks===false)continue;if(t.type==='area'&&(overlapsTerrain(A,t)||overlapsTerrain(B,t)))continue;out.push(t)}
+ for(const v of W.blockers||[]){if(v.unit===A.unit||v.unit===B.unit||v.id===A.id||v.id===B.id)continue;
+  out.push({id:'veh'+v.id,h:silHeight(v),poly:v.poly||ringPoly(v.shape),veh:true,cover:'heavy'})}
+ return out}
+function ringPoly(s){if(s.t==='p')return s.pts;const a=[];for(let k=0;k<16;k++){const t=k*Math.PI/8;a.push([s.x+s.r*Math.cos(t),s.y+s.r*Math.sin(t)])}return a}
+function shR(s){if(s.t==='c')return s.r;let r=0;for(const p of s.pts)r=Math.max(r,Math.hypot(p[0]-s.x,p[1]-s.y));return r}
+function nearSeg(t,A,B){ // descarte rápido: el obstáculo queda lejos del corredor entre las dos peanas
+ if(t._c===undefined){let cx=0,cy=0;for(const p of t.poly){cx+=p[0];cy+=p[1]}cx/=t.poly.length;cy/=t.poly.length;let r=0;for(const p of t.poly)r=Math.max(r,Math.hypot(p[0]-cx,p[1]-cy));Object.defineProperty(t,'_c',{value:[cx,cy,r],enumerable:false})}
+ const a=A.shape,b=B.shape,dx=b.x-a.x,dy=b.y-a.y,L2=dx*dx+dy*dy;let u=L2?((t._c[0]-a.x)*dx+(t._c[1]-a.y)*dy)/L2:0;u=Math.max(0,Math.min(1,u));
+ return Math.hypot(t._c[0]-(a.x+dx*u),t._c[1]-(a.y+dy*u))<=t._c[2]+Math.max(shR(a),shR(b))+0.01}
+// Nov-2026 (legion.takras.net/poi, AMG): la silueta de un POI mide 1" de alto y ancho de la ficha, es área de Cobertura pesada y bloquea LOS en todo momento (como una Barricada)
+function wp(W){if(!W||!W.pois||!W.pois.length)return W;return {terrain:(W.terrain||[]).concat(W.pois.map((q,i)=>({id:'poi'+i,h:1,poly:ringPoly({x:q.x,y:q.y,r:q.r||1}),type:'scatter',cover:'heavy',poi:true}))),blockers:W.blockers}}
+function rays(A,B,W,dense){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>nearSeg(t,A,B));const Tn=TER();const zA=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},A.shape):0,zB=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},B.shape):0;const SA=samples(A,zA,dense),SB=samples(B,zB,dense);const res=[];
+ if(!bl.length){res.length=SA.length*SB.length;res.fill(null);return res}
+ for(const a of SA)for(const b of SB){const hit=bl.find(t=>blockedBy(a,b,t));res.push(hit||null)}
+ return res}
+function hasLOS(A,B,W){return rays(A,B,W).some(r=>r===null)||rays(A,B,W,true).some(r=>r===null)}
+// Obscured (defensor B visto desde líder atacante A): bloqueo total, o algún rayo bloqueado por terreno que A no toca y que está a <= Half-Range de B
+function obscured(A,B,W){const R=rays(A,B,W,true);
+ if(!R.some(r=>r===null))return true;
+ return R.some(t=>t&&!t.veh&&!touches(A,t)&&distToTerrain(B,t)<=G.HALF)||(overlappingArea(B,W))}
+function overlappingArea(B,W){return (W.terrain||[]).some(t=>t.type==='area'&&overlapsTerrain(B,t))}
+// Cobertura de una unidad defensora: obscured >= mitad -> cobertura; heavy si alguna obscured por terreno heavy; si no light
+function coverOf(leader,defMinis,W){let n=0,heavy=false;
+ W=wp(W);
+ for(const m of defMinis){const R=rays(leader,m,W,true);const blockedAll=!R.some(r=>r===null);
+  const q=R.filter(t=>t&&!touches(leader,t)&&distToTerrain(m,t)<=G.HALF);
+  const area=(W.terrain||[]).filter(t=>t.type==='area'&&overlapsTerrain(m,t));
+  if(blockedAll||q.length||area.length){n++;const ts=q.concat(area);if(ts.some(t=>t.cover==='heavy'))heavy=true}}
+ const half=n*2>=defMinis.length&&n>0;
+ return {obscured:n,total:defMinis.length,cover:half?(heavy?'heavy':'light'):'none'}}
+const API={silHeight,hasLOS,obscured,coverOf,rays};
+if(typeof module!=='undefined')module.exports=API;else root.Los=API;
+})(this);

@@ -1,0 +1,1401 @@
+﻿ID;Principal;Mapa;Secundario;Ventaja;Faccion de la ventaja;Archivo JSON
+1;Intercept Signals;Intercept Signals;Bring Them to Heel;Advanced Intel;Generica;0001_Intercept_Signals.json
+2;Intercept Signals;Intercept Signals;Bring Them to Heel;Cunning Deployment;Generica;0002_Intercept_Signals.json
+3;Intercept Signals;Intercept Signals;Bring Them to Heel;Fortified Position;Generica;0003_Intercept_Signals.json
+4;Intercept Signals;Intercept Signals;Bring Them to Heel;Garrison;Generica;0004_Intercept_Signals.json
+5;Intercept Signals;Intercept Signals;Bring Them to Heel;Ordnance;Generica;0005_Intercept_Signals.json
+6;Intercept Signals;Intercept Signals;Bring Them to Heel;Strafing Run;Generica;0006_Intercept_Signals.json
+7;Intercept Signals;Intercept Signals;Bring Them to Heel;Black Ops;EMPIRE;0007_Intercept_Signals.json
+8;Intercept Signals;Intercept Signals;Bring Them to Heel;Coordinated Strike;GAR;0008_Intercept_Signals.json
+9;Intercept Signals;Intercept Signals;Bring Them to Heel;Command Override;CIS;0009_Intercept_Signals.json
+10;Intercept Signals;Intercept Signals;Bring Them to Heel;No Time to Lose;REBEL;0010_Intercept_Signals.json
+11;Intercept Signals;Intercept Signals;Bring Them to Heel;Extreme Discipline;EMPIRE;0011_Intercept_Signals.json
+12;Intercept Signals;Intercept Signals;Bring Them to Heel;Scrambled Orders;REBEL;0012_Intercept_Signals.json
+13;Intercept Signals;Intercept Signals;Bring Them to Heel;Rapid Deployment;GAR;0013_Intercept_Signals.json
+14;Intercept Signals;Intercept Signals;Bring Them to Heel;Armored Assault;CIS;0014_Intercept_Signals.json
+15;Intercept Signals;Intercept Signals;Destroy Enemy Base;Advanced Intel;Generica;0015_Intercept_Signals.json
+16;Intercept Signals;Intercept Signals;Destroy Enemy Base;Cunning Deployment;Generica;0016_Intercept_Signals.json
+17;Intercept Signals;Intercept Signals;Destroy Enemy Base;Fortified Position;Generica;0017_Intercept_Signals.json
+18;Intercept Signals;Intercept Signals;Destroy Enemy Base;Garrison;Generica;0018_Intercept_Signals.json
+19;Intercept Signals;Intercept Signals;Destroy Enemy Base;Ordnance;Generica;0019_Intercept_Signals.json
+20;Intercept Signals;Intercept Signals;Destroy Enemy Base;Strafing Run;Generica;0020_Intercept_Signals.json
+21;Intercept Signals;Intercept Signals;Destroy Enemy Base;Black Ops;EMPIRE;0021_Intercept_Signals.json
+22;Intercept Signals;Intercept Signals;Destroy Enemy Base;Coordinated Strike;GAR;0022_Intercept_Signals.json
+23;Intercept Signals;Intercept Signals;Destroy Enemy Base;Command Override;CIS;0023_Intercept_Signals.json
+24;Intercept Signals;Intercept Signals;Destroy Enemy Base;No Time to Lose;REBEL;0024_Intercept_Signals.json
+25;Intercept Signals;Intercept Signals;Destroy Enemy Base;Extreme Discipline;EMPIRE;0025_Intercept_Signals.json
+26;Intercept Signals;Intercept Signals;Destroy Enemy Base;Scrambled Orders;REBEL;0026_Intercept_Signals.json
+27;Intercept Signals;Intercept Signals;Destroy Enemy Base;Rapid Deployment;GAR;0027_Intercept_Signals.json
+28;Intercept Signals;Intercept Signals;Destroy Enemy Base;Armored Assault;CIS;0028_Intercept_Signals.json
+29;Intercept Signals;Intercept Signals;Marked Targets;Advanced Intel;Generica;0029_Intercept_Signals.json
+30;Intercept Signals;Intercept Signals;Marked Targets;Cunning Deployment;Generica;0030_Intercept_Signals.json
+31;Intercept Signals;Intercept Signals;Marked Targets;Fortified Position;Generica;0031_Intercept_Signals.json
+32;Intercept Signals;Intercept Signals;Marked Targets;Garrison;Generica;0032_Intercept_Signals.json
+33;Intercept Signals;Intercept Signals;Marked Targets;Ordnance;Generica;0033_Intercept_Signals.json
+34;Intercept Signals;Intercept Signals;Marked Targets;Strafing Run;Generica;0034_Intercept_Signals.json
+35;Intercept Signals;Intercept Signals;Marked Targets;Black Ops;EMPIRE;0035_Intercept_Signals.json
+36;Intercept Signals;Intercept Signals;Marked Targets;Coordinated Strike;GAR;0036_Intercept_Signals.json
+37;Intercept Signals;Intercept Signals;Marked Targets;Command Override;CIS;0037_Intercept_Signals.json
+38;Intercept Signals;Intercept Signals;Marked Targets;No Time to Lose;REBEL;0038_Intercept_Signals.json
+39;Intercept Signals;Intercept Signals;Marked Targets;Extreme Discipline;EMPIRE;0039_Intercept_Signals.json
+40;Intercept Signals;Intercept Signals;Marked Targets;Scrambled Orders;REBEL;0040_Intercept_Signals.json
+41;Intercept Signals;Intercept Signals;Marked Targets;Rapid Deployment;GAR;0041_Intercept_Signals.json
+42;Intercept Signals;Intercept Signals;Marked Targets;Armored Assault;CIS;0042_Intercept_Signals.json
+43;Intercept Signals;Intercept Signals;Recon Mission;Advanced Intel;Generica;0043_Intercept_Signals.json
+44;Intercept Signals;Intercept Signals;Recon Mission;Cunning Deployment;Generica;0044_Intercept_Signals.json
+45;Intercept Signals;Intercept Signals;Recon Mission;Fortified Position;Generica;0045_Intercept_Signals.json
+46;Intercept Signals;Intercept Signals;Recon Mission;Garrison;Generica;0046_Intercept_Signals.json
+47;Intercept Signals;Intercept Signals;Recon Mission;Ordnance;Generica;0047_Intercept_Signals.json
+48;Intercept Signals;Intercept Signals;Recon Mission;Strafing Run;Generica;0048_Intercept_Signals.json
+49;Intercept Signals;Intercept Signals;Recon Mission;Black Ops;EMPIRE;0049_Intercept_Signals.json
+50;Intercept Signals;Intercept Signals;Recon Mission;Coordinated Strike;GAR;0050_Intercept_Signals.json
+51;Intercept Signals;Intercept Signals;Recon Mission;Command Override;CIS;0051_Intercept_Signals.json
+52;Intercept Signals;Intercept Signals;Recon Mission;No Time to Lose;REBEL;0052_Intercept_Signals.json
+53;Intercept Signals;Intercept Signals;Recon Mission;Extreme Discipline;EMPIRE;0053_Intercept_Signals.json
+54;Intercept Signals;Intercept Signals;Recon Mission;Scrambled Orders;REBEL;0054_Intercept_Signals.json
+55;Intercept Signals;Intercept Signals;Recon Mission;Rapid Deployment;GAR;0055_Intercept_Signals.json
+56;Intercept Signals;Intercept Signals;Recon Mission;Armored Assault;CIS;0056_Intercept_Signals.json
+57;Intercept Signals;Intercept Signals;Surface Scan;Advanced Intel;Generica;0057_Intercept_Signals.json
+58;Intercept Signals;Intercept Signals;Surface Scan;Cunning Deployment;Generica;0058_Intercept_Signals.json
+59;Intercept Signals;Intercept Signals;Surface Scan;Fortified Position;Generica;0059_Intercept_Signals.json
+60;Intercept Signals;Intercept Signals;Surface Scan;Garrison;Generica;0060_Intercept_Signals.json
+61;Intercept Signals;Intercept Signals;Surface Scan;Ordnance;Generica;0061_Intercept_Signals.json
+62;Intercept Signals;Intercept Signals;Surface Scan;Strafing Run;Generica;0062_Intercept_Signals.json
+63;Intercept Signals;Intercept Signals;Surface Scan;Black Ops;EMPIRE;0063_Intercept_Signals.json
+64;Intercept Signals;Intercept Signals;Surface Scan;Coordinated Strike;GAR;0064_Intercept_Signals.json
+65;Intercept Signals;Intercept Signals;Surface Scan;Command Override;CIS;0065_Intercept_Signals.json
+66;Intercept Signals;Intercept Signals;Surface Scan;No Time to Lose;REBEL;0066_Intercept_Signals.json
+67;Intercept Signals;Intercept Signals;Surface Scan;Extreme Discipline;EMPIRE;0067_Intercept_Signals.json
+68;Intercept Signals;Intercept Signals;Surface Scan;Scrambled Orders;REBEL;0068_Intercept_Signals.json
+69;Intercept Signals;Intercept Signals;Surface Scan;Rapid Deployment;GAR;0069_Intercept_Signals.json
+70;Intercept Signals;Intercept Signals;Surface Scan;Armored Assault;CIS;0070_Intercept_Signals.json
+71;Intercept Signals;Intercept Signals;Sweep and Clear;Advanced Intel;Generica;0071_Intercept_Signals.json
+72;Intercept Signals;Intercept Signals;Sweep and Clear;Cunning Deployment;Generica;0072_Intercept_Signals.json
+73;Intercept Signals;Intercept Signals;Sweep and Clear;Fortified Position;Generica;0073_Intercept_Signals.json
+74;Intercept Signals;Intercept Signals;Sweep and Clear;Garrison;Generica;0074_Intercept_Signals.json
+75;Intercept Signals;Intercept Signals;Sweep and Clear;Ordnance;Generica;0075_Intercept_Signals.json
+76;Intercept Signals;Intercept Signals;Sweep and Clear;Strafing Run;Generica;0076_Intercept_Signals.json
+77;Intercept Signals;Intercept Signals;Sweep and Clear;Black Ops;EMPIRE;0077_Intercept_Signals.json
+78;Intercept Signals;Intercept Signals;Sweep and Clear;Coordinated Strike;GAR;0078_Intercept_Signals.json
+79;Intercept Signals;Intercept Signals;Sweep and Clear;Command Override;CIS;0079_Intercept_Signals.json
+80;Intercept Signals;Intercept Signals;Sweep and Clear;No Time to Lose;REBEL;0080_Intercept_Signals.json
+81;Intercept Signals;Intercept Signals;Sweep and Clear;Extreme Discipline;EMPIRE;0081_Intercept_Signals.json
+82;Intercept Signals;Intercept Signals;Sweep and Clear;Scrambled Orders;REBEL;0082_Intercept_Signals.json
+83;Intercept Signals;Intercept Signals;Sweep and Clear;Rapid Deployment;GAR;0083_Intercept_Signals.json
+84;Intercept Signals;Intercept Signals;Sweep and Clear;Armored Assault;CIS;0084_Intercept_Signals.json
+85;Intercept Signals;Intercept Signals;Supply Run;Advanced Intel;Generica;0085_Intercept_Signals.json
+86;Intercept Signals;Intercept Signals;Supply Run;Cunning Deployment;Generica;0086_Intercept_Signals.json
+87;Intercept Signals;Intercept Signals;Supply Run;Fortified Position;Generica;0087_Intercept_Signals.json
+88;Intercept Signals;Intercept Signals;Supply Run;Garrison;Generica;0088_Intercept_Signals.json
+89;Intercept Signals;Intercept Signals;Supply Run;Ordnance;Generica;0089_Intercept_Signals.json
+90;Intercept Signals;Intercept Signals;Supply Run;Strafing Run;Generica;0090_Intercept_Signals.json
+91;Intercept Signals;Intercept Signals;Supply Run;Black Ops;EMPIRE;0091_Intercept_Signals.json
+92;Intercept Signals;Intercept Signals;Supply Run;Coordinated Strike;GAR;0092_Intercept_Signals.json
+93;Intercept Signals;Intercept Signals;Supply Run;Command Override;CIS;0093_Intercept_Signals.json
+94;Intercept Signals;Intercept Signals;Supply Run;No Time to Lose;REBEL;0094_Intercept_Signals.json
+95;Intercept Signals;Intercept Signals;Supply Run;Extreme Discipline;EMPIRE;0095_Intercept_Signals.json
+96;Intercept Signals;Intercept Signals;Supply Run;Scrambled Orders;REBEL;0096_Intercept_Signals.json
+97;Intercept Signals;Intercept Signals;Supply Run;Rapid Deployment;GAR;0097_Intercept_Signals.json
+98;Intercept Signals;Intercept Signals;Supply Run;Armored Assault;CIS;0098_Intercept_Signals.json
+99;Intercept Signals;Intercept Signals;Failed Negotiations;Advanced Intel;Generica;0099_Intercept_Signals.json
+100;Intercept Signals;Intercept Signals;Failed Negotiations;Cunning Deployment;Generica;0100_Intercept_Signals.json
+101;Intercept Signals;Intercept Signals;Failed Negotiations;Fortified Position;Generica;0101_Intercept_Signals.json
+102;Intercept Signals;Intercept Signals;Failed Negotiations;Garrison;Generica;0102_Intercept_Signals.json
+103;Intercept Signals;Intercept Signals;Failed Negotiations;Ordnance;Generica;0103_Intercept_Signals.json
+104;Intercept Signals;Intercept Signals;Failed Negotiations;Strafing Run;Generica;0104_Intercept_Signals.json
+105;Intercept Signals;Intercept Signals;Failed Negotiations;Black Ops;EMPIRE;0105_Intercept_Signals.json
+106;Intercept Signals;Intercept Signals;Failed Negotiations;Coordinated Strike;GAR;0106_Intercept_Signals.json
+107;Intercept Signals;Intercept Signals;Failed Negotiations;Command Override;CIS;0107_Intercept_Signals.json
+108;Intercept Signals;Intercept Signals;Failed Negotiations;No Time to Lose;REBEL;0108_Intercept_Signals.json
+109;Intercept Signals;Intercept Signals;Failed Negotiations;Extreme Discipline;EMPIRE;0109_Intercept_Signals.json
+110;Intercept Signals;Intercept Signals;Failed Negotiations;Scrambled Orders;REBEL;0110_Intercept_Signals.json
+111;Intercept Signals;Intercept Signals;Failed Negotiations;Rapid Deployment;GAR;0111_Intercept_Signals.json
+112;Intercept Signals;Intercept Signals;Failed Negotiations;Armored Assault;CIS;0112_Intercept_Signals.json
+113;Intercept Signals;Intercept Signals;Retrieve the Data;Advanced Intel;Generica;0113_Intercept_Signals.json
+114;Intercept Signals;Intercept Signals;Retrieve the Data;Cunning Deployment;Generica;0114_Intercept_Signals.json
+115;Intercept Signals;Intercept Signals;Retrieve the Data;Fortified Position;Generica;0115_Intercept_Signals.json
+116;Intercept Signals;Intercept Signals;Retrieve the Data;Garrison;Generica;0116_Intercept_Signals.json
+117;Intercept Signals;Intercept Signals;Retrieve the Data;Ordnance;Generica;0117_Intercept_Signals.json
+118;Intercept Signals;Intercept Signals;Retrieve the Data;Strafing Run;Generica;0118_Intercept_Signals.json
+119;Intercept Signals;Intercept Signals;Retrieve the Data;Black Ops;EMPIRE;0119_Intercept_Signals.json
+120;Intercept Signals;Intercept Signals;Retrieve the Data;Coordinated Strike;GAR;0120_Intercept_Signals.json
+121;Intercept Signals;Intercept Signals;Retrieve the Data;Command Override;CIS;0121_Intercept_Signals.json
+122;Intercept Signals;Intercept Signals;Retrieve the Data;No Time to Lose;REBEL;0122_Intercept_Signals.json
+123;Intercept Signals;Intercept Signals;Retrieve the Data;Extreme Discipline;EMPIRE;0123_Intercept_Signals.json
+124;Intercept Signals;Intercept Signals;Retrieve the Data;Scrambled Orders;REBEL;0124_Intercept_Signals.json
+125;Intercept Signals;Intercept Signals;Retrieve the Data;Rapid Deployment;GAR;0125_Intercept_Signals.json
+126;Intercept Signals;Intercept Signals;Retrieve the Data;Armored Assault;CIS;0126_Intercept_Signals.json
+127;Intercept Signals;Intercept Signals;Align the Relay;Advanced Intel;Generica;0127_Intercept_Signals.json
+128;Intercept Signals;Intercept Signals;Align the Relay;Cunning Deployment;Generica;0128_Intercept_Signals.json
+129;Intercept Signals;Intercept Signals;Align the Relay;Fortified Position;Generica;0129_Intercept_Signals.json
+130;Intercept Signals;Intercept Signals;Align the Relay;Garrison;Generica;0130_Intercept_Signals.json
+131;Intercept Signals;Intercept Signals;Align the Relay;Ordnance;Generica;0131_Intercept_Signals.json
+132;Intercept Signals;Intercept Signals;Align the Relay;Strafing Run;Generica;0132_Intercept_Signals.json
+133;Intercept Signals;Intercept Signals;Align the Relay;Black Ops;EMPIRE;0133_Intercept_Signals.json
+134;Intercept Signals;Intercept Signals;Align the Relay;Coordinated Strike;GAR;0134_Intercept_Signals.json
+135;Intercept Signals;Intercept Signals;Align the Relay;Command Override;CIS;0135_Intercept_Signals.json
+136;Intercept Signals;Intercept Signals;Align the Relay;No Time to Lose;REBEL;0136_Intercept_Signals.json
+137;Intercept Signals;Intercept Signals;Align the Relay;Extreme Discipline;EMPIRE;0137_Intercept_Signals.json
+138;Intercept Signals;Intercept Signals;Align the Relay;Scrambled Orders;REBEL;0138_Intercept_Signals.json
+139;Intercept Signals;Intercept Signals;Align the Relay;Rapid Deployment;GAR;0139_Intercept_Signals.json
+140;Intercept Signals;Intercept Signals;Align the Relay;Armored Assault;CIS;0140_Intercept_Signals.json
+141;Bunker Assault;Bunker Assault;Bring Them to Heel;Advanced Intel;Generica;0141_Bunker_Assault.json
+142;Bunker Assault;Bunker Assault;Bring Them to Heel;Cunning Deployment;Generica;0142_Bunker_Assault.json
+143;Bunker Assault;Bunker Assault;Bring Them to Heel;Fortified Position;Generica;0143_Bunker_Assault.json
+144;Bunker Assault;Bunker Assault;Bring Them to Heel;Garrison;Generica;0144_Bunker_Assault.json
+145;Bunker Assault;Bunker Assault;Bring Them to Heel;Ordnance;Generica;0145_Bunker_Assault.json
+146;Bunker Assault;Bunker Assault;Bring Them to Heel;Strafing Run;Generica;0146_Bunker_Assault.json
+147;Bunker Assault;Bunker Assault;Bring Them to Heel;Black Ops;EMPIRE;0147_Bunker_Assault.json
+148;Bunker Assault;Bunker Assault;Bring Them to Heel;Coordinated Strike;GAR;0148_Bunker_Assault.json
+149;Bunker Assault;Bunker Assault;Bring Them to Heel;Command Override;CIS;0149_Bunker_Assault.json
+150;Bunker Assault;Bunker Assault;Bring Them to Heel;No Time to Lose;REBEL;0150_Bunker_Assault.json
+151;Bunker Assault;Bunker Assault;Bring Them to Heel;Extreme Discipline;EMPIRE;0151_Bunker_Assault.json
+152;Bunker Assault;Bunker Assault;Bring Them to Heel;Scrambled Orders;REBEL;0152_Bunker_Assault.json
+153;Bunker Assault;Bunker Assault;Bring Them to Heel;Rapid Deployment;GAR;0153_Bunker_Assault.json
+154;Bunker Assault;Bunker Assault;Bring Them to Heel;Armored Assault;CIS;0154_Bunker_Assault.json
+155;Bunker Assault;Bunker Assault;Destroy Enemy Base;Advanced Intel;Generica;0155_Bunker_Assault.json
+156;Bunker Assault;Bunker Assault;Destroy Enemy Base;Cunning Deployment;Generica;0156_Bunker_Assault.json
+157;Bunker Assault;Bunker Assault;Destroy Enemy Base;Fortified Position;Generica;0157_Bunker_Assault.json
+158;Bunker Assault;Bunker Assault;Destroy Enemy Base;Garrison;Generica;0158_Bunker_Assault.json
+159;Bunker Assault;Bunker Assault;Destroy Enemy Base;Ordnance;Generica;0159_Bunker_Assault.json
+160;Bunker Assault;Bunker Assault;Destroy Enemy Base;Strafing Run;Generica;0160_Bunker_Assault.json
+161;Bunker Assault;Bunker Assault;Destroy Enemy Base;Black Ops;EMPIRE;0161_Bunker_Assault.json
+162;Bunker Assault;Bunker Assault;Destroy Enemy Base;Coordinated Strike;GAR;0162_Bunker_Assault.json
+163;Bunker Assault;Bunker Assault;Destroy Enemy Base;Command Override;CIS;0163_Bunker_Assault.json
+164;Bunker Assault;Bunker Assault;Destroy Enemy Base;No Time to Lose;REBEL;0164_Bunker_Assault.json
+165;Bunker Assault;Bunker Assault;Destroy Enemy Base;Extreme Discipline;EMPIRE;0165_Bunker_Assault.json
+166;Bunker Assault;Bunker Assault;Destroy Enemy Base;Scrambled Orders;REBEL;0166_Bunker_Assault.json
+167;Bunker Assault;Bunker Assault;Destroy Enemy Base;Rapid Deployment;GAR;0167_Bunker_Assault.json
+168;Bunker Assault;Bunker Assault;Destroy Enemy Base;Armored Assault;CIS;0168_Bunker_Assault.json
+169;Bunker Assault;Bunker Assault;Marked Targets;Advanced Intel;Generica;0169_Bunker_Assault.json
+170;Bunker Assault;Bunker Assault;Marked Targets;Cunning Deployment;Generica;0170_Bunker_Assault.json
+171;Bunker Assault;Bunker Assault;Marked Targets;Fortified Position;Generica;0171_Bunker_Assault.json
+172;Bunker Assault;Bunker Assault;Marked Targets;Garrison;Generica;0172_Bunker_Assault.json
+173;Bunker Assault;Bunker Assault;Marked Targets;Ordnance;Generica;0173_Bunker_Assault.json
+174;Bunker Assault;Bunker Assault;Marked Targets;Strafing Run;Generica;0174_Bunker_Assault.json
+175;Bunker Assault;Bunker Assault;Marked Targets;Black Ops;EMPIRE;0175_Bunker_Assault.json
+176;Bunker Assault;Bunker Assault;Marked Targets;Coordinated Strike;GAR;0176_Bunker_Assault.json
+177;Bunker Assault;Bunker Assault;Marked Targets;Command Override;CIS;0177_Bunker_Assault.json
+178;Bunker Assault;Bunker Assault;Marked Targets;No Time to Lose;REBEL;0178_Bunker_Assault.json
+179;Bunker Assault;Bunker Assault;Marked Targets;Extreme Discipline;EMPIRE;0179_Bunker_Assault.json
+180;Bunker Assault;Bunker Assault;Marked Targets;Scrambled Orders;REBEL;0180_Bunker_Assault.json
+181;Bunker Assault;Bunker Assault;Marked Targets;Rapid Deployment;GAR;0181_Bunker_Assault.json
+182;Bunker Assault;Bunker Assault;Marked Targets;Armored Assault;CIS;0182_Bunker_Assault.json
+183;Bunker Assault;Bunker Assault;Recon Mission;Advanced Intel;Generica;0183_Bunker_Assault.json
+184;Bunker Assault;Bunker Assault;Recon Mission;Cunning Deployment;Generica;0184_Bunker_Assault.json
+185;Bunker Assault;Bunker Assault;Recon Mission;Fortified Position;Generica;0185_Bunker_Assault.json
+186;Bunker Assault;Bunker Assault;Recon Mission;Garrison;Generica;0186_Bunker_Assault.json
+187;Bunker Assault;Bunker Assault;Recon Mission;Ordnance;Generica;0187_Bunker_Assault.json
+188;Bunker Assault;Bunker Assault;Recon Mission;Strafing Run;Generica;0188_Bunker_Assault.json
+189;Bunker Assault;Bunker Assault;Recon Mission;Black Ops;EMPIRE;0189_Bunker_Assault.json
+190;Bunker Assault;Bunker Assault;Recon Mission;Coordinated Strike;GAR;0190_Bunker_Assault.json
+191;Bunker Assault;Bunker Assault;Recon Mission;Command Override;CIS;0191_Bunker_Assault.json
+192;Bunker Assault;Bunker Assault;Recon Mission;No Time to Lose;REBEL;0192_Bunker_Assault.json
+193;Bunker Assault;Bunker Assault;Recon Mission;Extreme Discipline;EMPIRE;0193_Bunker_Assault.json
+194;Bunker Assault;Bunker Assault;Recon Mission;Scrambled Orders;REBEL;0194_Bunker_Assault.json
+195;Bunker Assault;Bunker Assault;Recon Mission;Rapid Deployment;GAR;0195_Bunker_Assault.json
+196;Bunker Assault;Bunker Assault;Recon Mission;Armored Assault;CIS;0196_Bunker_Assault.json
+197;Bunker Assault;Bunker Assault;Surface Scan;Advanced Intel;Generica;0197_Bunker_Assault.json
+198;Bunker Assault;Bunker Assault;Surface Scan;Cunning Deployment;Generica;0198_Bunker_Assault.json
+199;Bunker Assault;Bunker Assault;Surface Scan;Fortified Position;Generica;0199_Bunker_Assault.json
+200;Bunker Assault;Bunker Assault;Surface Scan;Garrison;Generica;0200_Bunker_Assault.json
+201;Bunker Assault;Bunker Assault;Surface Scan;Ordnance;Generica;0201_Bunker_Assault.json
+202;Bunker Assault;Bunker Assault;Surface Scan;Strafing Run;Generica;0202_Bunker_Assault.json
+203;Bunker Assault;Bunker Assault;Surface Scan;Black Ops;EMPIRE;0203_Bunker_Assault.json
+204;Bunker Assault;Bunker Assault;Surface Scan;Coordinated Strike;GAR;0204_Bunker_Assault.json
+205;Bunker Assault;Bunker Assault;Surface Scan;Command Override;CIS;0205_Bunker_Assault.json
+206;Bunker Assault;Bunker Assault;Surface Scan;No Time to Lose;REBEL;0206_Bunker_Assault.json
+207;Bunker Assault;Bunker Assault;Surface Scan;Extreme Discipline;EMPIRE;0207_Bunker_Assault.json
+208;Bunker Assault;Bunker Assault;Surface Scan;Scrambled Orders;REBEL;0208_Bunker_Assault.json
+209;Bunker Assault;Bunker Assault;Surface Scan;Rapid Deployment;GAR;0209_Bunker_Assault.json
+210;Bunker Assault;Bunker Assault;Surface Scan;Armored Assault;CIS;0210_Bunker_Assault.json
+211;Bunker Assault;Bunker Assault;Sweep and Clear;Advanced Intel;Generica;0211_Bunker_Assault.json
+212;Bunker Assault;Bunker Assault;Sweep and Clear;Cunning Deployment;Generica;0212_Bunker_Assault.json
+213;Bunker Assault;Bunker Assault;Sweep and Clear;Fortified Position;Generica;0213_Bunker_Assault.json
+214;Bunker Assault;Bunker Assault;Sweep and Clear;Garrison;Generica;0214_Bunker_Assault.json
+215;Bunker Assault;Bunker Assault;Sweep and Clear;Ordnance;Generica;0215_Bunker_Assault.json
+216;Bunker Assault;Bunker Assault;Sweep and Clear;Strafing Run;Generica;0216_Bunker_Assault.json
+217;Bunker Assault;Bunker Assault;Sweep and Clear;Black Ops;EMPIRE;0217_Bunker_Assault.json
+218;Bunker Assault;Bunker Assault;Sweep and Clear;Coordinated Strike;GAR;0218_Bunker_Assault.json
+219;Bunker Assault;Bunker Assault;Sweep and Clear;Command Override;CIS;0219_Bunker_Assault.json
+220;Bunker Assault;Bunker Assault;Sweep and Clear;No Time to Lose;REBEL;0220_Bunker_Assault.json
+221;Bunker Assault;Bunker Assault;Sweep and Clear;Extreme Discipline;EMPIRE;0221_Bunker_Assault.json
+222;Bunker Assault;Bunker Assault;Sweep and Clear;Scrambled Orders;REBEL;0222_Bunker_Assault.json
+223;Bunker Assault;Bunker Assault;Sweep and Clear;Rapid Deployment;GAR;0223_Bunker_Assault.json
+224;Bunker Assault;Bunker Assault;Sweep and Clear;Armored Assault;CIS;0224_Bunker_Assault.json
+225;Bunker Assault;Bunker Assault;Supply Run;Advanced Intel;Generica;0225_Bunker_Assault.json
+226;Bunker Assault;Bunker Assault;Supply Run;Cunning Deployment;Generica;0226_Bunker_Assault.json
+227;Bunker Assault;Bunker Assault;Supply Run;Fortified Position;Generica;0227_Bunker_Assault.json
+228;Bunker Assault;Bunker Assault;Supply Run;Garrison;Generica;0228_Bunker_Assault.json
+229;Bunker Assault;Bunker Assault;Supply Run;Ordnance;Generica;0229_Bunker_Assault.json
+230;Bunker Assault;Bunker Assault;Supply Run;Strafing Run;Generica;0230_Bunker_Assault.json
+231;Bunker Assault;Bunker Assault;Supply Run;Black Ops;EMPIRE;0231_Bunker_Assault.json
+232;Bunker Assault;Bunker Assault;Supply Run;Coordinated Strike;GAR;0232_Bunker_Assault.json
+233;Bunker Assault;Bunker Assault;Supply Run;Command Override;CIS;0233_Bunker_Assault.json
+234;Bunker Assault;Bunker Assault;Supply Run;No Time to Lose;REBEL;0234_Bunker_Assault.json
+235;Bunker Assault;Bunker Assault;Supply Run;Extreme Discipline;EMPIRE;0235_Bunker_Assault.json
+236;Bunker Assault;Bunker Assault;Supply Run;Scrambled Orders;REBEL;0236_Bunker_Assault.json
+237;Bunker Assault;Bunker Assault;Supply Run;Rapid Deployment;GAR;0237_Bunker_Assault.json
+238;Bunker Assault;Bunker Assault;Supply Run;Armored Assault;CIS;0238_Bunker_Assault.json
+239;Bunker Assault;Bunker Assault;Failed Negotiations;Advanced Intel;Generica;0239_Bunker_Assault.json
+240;Bunker Assault;Bunker Assault;Failed Negotiations;Cunning Deployment;Generica;0240_Bunker_Assault.json
+241;Bunker Assault;Bunker Assault;Failed Negotiations;Fortified Position;Generica;0241_Bunker_Assault.json
+242;Bunker Assault;Bunker Assault;Failed Negotiations;Garrison;Generica;0242_Bunker_Assault.json
+243;Bunker Assault;Bunker Assault;Failed Negotiations;Ordnance;Generica;0243_Bunker_Assault.json
+244;Bunker Assault;Bunker Assault;Failed Negotiations;Strafing Run;Generica;0244_Bunker_Assault.json
+245;Bunker Assault;Bunker Assault;Failed Negotiations;Black Ops;EMPIRE;0245_Bunker_Assault.json
+246;Bunker Assault;Bunker Assault;Failed Negotiations;Coordinated Strike;GAR;0246_Bunker_Assault.json
+247;Bunker Assault;Bunker Assault;Failed Negotiations;Command Override;CIS;0247_Bunker_Assault.json
+248;Bunker Assault;Bunker Assault;Failed Negotiations;No Time to Lose;REBEL;0248_Bunker_Assault.json
+249;Bunker Assault;Bunker Assault;Failed Negotiations;Extreme Discipline;EMPIRE;0249_Bunker_Assault.json
+250;Bunker Assault;Bunker Assault;Failed Negotiations;Scrambled Orders;REBEL;0250_Bunker_Assault.json
+251;Bunker Assault;Bunker Assault;Failed Negotiations;Rapid Deployment;GAR;0251_Bunker_Assault.json
+252;Bunker Assault;Bunker Assault;Failed Negotiations;Armored Assault;CIS;0252_Bunker_Assault.json
+253;Bunker Assault;Bunker Assault;Retrieve the Data;Advanced Intel;Generica;0253_Bunker_Assault.json
+254;Bunker Assault;Bunker Assault;Retrieve the Data;Cunning Deployment;Generica;0254_Bunker_Assault.json
+255;Bunker Assault;Bunker Assault;Retrieve the Data;Fortified Position;Generica;0255_Bunker_Assault.json
+256;Bunker Assault;Bunker Assault;Retrieve the Data;Garrison;Generica;0256_Bunker_Assault.json
+257;Bunker Assault;Bunker Assault;Retrieve the Data;Ordnance;Generica;0257_Bunker_Assault.json
+258;Bunker Assault;Bunker Assault;Retrieve the Data;Strafing Run;Generica;0258_Bunker_Assault.json
+259;Bunker Assault;Bunker Assault;Retrieve the Data;Black Ops;EMPIRE;0259_Bunker_Assault.json
+260;Bunker Assault;Bunker Assault;Retrieve the Data;Coordinated Strike;GAR;0260_Bunker_Assault.json
+261;Bunker Assault;Bunker Assault;Retrieve the Data;Command Override;CIS;0261_Bunker_Assault.json
+262;Bunker Assault;Bunker Assault;Retrieve the Data;No Time to Lose;REBEL;0262_Bunker_Assault.json
+263;Bunker Assault;Bunker Assault;Retrieve the Data;Extreme Discipline;EMPIRE;0263_Bunker_Assault.json
+264;Bunker Assault;Bunker Assault;Retrieve the Data;Scrambled Orders;REBEL;0264_Bunker_Assault.json
+265;Bunker Assault;Bunker Assault;Retrieve the Data;Rapid Deployment;GAR;0265_Bunker_Assault.json
+266;Bunker Assault;Bunker Assault;Retrieve the Data;Armored Assault;CIS;0266_Bunker_Assault.json
+267;Bunker Assault;Bunker Assault;Align the Relay;Advanced Intel;Generica;0267_Bunker_Assault.json
+268;Bunker Assault;Bunker Assault;Align the Relay;Cunning Deployment;Generica;0268_Bunker_Assault.json
+269;Bunker Assault;Bunker Assault;Align the Relay;Fortified Position;Generica;0269_Bunker_Assault.json
+270;Bunker Assault;Bunker Assault;Align the Relay;Garrison;Generica;0270_Bunker_Assault.json
+271;Bunker Assault;Bunker Assault;Align the Relay;Ordnance;Generica;0271_Bunker_Assault.json
+272;Bunker Assault;Bunker Assault;Align the Relay;Strafing Run;Generica;0272_Bunker_Assault.json
+273;Bunker Assault;Bunker Assault;Align the Relay;Black Ops;EMPIRE;0273_Bunker_Assault.json
+274;Bunker Assault;Bunker Assault;Align the Relay;Coordinated Strike;GAR;0274_Bunker_Assault.json
+275;Bunker Assault;Bunker Assault;Align the Relay;Command Override;CIS;0275_Bunker_Assault.json
+276;Bunker Assault;Bunker Assault;Align the Relay;No Time to Lose;REBEL;0276_Bunker_Assault.json
+277;Bunker Assault;Bunker Assault;Align the Relay;Extreme Discipline;EMPIRE;0277_Bunker_Assault.json
+278;Bunker Assault;Bunker Assault;Align the Relay;Scrambled Orders;REBEL;0278_Bunker_Assault.json
+279;Bunker Assault;Bunker Assault;Align the Relay;Rapid Deployment;GAR;0279_Bunker_Assault.json
+280;Bunker Assault;Bunker Assault;Align the Relay;Armored Assault;CIS;0280_Bunker_Assault.json
+281;Close the Pocket;Close the Pocket;Bring Them to Heel;Advanced Intel;Generica;0281_Close_the_Pocket.json
+282;Close the Pocket;Close the Pocket;Bring Them to Heel;Cunning Deployment;Generica;0282_Close_the_Pocket.json
+283;Close the Pocket;Close the Pocket;Bring Them to Heel;Fortified Position;Generica;0283_Close_the_Pocket.json
+284;Close the Pocket;Close the Pocket;Bring Them to Heel;Garrison;Generica;0284_Close_the_Pocket.json
+285;Close the Pocket;Close the Pocket;Bring Them to Heel;Ordnance;Generica;0285_Close_the_Pocket.json
+286;Close the Pocket;Close the Pocket;Bring Them to Heel;Strafing Run;Generica;0286_Close_the_Pocket.json
+287;Close the Pocket;Close the Pocket;Bring Them to Heel;Black Ops;EMPIRE;0287_Close_the_Pocket.json
+288;Close the Pocket;Close the Pocket;Bring Them to Heel;Coordinated Strike;GAR;0288_Close_the_Pocket.json
+289;Close the Pocket;Close the Pocket;Bring Them to Heel;Command Override;CIS;0289_Close_the_Pocket.json
+290;Close the Pocket;Close the Pocket;Bring Them to Heel;No Time to Lose;REBEL;0290_Close_the_Pocket.json
+291;Close the Pocket;Close the Pocket;Bring Them to Heel;Extreme Discipline;EMPIRE;0291_Close_the_Pocket.json
+292;Close the Pocket;Close the Pocket;Bring Them to Heel;Scrambled Orders;REBEL;0292_Close_the_Pocket.json
+293;Close the Pocket;Close the Pocket;Bring Them to Heel;Rapid Deployment;GAR;0293_Close_the_Pocket.json
+294;Close the Pocket;Close the Pocket;Bring Them to Heel;Armored Assault;CIS;0294_Close_the_Pocket.json
+295;Close the Pocket;Close the Pocket;Destroy Enemy Base;Advanced Intel;Generica;0295_Close_the_Pocket.json
+296;Close the Pocket;Close the Pocket;Destroy Enemy Base;Cunning Deployment;Generica;0296_Close_the_Pocket.json
+297;Close the Pocket;Close the Pocket;Destroy Enemy Base;Fortified Position;Generica;0297_Close_the_Pocket.json
+298;Close the Pocket;Close the Pocket;Destroy Enemy Base;Garrison;Generica;0298_Close_the_Pocket.json
+299;Close the Pocket;Close the Pocket;Destroy Enemy Base;Ordnance;Generica;0299_Close_the_Pocket.json
+300;Close the Pocket;Close the Pocket;Destroy Enemy Base;Strafing Run;Generica;0300_Close_the_Pocket.json
+301;Close the Pocket;Close the Pocket;Destroy Enemy Base;Black Ops;EMPIRE;0301_Close_the_Pocket.json
+302;Close the Pocket;Close the Pocket;Destroy Enemy Base;Coordinated Strike;GAR;0302_Close_the_Pocket.json
+303;Close the Pocket;Close the Pocket;Destroy Enemy Base;Command Override;CIS;0303_Close_the_Pocket.json
+304;Close the Pocket;Close the Pocket;Destroy Enemy Base;No Time to Lose;REBEL;0304_Close_the_Pocket.json
+305;Close the Pocket;Close the Pocket;Destroy Enemy Base;Extreme Discipline;EMPIRE;0305_Close_the_Pocket.json
+306;Close the Pocket;Close the Pocket;Destroy Enemy Base;Scrambled Orders;REBEL;0306_Close_the_Pocket.json
+307;Close the Pocket;Close the Pocket;Destroy Enemy Base;Rapid Deployment;GAR;0307_Close_the_Pocket.json
+308;Close the Pocket;Close the Pocket;Destroy Enemy Base;Armored Assault;CIS;0308_Close_the_Pocket.json
+309;Close the Pocket;Close the Pocket;Marked Targets;Advanced Intel;Generica;0309_Close_the_Pocket.json
+310;Close the Pocket;Close the Pocket;Marked Targets;Cunning Deployment;Generica;0310_Close_the_Pocket.json
+311;Close the Pocket;Close the Pocket;Marked Targets;Fortified Position;Generica;0311_Close_the_Pocket.json
+312;Close the Pocket;Close the Pocket;Marked Targets;Garrison;Generica;0312_Close_the_Pocket.json
+313;Close the Pocket;Close the Pocket;Marked Targets;Ordnance;Generica;0313_Close_the_Pocket.json
+314;Close the Pocket;Close the Pocket;Marked Targets;Strafing Run;Generica;0314_Close_the_Pocket.json
+315;Close the Pocket;Close the Pocket;Marked Targets;Black Ops;EMPIRE;0315_Close_the_Pocket.json
+316;Close the Pocket;Close the Pocket;Marked Targets;Coordinated Strike;GAR;0316_Close_the_Pocket.json
+317;Close the Pocket;Close the Pocket;Marked Targets;Command Override;CIS;0317_Close_the_Pocket.json
+318;Close the Pocket;Close the Pocket;Marked Targets;No Time to Lose;REBEL;0318_Close_the_Pocket.json
+319;Close the Pocket;Close the Pocket;Marked Targets;Extreme Discipline;EMPIRE;0319_Close_the_Pocket.json
+320;Close the Pocket;Close the Pocket;Marked Targets;Scrambled Orders;REBEL;0320_Close_the_Pocket.json
+321;Close the Pocket;Close the Pocket;Marked Targets;Rapid Deployment;GAR;0321_Close_the_Pocket.json
+322;Close the Pocket;Close the Pocket;Marked Targets;Armored Assault;CIS;0322_Close_the_Pocket.json
+323;Close the Pocket;Close the Pocket;Recon Mission;Advanced Intel;Generica;0323_Close_the_Pocket.json
+324;Close the Pocket;Close the Pocket;Recon Mission;Cunning Deployment;Generica;0324_Close_the_Pocket.json
+325;Close the Pocket;Close the Pocket;Recon Mission;Fortified Position;Generica;0325_Close_the_Pocket.json
+326;Close the Pocket;Close the Pocket;Recon Mission;Garrison;Generica;0326_Close_the_Pocket.json
+327;Close the Pocket;Close the Pocket;Recon Mission;Ordnance;Generica;0327_Close_the_Pocket.json
+328;Close the Pocket;Close the Pocket;Recon Mission;Strafing Run;Generica;0328_Close_the_Pocket.json
+329;Close the Pocket;Close the Pocket;Recon Mission;Black Ops;EMPIRE;0329_Close_the_Pocket.json
+330;Close the Pocket;Close the Pocket;Recon Mission;Coordinated Strike;GAR;0330_Close_the_Pocket.json
+331;Close the Pocket;Close the Pocket;Recon Mission;Command Override;CIS;0331_Close_the_Pocket.json
+332;Close the Pocket;Close the Pocket;Recon Mission;No Time to Lose;REBEL;0332_Close_the_Pocket.json
+333;Close the Pocket;Close the Pocket;Recon Mission;Extreme Discipline;EMPIRE;0333_Close_the_Pocket.json
+334;Close the Pocket;Close the Pocket;Recon Mission;Scrambled Orders;REBEL;0334_Close_the_Pocket.json
+335;Close the Pocket;Close the Pocket;Recon Mission;Rapid Deployment;GAR;0335_Close_the_Pocket.json
+336;Close the Pocket;Close the Pocket;Recon Mission;Armored Assault;CIS;0336_Close_the_Pocket.json
+337;Close the Pocket;Close the Pocket;Surface Scan;Advanced Intel;Generica;0337_Close_the_Pocket.json
+338;Close the Pocket;Close the Pocket;Surface Scan;Cunning Deployment;Generica;0338_Close_the_Pocket.json
+339;Close the Pocket;Close the Pocket;Surface Scan;Fortified Position;Generica;0339_Close_the_Pocket.json
+340;Close the Pocket;Close the Pocket;Surface Scan;Garrison;Generica;0340_Close_the_Pocket.json
+341;Close the Pocket;Close the Pocket;Surface Scan;Ordnance;Generica;0341_Close_the_Pocket.json
+342;Close the Pocket;Close the Pocket;Surface Scan;Strafing Run;Generica;0342_Close_the_Pocket.json
+343;Close the Pocket;Close the Pocket;Surface Scan;Black Ops;EMPIRE;0343_Close_the_Pocket.json
+344;Close the Pocket;Close the Pocket;Surface Scan;Coordinated Strike;GAR;0344_Close_the_Pocket.json
+345;Close the Pocket;Close the Pocket;Surface Scan;Command Override;CIS;0345_Close_the_Pocket.json
+346;Close the Pocket;Close the Pocket;Surface Scan;No Time to Lose;REBEL;0346_Close_the_Pocket.json
+347;Close the Pocket;Close the Pocket;Surface Scan;Extreme Discipline;EMPIRE;0347_Close_the_Pocket.json
+348;Close the Pocket;Close the Pocket;Surface Scan;Scrambled Orders;REBEL;0348_Close_the_Pocket.json
+349;Close the Pocket;Close the Pocket;Surface Scan;Rapid Deployment;GAR;0349_Close_the_Pocket.json
+350;Close the Pocket;Close the Pocket;Surface Scan;Armored Assault;CIS;0350_Close_the_Pocket.json
+351;Close the Pocket;Close the Pocket;Sweep and Clear;Advanced Intel;Generica;0351_Close_the_Pocket.json
+352;Close the Pocket;Close the Pocket;Sweep and Clear;Cunning Deployment;Generica;0352_Close_the_Pocket.json
+353;Close the Pocket;Close the Pocket;Sweep and Clear;Fortified Position;Generica;0353_Close_the_Pocket.json
+354;Close the Pocket;Close the Pocket;Sweep and Clear;Garrison;Generica;0354_Close_the_Pocket.json
+355;Close the Pocket;Close the Pocket;Sweep and Clear;Ordnance;Generica;0355_Close_the_Pocket.json
+356;Close the Pocket;Close the Pocket;Sweep and Clear;Strafing Run;Generica;0356_Close_the_Pocket.json
+357;Close the Pocket;Close the Pocket;Sweep and Clear;Black Ops;EMPIRE;0357_Close_the_Pocket.json
+358;Close the Pocket;Close the Pocket;Sweep and Clear;Coordinated Strike;GAR;0358_Close_the_Pocket.json
+359;Close the Pocket;Close the Pocket;Sweep and Clear;Command Override;CIS;0359_Close_the_Pocket.json
+360;Close the Pocket;Close the Pocket;Sweep and Clear;No Time to Lose;REBEL;0360_Close_the_Pocket.json
+361;Close the Pocket;Close the Pocket;Sweep and Clear;Extreme Discipline;EMPIRE;0361_Close_the_Pocket.json
+362;Close the Pocket;Close the Pocket;Sweep and Clear;Scrambled Orders;REBEL;0362_Close_the_Pocket.json
+363;Close the Pocket;Close the Pocket;Sweep and Clear;Rapid Deployment;GAR;0363_Close_the_Pocket.json
+364;Close the Pocket;Close the Pocket;Sweep and Clear;Armored Assault;CIS;0364_Close_the_Pocket.json
+365;Close the Pocket;Close the Pocket;Supply Run;Advanced Intel;Generica;0365_Close_the_Pocket.json
+366;Close the Pocket;Close the Pocket;Supply Run;Cunning Deployment;Generica;0366_Close_the_Pocket.json
+367;Close the Pocket;Close the Pocket;Supply Run;Fortified Position;Generica;0367_Close_the_Pocket.json
+368;Close the Pocket;Close the Pocket;Supply Run;Garrison;Generica;0368_Close_the_Pocket.json
+369;Close the Pocket;Close the Pocket;Supply Run;Ordnance;Generica;0369_Close_the_Pocket.json
+370;Close the Pocket;Close the Pocket;Supply Run;Strafing Run;Generica;0370_Close_the_Pocket.json
+371;Close the Pocket;Close the Pocket;Supply Run;Black Ops;EMPIRE;0371_Close_the_Pocket.json
+372;Close the Pocket;Close the Pocket;Supply Run;Coordinated Strike;GAR;0372_Close_the_Pocket.json
+373;Close the Pocket;Close the Pocket;Supply Run;Command Override;CIS;0373_Close_the_Pocket.json
+374;Close the Pocket;Close the Pocket;Supply Run;No Time to Lose;REBEL;0374_Close_the_Pocket.json
+375;Close the Pocket;Close the Pocket;Supply Run;Extreme Discipline;EMPIRE;0375_Close_the_Pocket.json
+376;Close the Pocket;Close the Pocket;Supply Run;Scrambled Orders;REBEL;0376_Close_the_Pocket.json
+377;Close the Pocket;Close the Pocket;Supply Run;Rapid Deployment;GAR;0377_Close_the_Pocket.json
+378;Close the Pocket;Close the Pocket;Supply Run;Armored Assault;CIS;0378_Close_the_Pocket.json
+379;Close the Pocket;Close the Pocket;Failed Negotiations;Advanced Intel;Generica;0379_Close_the_Pocket.json
+380;Close the Pocket;Close the Pocket;Failed Negotiations;Cunning Deployment;Generica;0380_Close_the_Pocket.json
+381;Close the Pocket;Close the Pocket;Failed Negotiations;Fortified Position;Generica;0381_Close_the_Pocket.json
+382;Close the Pocket;Close the Pocket;Failed Negotiations;Garrison;Generica;0382_Close_the_Pocket.json
+383;Close the Pocket;Close the Pocket;Failed Negotiations;Ordnance;Generica;0383_Close_the_Pocket.json
+384;Close the Pocket;Close the Pocket;Failed Negotiations;Strafing Run;Generica;0384_Close_the_Pocket.json
+385;Close the Pocket;Close the Pocket;Failed Negotiations;Black Ops;EMPIRE;0385_Close_the_Pocket.json
+386;Close the Pocket;Close the Pocket;Failed Negotiations;Coordinated Strike;GAR;0386_Close_the_Pocket.json
+387;Close the Pocket;Close the Pocket;Failed Negotiations;Command Override;CIS;0387_Close_the_Pocket.json
+388;Close the Pocket;Close the Pocket;Failed Negotiations;No Time to Lose;REBEL;0388_Close_the_Pocket.json
+389;Close the Pocket;Close the Pocket;Failed Negotiations;Extreme Discipline;EMPIRE;0389_Close_the_Pocket.json
+390;Close the Pocket;Close the Pocket;Failed Negotiations;Scrambled Orders;REBEL;0390_Close_the_Pocket.json
+391;Close the Pocket;Close the Pocket;Failed Negotiations;Rapid Deployment;GAR;0391_Close_the_Pocket.json
+392;Close the Pocket;Close the Pocket;Failed Negotiations;Armored Assault;CIS;0392_Close_the_Pocket.json
+393;Close the Pocket;Close the Pocket;Retrieve the Data;Advanced Intel;Generica;0393_Close_the_Pocket.json
+394;Close the Pocket;Close the Pocket;Retrieve the Data;Cunning Deployment;Generica;0394_Close_the_Pocket.json
+395;Close the Pocket;Close the Pocket;Retrieve the Data;Fortified Position;Generica;0395_Close_the_Pocket.json
+396;Close the Pocket;Close the Pocket;Retrieve the Data;Garrison;Generica;0396_Close_the_Pocket.json
+397;Close the Pocket;Close the Pocket;Retrieve the Data;Ordnance;Generica;0397_Close_the_Pocket.json
+398;Close the Pocket;Close the Pocket;Retrieve the Data;Strafing Run;Generica;0398_Close_the_Pocket.json
+399;Close the Pocket;Close the Pocket;Retrieve the Data;Black Ops;EMPIRE;0399_Close_the_Pocket.json
+400;Close the Pocket;Close the Pocket;Retrieve the Data;Coordinated Strike;GAR;0400_Close_the_Pocket.json
+401;Close the Pocket;Close the Pocket;Retrieve the Data;Command Override;CIS;0401_Close_the_Pocket.json
+402;Close the Pocket;Close the Pocket;Retrieve the Data;No Time to Lose;REBEL;0402_Close_the_Pocket.json
+403;Close the Pocket;Close the Pocket;Retrieve the Data;Extreme Discipline;EMPIRE;0403_Close_the_Pocket.json
+404;Close the Pocket;Close the Pocket;Retrieve the Data;Scrambled Orders;REBEL;0404_Close_the_Pocket.json
+405;Close the Pocket;Close the Pocket;Retrieve the Data;Rapid Deployment;GAR;0405_Close_the_Pocket.json
+406;Close the Pocket;Close the Pocket;Retrieve the Data;Armored Assault;CIS;0406_Close_the_Pocket.json
+407;Close the Pocket;Close the Pocket;Align the Relay;Advanced Intel;Generica;0407_Close_the_Pocket.json
+408;Close the Pocket;Close the Pocket;Align the Relay;Cunning Deployment;Generica;0408_Close_the_Pocket.json
+409;Close the Pocket;Close the Pocket;Align the Relay;Fortified Position;Generica;0409_Close_the_Pocket.json
+410;Close the Pocket;Close the Pocket;Align the Relay;Garrison;Generica;0410_Close_the_Pocket.json
+411;Close the Pocket;Close the Pocket;Align the Relay;Ordnance;Generica;0411_Close_the_Pocket.json
+412;Close the Pocket;Close the Pocket;Align the Relay;Strafing Run;Generica;0412_Close_the_Pocket.json
+413;Close the Pocket;Close the Pocket;Align the Relay;Black Ops;EMPIRE;0413_Close_the_Pocket.json
+414;Close the Pocket;Close the Pocket;Align the Relay;Coordinated Strike;GAR;0414_Close_the_Pocket.json
+415;Close the Pocket;Close the Pocket;Align the Relay;Command Override;CIS;0415_Close_the_Pocket.json
+416;Close the Pocket;Close the Pocket;Align the Relay;No Time to Lose;REBEL;0416_Close_the_Pocket.json
+417;Close the Pocket;Close the Pocket;Align the Relay;Extreme Discipline;EMPIRE;0417_Close_the_Pocket.json
+418;Close the Pocket;Close the Pocket;Align the Relay;Scrambled Orders;REBEL;0418_Close_the_Pocket.json
+419;Close the Pocket;Close the Pocket;Align the Relay;Rapid Deployment;GAR;0419_Close_the_Pocket.json
+420;Close the Pocket;Close the Pocket;Align the Relay;Armored Assault;CIS;0420_Close_the_Pocket.json
+421;Breakthrough;Breakthrough;Bring Them to Heel;Advanced Intel;Generica;0421_Breakthrough.json
+422;Breakthrough;Breakthrough;Bring Them to Heel;Cunning Deployment;Generica;0422_Breakthrough.json
+423;Breakthrough;Breakthrough;Bring Them to Heel;Fortified Position;Generica;0423_Breakthrough.json
+424;Breakthrough;Breakthrough;Bring Them to Heel;Garrison;Generica;0424_Breakthrough.json
+425;Breakthrough;Breakthrough;Bring Them to Heel;Ordnance;Generica;0425_Breakthrough.json
+426;Breakthrough;Breakthrough;Bring Them to Heel;Strafing Run;Generica;0426_Breakthrough.json
+427;Breakthrough;Breakthrough;Bring Them to Heel;Black Ops;EMPIRE;0427_Breakthrough.json
+428;Breakthrough;Breakthrough;Bring Them to Heel;Coordinated Strike;GAR;0428_Breakthrough.json
+429;Breakthrough;Breakthrough;Bring Them to Heel;Command Override;CIS;0429_Breakthrough.json
+430;Breakthrough;Breakthrough;Bring Them to Heel;No Time to Lose;REBEL;0430_Breakthrough.json
+431;Breakthrough;Breakthrough;Bring Them to Heel;Extreme Discipline;EMPIRE;0431_Breakthrough.json
+432;Breakthrough;Breakthrough;Bring Them to Heel;Scrambled Orders;REBEL;0432_Breakthrough.json
+433;Breakthrough;Breakthrough;Bring Them to Heel;Rapid Deployment;GAR;0433_Breakthrough.json
+434;Breakthrough;Breakthrough;Bring Them to Heel;Armored Assault;CIS;0434_Breakthrough.json
+435;Breakthrough;Breakthrough;Destroy Enemy Base;Advanced Intel;Generica;0435_Breakthrough.json
+436;Breakthrough;Breakthrough;Destroy Enemy Base;Cunning Deployment;Generica;0436_Breakthrough.json
+437;Breakthrough;Breakthrough;Destroy Enemy Base;Fortified Position;Generica;0437_Breakthrough.json
+438;Breakthrough;Breakthrough;Destroy Enemy Base;Garrison;Generica;0438_Breakthrough.json
+439;Breakthrough;Breakthrough;Destroy Enemy Base;Ordnance;Generica;0439_Breakthrough.json
+440;Breakthrough;Breakthrough;Destroy Enemy Base;Strafing Run;Generica;0440_Breakthrough.json
+441;Breakthrough;Breakthrough;Destroy Enemy Base;Black Ops;EMPIRE;0441_Breakthrough.json
+442;Breakthrough;Breakthrough;Destroy Enemy Base;Coordinated Strike;GAR;0442_Breakthrough.json
+443;Breakthrough;Breakthrough;Destroy Enemy Base;Command Override;CIS;0443_Breakthrough.json
+444;Breakthrough;Breakthrough;Destroy Enemy Base;No Time to Lose;REBEL;0444_Breakthrough.json
+445;Breakthrough;Breakthrough;Destroy Enemy Base;Extreme Discipline;EMPIRE;0445_Breakthrough.json
+446;Breakthrough;Breakthrough;Destroy Enemy Base;Scrambled Orders;REBEL;0446_Breakthrough.json
+447;Breakthrough;Breakthrough;Destroy Enemy Base;Rapid Deployment;GAR;0447_Breakthrough.json
+448;Breakthrough;Breakthrough;Destroy Enemy Base;Armored Assault;CIS;0448_Breakthrough.json
+449;Breakthrough;Breakthrough;Marked Targets;Advanced Intel;Generica;0449_Breakthrough.json
+450;Breakthrough;Breakthrough;Marked Targets;Cunning Deployment;Generica;0450_Breakthrough.json
+451;Breakthrough;Breakthrough;Marked Targets;Fortified Position;Generica;0451_Breakthrough.json
+452;Breakthrough;Breakthrough;Marked Targets;Garrison;Generica;0452_Breakthrough.json
+453;Breakthrough;Breakthrough;Marked Targets;Ordnance;Generica;0453_Breakthrough.json
+454;Breakthrough;Breakthrough;Marked Targets;Strafing Run;Generica;0454_Breakthrough.json
+455;Breakthrough;Breakthrough;Marked Targets;Black Ops;EMPIRE;0455_Breakthrough.json
+456;Breakthrough;Breakthrough;Marked Targets;Coordinated Strike;GAR;0456_Breakthrough.json
+457;Breakthrough;Breakthrough;Marked Targets;Command Override;CIS;0457_Breakthrough.json
+458;Breakthrough;Breakthrough;Marked Targets;No Time to Lose;REBEL;0458_Breakthrough.json
+459;Breakthrough;Breakthrough;Marked Targets;Extreme Discipline;EMPIRE;0459_Breakthrough.json
+460;Breakthrough;Breakthrough;Marked Targets;Scrambled Orders;REBEL;0460_Breakthrough.json
+461;Breakthrough;Breakthrough;Marked Targets;Rapid Deployment;GAR;0461_Breakthrough.json
+462;Breakthrough;Breakthrough;Marked Targets;Armored Assault;CIS;0462_Breakthrough.json
+463;Breakthrough;Breakthrough;Recon Mission;Advanced Intel;Generica;0463_Breakthrough.json
+464;Breakthrough;Breakthrough;Recon Mission;Cunning Deployment;Generica;0464_Breakthrough.json
+465;Breakthrough;Breakthrough;Recon Mission;Fortified Position;Generica;0465_Breakthrough.json
+466;Breakthrough;Breakthrough;Recon Mission;Garrison;Generica;0466_Breakthrough.json
+467;Breakthrough;Breakthrough;Recon Mission;Ordnance;Generica;0467_Breakthrough.json
+468;Breakthrough;Breakthrough;Recon Mission;Strafing Run;Generica;0468_Breakthrough.json
+469;Breakthrough;Breakthrough;Recon Mission;Black Ops;EMPIRE;0469_Breakthrough.json
+470;Breakthrough;Breakthrough;Recon Mission;Coordinated Strike;GAR;0470_Breakthrough.json
+471;Breakthrough;Breakthrough;Recon Mission;Command Override;CIS;0471_Breakthrough.json
+472;Breakthrough;Breakthrough;Recon Mission;No Time to Lose;REBEL;0472_Breakthrough.json
+473;Breakthrough;Breakthrough;Recon Mission;Extreme Discipline;EMPIRE;0473_Breakthrough.json
+474;Breakthrough;Breakthrough;Recon Mission;Scrambled Orders;REBEL;0474_Breakthrough.json
+475;Breakthrough;Breakthrough;Recon Mission;Rapid Deployment;GAR;0475_Breakthrough.json
+476;Breakthrough;Breakthrough;Recon Mission;Armored Assault;CIS;0476_Breakthrough.json
+477;Breakthrough;Breakthrough;Surface Scan;Advanced Intel;Generica;0477_Breakthrough.json
+478;Breakthrough;Breakthrough;Surface Scan;Cunning Deployment;Generica;0478_Breakthrough.json
+479;Breakthrough;Breakthrough;Surface Scan;Fortified Position;Generica;0479_Breakthrough.json
+480;Breakthrough;Breakthrough;Surface Scan;Garrison;Generica;0480_Breakthrough.json
+481;Breakthrough;Breakthrough;Surface Scan;Ordnance;Generica;0481_Breakthrough.json
+482;Breakthrough;Breakthrough;Surface Scan;Strafing Run;Generica;0482_Breakthrough.json
+483;Breakthrough;Breakthrough;Surface Scan;Black Ops;EMPIRE;0483_Breakthrough.json
+484;Breakthrough;Breakthrough;Surface Scan;Coordinated Strike;GAR;0484_Breakthrough.json
+485;Breakthrough;Breakthrough;Surface Scan;Command Override;CIS;0485_Breakthrough.json
+486;Breakthrough;Breakthrough;Surface Scan;No Time to Lose;REBEL;0486_Breakthrough.json
+487;Breakthrough;Breakthrough;Surface Scan;Extreme Discipline;EMPIRE;0487_Breakthrough.json
+488;Breakthrough;Breakthrough;Surface Scan;Scrambled Orders;REBEL;0488_Breakthrough.json
+489;Breakthrough;Breakthrough;Surface Scan;Rapid Deployment;GAR;0489_Breakthrough.json
+490;Breakthrough;Breakthrough;Surface Scan;Armored Assault;CIS;0490_Breakthrough.json
+491;Breakthrough;Breakthrough;Sweep and Clear;Advanced Intel;Generica;0491_Breakthrough.json
+492;Breakthrough;Breakthrough;Sweep and Clear;Cunning Deployment;Generica;0492_Breakthrough.json
+493;Breakthrough;Breakthrough;Sweep and Clear;Fortified Position;Generica;0493_Breakthrough.json
+494;Breakthrough;Breakthrough;Sweep and Clear;Garrison;Generica;0494_Breakthrough.json
+495;Breakthrough;Breakthrough;Sweep and Clear;Ordnance;Generica;0495_Breakthrough.json
+496;Breakthrough;Breakthrough;Sweep and Clear;Strafing Run;Generica;0496_Breakthrough.json
+497;Breakthrough;Breakthrough;Sweep and Clear;Black Ops;EMPIRE;0497_Breakthrough.json
+498;Breakthrough;Breakthrough;Sweep and Clear;Coordinated Strike;GAR;0498_Breakthrough.json
+499;Breakthrough;Breakthrough;Sweep and Clear;Command Override;CIS;0499_Breakthrough.json
+500;Breakthrough;Breakthrough;Sweep and Clear;No Time to Lose;REBEL;0500_Breakthrough.json
+501;Breakthrough;Breakthrough;Sweep and Clear;Extreme Discipline;EMPIRE;0501_Breakthrough.json
+502;Breakthrough;Breakthrough;Sweep and Clear;Scrambled Orders;REBEL;0502_Breakthrough.json
+503;Breakthrough;Breakthrough;Sweep and Clear;Rapid Deployment;GAR;0503_Breakthrough.json
+504;Breakthrough;Breakthrough;Sweep and Clear;Armored Assault;CIS;0504_Breakthrough.json
+505;Breakthrough;Breakthrough;Supply Run;Advanced Intel;Generica;0505_Breakthrough.json
+506;Breakthrough;Breakthrough;Supply Run;Cunning Deployment;Generica;0506_Breakthrough.json
+507;Breakthrough;Breakthrough;Supply Run;Fortified Position;Generica;0507_Breakthrough.json
+508;Breakthrough;Breakthrough;Supply Run;Garrison;Generica;0508_Breakthrough.json
+509;Breakthrough;Breakthrough;Supply Run;Ordnance;Generica;0509_Breakthrough.json
+510;Breakthrough;Breakthrough;Supply Run;Strafing Run;Generica;0510_Breakthrough.json
+511;Breakthrough;Breakthrough;Supply Run;Black Ops;EMPIRE;0511_Breakthrough.json
+512;Breakthrough;Breakthrough;Supply Run;Coordinated Strike;GAR;0512_Breakthrough.json
+513;Breakthrough;Breakthrough;Supply Run;Command Override;CIS;0513_Breakthrough.json
+514;Breakthrough;Breakthrough;Supply Run;No Time to Lose;REBEL;0514_Breakthrough.json
+515;Breakthrough;Breakthrough;Supply Run;Extreme Discipline;EMPIRE;0515_Breakthrough.json
+516;Breakthrough;Breakthrough;Supply Run;Scrambled Orders;REBEL;0516_Breakthrough.json
+517;Breakthrough;Breakthrough;Supply Run;Rapid Deployment;GAR;0517_Breakthrough.json
+518;Breakthrough;Breakthrough;Supply Run;Armored Assault;CIS;0518_Breakthrough.json
+519;Breakthrough;Breakthrough;Failed Negotiations;Advanced Intel;Generica;0519_Breakthrough.json
+520;Breakthrough;Breakthrough;Failed Negotiations;Cunning Deployment;Generica;0520_Breakthrough.json
+521;Breakthrough;Breakthrough;Failed Negotiations;Fortified Position;Generica;0521_Breakthrough.json
+522;Breakthrough;Breakthrough;Failed Negotiations;Garrison;Generica;0522_Breakthrough.json
+523;Breakthrough;Breakthrough;Failed Negotiations;Ordnance;Generica;0523_Breakthrough.json
+524;Breakthrough;Breakthrough;Failed Negotiations;Strafing Run;Generica;0524_Breakthrough.json
+525;Breakthrough;Breakthrough;Failed Negotiations;Black Ops;EMPIRE;0525_Breakthrough.json
+526;Breakthrough;Breakthrough;Failed Negotiations;Coordinated Strike;GAR;0526_Breakthrough.json
+527;Breakthrough;Breakthrough;Failed Negotiations;Command Override;CIS;0527_Breakthrough.json
+528;Breakthrough;Breakthrough;Failed Negotiations;No Time to Lose;REBEL;0528_Breakthrough.json
+529;Breakthrough;Breakthrough;Failed Negotiations;Extreme Discipline;EMPIRE;0529_Breakthrough.json
+530;Breakthrough;Breakthrough;Failed Negotiations;Scrambled Orders;REBEL;0530_Breakthrough.json
+531;Breakthrough;Breakthrough;Failed Negotiations;Rapid Deployment;GAR;0531_Breakthrough.json
+532;Breakthrough;Breakthrough;Failed Negotiations;Armored Assault;CIS;0532_Breakthrough.json
+533;Breakthrough;Breakthrough;Retrieve the Data;Advanced Intel;Generica;0533_Breakthrough.json
+534;Breakthrough;Breakthrough;Retrieve the Data;Cunning Deployment;Generica;0534_Breakthrough.json
+535;Breakthrough;Breakthrough;Retrieve the Data;Fortified Position;Generica;0535_Breakthrough.json
+536;Breakthrough;Breakthrough;Retrieve the Data;Garrison;Generica;0536_Breakthrough.json
+537;Breakthrough;Breakthrough;Retrieve the Data;Ordnance;Generica;0537_Breakthrough.json
+538;Breakthrough;Breakthrough;Retrieve the Data;Strafing Run;Generica;0538_Breakthrough.json
+539;Breakthrough;Breakthrough;Retrieve the Data;Black Ops;EMPIRE;0539_Breakthrough.json
+540;Breakthrough;Breakthrough;Retrieve the Data;Coordinated Strike;GAR;0540_Breakthrough.json
+541;Breakthrough;Breakthrough;Retrieve the Data;Command Override;CIS;0541_Breakthrough.json
+542;Breakthrough;Breakthrough;Retrieve the Data;No Time to Lose;REBEL;0542_Breakthrough.json
+543;Breakthrough;Breakthrough;Retrieve the Data;Extreme Discipline;EMPIRE;0543_Breakthrough.json
+544;Breakthrough;Breakthrough;Retrieve the Data;Scrambled Orders;REBEL;0544_Breakthrough.json
+545;Breakthrough;Breakthrough;Retrieve the Data;Rapid Deployment;GAR;0545_Breakthrough.json
+546;Breakthrough;Breakthrough;Retrieve the Data;Armored Assault;CIS;0546_Breakthrough.json
+547;Breakthrough;Breakthrough;Align the Relay;Advanced Intel;Generica;0547_Breakthrough.json
+548;Breakthrough;Breakthrough;Align the Relay;Cunning Deployment;Generica;0548_Breakthrough.json
+549;Breakthrough;Breakthrough;Align the Relay;Fortified Position;Generica;0549_Breakthrough.json
+550;Breakthrough;Breakthrough;Align the Relay;Garrison;Generica;0550_Breakthrough.json
+551;Breakthrough;Breakthrough;Align the Relay;Ordnance;Generica;0551_Breakthrough.json
+552;Breakthrough;Breakthrough;Align the Relay;Strafing Run;Generica;0552_Breakthrough.json
+553;Breakthrough;Breakthrough;Align the Relay;Black Ops;EMPIRE;0553_Breakthrough.json
+554;Breakthrough;Breakthrough;Align the Relay;Coordinated Strike;GAR;0554_Breakthrough.json
+555;Breakthrough;Breakthrough;Align the Relay;Command Override;CIS;0555_Breakthrough.json
+556;Breakthrough;Breakthrough;Align the Relay;No Time to Lose;REBEL;0556_Breakthrough.json
+557;Breakthrough;Breakthrough;Align the Relay;Extreme Discipline;EMPIRE;0557_Breakthrough.json
+558;Breakthrough;Breakthrough;Align the Relay;Scrambled Orders;REBEL;0558_Breakthrough.json
+559;Breakthrough;Breakthrough;Align the Relay;Rapid Deployment;GAR;0559_Breakthrough.json
+560;Breakthrough;Breakthrough;Align the Relay;Armored Assault;CIS;0560_Breakthrough.json
+561;Recover the Research;Recover the Research;Bring Them to Heel;Advanced Intel;Generica;0561_Recover_the_Research.json
+562;Recover the Research;Recover the Research;Bring Them to Heel;Cunning Deployment;Generica;0562_Recover_the_Research.json
+563;Recover the Research;Recover the Research;Bring Them to Heel;Fortified Position;Generica;0563_Recover_the_Research.json
+564;Recover the Research;Recover the Research;Bring Them to Heel;Garrison;Generica;0564_Recover_the_Research.json
+565;Recover the Research;Recover the Research;Bring Them to Heel;Ordnance;Generica;0565_Recover_the_Research.json
+566;Recover the Research;Recover the Research;Bring Them to Heel;Strafing Run;Generica;0566_Recover_the_Research.json
+567;Recover the Research;Recover the Research;Bring Them to Heel;Black Ops;EMPIRE;0567_Recover_the_Research.json
+568;Recover the Research;Recover the Research;Bring Them to Heel;Coordinated Strike;GAR;0568_Recover_the_Research.json
+569;Recover the Research;Recover the Research;Bring Them to Heel;Command Override;CIS;0569_Recover_the_Research.json
+570;Recover the Research;Recover the Research;Bring Them to Heel;No Time to Lose;REBEL;0570_Recover_the_Research.json
+571;Recover the Research;Recover the Research;Bring Them to Heel;Extreme Discipline;EMPIRE;0571_Recover_the_Research.json
+572;Recover the Research;Recover the Research;Bring Them to Heel;Scrambled Orders;REBEL;0572_Recover_the_Research.json
+573;Recover the Research;Recover the Research;Bring Them to Heel;Rapid Deployment;GAR;0573_Recover_the_Research.json
+574;Recover the Research;Recover the Research;Bring Them to Heel;Armored Assault;CIS;0574_Recover_the_Research.json
+575;Recover the Research;Recover the Research;Destroy Enemy Base;Advanced Intel;Generica;0575_Recover_the_Research.json
+576;Recover the Research;Recover the Research;Destroy Enemy Base;Cunning Deployment;Generica;0576_Recover_the_Research.json
+577;Recover the Research;Recover the Research;Destroy Enemy Base;Fortified Position;Generica;0577_Recover_the_Research.json
+578;Recover the Research;Recover the Research;Destroy Enemy Base;Garrison;Generica;0578_Recover_the_Research.json
+579;Recover the Research;Recover the Research;Destroy Enemy Base;Ordnance;Generica;0579_Recover_the_Research.json
+580;Recover the Research;Recover the Research;Destroy Enemy Base;Strafing Run;Generica;0580_Recover_the_Research.json
+581;Recover the Research;Recover the Research;Destroy Enemy Base;Black Ops;EMPIRE;0581_Recover_the_Research.json
+582;Recover the Research;Recover the Research;Destroy Enemy Base;Coordinated Strike;GAR;0582_Recover_the_Research.json
+583;Recover the Research;Recover the Research;Destroy Enemy Base;Command Override;CIS;0583_Recover_the_Research.json
+584;Recover the Research;Recover the Research;Destroy Enemy Base;No Time to Lose;REBEL;0584_Recover_the_Research.json
+585;Recover the Research;Recover the Research;Destroy Enemy Base;Extreme Discipline;EMPIRE;0585_Recover_the_Research.json
+586;Recover the Research;Recover the Research;Destroy Enemy Base;Scrambled Orders;REBEL;0586_Recover_the_Research.json
+587;Recover the Research;Recover the Research;Destroy Enemy Base;Rapid Deployment;GAR;0587_Recover_the_Research.json
+588;Recover the Research;Recover the Research;Destroy Enemy Base;Armored Assault;CIS;0588_Recover_the_Research.json
+589;Recover the Research;Recover the Research;Marked Targets;Advanced Intel;Generica;0589_Recover_the_Research.json
+590;Recover the Research;Recover the Research;Marked Targets;Cunning Deployment;Generica;0590_Recover_the_Research.json
+591;Recover the Research;Recover the Research;Marked Targets;Fortified Position;Generica;0591_Recover_the_Research.json
+592;Recover the Research;Recover the Research;Marked Targets;Garrison;Generica;0592_Recover_the_Research.json
+593;Recover the Research;Recover the Research;Marked Targets;Ordnance;Generica;0593_Recover_the_Research.json
+594;Recover the Research;Recover the Research;Marked Targets;Strafing Run;Generica;0594_Recover_the_Research.json
+595;Recover the Research;Recover the Research;Marked Targets;Black Ops;EMPIRE;0595_Recover_the_Research.json
+596;Recover the Research;Recover the Research;Marked Targets;Coordinated Strike;GAR;0596_Recover_the_Research.json
+597;Recover the Research;Recover the Research;Marked Targets;Command Override;CIS;0597_Recover_the_Research.json
+598;Recover the Research;Recover the Research;Marked Targets;No Time to Lose;REBEL;0598_Recover_the_Research.json
+599;Recover the Research;Recover the Research;Marked Targets;Extreme Discipline;EMPIRE;0599_Recover_the_Research.json
+600;Recover the Research;Recover the Research;Marked Targets;Scrambled Orders;REBEL;0600_Recover_the_Research.json
+601;Recover the Research;Recover the Research;Marked Targets;Rapid Deployment;GAR;0601_Recover_the_Research.json
+602;Recover the Research;Recover the Research;Marked Targets;Armored Assault;CIS;0602_Recover_the_Research.json
+603;Recover the Research;Recover the Research;Recon Mission;Advanced Intel;Generica;0603_Recover_the_Research.json
+604;Recover the Research;Recover the Research;Recon Mission;Cunning Deployment;Generica;0604_Recover_the_Research.json
+605;Recover the Research;Recover the Research;Recon Mission;Fortified Position;Generica;0605_Recover_the_Research.json
+606;Recover the Research;Recover the Research;Recon Mission;Garrison;Generica;0606_Recover_the_Research.json
+607;Recover the Research;Recover the Research;Recon Mission;Ordnance;Generica;0607_Recover_the_Research.json
+608;Recover the Research;Recover the Research;Recon Mission;Strafing Run;Generica;0608_Recover_the_Research.json
+609;Recover the Research;Recover the Research;Recon Mission;Black Ops;EMPIRE;0609_Recover_the_Research.json
+610;Recover the Research;Recover the Research;Recon Mission;Coordinated Strike;GAR;0610_Recover_the_Research.json
+611;Recover the Research;Recover the Research;Recon Mission;Command Override;CIS;0611_Recover_the_Research.json
+612;Recover the Research;Recover the Research;Recon Mission;No Time to Lose;REBEL;0612_Recover_the_Research.json
+613;Recover the Research;Recover the Research;Recon Mission;Extreme Discipline;EMPIRE;0613_Recover_the_Research.json
+614;Recover the Research;Recover the Research;Recon Mission;Scrambled Orders;REBEL;0614_Recover_the_Research.json
+615;Recover the Research;Recover the Research;Recon Mission;Rapid Deployment;GAR;0615_Recover_the_Research.json
+616;Recover the Research;Recover the Research;Recon Mission;Armored Assault;CIS;0616_Recover_the_Research.json
+617;Recover the Research;Recover the Research;Surface Scan;Advanced Intel;Generica;0617_Recover_the_Research.json
+618;Recover the Research;Recover the Research;Surface Scan;Cunning Deployment;Generica;0618_Recover_the_Research.json
+619;Recover the Research;Recover the Research;Surface Scan;Fortified Position;Generica;0619_Recover_the_Research.json
+620;Recover the Research;Recover the Research;Surface Scan;Garrison;Generica;0620_Recover_the_Research.json
+621;Recover the Research;Recover the Research;Surface Scan;Ordnance;Generica;0621_Recover_the_Research.json
+622;Recover the Research;Recover the Research;Surface Scan;Strafing Run;Generica;0622_Recover_the_Research.json
+623;Recover the Research;Recover the Research;Surface Scan;Black Ops;EMPIRE;0623_Recover_the_Research.json
+624;Recover the Research;Recover the Research;Surface Scan;Coordinated Strike;GAR;0624_Recover_the_Research.json
+625;Recover the Research;Recover the Research;Surface Scan;Command Override;CIS;0625_Recover_the_Research.json
+626;Recover the Research;Recover the Research;Surface Scan;No Time to Lose;REBEL;0626_Recover_the_Research.json
+627;Recover the Research;Recover the Research;Surface Scan;Extreme Discipline;EMPIRE;0627_Recover_the_Research.json
+628;Recover the Research;Recover the Research;Surface Scan;Scrambled Orders;REBEL;0628_Recover_the_Research.json
+629;Recover the Research;Recover the Research;Surface Scan;Rapid Deployment;GAR;0629_Recover_the_Research.json
+630;Recover the Research;Recover the Research;Surface Scan;Armored Assault;CIS;0630_Recover_the_Research.json
+631;Recover the Research;Recover the Research;Sweep and Clear;Advanced Intel;Generica;0631_Recover_the_Research.json
+632;Recover the Research;Recover the Research;Sweep and Clear;Cunning Deployment;Generica;0632_Recover_the_Research.json
+633;Recover the Research;Recover the Research;Sweep and Clear;Fortified Position;Generica;0633_Recover_the_Research.json
+634;Recover the Research;Recover the Research;Sweep and Clear;Garrison;Generica;0634_Recover_the_Research.json
+635;Recover the Research;Recover the Research;Sweep and Clear;Ordnance;Generica;0635_Recover_the_Research.json
+636;Recover the Research;Recover the Research;Sweep and Clear;Strafing Run;Generica;0636_Recover_the_Research.json
+637;Recover the Research;Recover the Research;Sweep and Clear;Black Ops;EMPIRE;0637_Recover_the_Research.json
+638;Recover the Research;Recover the Research;Sweep and Clear;Coordinated Strike;GAR;0638_Recover_the_Research.json
+639;Recover the Research;Recover the Research;Sweep and Clear;Command Override;CIS;0639_Recover_the_Research.json
+640;Recover the Research;Recover the Research;Sweep and Clear;No Time to Lose;REBEL;0640_Recover_the_Research.json
+641;Recover the Research;Recover the Research;Sweep and Clear;Extreme Discipline;EMPIRE;0641_Recover_the_Research.json
+642;Recover the Research;Recover the Research;Sweep and Clear;Scrambled Orders;REBEL;0642_Recover_the_Research.json
+643;Recover the Research;Recover the Research;Sweep and Clear;Rapid Deployment;GAR;0643_Recover_the_Research.json
+644;Recover the Research;Recover the Research;Sweep and Clear;Armored Assault;CIS;0644_Recover_the_Research.json
+645;Recover the Research;Recover the Research;Supply Run;Advanced Intel;Generica;0645_Recover_the_Research.json
+646;Recover the Research;Recover the Research;Supply Run;Cunning Deployment;Generica;0646_Recover_the_Research.json
+647;Recover the Research;Recover the Research;Supply Run;Fortified Position;Generica;0647_Recover_the_Research.json
+648;Recover the Research;Recover the Research;Supply Run;Garrison;Generica;0648_Recover_the_Research.json
+649;Recover the Research;Recover the Research;Supply Run;Ordnance;Generica;0649_Recover_the_Research.json
+650;Recover the Research;Recover the Research;Supply Run;Strafing Run;Generica;0650_Recover_the_Research.json
+651;Recover the Research;Recover the Research;Supply Run;Black Ops;EMPIRE;0651_Recover_the_Research.json
+652;Recover the Research;Recover the Research;Supply Run;Coordinated Strike;GAR;0652_Recover_the_Research.json
+653;Recover the Research;Recover the Research;Supply Run;Command Override;CIS;0653_Recover_the_Research.json
+654;Recover the Research;Recover the Research;Supply Run;No Time to Lose;REBEL;0654_Recover_the_Research.json
+655;Recover the Research;Recover the Research;Supply Run;Extreme Discipline;EMPIRE;0655_Recover_the_Research.json
+656;Recover the Research;Recover the Research;Supply Run;Scrambled Orders;REBEL;0656_Recover_the_Research.json
+657;Recover the Research;Recover the Research;Supply Run;Rapid Deployment;GAR;0657_Recover_the_Research.json
+658;Recover the Research;Recover the Research;Supply Run;Armored Assault;CIS;0658_Recover_the_Research.json
+659;Recover the Research;Recover the Research;Failed Negotiations;Advanced Intel;Generica;0659_Recover_the_Research.json
+660;Recover the Research;Recover the Research;Failed Negotiations;Cunning Deployment;Generica;0660_Recover_the_Research.json
+661;Recover the Research;Recover the Research;Failed Negotiations;Fortified Position;Generica;0661_Recover_the_Research.json
+662;Recover the Research;Recover the Research;Failed Negotiations;Garrison;Generica;0662_Recover_the_Research.json
+663;Recover the Research;Recover the Research;Failed Negotiations;Ordnance;Generica;0663_Recover_the_Research.json
+664;Recover the Research;Recover the Research;Failed Negotiations;Strafing Run;Generica;0664_Recover_the_Research.json
+665;Recover the Research;Recover the Research;Failed Negotiations;Black Ops;EMPIRE;0665_Recover_the_Research.json
+666;Recover the Research;Recover the Research;Failed Negotiations;Coordinated Strike;GAR;0666_Recover_the_Research.json
+667;Recover the Research;Recover the Research;Failed Negotiations;Command Override;CIS;0667_Recover_the_Research.json
+668;Recover the Research;Recover the Research;Failed Negotiations;No Time to Lose;REBEL;0668_Recover_the_Research.json
+669;Recover the Research;Recover the Research;Failed Negotiations;Extreme Discipline;EMPIRE;0669_Recover_the_Research.json
+670;Recover the Research;Recover the Research;Failed Negotiations;Scrambled Orders;REBEL;0670_Recover_the_Research.json
+671;Recover the Research;Recover the Research;Failed Negotiations;Rapid Deployment;GAR;0671_Recover_the_Research.json
+672;Recover the Research;Recover the Research;Failed Negotiations;Armored Assault;CIS;0672_Recover_the_Research.json
+673;Recover the Research;Recover the Research;Retrieve the Data;Advanced Intel;Generica;0673_Recover_the_Research.json
+674;Recover the Research;Recover the Research;Retrieve the Data;Cunning Deployment;Generica;0674_Recover_the_Research.json
+675;Recover the Research;Recover the Research;Retrieve the Data;Fortified Position;Generica;0675_Recover_the_Research.json
+676;Recover the Research;Recover the Research;Retrieve the Data;Garrison;Generica;0676_Recover_the_Research.json
+677;Recover the Research;Recover the Research;Retrieve the Data;Ordnance;Generica;0677_Recover_the_Research.json
+678;Recover the Research;Recover the Research;Retrieve the Data;Strafing Run;Generica;0678_Recover_the_Research.json
+679;Recover the Research;Recover the Research;Retrieve the Data;Black Ops;EMPIRE;0679_Recover_the_Research.json
+680;Recover the Research;Recover the Research;Retrieve the Data;Coordinated Strike;GAR;0680_Recover_the_Research.json
+681;Recover the Research;Recover the Research;Retrieve the Data;Command Override;CIS;0681_Recover_the_Research.json
+682;Recover the Research;Recover the Research;Retrieve the Data;No Time to Lose;REBEL;0682_Recover_the_Research.json
+683;Recover the Research;Recover the Research;Retrieve the Data;Extreme Discipline;EMPIRE;0683_Recover_the_Research.json
+684;Recover the Research;Recover the Research;Retrieve the Data;Scrambled Orders;REBEL;0684_Recover_the_Research.json
+685;Recover the Research;Recover the Research;Retrieve the Data;Rapid Deployment;GAR;0685_Recover_the_Research.json
+686;Recover the Research;Recover the Research;Retrieve the Data;Armored Assault;CIS;0686_Recover_the_Research.json
+687;Recover the Research;Recover the Research;Align the Relay;Advanced Intel;Generica;0687_Recover_the_Research.json
+688;Recover the Research;Recover the Research;Align the Relay;Cunning Deployment;Generica;0688_Recover_the_Research.json
+689;Recover the Research;Recover the Research;Align the Relay;Fortified Position;Generica;0689_Recover_the_Research.json
+690;Recover the Research;Recover the Research;Align the Relay;Garrison;Generica;0690_Recover_the_Research.json
+691;Recover the Research;Recover the Research;Align the Relay;Ordnance;Generica;0691_Recover_the_Research.json
+692;Recover the Research;Recover the Research;Align the Relay;Strafing Run;Generica;0692_Recover_the_Research.json
+693;Recover the Research;Recover the Research;Align the Relay;Black Ops;EMPIRE;0693_Recover_the_Research.json
+694;Recover the Research;Recover the Research;Align the Relay;Coordinated Strike;GAR;0694_Recover_the_Research.json
+695;Recover the Research;Recover the Research;Align the Relay;Command Override;CIS;0695_Recover_the_Research.json
+696;Recover the Research;Recover the Research;Align the Relay;No Time to Lose;REBEL;0696_Recover_the_Research.json
+697;Recover the Research;Recover the Research;Align the Relay;Extreme Discipline;EMPIRE;0697_Recover_the_Research.json
+698;Recover the Research;Recover the Research;Align the Relay;Scrambled Orders;REBEL;0698_Recover_the_Research.json
+699;Recover the Research;Recover the Research;Align the Relay;Rapid Deployment;GAR;0699_Recover_the_Research.json
+700;Recover the Research;Recover the Research;Align the Relay;Armored Assault;CIS;0700_Recover_the_Research.json
+701;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Advanced Intel;Generica;0701_Shifting_Priorities.json
+702;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Cunning Deployment;Generica;0702_Shifting_Priorities.json
+703;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Fortified Position;Generica;0703_Shifting_Priorities.json
+704;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Garrison;Generica;0704_Shifting_Priorities.json
+705;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Ordnance;Generica;0705_Shifting_Priorities.json
+706;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Strafing Run;Generica;0706_Shifting_Priorities.json
+707;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Black Ops;EMPIRE;0707_Shifting_Priorities.json
+708;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Coordinated Strike;GAR;0708_Shifting_Priorities.json
+709;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Command Override;CIS;0709_Shifting_Priorities.json
+710;Shifting Priorities;Shifting Priorities;Bring Them to Heel;No Time to Lose;REBEL;0710_Shifting_Priorities.json
+711;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Extreme Discipline;EMPIRE;0711_Shifting_Priorities.json
+712;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Scrambled Orders;REBEL;0712_Shifting_Priorities.json
+713;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Rapid Deployment;GAR;0713_Shifting_Priorities.json
+714;Shifting Priorities;Shifting Priorities;Bring Them to Heel;Armored Assault;CIS;0714_Shifting_Priorities.json
+715;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Advanced Intel;Generica;0715_Shifting_Priorities.json
+716;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Cunning Deployment;Generica;0716_Shifting_Priorities.json
+717;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Fortified Position;Generica;0717_Shifting_Priorities.json
+718;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Garrison;Generica;0718_Shifting_Priorities.json
+719;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Ordnance;Generica;0719_Shifting_Priorities.json
+720;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Strafing Run;Generica;0720_Shifting_Priorities.json
+721;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Black Ops;EMPIRE;0721_Shifting_Priorities.json
+722;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Coordinated Strike;GAR;0722_Shifting_Priorities.json
+723;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Command Override;CIS;0723_Shifting_Priorities.json
+724;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;No Time to Lose;REBEL;0724_Shifting_Priorities.json
+725;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Extreme Discipline;EMPIRE;0725_Shifting_Priorities.json
+726;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Scrambled Orders;REBEL;0726_Shifting_Priorities.json
+727;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Rapid Deployment;GAR;0727_Shifting_Priorities.json
+728;Shifting Priorities;Shifting Priorities;Destroy Enemy Base;Armored Assault;CIS;0728_Shifting_Priorities.json
+729;Shifting Priorities;Shifting Priorities;Marked Targets;Advanced Intel;Generica;0729_Shifting_Priorities.json
+730;Shifting Priorities;Shifting Priorities;Marked Targets;Cunning Deployment;Generica;0730_Shifting_Priorities.json
+731;Shifting Priorities;Shifting Priorities;Marked Targets;Fortified Position;Generica;0731_Shifting_Priorities.json
+732;Shifting Priorities;Shifting Priorities;Marked Targets;Garrison;Generica;0732_Shifting_Priorities.json
+733;Shifting Priorities;Shifting Priorities;Marked Targets;Ordnance;Generica;0733_Shifting_Priorities.json
+734;Shifting Priorities;Shifting Priorities;Marked Targets;Strafing Run;Generica;0734_Shifting_Priorities.json
+735;Shifting Priorities;Shifting Priorities;Marked Targets;Black Ops;EMPIRE;0735_Shifting_Priorities.json
+736;Shifting Priorities;Shifting Priorities;Marked Targets;Coordinated Strike;GAR;0736_Shifting_Priorities.json
+737;Shifting Priorities;Shifting Priorities;Marked Targets;Command Override;CIS;0737_Shifting_Priorities.json
+738;Shifting Priorities;Shifting Priorities;Marked Targets;No Time to Lose;REBEL;0738_Shifting_Priorities.json
+739;Shifting Priorities;Shifting Priorities;Marked Targets;Extreme Discipline;EMPIRE;0739_Shifting_Priorities.json
+740;Shifting Priorities;Shifting Priorities;Marked Targets;Scrambled Orders;REBEL;0740_Shifting_Priorities.json
+741;Shifting Priorities;Shifting Priorities;Marked Targets;Rapid Deployment;GAR;0741_Shifting_Priorities.json
+742;Shifting Priorities;Shifting Priorities;Marked Targets;Armored Assault;CIS;0742_Shifting_Priorities.json
+743;Shifting Priorities;Shifting Priorities;Recon Mission;Advanced Intel;Generica;0743_Shifting_Priorities.json
+744;Shifting Priorities;Shifting Priorities;Recon Mission;Cunning Deployment;Generica;0744_Shifting_Priorities.json
+745;Shifting Priorities;Shifting Priorities;Recon Mission;Fortified Position;Generica;0745_Shifting_Priorities.json
+746;Shifting Priorities;Shifting Priorities;Recon Mission;Garrison;Generica;0746_Shifting_Priorities.json
+747;Shifting Priorities;Shifting Priorities;Recon Mission;Ordnance;Generica;0747_Shifting_Priorities.json
+748;Shifting Priorities;Shifting Priorities;Recon Mission;Strafing Run;Generica;0748_Shifting_Priorities.json
+749;Shifting Priorities;Shifting Priorities;Recon Mission;Black Ops;EMPIRE;0749_Shifting_Priorities.json
+750;Shifting Priorities;Shifting Priorities;Recon Mission;Coordinated Strike;GAR;0750_Shifting_Priorities.json
+751;Shifting Priorities;Shifting Priorities;Recon Mission;Command Override;CIS;0751_Shifting_Priorities.json
+752;Shifting Priorities;Shifting Priorities;Recon Mission;No Time to Lose;REBEL;0752_Shifting_Priorities.json
+753;Shifting Priorities;Shifting Priorities;Recon Mission;Extreme Discipline;EMPIRE;0753_Shifting_Priorities.json
+754;Shifting Priorities;Shifting Priorities;Recon Mission;Scrambled Orders;REBEL;0754_Shifting_Priorities.json
+755;Shifting Priorities;Shifting Priorities;Recon Mission;Rapid Deployment;GAR;0755_Shifting_Priorities.json
+756;Shifting Priorities;Shifting Priorities;Recon Mission;Armored Assault;CIS;0756_Shifting_Priorities.json
+757;Shifting Priorities;Shifting Priorities;Surface Scan;Advanced Intel;Generica;0757_Shifting_Priorities.json
+758;Shifting Priorities;Shifting Priorities;Surface Scan;Cunning Deployment;Generica;0758_Shifting_Priorities.json
+759;Shifting Priorities;Shifting Priorities;Surface Scan;Fortified Position;Generica;0759_Shifting_Priorities.json
+760;Shifting Priorities;Shifting Priorities;Surface Scan;Garrison;Generica;0760_Shifting_Priorities.json
+761;Shifting Priorities;Shifting Priorities;Surface Scan;Ordnance;Generica;0761_Shifting_Priorities.json
+762;Shifting Priorities;Shifting Priorities;Surface Scan;Strafing Run;Generica;0762_Shifting_Priorities.json
+763;Shifting Priorities;Shifting Priorities;Surface Scan;Black Ops;EMPIRE;0763_Shifting_Priorities.json
+764;Shifting Priorities;Shifting Priorities;Surface Scan;Coordinated Strike;GAR;0764_Shifting_Priorities.json
+765;Shifting Priorities;Shifting Priorities;Surface Scan;Command Override;CIS;0765_Shifting_Priorities.json
+766;Shifting Priorities;Shifting Priorities;Surface Scan;No Time to Lose;REBEL;0766_Shifting_Priorities.json
+767;Shifting Priorities;Shifting Priorities;Surface Scan;Extreme Discipline;EMPIRE;0767_Shifting_Priorities.json
+768;Shifting Priorities;Shifting Priorities;Surface Scan;Scrambled Orders;REBEL;0768_Shifting_Priorities.json
+769;Shifting Priorities;Shifting Priorities;Surface Scan;Rapid Deployment;GAR;0769_Shifting_Priorities.json
+770;Shifting Priorities;Shifting Priorities;Surface Scan;Armored Assault;CIS;0770_Shifting_Priorities.json
+771;Shifting Priorities;Shifting Priorities;Sweep and Clear;Advanced Intel;Generica;0771_Shifting_Priorities.json
+772;Shifting Priorities;Shifting Priorities;Sweep and Clear;Cunning Deployment;Generica;0772_Shifting_Priorities.json
+773;Shifting Priorities;Shifting Priorities;Sweep and Clear;Fortified Position;Generica;0773_Shifting_Priorities.json
+774;Shifting Priorities;Shifting Priorities;Sweep and Clear;Garrison;Generica;0774_Shifting_Priorities.json
+775;Shifting Priorities;Shifting Priorities;Sweep and Clear;Ordnance;Generica;0775_Shifting_Priorities.json
+776;Shifting Priorities;Shifting Priorities;Sweep and Clear;Strafing Run;Generica;0776_Shifting_Priorities.json
+777;Shifting Priorities;Shifting Priorities;Sweep and Clear;Black Ops;EMPIRE;0777_Shifting_Priorities.json
+778;Shifting Priorities;Shifting Priorities;Sweep and Clear;Coordinated Strike;GAR;0778_Shifting_Priorities.json
+779;Shifting Priorities;Shifting Priorities;Sweep and Clear;Command Override;CIS;0779_Shifting_Priorities.json
+780;Shifting Priorities;Shifting Priorities;Sweep and Clear;No Time to Lose;REBEL;0780_Shifting_Priorities.json
+781;Shifting Priorities;Shifting Priorities;Sweep and Clear;Extreme Discipline;EMPIRE;0781_Shifting_Priorities.json
+782;Shifting Priorities;Shifting Priorities;Sweep and Clear;Scrambled Orders;REBEL;0782_Shifting_Priorities.json
+783;Shifting Priorities;Shifting Priorities;Sweep and Clear;Rapid Deployment;GAR;0783_Shifting_Priorities.json
+784;Shifting Priorities;Shifting Priorities;Sweep and Clear;Armored Assault;CIS;0784_Shifting_Priorities.json
+785;Shifting Priorities;Shifting Priorities;Supply Run;Advanced Intel;Generica;0785_Shifting_Priorities.json
+786;Shifting Priorities;Shifting Priorities;Supply Run;Cunning Deployment;Generica;0786_Shifting_Priorities.json
+787;Shifting Priorities;Shifting Priorities;Supply Run;Fortified Position;Generica;0787_Shifting_Priorities.json
+788;Shifting Priorities;Shifting Priorities;Supply Run;Garrison;Generica;0788_Shifting_Priorities.json
+789;Shifting Priorities;Shifting Priorities;Supply Run;Ordnance;Generica;0789_Shifting_Priorities.json
+790;Shifting Priorities;Shifting Priorities;Supply Run;Strafing Run;Generica;0790_Shifting_Priorities.json
+791;Shifting Priorities;Shifting Priorities;Supply Run;Black Ops;EMPIRE;0791_Shifting_Priorities.json
+792;Shifting Priorities;Shifting Priorities;Supply Run;Coordinated Strike;GAR;0792_Shifting_Priorities.json
+793;Shifting Priorities;Shifting Priorities;Supply Run;Command Override;CIS;0793_Shifting_Priorities.json
+794;Shifting Priorities;Shifting Priorities;Supply Run;No Time to Lose;REBEL;0794_Shifting_Priorities.json
+795;Shifting Priorities;Shifting Priorities;Supply Run;Extreme Discipline;EMPIRE;0795_Shifting_Priorities.json
+796;Shifting Priorities;Shifting Priorities;Supply Run;Scrambled Orders;REBEL;0796_Shifting_Priorities.json
+797;Shifting Priorities;Shifting Priorities;Supply Run;Rapid Deployment;GAR;0797_Shifting_Priorities.json
+798;Shifting Priorities;Shifting Priorities;Supply Run;Armored Assault;CIS;0798_Shifting_Priorities.json
+799;Shifting Priorities;Shifting Priorities;Failed Negotiations;Advanced Intel;Generica;0799_Shifting_Priorities.json
+800;Shifting Priorities;Shifting Priorities;Failed Negotiations;Cunning Deployment;Generica;0800_Shifting_Priorities.json
+801;Shifting Priorities;Shifting Priorities;Failed Negotiations;Fortified Position;Generica;0801_Shifting_Priorities.json
+802;Shifting Priorities;Shifting Priorities;Failed Negotiations;Garrison;Generica;0802_Shifting_Priorities.json
+803;Shifting Priorities;Shifting Priorities;Failed Negotiations;Ordnance;Generica;0803_Shifting_Priorities.json
+804;Shifting Priorities;Shifting Priorities;Failed Negotiations;Strafing Run;Generica;0804_Shifting_Priorities.json
+805;Shifting Priorities;Shifting Priorities;Failed Negotiations;Black Ops;EMPIRE;0805_Shifting_Priorities.json
+806;Shifting Priorities;Shifting Priorities;Failed Negotiations;Coordinated Strike;GAR;0806_Shifting_Priorities.json
+807;Shifting Priorities;Shifting Priorities;Failed Negotiations;Command Override;CIS;0807_Shifting_Priorities.json
+808;Shifting Priorities;Shifting Priorities;Failed Negotiations;No Time to Lose;REBEL;0808_Shifting_Priorities.json
+809;Shifting Priorities;Shifting Priorities;Failed Negotiations;Extreme Discipline;EMPIRE;0809_Shifting_Priorities.json
+810;Shifting Priorities;Shifting Priorities;Failed Negotiations;Scrambled Orders;REBEL;0810_Shifting_Priorities.json
+811;Shifting Priorities;Shifting Priorities;Failed Negotiations;Rapid Deployment;GAR;0811_Shifting_Priorities.json
+812;Shifting Priorities;Shifting Priorities;Failed Negotiations;Armored Assault;CIS;0812_Shifting_Priorities.json
+813;Shifting Priorities;Shifting Priorities;Retrieve the Data;Advanced Intel;Generica;0813_Shifting_Priorities.json
+814;Shifting Priorities;Shifting Priorities;Retrieve the Data;Cunning Deployment;Generica;0814_Shifting_Priorities.json
+815;Shifting Priorities;Shifting Priorities;Retrieve the Data;Fortified Position;Generica;0815_Shifting_Priorities.json
+816;Shifting Priorities;Shifting Priorities;Retrieve the Data;Garrison;Generica;0816_Shifting_Priorities.json
+817;Shifting Priorities;Shifting Priorities;Retrieve the Data;Ordnance;Generica;0817_Shifting_Priorities.json
+818;Shifting Priorities;Shifting Priorities;Retrieve the Data;Strafing Run;Generica;0818_Shifting_Priorities.json
+819;Shifting Priorities;Shifting Priorities;Retrieve the Data;Black Ops;EMPIRE;0819_Shifting_Priorities.json
+820;Shifting Priorities;Shifting Priorities;Retrieve the Data;Coordinated Strike;GAR;0820_Shifting_Priorities.json
+821;Shifting Priorities;Shifting Priorities;Retrieve the Data;Command Override;CIS;0821_Shifting_Priorities.json
+822;Shifting Priorities;Shifting Priorities;Retrieve the Data;No Time to Lose;REBEL;0822_Shifting_Priorities.json
+823;Shifting Priorities;Shifting Priorities;Retrieve the Data;Extreme Discipline;EMPIRE;0823_Shifting_Priorities.json
+824;Shifting Priorities;Shifting Priorities;Retrieve the Data;Scrambled Orders;REBEL;0824_Shifting_Priorities.json
+825;Shifting Priorities;Shifting Priorities;Retrieve the Data;Rapid Deployment;GAR;0825_Shifting_Priorities.json
+826;Shifting Priorities;Shifting Priorities;Retrieve the Data;Armored Assault;CIS;0826_Shifting_Priorities.json
+827;Shifting Priorities;Shifting Priorities;Align the Relay;Advanced Intel;Generica;0827_Shifting_Priorities.json
+828;Shifting Priorities;Shifting Priorities;Align the Relay;Cunning Deployment;Generica;0828_Shifting_Priorities.json
+829;Shifting Priorities;Shifting Priorities;Align the Relay;Fortified Position;Generica;0829_Shifting_Priorities.json
+830;Shifting Priorities;Shifting Priorities;Align the Relay;Garrison;Generica;0830_Shifting_Priorities.json
+831;Shifting Priorities;Shifting Priorities;Align the Relay;Ordnance;Generica;0831_Shifting_Priorities.json
+832;Shifting Priorities;Shifting Priorities;Align the Relay;Strafing Run;Generica;0832_Shifting_Priorities.json
+833;Shifting Priorities;Shifting Priorities;Align the Relay;Black Ops;EMPIRE;0833_Shifting_Priorities.json
+834;Shifting Priorities;Shifting Priorities;Align the Relay;Coordinated Strike;GAR;0834_Shifting_Priorities.json
+835;Shifting Priorities;Shifting Priorities;Align the Relay;Command Override;CIS;0835_Shifting_Priorities.json
+836;Shifting Priorities;Shifting Priorities;Align the Relay;No Time to Lose;REBEL;0836_Shifting_Priorities.json
+837;Shifting Priorities;Shifting Priorities;Align the Relay;Extreme Discipline;EMPIRE;0837_Shifting_Priorities.json
+838;Shifting Priorities;Shifting Priorities;Align the Relay;Scrambled Orders;REBEL;0838_Shifting_Priorities.json
+839;Shifting Priorities;Shifting Priorities;Align the Relay;Rapid Deployment;GAR;0839_Shifting_Priorities.json
+840;Shifting Priorities;Shifting Priorities;Align the Relay;Armored Assault;CIS;0840_Shifting_Priorities.json
+841;Outflank;Outflank;Bring Them to Heel;Advanced Intel;Generica;0841_Outflank.json
+842;Outflank;Outflank;Bring Them to Heel;Cunning Deployment;Generica;0842_Outflank.json
+843;Outflank;Outflank;Bring Them to Heel;Fortified Position;Generica;0843_Outflank.json
+844;Outflank;Outflank;Bring Them to Heel;Garrison;Generica;0844_Outflank.json
+845;Outflank;Outflank;Bring Them to Heel;Ordnance;Generica;0845_Outflank.json
+846;Outflank;Outflank;Bring Them to Heel;Strafing Run;Generica;0846_Outflank.json
+847;Outflank;Outflank;Bring Them to Heel;Black Ops;EMPIRE;0847_Outflank.json
+848;Outflank;Outflank;Bring Them to Heel;Coordinated Strike;GAR;0848_Outflank.json
+849;Outflank;Outflank;Bring Them to Heel;Command Override;CIS;0849_Outflank.json
+850;Outflank;Outflank;Bring Them to Heel;No Time to Lose;REBEL;0850_Outflank.json
+851;Outflank;Outflank;Bring Them to Heel;Extreme Discipline;EMPIRE;0851_Outflank.json
+852;Outflank;Outflank;Bring Them to Heel;Scrambled Orders;REBEL;0852_Outflank.json
+853;Outflank;Outflank;Bring Them to Heel;Rapid Deployment;GAR;0853_Outflank.json
+854;Outflank;Outflank;Bring Them to Heel;Armored Assault;CIS;0854_Outflank.json
+855;Outflank;Outflank;Destroy Enemy Base;Advanced Intel;Generica;0855_Outflank.json
+856;Outflank;Outflank;Destroy Enemy Base;Cunning Deployment;Generica;0856_Outflank.json
+857;Outflank;Outflank;Destroy Enemy Base;Fortified Position;Generica;0857_Outflank.json
+858;Outflank;Outflank;Destroy Enemy Base;Garrison;Generica;0858_Outflank.json
+859;Outflank;Outflank;Destroy Enemy Base;Ordnance;Generica;0859_Outflank.json
+860;Outflank;Outflank;Destroy Enemy Base;Strafing Run;Generica;0860_Outflank.json
+861;Outflank;Outflank;Destroy Enemy Base;Black Ops;EMPIRE;0861_Outflank.json
+862;Outflank;Outflank;Destroy Enemy Base;Coordinated Strike;GAR;0862_Outflank.json
+863;Outflank;Outflank;Destroy Enemy Base;Command Override;CIS;0863_Outflank.json
+864;Outflank;Outflank;Destroy Enemy Base;No Time to Lose;REBEL;0864_Outflank.json
+865;Outflank;Outflank;Destroy Enemy Base;Extreme Discipline;EMPIRE;0865_Outflank.json
+866;Outflank;Outflank;Destroy Enemy Base;Scrambled Orders;REBEL;0866_Outflank.json
+867;Outflank;Outflank;Destroy Enemy Base;Rapid Deployment;GAR;0867_Outflank.json
+868;Outflank;Outflank;Destroy Enemy Base;Armored Assault;CIS;0868_Outflank.json
+869;Outflank;Outflank;Marked Targets;Advanced Intel;Generica;0869_Outflank.json
+870;Outflank;Outflank;Marked Targets;Cunning Deployment;Generica;0870_Outflank.json
+871;Outflank;Outflank;Marked Targets;Fortified Position;Generica;0871_Outflank.json
+872;Outflank;Outflank;Marked Targets;Garrison;Generica;0872_Outflank.json
+873;Outflank;Outflank;Marked Targets;Ordnance;Generica;0873_Outflank.json
+874;Outflank;Outflank;Marked Targets;Strafing Run;Generica;0874_Outflank.json
+875;Outflank;Outflank;Marked Targets;Black Ops;EMPIRE;0875_Outflank.json
+876;Outflank;Outflank;Marked Targets;Coordinated Strike;GAR;0876_Outflank.json
+877;Outflank;Outflank;Marked Targets;Command Override;CIS;0877_Outflank.json
+878;Outflank;Outflank;Marked Targets;No Time to Lose;REBEL;0878_Outflank.json
+879;Outflank;Outflank;Marked Targets;Extreme Discipline;EMPIRE;0879_Outflank.json
+880;Outflank;Outflank;Marked Targets;Scrambled Orders;REBEL;0880_Outflank.json
+881;Outflank;Outflank;Marked Targets;Rapid Deployment;GAR;0881_Outflank.json
+882;Outflank;Outflank;Marked Targets;Armored Assault;CIS;0882_Outflank.json
+883;Outflank;Outflank;Recon Mission;Advanced Intel;Generica;0883_Outflank.json
+884;Outflank;Outflank;Recon Mission;Cunning Deployment;Generica;0884_Outflank.json
+885;Outflank;Outflank;Recon Mission;Fortified Position;Generica;0885_Outflank.json
+886;Outflank;Outflank;Recon Mission;Garrison;Generica;0886_Outflank.json
+887;Outflank;Outflank;Recon Mission;Ordnance;Generica;0887_Outflank.json
+888;Outflank;Outflank;Recon Mission;Strafing Run;Generica;0888_Outflank.json
+889;Outflank;Outflank;Recon Mission;Black Ops;EMPIRE;0889_Outflank.json
+890;Outflank;Outflank;Recon Mission;Coordinated Strike;GAR;0890_Outflank.json
+891;Outflank;Outflank;Recon Mission;Command Override;CIS;0891_Outflank.json
+892;Outflank;Outflank;Recon Mission;No Time to Lose;REBEL;0892_Outflank.json
+893;Outflank;Outflank;Recon Mission;Extreme Discipline;EMPIRE;0893_Outflank.json
+894;Outflank;Outflank;Recon Mission;Scrambled Orders;REBEL;0894_Outflank.json
+895;Outflank;Outflank;Recon Mission;Rapid Deployment;GAR;0895_Outflank.json
+896;Outflank;Outflank;Recon Mission;Armored Assault;CIS;0896_Outflank.json
+897;Outflank;Outflank;Surface Scan;Advanced Intel;Generica;0897_Outflank.json
+898;Outflank;Outflank;Surface Scan;Cunning Deployment;Generica;0898_Outflank.json
+899;Outflank;Outflank;Surface Scan;Fortified Position;Generica;0899_Outflank.json
+900;Outflank;Outflank;Surface Scan;Garrison;Generica;0900_Outflank.json
+901;Outflank;Outflank;Surface Scan;Ordnance;Generica;0901_Outflank.json
+902;Outflank;Outflank;Surface Scan;Strafing Run;Generica;0902_Outflank.json
+903;Outflank;Outflank;Surface Scan;Black Ops;EMPIRE;0903_Outflank.json
+904;Outflank;Outflank;Surface Scan;Coordinated Strike;GAR;0904_Outflank.json
+905;Outflank;Outflank;Surface Scan;Command Override;CIS;0905_Outflank.json
+906;Outflank;Outflank;Surface Scan;No Time to Lose;REBEL;0906_Outflank.json
+907;Outflank;Outflank;Surface Scan;Extreme Discipline;EMPIRE;0907_Outflank.json
+908;Outflank;Outflank;Surface Scan;Scrambled Orders;REBEL;0908_Outflank.json
+909;Outflank;Outflank;Surface Scan;Rapid Deployment;GAR;0909_Outflank.json
+910;Outflank;Outflank;Surface Scan;Armored Assault;CIS;0910_Outflank.json
+911;Outflank;Outflank;Sweep and Clear;Advanced Intel;Generica;0911_Outflank.json
+912;Outflank;Outflank;Sweep and Clear;Cunning Deployment;Generica;0912_Outflank.json
+913;Outflank;Outflank;Sweep and Clear;Fortified Position;Generica;0913_Outflank.json
+914;Outflank;Outflank;Sweep and Clear;Garrison;Generica;0914_Outflank.json
+915;Outflank;Outflank;Sweep and Clear;Ordnance;Generica;0915_Outflank.json
+916;Outflank;Outflank;Sweep and Clear;Strafing Run;Generica;0916_Outflank.json
+917;Outflank;Outflank;Sweep and Clear;Black Ops;EMPIRE;0917_Outflank.json
+918;Outflank;Outflank;Sweep and Clear;Coordinated Strike;GAR;0918_Outflank.json
+919;Outflank;Outflank;Sweep and Clear;Command Override;CIS;0919_Outflank.json
+920;Outflank;Outflank;Sweep and Clear;No Time to Lose;REBEL;0920_Outflank.json
+921;Outflank;Outflank;Sweep and Clear;Extreme Discipline;EMPIRE;0921_Outflank.json
+922;Outflank;Outflank;Sweep and Clear;Scrambled Orders;REBEL;0922_Outflank.json
+923;Outflank;Outflank;Sweep and Clear;Rapid Deployment;GAR;0923_Outflank.json
+924;Outflank;Outflank;Sweep and Clear;Armored Assault;CIS;0924_Outflank.json
+925;Outflank;Outflank;Supply Run;Advanced Intel;Generica;0925_Outflank.json
+926;Outflank;Outflank;Supply Run;Cunning Deployment;Generica;0926_Outflank.json
+927;Outflank;Outflank;Supply Run;Fortified Position;Generica;0927_Outflank.json
+928;Outflank;Outflank;Supply Run;Garrison;Generica;0928_Outflank.json
+929;Outflank;Outflank;Supply Run;Ordnance;Generica;0929_Outflank.json
+930;Outflank;Outflank;Supply Run;Strafing Run;Generica;0930_Outflank.json
+931;Outflank;Outflank;Supply Run;Black Ops;EMPIRE;0931_Outflank.json
+932;Outflank;Outflank;Supply Run;Coordinated Strike;GAR;0932_Outflank.json
+933;Outflank;Outflank;Supply Run;Command Override;CIS;0933_Outflank.json
+934;Outflank;Outflank;Supply Run;No Time to Lose;REBEL;0934_Outflank.json
+935;Outflank;Outflank;Supply Run;Extreme Discipline;EMPIRE;0935_Outflank.json
+936;Outflank;Outflank;Supply Run;Scrambled Orders;REBEL;0936_Outflank.json
+937;Outflank;Outflank;Supply Run;Rapid Deployment;GAR;0937_Outflank.json
+938;Outflank;Outflank;Supply Run;Armored Assault;CIS;0938_Outflank.json
+939;Outflank;Outflank;Failed Negotiations;Advanced Intel;Generica;0939_Outflank.json
+940;Outflank;Outflank;Failed Negotiations;Cunning Deployment;Generica;0940_Outflank.json
+941;Outflank;Outflank;Failed Negotiations;Fortified Position;Generica;0941_Outflank.json
+942;Outflank;Outflank;Failed Negotiations;Garrison;Generica;0942_Outflank.json
+943;Outflank;Outflank;Failed Negotiations;Ordnance;Generica;0943_Outflank.json
+944;Outflank;Outflank;Failed Negotiations;Strafing Run;Generica;0944_Outflank.json
+945;Outflank;Outflank;Failed Negotiations;Black Ops;EMPIRE;0945_Outflank.json
+946;Outflank;Outflank;Failed Negotiations;Coordinated Strike;GAR;0946_Outflank.json
+947;Outflank;Outflank;Failed Negotiations;Command Override;CIS;0947_Outflank.json
+948;Outflank;Outflank;Failed Negotiations;No Time to Lose;REBEL;0948_Outflank.json
+949;Outflank;Outflank;Failed Negotiations;Extreme Discipline;EMPIRE;0949_Outflank.json
+950;Outflank;Outflank;Failed Negotiations;Scrambled Orders;REBEL;0950_Outflank.json
+951;Outflank;Outflank;Failed Negotiations;Rapid Deployment;GAR;0951_Outflank.json
+952;Outflank;Outflank;Failed Negotiations;Armored Assault;CIS;0952_Outflank.json
+953;Outflank;Outflank;Retrieve the Data;Advanced Intel;Generica;0953_Outflank.json
+954;Outflank;Outflank;Retrieve the Data;Cunning Deployment;Generica;0954_Outflank.json
+955;Outflank;Outflank;Retrieve the Data;Fortified Position;Generica;0955_Outflank.json
+956;Outflank;Outflank;Retrieve the Data;Garrison;Generica;0956_Outflank.json
+957;Outflank;Outflank;Retrieve the Data;Ordnance;Generica;0957_Outflank.json
+958;Outflank;Outflank;Retrieve the Data;Strafing Run;Generica;0958_Outflank.json
+959;Outflank;Outflank;Retrieve the Data;Black Ops;EMPIRE;0959_Outflank.json
+960;Outflank;Outflank;Retrieve the Data;Coordinated Strike;GAR;0960_Outflank.json
+961;Outflank;Outflank;Retrieve the Data;Command Override;CIS;0961_Outflank.json
+962;Outflank;Outflank;Retrieve the Data;No Time to Lose;REBEL;0962_Outflank.json
+963;Outflank;Outflank;Retrieve the Data;Extreme Discipline;EMPIRE;0963_Outflank.json
+964;Outflank;Outflank;Retrieve the Data;Scrambled Orders;REBEL;0964_Outflank.json
+965;Outflank;Outflank;Retrieve the Data;Rapid Deployment;GAR;0965_Outflank.json
+966;Outflank;Outflank;Retrieve the Data;Armored Assault;CIS;0966_Outflank.json
+967;Outflank;Outflank;Align the Relay;Advanced Intel;Generica;0967_Outflank.json
+968;Outflank;Outflank;Align the Relay;Cunning Deployment;Generica;0968_Outflank.json
+969;Outflank;Outflank;Align the Relay;Fortified Position;Generica;0969_Outflank.json
+970;Outflank;Outflank;Align the Relay;Garrison;Generica;0970_Outflank.json
+971;Outflank;Outflank;Align the Relay;Ordnance;Generica;0971_Outflank.json
+972;Outflank;Outflank;Align the Relay;Strafing Run;Generica;0972_Outflank.json
+973;Outflank;Outflank;Align the Relay;Black Ops;EMPIRE;0973_Outflank.json
+974;Outflank;Outflank;Align the Relay;Coordinated Strike;GAR;0974_Outflank.json
+975;Outflank;Outflank;Align the Relay;Command Override;CIS;0975_Outflank.json
+976;Outflank;Outflank;Align the Relay;No Time to Lose;REBEL;0976_Outflank.json
+977;Outflank;Outflank;Align the Relay;Extreme Discipline;EMPIRE;0977_Outflank.json
+978;Outflank;Outflank;Align the Relay;Scrambled Orders;REBEL;0978_Outflank.json
+979;Outflank;Outflank;Align the Relay;Rapid Deployment;GAR;0979_Outflank.json
+980;Outflank;Outflank;Align the Relay;Armored Assault;CIS;0980_Outflank.json
+981;Cauldron;Cauldron;Bring Them to Heel;Advanced Intel;Generica;0981_Cauldron.json
+982;Cauldron;Cauldron;Bring Them to Heel;Cunning Deployment;Generica;0982_Cauldron.json
+983;Cauldron;Cauldron;Bring Them to Heel;Fortified Position;Generica;0983_Cauldron.json
+984;Cauldron;Cauldron;Bring Them to Heel;Garrison;Generica;0984_Cauldron.json
+985;Cauldron;Cauldron;Bring Them to Heel;Ordnance;Generica;0985_Cauldron.json
+986;Cauldron;Cauldron;Bring Them to Heel;Strafing Run;Generica;0986_Cauldron.json
+987;Cauldron;Cauldron;Bring Them to Heel;Black Ops;EMPIRE;0987_Cauldron.json
+988;Cauldron;Cauldron;Bring Them to Heel;Coordinated Strike;GAR;0988_Cauldron.json
+989;Cauldron;Cauldron;Bring Them to Heel;Command Override;CIS;0989_Cauldron.json
+990;Cauldron;Cauldron;Bring Them to Heel;No Time to Lose;REBEL;0990_Cauldron.json
+991;Cauldron;Cauldron;Bring Them to Heel;Extreme Discipline;EMPIRE;0991_Cauldron.json
+992;Cauldron;Cauldron;Bring Them to Heel;Scrambled Orders;REBEL;0992_Cauldron.json
+993;Cauldron;Cauldron;Bring Them to Heel;Rapid Deployment;GAR;0993_Cauldron.json
+994;Cauldron;Cauldron;Bring Them to Heel;Armored Assault;CIS;0994_Cauldron.json
+995;Cauldron;Cauldron;Destroy Enemy Base;Advanced Intel;Generica;0995_Cauldron.json
+996;Cauldron;Cauldron;Destroy Enemy Base;Cunning Deployment;Generica;0996_Cauldron.json
+997;Cauldron;Cauldron;Destroy Enemy Base;Fortified Position;Generica;0997_Cauldron.json
+998;Cauldron;Cauldron;Destroy Enemy Base;Garrison;Generica;0998_Cauldron.json
+999;Cauldron;Cauldron;Destroy Enemy Base;Ordnance;Generica;0999_Cauldron.json
+1000;Cauldron;Cauldron;Destroy Enemy Base;Strafing Run;Generica;1000_Cauldron.json
+1001;Cauldron;Cauldron;Destroy Enemy Base;Black Ops;EMPIRE;1001_Cauldron.json
+1002;Cauldron;Cauldron;Destroy Enemy Base;Coordinated Strike;GAR;1002_Cauldron.json
+1003;Cauldron;Cauldron;Destroy Enemy Base;Command Override;CIS;1003_Cauldron.json
+1004;Cauldron;Cauldron;Destroy Enemy Base;No Time to Lose;REBEL;1004_Cauldron.json
+1005;Cauldron;Cauldron;Destroy Enemy Base;Extreme Discipline;EMPIRE;1005_Cauldron.json
+1006;Cauldron;Cauldron;Destroy Enemy Base;Scrambled Orders;REBEL;1006_Cauldron.json
+1007;Cauldron;Cauldron;Destroy Enemy Base;Rapid Deployment;GAR;1007_Cauldron.json
+1008;Cauldron;Cauldron;Destroy Enemy Base;Armored Assault;CIS;1008_Cauldron.json
+1009;Cauldron;Cauldron;Marked Targets;Advanced Intel;Generica;1009_Cauldron.json
+1010;Cauldron;Cauldron;Marked Targets;Cunning Deployment;Generica;1010_Cauldron.json
+1011;Cauldron;Cauldron;Marked Targets;Fortified Position;Generica;1011_Cauldron.json
+1012;Cauldron;Cauldron;Marked Targets;Garrison;Generica;1012_Cauldron.json
+1013;Cauldron;Cauldron;Marked Targets;Ordnance;Generica;1013_Cauldron.json
+1014;Cauldron;Cauldron;Marked Targets;Strafing Run;Generica;1014_Cauldron.json
+1015;Cauldron;Cauldron;Marked Targets;Black Ops;EMPIRE;1015_Cauldron.json
+1016;Cauldron;Cauldron;Marked Targets;Coordinated Strike;GAR;1016_Cauldron.json
+1017;Cauldron;Cauldron;Marked Targets;Command Override;CIS;1017_Cauldron.json
+1018;Cauldron;Cauldron;Marked Targets;No Time to Lose;REBEL;1018_Cauldron.json
+1019;Cauldron;Cauldron;Marked Targets;Extreme Discipline;EMPIRE;1019_Cauldron.json
+1020;Cauldron;Cauldron;Marked Targets;Scrambled Orders;REBEL;1020_Cauldron.json
+1021;Cauldron;Cauldron;Marked Targets;Rapid Deployment;GAR;1021_Cauldron.json
+1022;Cauldron;Cauldron;Marked Targets;Armored Assault;CIS;1022_Cauldron.json
+1023;Cauldron;Cauldron;Recon Mission;Advanced Intel;Generica;1023_Cauldron.json
+1024;Cauldron;Cauldron;Recon Mission;Cunning Deployment;Generica;1024_Cauldron.json
+1025;Cauldron;Cauldron;Recon Mission;Fortified Position;Generica;1025_Cauldron.json
+1026;Cauldron;Cauldron;Recon Mission;Garrison;Generica;1026_Cauldron.json
+1027;Cauldron;Cauldron;Recon Mission;Ordnance;Generica;1027_Cauldron.json
+1028;Cauldron;Cauldron;Recon Mission;Strafing Run;Generica;1028_Cauldron.json
+1029;Cauldron;Cauldron;Recon Mission;Black Ops;EMPIRE;1029_Cauldron.json
+1030;Cauldron;Cauldron;Recon Mission;Coordinated Strike;GAR;1030_Cauldron.json
+1031;Cauldron;Cauldron;Recon Mission;Command Override;CIS;1031_Cauldron.json
+1032;Cauldron;Cauldron;Recon Mission;No Time to Lose;REBEL;1032_Cauldron.json
+1033;Cauldron;Cauldron;Recon Mission;Extreme Discipline;EMPIRE;1033_Cauldron.json
+1034;Cauldron;Cauldron;Recon Mission;Scrambled Orders;REBEL;1034_Cauldron.json
+1035;Cauldron;Cauldron;Recon Mission;Rapid Deployment;GAR;1035_Cauldron.json
+1036;Cauldron;Cauldron;Recon Mission;Armored Assault;CIS;1036_Cauldron.json
+1037;Cauldron;Cauldron;Surface Scan;Advanced Intel;Generica;1037_Cauldron.json
+1038;Cauldron;Cauldron;Surface Scan;Cunning Deployment;Generica;1038_Cauldron.json
+1039;Cauldron;Cauldron;Surface Scan;Fortified Position;Generica;1039_Cauldron.json
+1040;Cauldron;Cauldron;Surface Scan;Garrison;Generica;1040_Cauldron.json
+1041;Cauldron;Cauldron;Surface Scan;Ordnance;Generica;1041_Cauldron.json
+1042;Cauldron;Cauldron;Surface Scan;Strafing Run;Generica;1042_Cauldron.json
+1043;Cauldron;Cauldron;Surface Scan;Black Ops;EMPIRE;1043_Cauldron.json
+1044;Cauldron;Cauldron;Surface Scan;Coordinated Strike;GAR;1044_Cauldron.json
+1045;Cauldron;Cauldron;Surface Scan;Command Override;CIS;1045_Cauldron.json
+1046;Cauldron;Cauldron;Surface Scan;No Time to Lose;REBEL;1046_Cauldron.json
+1047;Cauldron;Cauldron;Surface Scan;Extreme Discipline;EMPIRE;1047_Cauldron.json
+1048;Cauldron;Cauldron;Surface Scan;Scrambled Orders;REBEL;1048_Cauldron.json
+1049;Cauldron;Cauldron;Surface Scan;Rapid Deployment;GAR;1049_Cauldron.json
+1050;Cauldron;Cauldron;Surface Scan;Armored Assault;CIS;1050_Cauldron.json
+1051;Cauldron;Cauldron;Sweep and Clear;Advanced Intel;Generica;1051_Cauldron.json
+1052;Cauldron;Cauldron;Sweep and Clear;Cunning Deployment;Generica;1052_Cauldron.json
+1053;Cauldron;Cauldron;Sweep and Clear;Fortified Position;Generica;1053_Cauldron.json
+1054;Cauldron;Cauldron;Sweep and Clear;Garrison;Generica;1054_Cauldron.json
+1055;Cauldron;Cauldron;Sweep and Clear;Ordnance;Generica;1055_Cauldron.json
+1056;Cauldron;Cauldron;Sweep and Clear;Strafing Run;Generica;1056_Cauldron.json
+1057;Cauldron;Cauldron;Sweep and Clear;Black Ops;EMPIRE;1057_Cauldron.json
+1058;Cauldron;Cauldron;Sweep and Clear;Coordinated Strike;GAR;1058_Cauldron.json
+1059;Cauldron;Cauldron;Sweep and Clear;Command Override;CIS;1059_Cauldron.json
+1060;Cauldron;Cauldron;Sweep and Clear;No Time to Lose;REBEL;1060_Cauldron.json
+1061;Cauldron;Cauldron;Sweep and Clear;Extreme Discipline;EMPIRE;1061_Cauldron.json
+1062;Cauldron;Cauldron;Sweep and Clear;Scrambled Orders;REBEL;1062_Cauldron.json
+1063;Cauldron;Cauldron;Sweep and Clear;Rapid Deployment;GAR;1063_Cauldron.json
+1064;Cauldron;Cauldron;Sweep and Clear;Armored Assault;CIS;1064_Cauldron.json
+1065;Cauldron;Cauldron;Supply Run;Advanced Intel;Generica;1065_Cauldron.json
+1066;Cauldron;Cauldron;Supply Run;Cunning Deployment;Generica;1066_Cauldron.json
+1067;Cauldron;Cauldron;Supply Run;Fortified Position;Generica;1067_Cauldron.json
+1068;Cauldron;Cauldron;Supply Run;Garrison;Generica;1068_Cauldron.json
+1069;Cauldron;Cauldron;Supply Run;Ordnance;Generica;1069_Cauldron.json
+1070;Cauldron;Cauldron;Supply Run;Strafing Run;Generica;1070_Cauldron.json
+1071;Cauldron;Cauldron;Supply Run;Black Ops;EMPIRE;1071_Cauldron.json
+1072;Cauldron;Cauldron;Supply Run;Coordinated Strike;GAR;1072_Cauldron.json
+1073;Cauldron;Cauldron;Supply Run;Command Override;CIS;1073_Cauldron.json
+1074;Cauldron;Cauldron;Supply Run;No Time to Lose;REBEL;1074_Cauldron.json
+1075;Cauldron;Cauldron;Supply Run;Extreme Discipline;EMPIRE;1075_Cauldron.json
+1076;Cauldron;Cauldron;Supply Run;Scrambled Orders;REBEL;1076_Cauldron.json
+1077;Cauldron;Cauldron;Supply Run;Rapid Deployment;GAR;1077_Cauldron.json
+1078;Cauldron;Cauldron;Supply Run;Armored Assault;CIS;1078_Cauldron.json
+1079;Cauldron;Cauldron;Failed Negotiations;Advanced Intel;Generica;1079_Cauldron.json
+1080;Cauldron;Cauldron;Failed Negotiations;Cunning Deployment;Generica;1080_Cauldron.json
+1081;Cauldron;Cauldron;Failed Negotiations;Fortified Position;Generica;1081_Cauldron.json
+1082;Cauldron;Cauldron;Failed Negotiations;Garrison;Generica;1082_Cauldron.json
+1083;Cauldron;Cauldron;Failed Negotiations;Ordnance;Generica;1083_Cauldron.json
+1084;Cauldron;Cauldron;Failed Negotiations;Strafing Run;Generica;1084_Cauldron.json
+1085;Cauldron;Cauldron;Failed Negotiations;Black Ops;EMPIRE;1085_Cauldron.json
+1086;Cauldron;Cauldron;Failed Negotiations;Coordinated Strike;GAR;1086_Cauldron.json
+1087;Cauldron;Cauldron;Failed Negotiations;Command Override;CIS;1087_Cauldron.json
+1088;Cauldron;Cauldron;Failed Negotiations;No Time to Lose;REBEL;1088_Cauldron.json
+1089;Cauldron;Cauldron;Failed Negotiations;Extreme Discipline;EMPIRE;1089_Cauldron.json
+1090;Cauldron;Cauldron;Failed Negotiations;Scrambled Orders;REBEL;1090_Cauldron.json
+1091;Cauldron;Cauldron;Failed Negotiations;Rapid Deployment;GAR;1091_Cauldron.json
+1092;Cauldron;Cauldron;Failed Negotiations;Armored Assault;CIS;1092_Cauldron.json
+1093;Cauldron;Cauldron;Retrieve the Data;Advanced Intel;Generica;1093_Cauldron.json
+1094;Cauldron;Cauldron;Retrieve the Data;Cunning Deployment;Generica;1094_Cauldron.json
+1095;Cauldron;Cauldron;Retrieve the Data;Fortified Position;Generica;1095_Cauldron.json
+1096;Cauldron;Cauldron;Retrieve the Data;Garrison;Generica;1096_Cauldron.json
+1097;Cauldron;Cauldron;Retrieve the Data;Ordnance;Generica;1097_Cauldron.json
+1098;Cauldron;Cauldron;Retrieve the Data;Strafing Run;Generica;1098_Cauldron.json
+1099;Cauldron;Cauldron;Retrieve the Data;Black Ops;EMPIRE;1099_Cauldron.json
+1100;Cauldron;Cauldron;Retrieve the Data;Coordinated Strike;GAR;1100_Cauldron.json
+1101;Cauldron;Cauldron;Retrieve the Data;Command Override;CIS;1101_Cauldron.json
+1102;Cauldron;Cauldron;Retrieve the Data;No Time to Lose;REBEL;1102_Cauldron.json
+1103;Cauldron;Cauldron;Retrieve the Data;Extreme Discipline;EMPIRE;1103_Cauldron.json
+1104;Cauldron;Cauldron;Retrieve the Data;Scrambled Orders;REBEL;1104_Cauldron.json
+1105;Cauldron;Cauldron;Retrieve the Data;Rapid Deployment;GAR;1105_Cauldron.json
+1106;Cauldron;Cauldron;Retrieve the Data;Armored Assault;CIS;1106_Cauldron.json
+1107;Cauldron;Cauldron;Align the Relay;Advanced Intel;Generica;1107_Cauldron.json
+1108;Cauldron;Cauldron;Align the Relay;Cunning Deployment;Generica;1108_Cauldron.json
+1109;Cauldron;Cauldron;Align the Relay;Fortified Position;Generica;1109_Cauldron.json
+1110;Cauldron;Cauldron;Align the Relay;Garrison;Generica;1110_Cauldron.json
+1111;Cauldron;Cauldron;Align the Relay;Ordnance;Generica;1111_Cauldron.json
+1112;Cauldron;Cauldron;Align the Relay;Strafing Run;Generica;1112_Cauldron.json
+1113;Cauldron;Cauldron;Align the Relay;Black Ops;EMPIRE;1113_Cauldron.json
+1114;Cauldron;Cauldron;Align the Relay;Coordinated Strike;GAR;1114_Cauldron.json
+1115;Cauldron;Cauldron;Align the Relay;Command Override;CIS;1115_Cauldron.json
+1116;Cauldron;Cauldron;Align the Relay;No Time to Lose;REBEL;1116_Cauldron.json
+1117;Cauldron;Cauldron;Align the Relay;Extreme Discipline;EMPIRE;1117_Cauldron.json
+1118;Cauldron;Cauldron;Align the Relay;Scrambled Orders;REBEL;1118_Cauldron.json
+1119;Cauldron;Cauldron;Align the Relay;Rapid Deployment;GAR;1119_Cauldron.json
+1120;Cauldron;Cauldron;Align the Relay;Armored Assault;CIS;1120_Cauldron.json
+1121;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Advanced Intel;Generica;1121_Contact_Contact_.json
+1122;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Cunning Deployment;Generica;1122_Contact_Contact_.json
+1123;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Fortified Position;Generica;1123_Contact_Contact_.json
+1124;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Garrison;Generica;1124_Contact_Contact_.json
+1125;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Ordnance;Generica;1125_Contact_Contact_.json
+1126;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Strafing Run;Generica;1126_Contact_Contact_.json
+1127;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Black Ops;EMPIRE;1127_Contact_Contact_.json
+1128;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Coordinated Strike;GAR;1128_Contact_Contact_.json
+1129;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Command Override;CIS;1129_Contact_Contact_.json
+1130;Contact, Contact!;Contact, Contact!;Bring Them to Heel;No Time to Lose;REBEL;1130_Contact_Contact_.json
+1131;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Extreme Discipline;EMPIRE;1131_Contact_Contact_.json
+1132;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Scrambled Orders;REBEL;1132_Contact_Contact_.json
+1133;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Rapid Deployment;GAR;1133_Contact_Contact_.json
+1134;Contact, Contact!;Contact, Contact!;Bring Them to Heel;Armored Assault;CIS;1134_Contact_Contact_.json
+1135;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Advanced Intel;Generica;1135_Contact_Contact_.json
+1136;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Cunning Deployment;Generica;1136_Contact_Contact_.json
+1137;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Fortified Position;Generica;1137_Contact_Contact_.json
+1138;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Garrison;Generica;1138_Contact_Contact_.json
+1139;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Ordnance;Generica;1139_Contact_Contact_.json
+1140;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Strafing Run;Generica;1140_Contact_Contact_.json
+1141;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Black Ops;EMPIRE;1141_Contact_Contact_.json
+1142;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Coordinated Strike;GAR;1142_Contact_Contact_.json
+1143;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Command Override;CIS;1143_Contact_Contact_.json
+1144;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;No Time to Lose;REBEL;1144_Contact_Contact_.json
+1145;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Extreme Discipline;EMPIRE;1145_Contact_Contact_.json
+1146;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Scrambled Orders;REBEL;1146_Contact_Contact_.json
+1147;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Rapid Deployment;GAR;1147_Contact_Contact_.json
+1148;Contact, Contact!;Contact, Contact!;Destroy Enemy Base;Armored Assault;CIS;1148_Contact_Contact_.json
+1149;Contact, Contact!;Contact, Contact!;Marked Targets;Advanced Intel;Generica;1149_Contact_Contact_.json
+1150;Contact, Contact!;Contact, Contact!;Marked Targets;Cunning Deployment;Generica;1150_Contact_Contact_.json
+1151;Contact, Contact!;Contact, Contact!;Marked Targets;Fortified Position;Generica;1151_Contact_Contact_.json
+1152;Contact, Contact!;Contact, Contact!;Marked Targets;Garrison;Generica;1152_Contact_Contact_.json
+1153;Contact, Contact!;Contact, Contact!;Marked Targets;Ordnance;Generica;1153_Contact_Contact_.json
+1154;Contact, Contact!;Contact, Contact!;Marked Targets;Strafing Run;Generica;1154_Contact_Contact_.json
+1155;Contact, Contact!;Contact, Contact!;Marked Targets;Black Ops;EMPIRE;1155_Contact_Contact_.json
+1156;Contact, Contact!;Contact, Contact!;Marked Targets;Coordinated Strike;GAR;1156_Contact_Contact_.json
+1157;Contact, Contact!;Contact, Contact!;Marked Targets;Command Override;CIS;1157_Contact_Contact_.json
+1158;Contact, Contact!;Contact, Contact!;Marked Targets;No Time to Lose;REBEL;1158_Contact_Contact_.json
+1159;Contact, Contact!;Contact, Contact!;Marked Targets;Extreme Discipline;EMPIRE;1159_Contact_Contact_.json
+1160;Contact, Contact!;Contact, Contact!;Marked Targets;Scrambled Orders;REBEL;1160_Contact_Contact_.json
+1161;Contact, Contact!;Contact, Contact!;Marked Targets;Rapid Deployment;GAR;1161_Contact_Contact_.json
+1162;Contact, Contact!;Contact, Contact!;Marked Targets;Armored Assault;CIS;1162_Contact_Contact_.json
+1163;Contact, Contact!;Contact, Contact!;Recon Mission;Advanced Intel;Generica;1163_Contact_Contact_.json
+1164;Contact, Contact!;Contact, Contact!;Recon Mission;Cunning Deployment;Generica;1164_Contact_Contact_.json
+1165;Contact, Contact!;Contact, Contact!;Recon Mission;Fortified Position;Generica;1165_Contact_Contact_.json
+1166;Contact, Contact!;Contact, Contact!;Recon Mission;Garrison;Generica;1166_Contact_Contact_.json
+1167;Contact, Contact!;Contact, Contact!;Recon Mission;Ordnance;Generica;1167_Contact_Contact_.json
+1168;Contact, Contact!;Contact, Contact!;Recon Mission;Strafing Run;Generica;1168_Contact_Contact_.json
+1169;Contact, Contact!;Contact, Contact!;Recon Mission;Black Ops;EMPIRE;1169_Contact_Contact_.json
+1170;Contact, Contact!;Contact, Contact!;Recon Mission;Coordinated Strike;GAR;1170_Contact_Contact_.json
+1171;Contact, Contact!;Contact, Contact!;Recon Mission;Command Override;CIS;1171_Contact_Contact_.json
+1172;Contact, Contact!;Contact, Contact!;Recon Mission;No Time to Lose;REBEL;1172_Contact_Contact_.json
+1173;Contact, Contact!;Contact, Contact!;Recon Mission;Extreme Discipline;EMPIRE;1173_Contact_Contact_.json
+1174;Contact, Contact!;Contact, Contact!;Recon Mission;Scrambled Orders;REBEL;1174_Contact_Contact_.json
+1175;Contact, Contact!;Contact, Contact!;Recon Mission;Rapid Deployment;GAR;1175_Contact_Contact_.json
+1176;Contact, Contact!;Contact, Contact!;Recon Mission;Armored Assault;CIS;1176_Contact_Contact_.json
+1177;Contact, Contact!;Contact, Contact!;Surface Scan;Advanced Intel;Generica;1177_Contact_Contact_.json
+1178;Contact, Contact!;Contact, Contact!;Surface Scan;Cunning Deployment;Generica;1178_Contact_Contact_.json
+1179;Contact, Contact!;Contact, Contact!;Surface Scan;Fortified Position;Generica;1179_Contact_Contact_.json
+1180;Contact, Contact!;Contact, Contact!;Surface Scan;Garrison;Generica;1180_Contact_Contact_.json
+1181;Contact, Contact!;Contact, Contact!;Surface Scan;Ordnance;Generica;1181_Contact_Contact_.json
+1182;Contact, Contact!;Contact, Contact!;Surface Scan;Strafing Run;Generica;1182_Contact_Contact_.json
+1183;Contact, Contact!;Contact, Contact!;Surface Scan;Black Ops;EMPIRE;1183_Contact_Contact_.json
+1184;Contact, Contact!;Contact, Contact!;Surface Scan;Coordinated Strike;GAR;1184_Contact_Contact_.json
+1185;Contact, Contact!;Contact, Contact!;Surface Scan;Command Override;CIS;1185_Contact_Contact_.json
+1186;Contact, Contact!;Contact, Contact!;Surface Scan;No Time to Lose;REBEL;1186_Contact_Contact_.json
+1187;Contact, Contact!;Contact, Contact!;Surface Scan;Extreme Discipline;EMPIRE;1187_Contact_Contact_.json
+1188;Contact, Contact!;Contact, Contact!;Surface Scan;Scrambled Orders;REBEL;1188_Contact_Contact_.json
+1189;Contact, Contact!;Contact, Contact!;Surface Scan;Rapid Deployment;GAR;1189_Contact_Contact_.json
+1190;Contact, Contact!;Contact, Contact!;Surface Scan;Armored Assault;CIS;1190_Contact_Contact_.json
+1191;Contact, Contact!;Contact, Contact!;Sweep and Clear;Advanced Intel;Generica;1191_Contact_Contact_.json
+1192;Contact, Contact!;Contact, Contact!;Sweep and Clear;Cunning Deployment;Generica;1192_Contact_Contact_.json
+1193;Contact, Contact!;Contact, Contact!;Sweep and Clear;Fortified Position;Generica;1193_Contact_Contact_.json
+1194;Contact, Contact!;Contact, Contact!;Sweep and Clear;Garrison;Generica;1194_Contact_Contact_.json
+1195;Contact, Contact!;Contact, Contact!;Sweep and Clear;Ordnance;Generica;1195_Contact_Contact_.json
+1196;Contact, Contact!;Contact, Contact!;Sweep and Clear;Strafing Run;Generica;1196_Contact_Contact_.json
+1197;Contact, Contact!;Contact, Contact!;Sweep and Clear;Black Ops;EMPIRE;1197_Contact_Contact_.json
+1198;Contact, Contact!;Contact, Contact!;Sweep and Clear;Coordinated Strike;GAR;1198_Contact_Contact_.json
+1199;Contact, Contact!;Contact, Contact!;Sweep and Clear;Command Override;CIS;1199_Contact_Contact_.json
+1200;Contact, Contact!;Contact, Contact!;Sweep and Clear;No Time to Lose;REBEL;1200_Contact_Contact_.json
+1201;Contact, Contact!;Contact, Contact!;Sweep and Clear;Extreme Discipline;EMPIRE;1201_Contact_Contact_.json
+1202;Contact, Contact!;Contact, Contact!;Sweep and Clear;Scrambled Orders;REBEL;1202_Contact_Contact_.json
+1203;Contact, Contact!;Contact, Contact!;Sweep and Clear;Rapid Deployment;GAR;1203_Contact_Contact_.json
+1204;Contact, Contact!;Contact, Contact!;Sweep and Clear;Armored Assault;CIS;1204_Contact_Contact_.json
+1205;Contact, Contact!;Contact, Contact!;Supply Run;Advanced Intel;Generica;1205_Contact_Contact_.json
+1206;Contact, Contact!;Contact, Contact!;Supply Run;Cunning Deployment;Generica;1206_Contact_Contact_.json
+1207;Contact, Contact!;Contact, Contact!;Supply Run;Fortified Position;Generica;1207_Contact_Contact_.json
+1208;Contact, Contact!;Contact, Contact!;Supply Run;Garrison;Generica;1208_Contact_Contact_.json
+1209;Contact, Contact!;Contact, Contact!;Supply Run;Ordnance;Generica;1209_Contact_Contact_.json
+1210;Contact, Contact!;Contact, Contact!;Supply Run;Strafing Run;Generica;1210_Contact_Contact_.json
+1211;Contact, Contact!;Contact, Contact!;Supply Run;Black Ops;EMPIRE;1211_Contact_Contact_.json
+1212;Contact, Contact!;Contact, Contact!;Supply Run;Coordinated Strike;GAR;1212_Contact_Contact_.json
+1213;Contact, Contact!;Contact, Contact!;Supply Run;Command Override;CIS;1213_Contact_Contact_.json
+1214;Contact, Contact!;Contact, Contact!;Supply Run;No Time to Lose;REBEL;1214_Contact_Contact_.json
+1215;Contact, Contact!;Contact, Contact!;Supply Run;Extreme Discipline;EMPIRE;1215_Contact_Contact_.json
+1216;Contact, Contact!;Contact, Contact!;Supply Run;Scrambled Orders;REBEL;1216_Contact_Contact_.json
+1217;Contact, Contact!;Contact, Contact!;Supply Run;Rapid Deployment;GAR;1217_Contact_Contact_.json
+1218;Contact, Contact!;Contact, Contact!;Supply Run;Armored Assault;CIS;1218_Contact_Contact_.json
+1219;Contact, Contact!;Contact, Contact!;Failed Negotiations;Advanced Intel;Generica;1219_Contact_Contact_.json
+1220;Contact, Contact!;Contact, Contact!;Failed Negotiations;Cunning Deployment;Generica;1220_Contact_Contact_.json
+1221;Contact, Contact!;Contact, Contact!;Failed Negotiations;Fortified Position;Generica;1221_Contact_Contact_.json
+1222;Contact, Contact!;Contact, Contact!;Failed Negotiations;Garrison;Generica;1222_Contact_Contact_.json
+1223;Contact, Contact!;Contact, Contact!;Failed Negotiations;Ordnance;Generica;1223_Contact_Contact_.json
+1224;Contact, Contact!;Contact, Contact!;Failed Negotiations;Strafing Run;Generica;1224_Contact_Contact_.json
+1225;Contact, Contact!;Contact, Contact!;Failed Negotiations;Black Ops;EMPIRE;1225_Contact_Contact_.json
+1226;Contact, Contact!;Contact, Contact!;Failed Negotiations;Coordinated Strike;GAR;1226_Contact_Contact_.json
+1227;Contact, Contact!;Contact, Contact!;Failed Negotiations;Command Override;CIS;1227_Contact_Contact_.json
+1228;Contact, Contact!;Contact, Contact!;Failed Negotiations;No Time to Lose;REBEL;1228_Contact_Contact_.json
+1229;Contact, Contact!;Contact, Contact!;Failed Negotiations;Extreme Discipline;EMPIRE;1229_Contact_Contact_.json
+1230;Contact, Contact!;Contact, Contact!;Failed Negotiations;Scrambled Orders;REBEL;1230_Contact_Contact_.json
+1231;Contact, Contact!;Contact, Contact!;Failed Negotiations;Rapid Deployment;GAR;1231_Contact_Contact_.json
+1232;Contact, Contact!;Contact, Contact!;Failed Negotiations;Armored Assault;CIS;1232_Contact_Contact_.json
+1233;Contact, Contact!;Contact, Contact!;Retrieve the Data;Advanced Intel;Generica;1233_Contact_Contact_.json
+1234;Contact, Contact!;Contact, Contact!;Retrieve the Data;Cunning Deployment;Generica;1234_Contact_Contact_.json
+1235;Contact, Contact!;Contact, Contact!;Retrieve the Data;Fortified Position;Generica;1235_Contact_Contact_.json
+1236;Contact, Contact!;Contact, Contact!;Retrieve the Data;Garrison;Generica;1236_Contact_Contact_.json
+1237;Contact, Contact!;Contact, Contact!;Retrieve the Data;Ordnance;Generica;1237_Contact_Contact_.json
+1238;Contact, Contact!;Contact, Contact!;Retrieve the Data;Strafing Run;Generica;1238_Contact_Contact_.json
+1239;Contact, Contact!;Contact, Contact!;Retrieve the Data;Black Ops;EMPIRE;1239_Contact_Contact_.json
+1240;Contact, Contact!;Contact, Contact!;Retrieve the Data;Coordinated Strike;GAR;1240_Contact_Contact_.json
+1241;Contact, Contact!;Contact, Contact!;Retrieve the Data;Command Override;CIS;1241_Contact_Contact_.json
+1242;Contact, Contact!;Contact, Contact!;Retrieve the Data;No Time to Lose;REBEL;1242_Contact_Contact_.json
+1243;Contact, Contact!;Contact, Contact!;Retrieve the Data;Extreme Discipline;EMPIRE;1243_Contact_Contact_.json
+1244;Contact, Contact!;Contact, Contact!;Retrieve the Data;Scrambled Orders;REBEL;1244_Contact_Contact_.json
+1245;Contact, Contact!;Contact, Contact!;Retrieve the Data;Rapid Deployment;GAR;1245_Contact_Contact_.json
+1246;Contact, Contact!;Contact, Contact!;Retrieve the Data;Armored Assault;CIS;1246_Contact_Contact_.json
+1247;Contact, Contact!;Contact, Contact!;Align the Relay;Advanced Intel;Generica;1247_Contact_Contact_.json
+1248;Contact, Contact!;Contact, Contact!;Align the Relay;Cunning Deployment;Generica;1248_Contact_Contact_.json
+1249;Contact, Contact!;Contact, Contact!;Align the Relay;Fortified Position;Generica;1249_Contact_Contact_.json
+1250;Contact, Contact!;Contact, Contact!;Align the Relay;Garrison;Generica;1250_Contact_Contact_.json
+1251;Contact, Contact!;Contact, Contact!;Align the Relay;Ordnance;Generica;1251_Contact_Contact_.json
+1252;Contact, Contact!;Contact, Contact!;Align the Relay;Strafing Run;Generica;1252_Contact_Contact_.json
+1253;Contact, Contact!;Contact, Contact!;Align the Relay;Black Ops;EMPIRE;1253_Contact_Contact_.json
+1254;Contact, Contact!;Contact, Contact!;Align the Relay;Coordinated Strike;GAR;1254_Contact_Contact_.json
+1255;Contact, Contact!;Contact, Contact!;Align the Relay;Command Override;CIS;1255_Contact_Contact_.json
+1256;Contact, Contact!;Contact, Contact!;Align the Relay;No Time to Lose;REBEL;1256_Contact_Contact_.json
+1257;Contact, Contact!;Contact, Contact!;Align the Relay;Extreme Discipline;EMPIRE;1257_Contact_Contact_.json
+1258;Contact, Contact!;Contact, Contact!;Align the Relay;Scrambled Orders;REBEL;1258_Contact_Contact_.json
+1259;Contact, Contact!;Contact, Contact!;Align the Relay;Rapid Deployment;GAR;1259_Contact_Contact_.json
+1260;Contact, Contact!;Contact, Contact!;Align the Relay;Armored Assault;CIS;1260_Contact_Contact_.json
+1261;Payload;Payload;Bring Them to Heel;Advanced Intel;Generica;1261_Payload.json
+1262;Payload;Payload;Bring Them to Heel;Cunning Deployment;Generica;1262_Payload.json
+1263;Payload;Payload;Bring Them to Heel;Fortified Position;Generica;1263_Payload.json
+1264;Payload;Payload;Bring Them to Heel;Garrison;Generica;1264_Payload.json
+1265;Payload;Payload;Bring Them to Heel;Ordnance;Generica;1265_Payload.json
+1266;Payload;Payload;Bring Them to Heel;Strafing Run;Generica;1266_Payload.json
+1267;Payload;Payload;Bring Them to Heel;Black Ops;EMPIRE;1267_Payload.json
+1268;Payload;Payload;Bring Them to Heel;Coordinated Strike;GAR;1268_Payload.json
+1269;Payload;Payload;Bring Them to Heel;Command Override;CIS;1269_Payload.json
+1270;Payload;Payload;Bring Them to Heel;No Time to Lose;REBEL;1270_Payload.json
+1271;Payload;Payload;Bring Them to Heel;Extreme Discipline;EMPIRE;1271_Payload.json
+1272;Payload;Payload;Bring Them to Heel;Scrambled Orders;REBEL;1272_Payload.json
+1273;Payload;Payload;Bring Them to Heel;Rapid Deployment;GAR;1273_Payload.json
+1274;Payload;Payload;Bring Them to Heel;Armored Assault;CIS;1274_Payload.json
+1275;Payload;Payload;Destroy Enemy Base;Advanced Intel;Generica;1275_Payload.json
+1276;Payload;Payload;Destroy Enemy Base;Cunning Deployment;Generica;1276_Payload.json
+1277;Payload;Payload;Destroy Enemy Base;Fortified Position;Generica;1277_Payload.json
+1278;Payload;Payload;Destroy Enemy Base;Garrison;Generica;1278_Payload.json
+1279;Payload;Payload;Destroy Enemy Base;Ordnance;Generica;1279_Payload.json
+1280;Payload;Payload;Destroy Enemy Base;Strafing Run;Generica;1280_Payload.json
+1281;Payload;Payload;Destroy Enemy Base;Black Ops;EMPIRE;1281_Payload.json
+1282;Payload;Payload;Destroy Enemy Base;Coordinated Strike;GAR;1282_Payload.json
+1283;Payload;Payload;Destroy Enemy Base;Command Override;CIS;1283_Payload.json
+1284;Payload;Payload;Destroy Enemy Base;No Time to Lose;REBEL;1284_Payload.json
+1285;Payload;Payload;Destroy Enemy Base;Extreme Discipline;EMPIRE;1285_Payload.json
+1286;Payload;Payload;Destroy Enemy Base;Scrambled Orders;REBEL;1286_Payload.json
+1287;Payload;Payload;Destroy Enemy Base;Rapid Deployment;GAR;1287_Payload.json
+1288;Payload;Payload;Destroy Enemy Base;Armored Assault;CIS;1288_Payload.json
+1289;Payload;Payload;Marked Targets;Advanced Intel;Generica;1289_Payload.json
+1290;Payload;Payload;Marked Targets;Cunning Deployment;Generica;1290_Payload.json
+1291;Payload;Payload;Marked Targets;Fortified Position;Generica;1291_Payload.json
+1292;Payload;Payload;Marked Targets;Garrison;Generica;1292_Payload.json
+1293;Payload;Payload;Marked Targets;Ordnance;Generica;1293_Payload.json
+1294;Payload;Payload;Marked Targets;Strafing Run;Generica;1294_Payload.json
+1295;Payload;Payload;Marked Targets;Black Ops;EMPIRE;1295_Payload.json
+1296;Payload;Payload;Marked Targets;Coordinated Strike;GAR;1296_Payload.json
+1297;Payload;Payload;Marked Targets;Command Override;CIS;1297_Payload.json
+1298;Payload;Payload;Marked Targets;No Time to Lose;REBEL;1298_Payload.json
+1299;Payload;Payload;Marked Targets;Extreme Discipline;EMPIRE;1299_Payload.json
+1300;Payload;Payload;Marked Targets;Scrambled Orders;REBEL;1300_Payload.json
+1301;Payload;Payload;Marked Targets;Rapid Deployment;GAR;1301_Payload.json
+1302;Payload;Payload;Marked Targets;Armored Assault;CIS;1302_Payload.json
+1303;Payload;Payload;Recon Mission;Advanced Intel;Generica;1303_Payload.json
+1304;Payload;Payload;Recon Mission;Cunning Deployment;Generica;1304_Payload.json
+1305;Payload;Payload;Recon Mission;Fortified Position;Generica;1305_Payload.json
+1306;Payload;Payload;Recon Mission;Garrison;Generica;1306_Payload.json
+1307;Payload;Payload;Recon Mission;Ordnance;Generica;1307_Payload.json
+1308;Payload;Payload;Recon Mission;Strafing Run;Generica;1308_Payload.json
+1309;Payload;Payload;Recon Mission;Black Ops;EMPIRE;1309_Payload.json
+1310;Payload;Payload;Recon Mission;Coordinated Strike;GAR;1310_Payload.json
+1311;Payload;Payload;Recon Mission;Command Override;CIS;1311_Payload.json
+1312;Payload;Payload;Recon Mission;No Time to Lose;REBEL;1312_Payload.json
+1313;Payload;Payload;Recon Mission;Extreme Discipline;EMPIRE;1313_Payload.json
+1314;Payload;Payload;Recon Mission;Scrambled Orders;REBEL;1314_Payload.json
+1315;Payload;Payload;Recon Mission;Rapid Deployment;GAR;1315_Payload.json
+1316;Payload;Payload;Recon Mission;Armored Assault;CIS;1316_Payload.json
+1317;Payload;Payload;Surface Scan;Advanced Intel;Generica;1317_Payload.json
+1318;Payload;Payload;Surface Scan;Cunning Deployment;Generica;1318_Payload.json
+1319;Payload;Payload;Surface Scan;Fortified Position;Generica;1319_Payload.json
+1320;Payload;Payload;Surface Scan;Garrison;Generica;1320_Payload.json
+1321;Payload;Payload;Surface Scan;Ordnance;Generica;1321_Payload.json
+1322;Payload;Payload;Surface Scan;Strafing Run;Generica;1322_Payload.json
+1323;Payload;Payload;Surface Scan;Black Ops;EMPIRE;1323_Payload.json
+1324;Payload;Payload;Surface Scan;Coordinated Strike;GAR;1324_Payload.json
+1325;Payload;Payload;Surface Scan;Command Override;CIS;1325_Payload.json
+1326;Payload;Payload;Surface Scan;No Time to Lose;REBEL;1326_Payload.json
+1327;Payload;Payload;Surface Scan;Extreme Discipline;EMPIRE;1327_Payload.json
+1328;Payload;Payload;Surface Scan;Scrambled Orders;REBEL;1328_Payload.json
+1329;Payload;Payload;Surface Scan;Rapid Deployment;GAR;1329_Payload.json
+1330;Payload;Payload;Surface Scan;Armored Assault;CIS;1330_Payload.json
+1331;Payload;Payload;Sweep and Clear;Advanced Intel;Generica;1331_Payload.json
+1332;Payload;Payload;Sweep and Clear;Cunning Deployment;Generica;1332_Payload.json
+1333;Payload;Payload;Sweep and Clear;Fortified Position;Generica;1333_Payload.json
+1334;Payload;Payload;Sweep and Clear;Garrison;Generica;1334_Payload.json
+1335;Payload;Payload;Sweep and Clear;Ordnance;Generica;1335_Payload.json
+1336;Payload;Payload;Sweep and Clear;Strafing Run;Generica;1336_Payload.json
+1337;Payload;Payload;Sweep and Clear;Black Ops;EMPIRE;1337_Payload.json
+1338;Payload;Payload;Sweep and Clear;Coordinated Strike;GAR;1338_Payload.json
+1339;Payload;Payload;Sweep and Clear;Command Override;CIS;1339_Payload.json
+1340;Payload;Payload;Sweep and Clear;No Time to Lose;REBEL;1340_Payload.json
+1341;Payload;Payload;Sweep and Clear;Extreme Discipline;EMPIRE;1341_Payload.json
+1342;Payload;Payload;Sweep and Clear;Scrambled Orders;REBEL;1342_Payload.json
+1343;Payload;Payload;Sweep and Clear;Rapid Deployment;GAR;1343_Payload.json
+1344;Payload;Payload;Sweep and Clear;Armored Assault;CIS;1344_Payload.json
+1345;Payload;Payload;Supply Run;Advanced Intel;Generica;1345_Payload.json
+1346;Payload;Payload;Supply Run;Cunning Deployment;Generica;1346_Payload.json
+1347;Payload;Payload;Supply Run;Fortified Position;Generica;1347_Payload.json
+1348;Payload;Payload;Supply Run;Garrison;Generica;1348_Payload.json
+1349;Payload;Payload;Supply Run;Ordnance;Generica;1349_Payload.json
+1350;Payload;Payload;Supply Run;Strafing Run;Generica;1350_Payload.json
+1351;Payload;Payload;Supply Run;Black Ops;EMPIRE;1351_Payload.json
+1352;Payload;Payload;Supply Run;Coordinated Strike;GAR;1352_Payload.json
+1353;Payload;Payload;Supply Run;Command Override;CIS;1353_Payload.json
+1354;Payload;Payload;Supply Run;No Time to Lose;REBEL;1354_Payload.json
+1355;Payload;Payload;Supply Run;Extreme Discipline;EMPIRE;1355_Payload.json
+1356;Payload;Payload;Supply Run;Scrambled Orders;REBEL;1356_Payload.json
+1357;Payload;Payload;Supply Run;Rapid Deployment;GAR;1357_Payload.json
+1358;Payload;Payload;Supply Run;Armored Assault;CIS;1358_Payload.json
+1359;Payload;Payload;Failed Negotiations;Advanced Intel;Generica;1359_Payload.json
+1360;Payload;Payload;Failed Negotiations;Cunning Deployment;Generica;1360_Payload.json
+1361;Payload;Payload;Failed Negotiations;Fortified Position;Generica;1361_Payload.json
+1362;Payload;Payload;Failed Negotiations;Garrison;Generica;1362_Payload.json
+1363;Payload;Payload;Failed Negotiations;Ordnance;Generica;1363_Payload.json
+1364;Payload;Payload;Failed Negotiations;Strafing Run;Generica;1364_Payload.json
+1365;Payload;Payload;Failed Negotiations;Black Ops;EMPIRE;1365_Payload.json
+1366;Payload;Payload;Failed Negotiations;Coordinated Strike;GAR;1366_Payload.json
+1367;Payload;Payload;Failed Negotiations;Command Override;CIS;1367_Payload.json
+1368;Payload;Payload;Failed Negotiations;No Time to Lose;REBEL;1368_Payload.json
+1369;Payload;Payload;Failed Negotiations;Extreme Discipline;EMPIRE;1369_Payload.json
+1370;Payload;Payload;Failed Negotiations;Scrambled Orders;REBEL;1370_Payload.json
+1371;Payload;Payload;Failed Negotiations;Rapid Deployment;GAR;1371_Payload.json
+1372;Payload;Payload;Failed Negotiations;Armored Assault;CIS;1372_Payload.json
+1373;Payload;Payload;Retrieve the Data;Advanced Intel;Generica;1373_Payload.json
+1374;Payload;Payload;Retrieve the Data;Cunning Deployment;Generica;1374_Payload.json
+1375;Payload;Payload;Retrieve the Data;Fortified Position;Generica;1375_Payload.json
+1376;Payload;Payload;Retrieve the Data;Garrison;Generica;1376_Payload.json
+1377;Payload;Payload;Retrieve the Data;Ordnance;Generica;1377_Payload.json
+1378;Payload;Payload;Retrieve the Data;Strafing Run;Generica;1378_Payload.json
+1379;Payload;Payload;Retrieve the Data;Black Ops;EMPIRE;1379_Payload.json
+1380;Payload;Payload;Retrieve the Data;Coordinated Strike;GAR;1380_Payload.json
+1381;Payload;Payload;Retrieve the Data;Command Override;CIS;1381_Payload.json
+1382;Payload;Payload;Retrieve the Data;No Time to Lose;REBEL;1382_Payload.json
+1383;Payload;Payload;Retrieve the Data;Extreme Discipline;EMPIRE;1383_Payload.json
+1384;Payload;Payload;Retrieve the Data;Scrambled Orders;REBEL;1384_Payload.json
+1385;Payload;Payload;Retrieve the Data;Rapid Deployment;GAR;1385_Payload.json
+1386;Payload;Payload;Retrieve the Data;Armored Assault;CIS;1386_Payload.json
+1387;Payload;Payload;Align the Relay;Advanced Intel;Generica;1387_Payload.json
+1388;Payload;Payload;Align the Relay;Cunning Deployment;Generica;1388_Payload.json
+1389;Payload;Payload;Align the Relay;Fortified Position;Generica;1389_Payload.json
+1390;Payload;Payload;Align the Relay;Garrison;Generica;1390_Payload.json
+1391;Payload;Payload;Align the Relay;Ordnance;Generica;1391_Payload.json
+1392;Payload;Payload;Align the Relay;Strafing Run;Generica;1392_Payload.json
+1393;Payload;Payload;Align the Relay;Black Ops;EMPIRE;1393_Payload.json
+1394;Payload;Payload;Align the Relay;Coordinated Strike;GAR;1394_Payload.json
+1395;Payload;Payload;Align the Relay;Command Override;CIS;1395_Payload.json
+1396;Payload;Payload;Align the Relay;No Time to Lose;REBEL;1396_Payload.json
+1397;Payload;Payload;Align the Relay;Extreme Discipline;EMPIRE;1397_Payload.json
+1398;Payload;Payload;Align the Relay;Scrambled Orders;REBEL;1398_Payload.json
+1399;Payload;Payload;Align the Relay;Rapid Deployment;GAR;1399_Payload.json
+1400;Payload;Payload;Align the Relay;Armored Assault;CIS;1400_Payload.json
