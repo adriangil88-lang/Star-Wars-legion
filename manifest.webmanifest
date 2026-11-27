@@ -1,0 +1,22 @@
+{
+ "name": "Star Wars: Legion",
+ "short_name": "Legion",
+ "start_url": "./index.html",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0e141e",
+ "theme_color": "#0e141e",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
