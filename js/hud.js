@@ -63,16 +63,16 @@ var top=document.createElement('div');top.id='hudTop';top.innerHTML='<button id=
 var menu=document.createElement('div');menu.id='hudMenu';
 var sheet=document.createElement('div');sheet.id='hudSheet';sheet.innerHTML='<div id="hudHandle"><i></i></div><div id="hudTabs"></div><div id="hudBody"></div>';
 var tools=document.createElement('div');tools.id='hudTools';
-tools.innerHTML='<button data-k="zi" aria-label="Acercar">＋</button><button data-k="zo" aria-label="Alejar">－</button><button data-k="rl" aria-label="Girar a la izquierda">⟲</button><button data-k="rr" aria-label="Girar a la derecha">⟳</button><button data-k="un" aria-label="Zoom a una unidad">◎</button><button data-k="r1" aria-label="Ver último turno del rival a velocidad normal">▶<small>×1</small></button><button data-k="r2" aria-label="Ver último turno del rival al doble de velocidad">▶▶<small>×2</small></button><button data-k="ud" aria-label="Deshacer">↶</button>';
+tools.innerHTML='<button data-k="zi" aria-label="Acercar">＋</button><button data-k="zo" aria-label="Alejar">－</button><button data-k="rl" aria-label="Girar a la izquierda">⟲</button><button data-k="rr" aria-label="Girar a la derecha">⟳</button><button data-k="pl" aria-label="Mover a la izquierda">←</button><button data-k="pr" aria-label="Mover a la derecha">→</button><button data-k="pu" aria-label="Mover hacia el fondo">↑</button><button data-k="pd" aria-label="Mover hacia delante">↓</button><button data-k="un" aria-label="Zoom a una unidad">◎</button><button data-k="r1" aria-label="Ver último turno del rival a velocidad normal">▶<small>×1</small></button><button data-k="r2" aria-label="Ver último turno del rival al doble de velocidad">▶▶<small>×2</small></button><button data-k="ud" aria-label="Deshacer">↶</button>';
 var rep=document.createElement('div');rep.id='hudRep';
 document.body.append(top,menu,sheet,tools,rep);
 var uidx=0;
 window.addEventListener('legion-replay',function(e){rep.textContent='⏪ '+e.detail;rep.style.display='block'});
 function v3(){var P=pl();return P&&P.bd&&P.bd.v3}
-function toolsSync(){var P=pl();if(!P)return;var u=tools.querySelector('[data-k=ud]'),a=tools.querySelector('[data-k=r1]'),b=tools.querySelector('[data-k=r2]');u.disabled=!P.canUndo;var rp=P.replaying;a.disabled=b.disabled=!rp&&!P.canReplay;a.classList.toggle('on',rp&&tools.dataset.sp==='1');b.classList.toggle('on',rp&&tools.dataset.sp==='2');if(!rp)rep.style.display='none';[].forEach.call(tools.querySelectorAll('[data-k=zi],[data-k=zo],[data-k=rl],[data-k=rr],[data-k=un]'),function(x){x.disabled=!v3()})}
+function toolsSync(){var P=pl();if(!P)return;var u=tools.querySelector('[data-k=ud]'),a=tools.querySelector('[data-k=r1]'),b=tools.querySelector('[data-k=r2]');u.disabled=!P.canUndo;var rp=P.replaying;a.disabled=b.disabled=!rp&&!P.canReplay;a.classList.toggle('on',rp&&tools.dataset.sp==='1');b.classList.toggle('on',rp&&tools.dataset.sp==='2');if(!rp)rep.style.display='none';[].forEach.call(tools.querySelectorAll('[data-k=zi],[data-k=zo],[data-k=rl],[data-k=rr],[data-k=un],[data-k=pl],[data-k=pr],[data-k=pu],[data-k=pd]'),function(x){x.disabled=!v3()})}
 setInterval(function(){if(document.body.classList.contains('hud'))toolsSync()},250);
 tools.onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var P=pl(),V=v3(),k=b.dataset.k;
- if(k==='zi'&&V)V.zoomBy(0.75);else if(k==='zo'&&V)V.zoomBy(1/0.75);else if(k==='rl'&&V)V.rotBy(-30);else if(k==='rr'&&V)V.rotBy(30);
+ if(k==='zi'&&V)V.zoomBy(0.75);else if(k==='zo'&&V)V.zoomBy(1/0.75);else if(k==='rl'&&V)V.rotBy(-30);else if(k==='rr'&&V)V.rotBy(30);else if(k==='pl'&&V)V.panBy(-1,0);else if(k==='pr'&&V)V.panBy(1,0);else if(k==='pu'&&V)V.panBy(0,1);else if(k==='pd'&&V)V.panBy(0,-1);
  else if(k==='un'&&V&&P&&P.state){var S=P.state,ids=Object.keys(S.units).filter(function(i){var u=S.units[i];return u.deployed&&!u.defeated&&u.owner===P.H});if(ids.length){if(S.cur&&S.cur.uid!==undefined&&tools._last!==S.cur.uid&&ids.indexOf(S.cur.uid)>=0){tools._last=S.cur.uid;uidx=ids.indexOf(S.cur.uid)+1}else{tools._last=null}var id=(tools._last!==null&&tools._last!==undefined)?tools._last:ids[uidx%ids.length];if(tools._last===null||tools._last===undefined)uidx=(uidx+1)%ids.length;var u=S.units[id],m=u&&u.minis.find(function(q){return !q.dead&&q.x!==null&&q.x!==undefined});if(m)V.focus(m.x,m.y,14);tools._last=null}}
  else if(k==='r1'||k==='r2'){tools.dataset.sp=k==='r1'?'1':'2';if(P.replaying)P.stopReplay();else P.replay(k==='r1'?1:2)}
  else if(k==='ud'&&P)P.undo()};
@@ -132,11 +132,13 @@ function drawRules(){loadRules(function(){var c=ctx(),secId=manualSec||c.sec,sec
  sel.onchange=function(){manualSec=sel.value;q.value='';show()};q.oninput=show;show()})}
 var FQ=null;function loadFaq(cb){if(FQ)return cb(FQ);fetch('data/faq.json').then(function(r){return r.json()}).then(function(j){FQ=j;cb(j)}).catch(function(){FQ={kw:{}};cb(FQ)})}
 /* ---------- unidades y cartas ---------- */
+var selU=null;
 function drawUnits(){var P=pl();if(!P||!P.state){uPane.innerHTML='';return}var S=P.state,H=P.H,A=P.A;
  var data=typeof D!=='undefined'?D:null;
  if(!data){uPane.innerHTML='<p>Cargando…</p>';return}
  var pd=S.pend&&S.pend[0],mine=pd&&pd.p===H,pickU=mine&&pd.k==='units'?pd.cand:null,prep=mine&&pd.eff==='prepDeploy'?S.pend.filter(function(q){return q.eff==='prepDeploy'&&q.p===H}).map(function(q){return q.uid}):null,chosen=pickU?P.orders||[]:[];
- var h='<div class="tip">Mantén pulsada una carta para verla en grande.'+(pickU?' <b>Toca las unidades que quieres elegir ('+chosen.length+'/'+(pd.min===pd.max?pd.max:pd.min+'–'+pd.max)+').</b>':'')+(prep?' <b>Toca la carta de la unidad que quieres desplegar y luego el punto del tablero.</b>':'')+'</div>';
+ var elig=(!pickU&&!prep&&!(pd&&pd.p===H)&&P.eligible)?P.eligible:[];if(selU!==null&&elig.indexOf(selU)<0)selU=null;var SB=S.sub,issue=SB==='issue'||P.mode==='attack'||P.mode==='attack2';
+ var h='<div class="tip">Mantén pulsada una carta para verla en grande.'+(pickU?' <b>Toca las unidades que quieres elegir ('+chosen.length+'/'+(pd.min===pd.max?pd.max:pd.min+'–'+pd.max)+').</b>':'')+(prep?' <b>Toca la carta de la unidad que quieres desplegar y luego el punto del tablero.</b>':'')+(elig.length?' <b>Toca la carta de la unidad que quieres usar: se ilumina antes de confirmar.</b>':'')+'</div>';
  if(pickU)h+='<button class="pri" id="huOk" style="width:100%;min-height:44px;margin-bottom:8px">Confirmar selección</button>';
  [H,A].forEach(function(p){var us=Object.keys(S.units).filter(function(id){return S.units[id].owner===p});
   h+='<h4>'+(p===H?'Tu ejército':'Ejército rival')+' · '+esc(S.players[p].faction||S.players[p].name||'')+'</h4>';
@@ -146,13 +148,19 @@ function drawUnits(){var P=pl();if(!P||!P.state){uPane.innerHTML='';return}var S
    var cur=S.cur&&S.cur.uid===id;var act='',lab='';
    if(pickU&&pickU.indexOf(id)>=0){act='pick';lab=chosen.indexOf(id)>=0?'✔ Elegida (toca para quitar)':'Elegir esta unidad'}
    else if(prep&&prep.indexOf(id)>=0){act='prep';lab=pd.uid===id?'✔ Se despliega esta':'Desplegar esta unidad'}
-   if(act){cur=act==='prep'?pd.uid===id:chosen.indexOf(id)>=0}
+   if(!act&&elig.indexOf(id)>=0){act='sel';var CL=S.phase==='promote'?'ascender':SB==='nominate'?'nombrar comandante':'activar';if(issue){var on=(P.orders||[]).indexOf(id)>=0;lab=on?'✔ Seleccionada (toca para quitar)':P.mode?'Atacar a esta unidad':'Dar orden a esta unidad'}else lab=selU===id?'Confirmar: '+CL:'Seleccionar esta unidad'}
+   if(act==='sel'){cur=issue?(P.orders||[]).indexOf(id)>=0:selU===id}
+   else if(act){cur=act==='prep'?pd.uid===id:chosen.indexOf(id)>=0}
    h+='<div class="hu'+(u.defeated?' dead':'')+(cur?' cur':'')+(act?' act':'')+'" data-u="'+id+'" data-act="'+act+'"><div>'+(d.img?'<img data-img="'+esc(d.img)+'" alt="">':'')+'</div><div><div class="nm">'+esc(d.name)+'</div><div style="opacity:.75;font-size:12px">'+esc(d.title||'')+'</div><div class="tg"><span>Miniaturas '+(u.defeated?0:u.minis.length)+'</span>'+tg+'</div>'+(u.upgrades&&u.upgrades.length?'<div class="ups">'+u.upgrades.map(function(i){var g=data.upgrades[i];return g&&g.img?'<img data-img="'+esc(g.img)+'" alt="">':''}).join('')+'</div>':'')+(act?'<button class="pri hpick" style="margin-top:8px;min-height:40px">'+lab+'</button>':'')+'</div></div>'});});
  uPane.innerHTML=h;[].forEach.call(uPane.querySelectorAll('img[data-img]'),function(im){im.src=im.dataset.img})}
 uPane.addEventListener('click',function(e){var P=pl();if(!P||!P.state)return;var ok=e.target.closest&&e.target.closest('#huOk');
  if(ok){var bs=[].slice.call($('panel').querySelectorAll('button')).filter(function(b){return /^Confirmar/.test(b.textContent)});if(bs[0]){bs[0].click();setTimeout(function(){setTab('act')},50)}return}
  var r=e.target.closest&&e.target.closest('.hu[data-act]');if(!r||!r.dataset.act)return;var id=r.dataset.u;
- if(r.dataset.act==='pick'){P.pick(id);setTimeout(drawUnits,40)}
+ if(r.dataset.act==='sel'){var iss=P.state.sub==='issue'||P.mode==='attack'||P.mode==='attack2';
+  if(iss){P.pick(id);selU=null;setTimeout(drawUnits,40)}
+  else if(selU===id&&e.target.closest('.hpick')){selU=null;P.pick(id);setTimeout(drawUnits,40)}
+  else{selU=id;if(P.bd){P.bd.sel=id;P.bd.draw()}if(P.focusUnit)P.focusUnit(id);drawUnits()}}
+ else if(r.dataset.act==='pick'){P.pick(id);setTimeout(drawUnits,40)}
  else if(r.dataset.act==='prep'){P.prepPick(id);setTimeout(function(){setTab('act');open=true;document.body.classList.add('hopen');fitCam()},80)}});
 /* ---------- ciclo ---------- */
 function score(){var P=pl();if(!P||!P.state)return;var S=P.state,H=P.H,A=P.A;

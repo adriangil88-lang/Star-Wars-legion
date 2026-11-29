@@ -12,4 +12,5 @@ for(const nm of names){for(const g of ['desert','hangar']){
  const pois=[];for(const q of S.mission.poi){pois.push([q.x,q.y],[72-q.x,36-q.y])}
  S.terrain.forEach((t,i)=>{const rest={terrain:S.terrain.filter((_,j)=>j!==i)};const k=Object.keys(T.CAT_BY).find(k=>T.CAT_BY[k].model===t.key);const e=T.checkPlace(rest,k,t.cx,t.cy,t.ang,72,36,pois);ok(!e||k==='pit',nm+' pieza '+i+' '+k+': '+e)});
  if(g==='desert')console.log(nm,n);}}
+{const mkc=g=>Engine.newGame(D,[mk('EMPIRE'),mk('REBEL')],7,{ground:g,terrain:[],terrainPreset:true,format:'standard',mission:'PAYLOAD',blue:0,edgeChoice:true});for(const g of ['city1','city2','hangar']){const S=mkc(g);ok(S.terrain.length>=10,g+' piezas');ok(!S.terrain.some(t=>/rock|shelf/.test(t.key)),g+': sin rocas en suelo urbano')}const S=mkc('desert');ok(S.terrain.some(t=>/rock/.test(t.key)),'desierto: rocas')}
 console.log(fail?'FALLOS '+fail:'terrpre OK');process.exit(fail?1:0)

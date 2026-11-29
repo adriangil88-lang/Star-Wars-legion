@@ -55,6 +55,8 @@ export class View3D{
   this.cam.lookAt(t);this._pv=true;this.ctl.update();this._pv=false;this.auto=true;this.req()}
  zoomBy(f){const t=this.ctl.target,v=this.cam.position.clone().sub(t),d=Math.min(this.ctl.maxDistance,Math.max(this.ctl.minDistance,v.length()*f));v.setLength(d);this.cam.position.copy(t).add(v);this.cam.lookAt(t);this.ctl.update();this.auto=false;this.req()}
  rotBy(deg){const t=this.ctl.target,v=this.cam.position.clone().sub(t),a=deg*Math.PI/180,c=Math.cos(a),n=Math.sin(a);this.cam.position.set(t.x+v.x*c+v.z*n,this.cam.position.y,t.z-v.x*n+v.z*c);this.cam.lookAt(t);this.ctl.update();this.auto=false;this.req()}
+ panBy(r,f){const t=this.ctl.target,[W,H]=this.field(),fw=new THREE.Vector3().subVectors(t,this.cam.position);fw.y=0;if(fw.lengthSq()<1e-6)fw.set(0,0,-1);fw.normalize();const rt=new THREE.Vector3(-fw.z,0,fw.x),st=Math.max(3,this.cam.position.distanceTo(t)*0.22),d=new THREE.Vector3().addScaledVector(rt,r*st).addScaledVector(fw,f*st);
+  const nx=Math.min(W,Math.max(0,t.x+d.x)),nz=Math.min(H,Math.max(0,t.z+d.z));d.set(nx-t.x,0,nz-t.z);t.add(d);this.cam.position.add(d);this.cam.lookAt(t);this.ctl.update();this.auto=false;this.req()}
  focus(x,y,dist){const t=this.ctl.target,v=this.cam.position.clone().sub(t).normalize();t.set(x,0,y);this.cam.position.copy(t).addScaledVector(v,dist||16);this.cam.lookAt(t);this.ctl.update();this.auto=false;this.req()}
  req(){if(this._raf||this.off)return;this._raf=requestAnimationFrame(()=>{this._raf=0;this.sc.traverse(o=>{if(o.isMesh&&!o._sh){o._sh=1;const m=o.material;if(!o.userData.noShadow&&!(m&&(m.transparent||m.isMeshBasicMaterial))){o.castShadow=true;o.receiveShadow=true}}});this.r.render(this.sc,this.cam)})}
  show(){this.off=false;this.h0=this.cv.style.height;this.cv.style.height='min(64vh,92vw)';this.c3.style.display='';this.cv.style.opacity='0';this.sync()}
@@ -66,7 +68,7 @@ export class View3D{
   if(hit){let o=hit.object;while(o&&!o.userData.mini)o=o.parent;if(o)return [o.userData.mini.x,o.userData.mini.y]}
   const pl=new THREE.Plane(new THREE.Vector3(0,1,0),0),p=new THREE.Vector3();if(this.rc.ray.intersectPlane(pl,p))return [p.x,p.z];return [-99,-99]}
  // ---- suelo
- buildGround(S){const [W,H]=this.field();const gk=window.G3OVR||S.ground||'desert';const key=(S.format||'')+JSON.stringify(S.mission&&S.mission.t||'')+gk;if(key===this.gkey)return;this.gkey=key;
+ buildGround(S){const [W,H]=this.field();const gk=window.G3OVR||S.ground||'desert',sk=S.ground||'desert';const key=(S.format||'')+JSON.stringify(S.mission&&S.mission.t||'')+gk+'|'+sk;if(key===this.gkey)return;this.gkey=key;
   this.fixG.clear();
   // suelo con la textura del campo de batalla del mod (2:1 = 6'x3')
   const base=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:this.tex('G_'+((window.Maps&&window.Maps.MAPS[gk]||{}).g||gk)),color:gk==='bespin'?new THREE.Color(1.2,1.13,1.02):(window.Maps&&window.Maps.MAPS[gk]?new THREE.Color(1.45,1.45,1.45):0xffffff)}));base.material.map.anisotropy=8;base.rotation.x=-Math.PI/2;base.position.set(W/2,0,H/2);this.fixG.add(base);
@@ -81,9 +83,9 @@ export class View3D{
   {const sp=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.ShadowMaterial({opacity:0.38}));sp.rotation.x=-Math.PI/2;sp.position.set(W/2,0.03,H/2);sp.receiveShadow=true;sp._sh=1;this.fixG.add(sp)}
   // marco exterior
   const fr=new THREE.Mesh(new THREE.PlaneGeometry(W+24,H+24),new THREE.MeshBasicMaterial({color:0x0b0e14}));fr.rotation.x=-Math.PI/2;fr.position.set(W/2,-0.05,H/2);this.fixG.add(fr);
-  if(gk==='hangar')this.bespinScenery(key,'hangar','HGR_',HGRIDS);
-  if(gk==='bespin')this.bespinScenery(key,'bespin','BSP_',BSPIDS);
-  {const m=window.Maps&&window.Maps.MAPS[gk];if(m)this.mapScenery(key,gk,m)}}
+  if(sk==='hangar')this.bespinScenery(key,'hangar','HGR_',HGRIDS);
+  if(sk==='bespin')this.bespinScenery(key,'bespin','BSP_',BSPIDS);
+  {const m=window.Maps&&window.Maps.MAPS[sk];if(m)this.mapScenery(key,sk,m)}}
  mapScenery(key,id,m){for(const k of m.tex){R3(BASE+'maps/'+id+'/M_'+k+'.glb').then(u=>this.ldr.loadAsync(u)).then(gl=>{if(this.gkey!==key)return;const t=new THREE.Texture();t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(this.Q.an,this.r.capabilities.getMaxAnisotropy());R3(BASE+'maps/'+id+'/t_'+k+'.jpg').then(u=>this.tl.load(u,im=>{t.image=im.image;t.needsUpdate=true;this.req()}));gl.scene.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshLambertMaterial({map:t,color:new THREE.Color(1.8,1.8,1.8),emissive:0x2a2a2a,side:THREE.DoubleSide})});{const [FW,FH]=this.field();gl.scene.updateMatrixWorld(true);const cut=[];gl.scene.traverse(o=>{if(o.isMesh){const bb=new THREE.Box3().setFromObject(o);if(bb.isEmpty())return;const c=bb.getCenter(new THREE.Vector3());if(c.y>12||c.x<-6||c.x>FW+6||c.z<-6||c.z>FH+6)cut.push(o)}});cut.forEach(o=>o.parent&&o.parent.remove(o))}this.fixG.add(gl.scene);this.req()}).catch(()=>{})}}
  // Bespin: mallas y texturas reales del mod (TS_Save), ya colocadas con su transformada exacta
  bespinScenery(key,dir,pre,ids){for(const k of ids){R3(BASE+dir+'/'+pre+k+'.glb').then(u=>this.ldr.loadAsync(u)).then(gl=>{if(this.gkey!==key)return;const t=new THREE.Texture();t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(this.Q.an,this.r.capabilities.getMaxAnisotropy());R3(BASE+dir+'/t_'+k+'.jpg').then(u=>this.tl.load(u,im=>{t.image=im.image;t.needsUpdate=true;this.req()}));gl.scene.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshLambertMaterial({map:t,color:new THREE.Color(1.8,1.8,1.8),emissive:0x2a2a2a,side:THREE.DoubleSide})});this.fixG.add(gl.scene);this.req()}).catch(()=>{})}}
@@ -123,8 +125,15 @@ export class View3D{
  label(txt){let s=this.sprites.get(txt);if(!s){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='bold 40px system-ui';g.textAlign='center';g.textBaseline='middle';g.lineWidth=7;g.strokeStyle='#000';g.strokeText(txt,128,32);g.fillStyle='#fff';g.fillText(txt,128,32);
    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;s=new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true});this.sprites.set(txt,s)}return s}
  baseGeo(sh,ol){if(sh.t==='c')return ol?new THREE.RingGeometry(sh.r,sh.r+0.22,32):new THREE.CircleGeometry(sh.r,24);const s=new THREE.Shape();sh.pts.forEach(([x,y],k)=>k?s.lineTo(x-sh.x,-(y-sh.y)):s.moveTo(x-sh.x,-(y-sh.y)));return new THREE.ShapeGeometry(s)}
+ // zonas válidas de colocación (verde translúcido)
+ buildPZ(){const pz=this.bd&&this.bd.pz;const k=pz?pz.cells.length+':'+pz.cells.slice(0,3).join('|')+':'+pz.cells.slice(-3).join('|'):'';if(k===this.pzk)return;this.pzk=k;
+  if(!this.pzG){this.pzG=new THREE.Group();this.sc.add(this.pzG)}
+  for(const c of this.pzG.children.slice()){this.pzG.remove(c);if(c.material){if(c.material.map)c.material.map.dispose();c.material.dispose()}if(c.geometry)c.geometry.dispose()}
+  if(!pz||!pz.cells.length){this.req();return}
+  const [W,H]=this.field(),K=8,cv=document.createElement('canvas');cv.width=W*K;cv.height=H*K;const g=cv.getContext('2d');g.fillStyle='rgba(61,255,106,0.26)';for(const [x,y] of pz.cells)g.fillRect((x-0.5)*K,(y-0.5)*K,K,K);
+  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(W/2,0.07,H/2);m.userData.noShadow=1;m._sh=1;m.renderOrder=3;this.pzG.add(m);this.req()}
  // ---- sincronización con el estado
- sync(){if(this.off)return;const S=this.get();if(!S||!S.units)return;this.buildGround(S);this.buildTerrain(S);const seen=new Set(),bd=this.bd,D=this.D,Geo=this.Geo;
+ sync(){if(this.off)return;const S=this.get();if(!S||!S.units)return;this.buildGround(S);this.buildTerrain(S);this.buildPZ();const seen=new Set(),bd=this.bd,D=this.D,Geo=this.Geo;
   for(const id in S.units){const u=S.units[id];if(!u.deployed||u.defeated)continue;const def=D.units[u.def],key=Geo.baseKey(def);
    u.minis.forEach((m,i)=>{if(m.dead||m.x===null||m.x===undefined)return;const k=id+':'+i;seen.add(k);let o=this.units.get(k);
     if(!o){const g=new THREE.Group();const geo=this.baseGeo(Geo.baseShape(key,0,0,0),1);const ring=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:COL[u.owner],transparent:true,opacity:0.5,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=0.03;

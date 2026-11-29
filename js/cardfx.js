@@ -46,7 +46,8 @@ function terrPreset(D,S){const T=Terr(),[W,H]=Geo.FIELD[S.format];const pois=ter
  let a=h>>>0;const rnd=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
 S.terrain=S.terrain||[];{const Mp=(typeof require!=='undefined')?require('./maps.js'):root.Maps,m=Mp&&Mp.MAPS[S.ground];if(m){let n=0;for(const p of m.p)S.terrain.push(T.makeMap(p,0,'tm'+(++n)));S.terrPreset=true;return}}
 if(S.ground==='bespin'){let n=0;for(const [k,x,y,ad,hull,h] of T.BESPIN)S.terrain.push(T.make(k,x,y,ad*Math.PI/180,'tb'+(++n),undefined,{hull,h}));S.terrPreset=true;return}
- const plan=['rock_l3','rock_l4','container','sandbags','shelf1','bridge','rock_s1'];let n=0;
+ // el terreno generado debe casar con el suelo: ciudad/hangar = piezas urbanas/industriales; el resto = rocas y repisas
+ const URB=/^(city1|city2|hangar)$/.test(S.ground||'');const plan=URB?['container','bridge','sandbags','container','pipe2','sandbags','pipe1','container']:['rock_l3','rock_l4','container','sandbags','shelf1','bridge','rock_s1'];let n=0;
  for(const k of plan){for(let tr=0;tr<500;tr++){const x=Math.round((7+rnd()*(W-14))*10)/10,y=Math.round((4+rnd()*(H-8))*10)/10,ang=Math.floor(rnd()*24)*15*Math.PI/180;
    if(T.checkPlace(S,k,x,y,ang,W,H,pois))continue;const t1=T.make(k,x,y,ang,'tp'+(++n));S.terrain.push(t1);
    const t2=T.make(k,Math.round((W-x)*10)/10,Math.round((H-y)*10)/10,ang+Math.PI,'tp'+(++n));
