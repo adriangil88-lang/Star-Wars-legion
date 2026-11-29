@@ -4,7 +4,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
  let H=0,A=1,NET=null,NETLOG=[],NETWAIT=0;const netFree=()=>{if(NETWAIT){clearTimeout(NETWAIT);NETWAIT=0}};const RV=l=>NET?(l?'tu rival':'El rival'):(l?'la IA':'La IA');let placeAng=0,S=null,BD=null,mode=null,sel=null,orders=[],rng=null,busy=false,timer=null;
  const $=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
  const name=id=>D.units[S.units[id].def].name;
- const f=n=>D.units.findIndex(u=>u.name===n&&u.img&&!u.dup_of);
+ const f=n=>D.units.findIndex(u=>u.name===n&&u.img&&u.dup_of==null);
  function log(t){const d=$('div','',t);logEl.prepend(d);while(logEl.children.length>80)logEl.lastChild.remove()}
  function evText(e){switch(e.t){
   case'terrPlaced':return (e.p===H?'Tú':RV(0))+' colocas terreno: '+e.desc;
@@ -97,6 +97,8 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const bfS=mkSel([['','Ninguna']].concat((D.battleforces||[]).map(b=>[b.id,b.name+' ('+b.faction+')'])),'bf','');
   const sL=mkSel([['easy','Fácil'],['medium','Media'],['hard','Difícil']],'sL','easy');
   let MY=null;try{MY=JSON.parse(localStorage.getItem('legion_army')||'null')}catch(e){}
+  const FORCED=!!(MY&&MY.units&&MY.units.length&&root.Builder.playable(D,MY));
+  if(FORCED){pick(fH,MY.faction);pick(sF,MY.format||'standard');pick(bfS,MY.battleForce||'')}
   const myOk=()=>MY&&MY.faction===fH.value&&MY.format===sF.value&&(MY.battleForce||'')===(bfS.value||'')&&root.Builder.playable(D,MY)?MY:null;
   const cfg=()=>({level:'easy',mission:sP.value||true,secondary:sS.value==='none'?false:(sS.value||true),factions:[fH.value,fA.value],format:sF.value,bf:bfS.value||null,armies:[myOk(),null],ground:sG.value||undefined,terr:sT.value,advantage:[sA.value==='none'?null:(sA.value||undefined),sB.value==='none'?null:(sB.value||undefined)],net:true});
   const refs=[];const upd=()=>refs.forEach(f=>f());
@@ -109,7 +111,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const modeSeg=$('div','seg wide');const bAi=btn('🤖 Contra la IA',()=>{MODE='ai';savePref('mode',MODE);upd()}),bNet=btn('🌐 Humano vs humano',()=>{MODE='net';savePref('mode',MODE);upd()});modeSeg.append(bAi,bNet);s1.append(modeSeg);
   refs.push(()=>{bAi.className=MODE==='ai'?'on':'';bNet.className=MODE==='net'?'on':''});
   const tiles=(sl,fill2)=>{const w=$('div','facs2');const bs=FACT.map(([k,n,g,c])=>{const b=$('button','ft','<b>'+n+'</b>');b.dataset.g=g;b.style.setProperty('--c',c);b.onclick=()=>{pick(sl,k);if(fill2)fill2();upd()};w.append(b);return [k,b]});refs.push(()=>bs.forEach(([k,b])=>b.classList.toggle('on',sl.value===k)));return w};
-  s1.append($('div','lab2','Tu bando'),tiles(fH,()=>{fill(sA,fH.value)}));
+  if(FORCED){const fn=(FACT.find(f=>f[0]===MY.faction)||[MY.faction,MY.faction])[1];const fl=$('div','armyst ok','<i>✓</i><div><b>Tu bando: '+fn+'</b><span>Es el del ejército que has creado ('+MY.units.length+' unidades). Para cambiarlo, edita tu ejército.</span></div>');s1.append(fl);fill(sA,fH.value)}else s1.append($('div','lab2','Tu bando'),tiles(fH,()=>{fill(sA,fH.value)}));
   const rv=$('div','','');rv.append($('div','lab2','Bando rival'),tiles(fA,()=>{fill(sB,fA.value)}));s1.append(rv);
   const dif=$('div','','');dif.append($('div','lab2','Dificultad de la IA <small>(aprende de tus partidas)</small>'));const dseg=$('div','seg wide');[['easy','Fácil'],['medium','Media'],['hard','Difícil']].forEach(([v,t])=>dseg.append(btn(t,()=>{pick(sL,v);upd()})));dif.append(dseg);s1.append(dif);
   refs.push(()=>{[...dseg.children].forEach((b,i)=>b.className=['easy','medium','hard'][i]===sL.value?'on':'');dif.style.display=rv.style.display=MODE==='ai'?'':'none'});
@@ -117,7 +119,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const nr=$('div','acts');nr.append(btn('Crear partida (anfitrión)',()=>netHost(nb,cfg),'pri'),btn('Unirme con código',()=>netJoin(nb)));nb.append(nr);s1.append(nb);refs.push(()=>{nb.style.display=MODE==='net'?'':'none'});
   // 2 formato y ejército
   const s2=sec(2,'Formato y ejército','Define el tamaño de la batalla.');const fg=$('div','fcards');
-  const fcs=FMTS.map(([v,t,d,ic])=>{const b=$('button','fc','<i>'+ic+'</i><b>'+t+'</b><span>'+d+'</span>');b.onclick=()=>{pick(sF,v);upd()};fg.append(b);return [v,b]});s2.append(fg);refs.push(()=>fcs.forEach(([v,b])=>b.classList.toggle('on',sF.value===v)));
+  const fcs=FMTS.map(([v,t,d,ic])=>{const b=$('button','fc','<i>'+ic+'</i><b>'+t+'</b><span>'+d+'</span>');b.onclick=()=>{pick(sF,v);upd()};fg.append(b);return [v,b]});if(!FORCED)s2.append(fg);refs.push(()=>fcs.forEach(([v,b])=>b.classList.toggle('on',sF.value===v)));
   const ab=$('div','armyst');s2.append(ab);
   const bfW=$('label','fld','<span>Fuerza de batalla (opcional)</span>');bfW.append(bfS);bfS.addEventListener('change',upd);
   const aW=$('div','');s2.append(bfW,aW);
@@ -133,10 +135,13 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   mapItems.forEach(([k,n,sub,ic,m])=>{const c=$('button','mc');const cv=$('canvas');cv.width=360;cv.height=180;cv.dataset.k=k;c.append(cv);if(!k){c.classList.add('rnd');c.insertAdjacentHTML('afterbegin','<em>'+ic+'</em>')}else if(io)io.observe(cv);else mapThumb(k,cv);
    c.insertAdjacentHTML('beforeend','<div class="mt"><b>'+n+'</b><span>'+sub+'</span></div><u>✓</u>');c.onclick=()=>{pick(sG,k);upd()};c.dataset.n=(n+' '+sub).toLowerCase();c.dataset.c=!k?'':(m?'mod':'cl');gal.append(c);cards.push([k,c,n,sub,m])});
   gi.oninput=()=>{const q=gi.value.toLowerCase().trim();cards.forEach(([k,c])=>c.style.display=((!q||c.dataset.n.includes(q))&&(cat==='all'||!k||c.dataset.c===cat))||sG.value===k?'':'none')};
-  refs.push(()=>{cb.forEach(([v,b])=>b.classList.toggle('on',cat===v));cards.forEach(([k,c])=>c.classList.toggle('on',sG.value===k));const cur=cards.find(x=>x[0]===sG.value);info.innerHTML=cur?'<div class="mbig"><img alt=""><div><b>'+cur[2]+'</b> <span>'+cur[3]+'</span></div></div>':'';if(cur&&cur[0]){const im=info.querySelector('img'),p='models3d/mt/'+cur[0]+'.webp';(window.PKG?window.PKG(p,'image/webp'):Promise.resolve(p)).then(u=>{im.src=u},()=>{im.src=p})}else if(cur)info.querySelector('img').remove()});
+  refs.push(()=>{cb.forEach(([v,b])=>b.classList.toggle('on',cat===v));cards.forEach(([k,c])=>c.classList.toggle('on',sG.value===k));const cur=cards.find(x=>x[0]===sG.value);info.innerHTML=cur?'<div class="mbig"><img alt=""><div><b>'+cur[2]+'</b> <span>'+cur[3]+'</span><br><span>Formato: <b>'+((FMTS.find(f=>f[0]===sF.value)||[])[1]||'')+'</b> · '+((FMTS.find(f=>f[0]===sF.value)||[])[2]||'')+'</span></div></div>':'';if(cur&&cur[0]){const im=info.querySelector('img'),p='models3d/mt/'+cur[0]+'.webp';(window.PKG?window.PKG(p,'image/webp'):Promise.resolve(p)).then(u=>{im.src=u},()=>{im.src=p})}else if(cur)info.querySelector('img').remove()});
   // 4 misión y opciones
   const s4=sec(4,'Misión','Objetivo de la batalla.');const ch=$('div','chips2');const mItems=[['','🎲 Aleatoria']].concat(names.map(n=>[n,pretty(n)]));
-  const mcs=mItems.map(([v,t])=>{const b=$('button','chip',t);b.onclick=()=>{pick(sP,v);upd()};ch.append(b);return [v,b]});s4.append(ch);refs.push(()=>mcs.forEach(([v,b])=>b.classList.toggle('on',sP.value===v)));
+  const mcs=mItems.map(([v,t])=>{const b=$('button','chip',t);b.onclick=()=>{pick(sP,v);upd()};ch.append(b);return [v,b]});s4.append(ch);const mpv=$('div','mbig');mpv.style.cssText='display:none;gap:12px;align-items:flex-start;margin:10px 0';s4.append(mpv);
+  const bcard=n=>{const u=String(n).toUpperCase();return (D.battle||[]).find(x=>x.name&&x.name.toUpperCase()===u&&x.kind==='objective')||(D.battle||[]).find(x=>x.name&&x.name.toUpperCase()===u)};
+  const setImg=(im,p)=>{(window.PKG?window.PKG(p,'image/webp'):Promise.resolve(p)).then(u=>{im.src=u},()=>{im.src=p})};
+  refs.push(()=>{mcs.forEach(([v,b])=>b.classList.toggle('on',sP.value===v));const c=sP.value?bcard(sP.value):null;if(!c||!c.img){mpv.style.display='none';return}mpv.style.display='flex';mpv.innerHTML='<img alt="" style="width:46%;max-width:240px;border-radius:10px"><div style="font-size:13px"><b>'+pretty(c.name)+'</b><br>'+String(c.txt||'').slice(0,400)+'</div>';setImg(mpv.querySelector('img'),c.img)});
   const dt=$('details','adv','<summary>Opciones avanzadas</summary>');const fld=(l,s)=>{const w=$('label','fld','<span>'+l+'</span>');w.append(s);return w};
   const grid=$('div','advg');grid.append(fld('Terreno',sT),fld('Secundaria',sS),fld('Tu ventaja',sA),fld('Ventaja del rival',sB));dt.append(grid);
   const mbW=$('label','chk');const mbC=$('input');mbC.type='checkbox';mbC.id='mbC';mbC.checked=!!PREF.mb;mbC.onchange=()=>savePref('mb',mbC.checked);mbW.append(mbC,$('span','','Construir la misión con mazos de batalla (reglamento p.19)'));dt.append(mbW);s4.append(dt);
@@ -186,7 +191,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
  function guestSetup(m){const fac=m.fac,fmt=m.format&&m.format!=='demo'?m.format:null,r=root.AI.mk((Math.random()*2**32)>>>0);panel.innerHTML='';
   const box=$('div','','<b>Partida en línea</b>: tú juegas con <b>'+fac+'</b> contra '+m.hostFac+' ('+(fmt||'demo')+'). Elige tu ejército y tu Mano de Mando.');panel.append(box);let army=null;const out=$('div','sm','');
   const build=()=>{if(fmt){const a=army&&root.Builder.playable(D,army)?army:root.Builder.gen(D,fac,fmt,0,r,m.bf||null);return a?{army:a,spec:{faction:fac,units:a.units.map(e=>({id:e.id,upgrades:(e.upgrades||[]).slice(),tours:e.tours})),assets:(a.assets||[]).slice(),pcards:(a.pcards||[]).slice()}}:null}
-   const find=(rk)=>D.units.filter(u=>(u.faction||'').toUpperCase()===fac.toUpperCase()&&u.rank===rk&&u.img&&!u.dup_of&&!/Vehicle/.test(u.type||''));const cmd=find('Commander'),corps=find('Corps');const pk=a=>a[Math.floor(r()*a.length)];const us=[pk(cmd),corps[0],corps[Math.min(1,corps.length-1)],pk(corps)];return {army:null,spec:{faction:fac,units:us.map(x=>({id:D.units.indexOf(x),upgrades:[]}))}}};
+   const find=(rk)=>D.units.filter(u=>(u.faction||'').toUpperCase()===fac.toUpperCase()&&u.rank===rk&&u.img&&u.dup_of==null&&!/Vehicle/.test(u.type||''));const cmd=find('Commander'),corps=find('Corps');const pk=a=>a[Math.floor(r()*a.length)];const us=[pk(cmd),corps[0],corps[Math.min(1,corps.length-1)],pk(corps)];return {army:null,spec:{faction:fac,units:us.map(x=>({id:D.units.indexOf(x),upgrades:[]}))}}};
   if(fmt)box.append(btn('Construir mi ejército…',()=>{out.innerHTML='';out.append(root.Builder.ui(D,fac,fmt,army,a=>{army=a},m.bf||null))}),$('span','',' (si no construyes uno, se genera al azar)'));
   box.append(out,btn('Continuar: elegir mano',()=>{const b=build();if(!b){log('No se pudo generar un ejército');return}const sp=b.spec;sp.hand=root.AI.buildHand(D,fac,r,sp.units.map(e=>e.id));
    pickHand(sp,fac,()=>{NET.send({t:'spec',spec:sp,army:b.army});panel.innerHTML='';panel.append($('div','','Ejército y mano enviados. Esperando al anfitrión…'))})},'pri'))}
@@ -214,7 +219,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
    const ok=btn('Confirmar mano ▶',()=>{if(!v.ok)return;m.remove();spec.hand=hand;done()},'pri');if(!v.ok)ok.disabled=true;
    row.append(btn('🎲 Automática',()=>{sel=new Set(root.AI.buildHand(D,fac,Math.random,defs).filter(i=>i!==so));render()}),ok);m.append(row);m.scrollTop=sc};render()}
  function start(o){if(!o){if(S&&S.phase!=='over'){}menu();return}if(/^tp:/.test(String(o.mission))&&o.format!=='standard')o=Object.assign({},o,{format:'standard'});if(!o.net){if(NET){NET.close();NET=null}H=0;A=1}const r=root.AI.mk((Math.random()*2**32)>>>0);rng=r;
-  const find=(fac,rank)=>D.units.filter(u=>(u.faction||'').toUpperCase()===fac.toUpperCase()&&u.rank===rank&&u.img&&!u.dup_of&&!/Vehicle/.test(u.type||''));
+  const find=(fac,rank)=>D.units.filter(u=>(u.faction||'').toUpperCase()===fac.toUpperCase()&&u.rank===rank&&u.img&&u.dup_of==null&&!/Vehicle/.test(u.type||''));
   const fmt=o.format&&o.format!=='demo'?o.format:null;const mkA=(fac,army)=>({faction:fac,traitRec:army.traitRec||null,bf:army.battleForce||null,creed:army.creedless||null,traits:army.traits||null,assets:(army.assets||[]).slice(),pcards:(army.pcards||[]).slice(),units:army.units.map(e=>({id:e.id,upgrades:(e.upgrades||[]).slice(),tours:e.tours})),hand:root.AI.buildHand(D,fac,r,army.units.map(e=>e.id))});
   const mk0=fac=>{const cmd=find(fac,'Commander'),corps=find(fac,'Corps');const pk=a=>a[Math.floor(r()*a.length)];const us=[pk(cmd),corps[0],corps[Math.min(1,corps.length-1)],pk(corps)];return {faction:fac,units:us.map(x=>({id:D.units.indexOf(x)})),hand:root.AI.buildHand(D,fac,r,us.map(x=>D.units.indexOf(x)))}};
   const mk=(fac,p)=>{if(fmt){const a=(o.armies&&o.armies[p])||root.Builder.gen(D,fac,fmt,0,r,p===0?o.bf:null,(!o.net&&p!==H&&o.level)?{p,level:o.level}:null);if(a)return mkA(fac,a)}return mk0(fac)};

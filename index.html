@@ -17,7 +17,7 @@ header.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;g
 .seg{display:inline-flex;background:#0b1120;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;border-radius:9px;padding:7px 16px;min-height:34px;color:var(--mut);font-weight:600}
 .seg button.pri,.seg button.on{background:var(--pn2);color:#fff;box-shadow:inset 0 0 0 1px #3a4c75;font-weight:700}
-.seg button.pri{background:linear-gradient(180deg,var(--ac2),var(--ac));color:#1a1405;box-shadow:none}
+.seg button.dis{opacity:.45;filter:grayscale(.6)}.seg button.pri{background:linear-gradient(180deg,var(--ac2),var(--ac));color:#1a1405;box-shadow:none}
 .sp{flex:1}.ibtn{width:40px;padding:0;display:grid;place-items:center;font-size:16px}
 /* hero */
 .wrap{max-width:1500px;margin:0 auto;padding:12px 14px 90px}
@@ -194,7 +194,7 @@ Promise.all([fetch('data/data.json').then(r=>r.json()),window.PACKS]).then(([d])
 const FACS=[['Rebel','Alianza Rebelde','AR','#ff6a4d'],['Empire','Imperio Galáctico','IG','#8fa6c8'],['Republic','República Galáctica','RG','#f2cf62'],['Separatist','Separatistas','SC','#4fb0ee']];
 const RK={Commander:'Comandantes',Operative:'Operativos',Corps:'Cuerpo','Special Forces':'Fuerzas Esp.',Support:'Apoyo',Heavy:'Pesadas'};
 let RF='';
-function buildFacs(){$('facs').innerHTML='';FACS.forEach(([k,n,g,c])=>{const b=document.createElement('button');b.className='ft';b.dataset.g=g;b.dataset.k=k;b.style.setProperty('--c',c);b.innerHTML=`<b>${n}</b><span>${D.units.filter(u=>u.img&&!u.dup_of&&Army.facOf(u)===k).length} unidades</span>`;b.onclick=()=>{if(A.faction===k)return;A.faction=k;A.units=[];A.battleForce='';fillBf();sync();draw()};$('facs').append(b)});
+function buildFacs(){$('facs').innerHTML='';FACS.forEach(([k,n,g,c])=>{const b=document.createElement('button');b.className='ft';b.dataset.g=g;b.dataset.k=k;b.style.setProperty('--c',c);b.innerHTML=`<b>${n}</b><span>${D.units.filter(u=>u.img&&u.dup_of==null&&Army.facOf(u)===k).length} unidades</span>`;b.onclick=()=>{if(A.faction===k)return;A.faction=k;A.units=[];A.battleForce='';fillBf();sync();draw()};$('facs').append(b)});
  $('fseg').innerHTML='';Object.entries(Army.FORMATS).forEach(([k,f])=>{const b=document.createElement('button');b.textContent=f.label;b.dataset.k=k;b.onclick=()=>{A.format=k;A.limit=Army.FORMATS[k].default;sync();draw()};$('fseg').append(b)})}
 const BFF={'Republique':'República','Empire':'Imperio','Alliance Rebelle':'Rebeldes','Séparatiste':'Separatistas','Mercenaires':'Mercenarios','Mercenaires/Mandalorien':'Mercenarios'};
 const BFFAC={'Republique':'Republic','Empire':'Empire','Alliance Rebelle':'Rebel','Séparatiste':'Separatist'};
@@ -234,9 +234,9 @@ const RO=['Commander','Operative','Corps','Special Forces','Support','Heavy'];
 function setView(v){$('cols').className='cols v-'+v;$('vc').className=v==='cat'?'on':'';$('vr').className=v==='ros'?'on':''}
 $('vc').onclick=()=>setView('cat');$('vr').onclick=()=>setView('ros');
 const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
-function draw(){if(!D)return;
+function draw(){if(!D)return;setTimeout(gatePlay,0);
  const q=$('q').value.toLowerCase();
- const pool=D.units.filter(u=>u.img&&!u.dup_of&&(Army.isMerc(u)||Army.facOf(u)===A.faction)&&(!A.battleForce||Army.bfAllows(D,A.battleForce,u)));
+ const pool=D.units.filter(u=>u.img&&u.dup_of==null&&(Army.facOf(u)===A.faction||Army.isMerc(u)&&Army.mercAllows(u,A.faction))&&(!A.battleForce||Army.bfAllows(D,A.battleForce,u)));
  const rc={};pool.forEach(u=>rc[u.rank]=(rc[u.rank]||0)+1);
  $('rf').innerHTML='';[['','Todas']].concat(RO.filter(r=>rc[r]).map(r=>[r,(RK[r]||r)+' '+rc[r]])).forEach(([v,t])=>{const b=mk('button','chip'+(RF===v?' on':''),t);b.onclick=()=>{RF=v;draw()};$('rf').append(b)});
  const av=pool.filter(u=>(!RF||u.rank===RF)&&(u.name+' '+(u.title||'')).toLowerCase().includes(q)).sort((a,b)=>RO.indexOf(a.rank)-RO.indexOf(b.rank)||a.name.localeCompare(b.name));
@@ -259,8 +259,26 @@ function draw(){if(!D)return;
   L.forEach(({e,idx,u})=>{const r=mk('div','rc');const im=mk('div','im');im.append(img(u.img));r.append(im);
    const ups=e.upgrades.map(i=>D.upgrades[i]);const tot=u.points+ups.reduce((s,x)=>s+x.points,0);
    r.insertAdjacentHTML('beforeend',`<div><div class="nm">${u.name} <span class="badge pt">${tot}</span></div><div class="sub">${u.title||''}</div><div>${ups.map(x=>`<span class="up">${x.name} · ${x.points}</span>`).join('')||'<span class="sub">sin mejoras</span>'}</div></div>`);
-   const a=mk('div','ac');const m=mk('button','','Mejoras');m.onclick=()=>openUp(idx);const x=mk('button','','Quitar');x.onclick=()=>{A.units.splice(idx,1);draw()};a.append(m,x);r.append(a);ar.append(r)})});
+   const a=mk('div','ac');const m=mk('button','','Mejoras');m.onclick=()=>openUp(idx);const kb=mk('button','','Claves');kb.title='Palabras clave de esta carta';kb.onclick=()=>openKw(u);const x=mk('button','','Quitar');x.onclick=()=>{A.units.splice(idx,1);draw()};a.append(m,kb,x);r.append(a);ar.append(r)})});
  save()}
+
+var KWES=null;
+function kwBase(k){return k.replace(/ \((action|free action)\)/i,'').replace(/ (\d+|X)\b.*$/,'').split(':')[0].trim()}
+function openKw(u){
+ const go=()=>{const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:12px';
+  const box=document.createElement('div');box.style.cssText='background:#161b27;color:#e8ecf4;width:min(96vw,620px);max-height:88vh;border-radius:14px;display:flex;flex-direction:column;border:1px solid #33405c;font:14px/1.4 system-ui';
+  const hd=document.createElement('div');hd.style.cssText='display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #2a3348';hd.innerHTML='<b style="flex:1;font-size:16px">'+u.name+(u.title?' · <span style="opacity:.7;font-weight:500">'+u.title+'</span>':'')+'<br><small style="opacity:.65;font-weight:500">Palabras clave de la carta</small></b>';
+  const x=document.createElement('button');x.textContent='✕';x.style.cssText='font-size:18px;padding:6px 12px;border-radius:10px;border:1px solid #33405c;background:#1d2434;color:#fff';x.onclick=()=>ov.remove();hd.append(x);
+  const bd=document.createElement('div');bd.style.cssText='overflow:auto;padding:8px 14px 14px;-webkit-overflow-scrolling:touch';
+  const seen={};let n=0;
+  (u.kw||[]).forEach(k=>{const b=kwBase(k);if(!b||seen[k])return;seen[k]=1;n++;const m=k.match(/ (\d+|X)\b/);const val=m?m[1]:null;let t=KWES[b];
+   if(!t){const al=Object.keys(KWES).find(z=>z.toLowerCase()===b.toLowerCase());t=al?KWES[al]:null}
+   if(t&&val)t=t.replace(/\bX\b/g,val);
+   const d=document.createElement('div');d.style.cssText='padding:9px 0;border-bottom:1px solid #232b3d';
+   d.innerHTML='<div style="font-weight:700;color:#ffd23c">'+k.replace(/</g,'&lt;')+'</div><div style="margin-top:3px">'+(t?t:'<i style="opacity:.7">Sin entrada en el glosario; consulta la carta.</i>')+'</div>';bd.append(d)});
+  if(!n)bd.innerHTML='<p style="opacity:.7">Esta carta no tiene palabras clave.</p>';
+  box.append(hd,bd);ov.append(box);ov.onclick=e=>{if(e.target===ov)ov.remove()};document.body.append(ov)};
+ if(KWES)return go();fetch('data/kw_es.json').then(r=>r.json()).then(j=>{KWES=j;go()}).catch(()=>{KWES={};go()})}
 function openUp(idx){const e=A.units[idx],u=D.units[e.id],sh=$('sheet');sh.style.display='flex';
  const close=()=>{sh.style.display='none';draw()};sh.onclick=ev=>{if(ev.target===sh)close()};
  const ups=e.upgrades.map(i=>D.upgrades[i]);const tot=u.points+ups.reduce((s,x)=>s+x.points,0);
@@ -277,7 +295,9 @@ function openUp(idx){const e=A.units[idx],u=D.units[e.id],sh=$('sheet');sh.style
 
 // ---- pestañas ----
 function tab(p){document.body.classList.toggle('inplay',!!p);document.querySelector('main').style.display=p?'none':'';$('play').style.display=p?'block':'none';$('tabP').className=p?'pri':'';$('tabB').className=p?'':'pri';if(p&&PL&&PL.state)setTimeout(()=>dispatchEvent(new Event('resize')),0)}
-$('tabB').onclick=()=>tab(false);$('tabP').onclick=()=>{tab(true);if(!PL){PL=new Play(D,$('cv'),$('panel'),$('plog'),$('info'));PL.start()}else if(PL.menuIdle)PL.menuIdle()};
+function canPlay(){try{return !!(D&&A.units.length&&Builder.playable(D,A))}catch(e){return false}}
+function gatePlay(){const b=$('tabP');if(!b)return;const ok=canPlay();b.classList.toggle('dis',!ok);b.setAttribute('aria-disabled',ok?'false':'true');b.title=ok?'':'Crea un ejército válido para poder jugar'}
+$('tabB').onclick=()=>tab(false);$('tabP').onclick=()=>{if(!canPlay()){toast('Crea primero un ejército válido (con comandante y las unidades obligatorias) para poder jugar');return}save();tab(true);if(!PL){PL=new Play(D,$('cv'),$('panel'),$('plog'),$('info'));PL.start()}else if(PL.menuIdle)PL.menuIdle()};
 window.openArmyTab=function(f,fm,bf){if(f&&A.faction!==f){A.faction=f;A.units=[]}if(fm&&A.format!==fm){A.format=fm;A.limit=Army.FORMATS[fm]?Army.FORMATS[fm].default:A.limit}if(bf!==undefined)A.battleForce=bf;sync();draw();tab(false)};
 // ---- partida (humano = Imperio, IA fácil = Rebeldes) ----
 let PL=null,BD=null;
@@ -314,4 +334,13 @@ document.addEventListener('click',function(e){if(Date.now()-swallow<900){e.stopP
 document.addEventListener('contextmenu',function(e){if(cardSrc(e.target))e.preventDefault()},true)})();
 </script>
 <script src="js/hud.js"></script>
+
+<script>/* Descarga completa para jugar sin conexión: cartas completas, mapas y modelos */
+(function(){var b=document.createElement('button');b.textContent='⬇ Offline';b.title='Descargar todas las cartas, mapas y modelos para jugar sin conexión';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:97;padding:8px 14px;border-radius:18px;border:0;background:#3c8dff;color:#fff;font:bold 14px system-ui;opacity:.92';
+b.onclick=async function(){if(b.dis)return;b.dis=1;try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+var ix=await (await fetch('pack/idx2.json')).json();var names=[];var seen={};Object.keys(ix).forEach(function(k){var f=ix[k][0];if(!seen[f]){seen[f]=1;names.push(f)}});
+var done=0,fail=0,q=names.slice();async function w(){while(q.length){var f=q.shift();try{var r=await fetch('pack/'+f);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){fail++}b.textContent='⬇ '+(++done)+'/'+names.length}}
+await Promise.all([w(),w(),w(),w()]);b.textContent=fail?('⚠ faltan '+fail+' · reintentar'):'✔ Offline listo';b.dis=0}catch(e){b.textContent='⚠ sin conexión';b.dis=0}};
+document.body.append(b)})();
+</script>
 </body></html>

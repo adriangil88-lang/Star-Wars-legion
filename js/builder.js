@@ -4,7 +4,7 @@ const AR=()=>root.Army||(typeof require!=='undefined'?require('./army.js'):null)
 const FACNAME={Empire:'EMPIRE',Rebel:'REBEL',Republic:'REPUBLIC',Separatist:'SEPARATIST'};
 const RANKS=['Commander','Operative','Corps','Special Forces','Support','Heavy'];
 const RN={Commander:'Comandante',Operative:'Agente',Corps:'Cuerpo','Special Forces':'Fuerzas Especiales',Support:'Apoyo',Heavy:'Pesada'};
-const pool=(D,fac)=>D.units.map((u,i)=>({u,i})).filter(({u})=>!u.dup_of&&!u.retired&&u.img&&u.faction===(FACNAME[fac]||fac));
+const pool=(D,fac)=>D.units.map((u,i)=>({u,i})).filter(({u})=>u.dup_of==null&&!u.retired&&u.img&&u.faction===(FACNAME[fac]||fac));
 function check(D,army){return AR().validate(D,army)}
 // jugable: se permite pasarse del límite de puntos (solo es un aviso)
 function playable(D,army){const v=AR().validate(D,army);return v.ok||v.errors.every(e=>/^Puntos/.test(e))}

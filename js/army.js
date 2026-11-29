@@ -10,6 +10,8 @@ const BFRANK={cmd:'Commander',op:'Operative',corps:'Corps',sf:'Special Forces',s
 const ALIAS={'Jedi Knight Genral':'Jedi Knight General','AA5 Speeder Truck':'A-A5 Speeder Truck','WLO-5 Speeder Truck':'WLO-5 Speeder Tank','Din Djarin (CoTW)':'Din Djarin (CotW)','Imperial Royal Guards':'Royal Guards'};
 const norm=s=>(s||'').trim();
 const facOf=u=>FAC[u.faction]||u.faction;
+const mercF=u=>{const k=(u.kw||[]).find(k=>/^Mercenary: (Rebel|Republic|Empire|Separatist)/i.test(k));if(!k)return null;const m=k.replace(/^Mercenary: /i,'').replace(/ icons?$/i,'');return m.split('/').map(x=>x.trim())};
+const mercAllows=(u,f)=>{const m=mercF(u);return !m||m.includes(f)};
 const isMerc=u=>(u.kw||[]).some(k=>/^Mercenary/i.test(k))||u.faction==='MERCENARY';
 function typeMatch(u,t){const ut=norm(u.type);return ut===t||(t==='Trooper'&&/Trooper$/.test(ut))||(t==='Vehicle'&&/Vehicle$/.test(ut))||(ut==='Heavy Droid Trooper'&&(t==='Droid Trooper'||t==='Heavy Trooper'))}
 function unitMatches(u,m){ // m = {faction,unit,alignment,type,rank,slot}
@@ -63,7 +65,7 @@ function validate(D,army,opts){
   if(u.retired)errs.push(u.name+': carta retirada');
   pts+=u.points||0;ranks[(bf&&bf.id==='remnant'&&u.rank==='Special Forces'&&/^(Scout Troopers|Imperial Death Troopers)$/.test(u.name))?'Corps':u.rank]=(ranks[(bf&&bf.id==='remnant'&&u.rank==='Special Forces'&&/^(Scout Troopers|Imperial Death Troopers)$/.test(u.name))?'Corps':u.rank]||0)+1;seen[u.name]=(seen[u.name]||0)+1;
   const merc=isMerc(u);
-  if(merc){mercCount[u.rank]=(mercCount[u.rank]||0)+1}
+  if(merc){mercCount[u.rank]=(mercCount[u.rank]||0)+1;if(faction&&!mercAllows(u,faction)&&!bfMerc)errs.push(`${u.name}: mercenario no disponible para ${faction}`)}
   else if(faction&&facOf(irrF(bf&&bf.id,u))!==faction&&!bfMerc)errs.push(`${u.name}: facción ${facOf(u)} ≠ ${faction}`);
   const used={};const ups=e.upgrades||[];
   for(const uid of ups){const up=D.upgrades[uid];if(!up){errs.push('Mejora inexistente '+uid);continue}
@@ -149,6 +151,6 @@ function validate(D,army,opts){
 function bfUpAllowed(D,bfid,up){const bf=(D.battleforces||[]).find(b=>b.id===bfid);if(!bf||!bf.unique_upgrades_en)return true;return !up.bul||bf.unique_upgrades_en.includes(up.name)}
 function bfAllows(D,bfid,u,traits){const bf=(D.battleforces||[]).find(b=>b.id===bfid);if(!bf||!bf.units_en)return true;const base=n=>String(n).replace(/\s*\(CotW\)$/,'');if(bfid==='custclone'&&traitUnits(traits).some(n=>n.toLowerCase()===base(u.name).toLowerCase()))return true;for(const rk in bf.units_en)for(const x of bf.units_en[rk])if(base(u.name)===x.name&&(!x.title||x.title===u.title)&&!(x.noStrike&&u.title==='Strike Team'))return true;return (bf.id==='mando'&&u.name==='Grogu')||(u.kw||[]).includes('Special Issue: '+bf.name)}
 const CREEDLESS=['Veterans','Tools of the Trade','Rapid Deployment','Guns for Hire','Feats of Valor','Rule the Skies'];
-const API={CLONE_TRAITS,CLONE_ADD,traitUnits,CREEDLESS,FORMATS,validate,upgradeAllowed,unitMatches,isMerc,facOf,bfAllows,bfUpAllowed};
+const API={CLONE_TRAITS,CLONE_ADD,traitUnits,CREEDLESS,FORMATS,validate,upgradeAllowed,unitMatches,isMerc,mercAllows,facOf,bfAllows,bfUpAllowed};
 if(typeof module!=='undefined')module.exports=API;else root.Army=API;
 })(this);

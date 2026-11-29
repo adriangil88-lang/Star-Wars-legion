@@ -4,7 +4,7 @@ const {fork}=require('child_process'),fs=require('fs'),path=require('path');
 const D=require('../data/data.json'),E=require('./state.js'),AI=require('./ai.js'),A2=require('./ai2.js');
 const BRAINF=path.join(__dirname,'../data/ai_brain.json'),BRAINJS=path.join(__dirname,'aibrain.js');
 const MAPK=null;
-function army(f,gg,r){const P=D.units.map((u,i)=>({u,i})).filter(x=>x.u.faction.toUpperCase()===f&&x.u.img&&!x.u.dup_of&&x.u.rank==='Corps');const c=D.units.map((u,i)=>({u,i})).filter(x=>x.u.faction.toUpperCase()===f&&x.u.img&&!x.u.dup_of&&x.u.rank==='Commander');
+function army(f,gg,r){const P=D.units.map((u,i)=>({u,i})).filter(x=>x.u.faction.toUpperCase()===f&&x.u.img&&x.u.dup_of==null&&x.u.rank==='Corps');const c=D.units.map((u,i)=>({u,i})).filter(x=>x.u.faction.toUpperCase()===f&&x.u.img&&x.u.dup_of==null&&x.u.rank==='Commander');
  const x=[c[gg%c.length],P[gg%P.length],P[(gg+3)%P.length],P[(gg+5)%P.length]];return {faction:f==='EMPIRE'?'Empire':'Rebel',units:x.map(q=>({id:q.i})),hand:AI.buildHand(D,f==='EMPIRE'?'Empire':'Rebel',r,x.map(q=>q.i))}}
 // una partida; lv = [nivel J0, nivel J1]; devuelve {winner, vp, n, ms}
 function game(gg,lv,styles){const r=AI.mk(gg*13+7);const sp=[army('EMPIRE',gg,r),army('REBEL',gg+1,r)];const S0=E.newGame(D,sp,gg,{mission:true});let S=S0;let n=0;A2.startGame();
