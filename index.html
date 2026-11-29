@@ -237,7 +237,7 @@ $('vc').onclick=()=>setView('cat');$('vr').onclick=()=>setView('ros');
 const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
 function draw(){if(!D)return;setTimeout(gatePlay,0);
  const q=$('q').value.toLowerCase();
- const pool=D.units.filter(u=>u.img&&u.dup_of==null&&(A.faction==='Mercenary'?(A.battleForce&&Army.bfAllows(D,A.battleForce,u)):(Army.facOf(u)===A.faction||Army.isMerc(u)&&Army.mercAllows(u,A.faction)))&&(!A.battleForce||Army.bfAllows(D,A.battleForce,u)));
+ const pool=D.units.filter(u=>u.img&&u.dup_of==null&&!u.old&&(A.faction==='Mercenary'?(A.battleForce&&Army.bfAllows(D,A.battleForce,u)):(Army.facOf(u)===A.faction||Army.isMerc(u)&&Army.mercAllows(u,A.faction)))&&(!A.battleForce||Army.bfAllows(D,A.battleForce,u)));
  const rc={};pool.forEach(u=>rc[u.rank]=(rc[u.rank]||0)+1);
  $('rf').innerHTML='';[['','Todas']].concat(RO.filter(r=>rc[r]).map(r=>[r,(RK[r]||r)+' '+rc[r]])).forEach(([v,t])=>{const b=mk('button','chip'+(RF===v?' on':''),t);b.onclick=()=>{RF=v;draw()};$('rf').append(b)});
  const av=pool.filter(u=>(!RF||u.rank===RF)&&(u.name+' '+(u.title||'')).toLowerCase().includes(q)).sort((a,b)=>RO.indexOf(a.rank)-RO.indexOf(b.rank)||a.name.localeCompare(b.name));
@@ -265,6 +265,12 @@ function draw(){if(!D)return;setTimeout(gatePlay,0);
 
 var KWES=null;
 function kwBase(k){return k.replace(/ \((action|free action)\)/i,'').replace(/ (\d+|X)\b.*$/,'').split(':')[0].trim()}
+function openUpTxt(x){const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:12px';
+ const box=document.createElement('div');box.style.cssText='background:#161b27;color:#e8ecf4;width:min(96vw,560px);max-height:88vh;border-radius:14px;display:flex;flex-direction:column;border:1px solid #33405c;font:14px/1.45 system-ui';
+ const hd=document.createElement('div');hd.style.cssText='display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #2a3348';hd.innerHTML='<b style="flex:1;font-size:16px">'+x.name+'<br><small style="opacity:.65;font-weight:500">'+x.type+' · '+x.points+' pts</small></b>';
+ const c=document.createElement('button');c.textContent='✕';c.style.cssText='font-size:18px;padding:6px 12px;border-radius:10px;border:1px solid #33405c;background:#1d2434;color:#fff';c.onclick=()=>ov.remove();hd.append(c);
+ const bd=document.createElement('div');bd.style.cssText='overflow:auto;padding:12px 14px 16px;-webkit-overflow-scrolling:touch';
+ const t=x.txt_es||x.txt||'(sin texto)';bd.textContent=t;box.append(hd,bd);ov.append(box);ov.onclick=e=>{if(e.target===ov)ov.remove()};document.body.append(ov)}
 function openKw(u){
  const go=()=>{const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:12px';
   const box=document.createElement('div');box.style.cssText='background:#161b27;color:#e8ecf4;width:min(96vw,620px);max-height:88vh;border-radius:14px;display:flex;flex-direction:column;border:1px solid #33405c;font:14px/1.4 system-ui';
@@ -293,6 +299,7 @@ function openUp(idx){const e=A.units[idx],u=D.units[e.id],sh=$('sheet');sh.style
   const used=e.upgrades.filter(i=>D.upgrades[i].type===t).length;
   cd.insertAdjacentHTML('beforeend',`<div class="tab-h"><span>${t}</span><span>${used} / ${n}</span></div>`);
   const g=mk('div','ug');list.forEach(x=>{const on=e.upgrades.includes(x.i);const c=mk('div','uo'+(on?' on':''));c.append(img(x.img));c.insertAdjacentHTML('beforeend',`<div class="in"><b>${x.name}</b><span class="badge pt">${x.points}</span></div>`);
+   if(x.txt_es||x.txt){const ib=mk('button','');ib.textContent='ⓘ Texto';ib.style.cssText='position:absolute;right:4px;top:4px;font-size:12px;padding:3px 7px;border-radius:9px;border:1px solid #33405c;background:rgba(20,26,40,.88);color:#fff';ib.onclick=ev=>{ev.stopPropagation();openUpTxt(x)};c.style.position='relative';c.append(ib)}
    c.onclick=()=>{if(on)e.upgrades=e.upgrades.filter(i=>i!==x.i);else e.upgrades.push(x.i);openUp(idx)};g.append(c)});cd.append(g)})}
 
 // ---- pestañas ----
