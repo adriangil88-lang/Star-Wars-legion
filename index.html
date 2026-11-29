@@ -339,10 +339,13 @@ document.addEventListener('contextmenu',function(e){if(cardSrc(e.target))e.preve
 
 <script>/* Descarga completa para jugar sin conexión: cartas completas, mapas y modelos */
 (function(){var b=document.createElement('button');b.textContent='⬇';b.title='Descargar todas las cartas, mapas y modelos para jugar sin conexión';b.style.cssText='position:fixed;left:8px;bottom:84px;z-index:97;width:38px;height:38px;padding:0;border-radius:50%;border:0;background:#3c8dff;color:#fff;font:bold 15px system-ui;opacity:.85';
-b.onclick=async function(){if(b.dis)return;b.dis=1;try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+var run=async function(){if(b.dis)return;b.dis=1;try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 var ix=await (await fetch('pack/idx2.json')).json();var names=[];var seen={};Object.keys(ix).forEach(function(k){var f=ix[k][0];if(!seen[f]){seen[f]=1;names.push(f)}});
-var done=0,fail=0,q=names.slice();async function w(){while(q.length){var f=q.shift();try{var r=await fetch('pack/'+f);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){fail++}b.style.width='auto';b.style.padding='0 10px';b.textContent='⬇ '+(++done)+'/'+names.length}}
-await Promise.all([w(),w(),w(),w()]);b.textContent=fail?('⚠ faltan '+fail+' · reintentar'):'✔ Offline listo';b.dis=0}catch(e){b.textContent='⚠ sin conexión';b.dis=0}};
-document.body.append(b)})();
+var todo=[];for(var i=0;i<names.length;i++){var c=null;try{c=await caches.match('pack/'+names[i])}catch(e){}if(!c)todo.push(names[i])}
+if(!todo.length){b.textContent='✔ Offline listo';b.style.width='auto';b.style.padding='0 10px';setTimeout(function(){b.style.display='none'},3500);b.dis=0;return}
+var done=0,fail=0,q=todo.slice();async function w(){while(q.length){var f=q.shift();try{var r=await fetch('pack/'+f);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){fail++}b.style.display='';b.style.width='auto';b.style.padding='0 10px';b.textContent='⬇ '+(++done)+'/'+todo.length}}
+await Promise.all([w(),w(),w()]);b.dis=0;if(fail){b.textContent='⚠ faltan '+fail+' · reintentando';setTimeout(run,20000)}else{b.textContent='✔ Offline listo';setTimeout(function(){b.style.display='none'},3500)}}catch(e){b.textContent='⚠ sin conexión';b.dis=0;setTimeout(run,30000)}};
+b.style.display='none';b.onclick=run;b.title='Descarga automática de cartas, mapas y modelos para jugar sin conexión';document.body.append(b);setTimeout(run,1500);
+window.addEventListener('online',function(){setTimeout(run,500)})})();
 </script>
 </body></html>
