@@ -346,6 +346,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
  case 'endActivation':{
   if(S.sub!=='acting'||S.turn!==a.p)return err('estado');
   {const u1=S.units[S.cur.uid],Pq=S.players[u1.owner];if(Pq.played!==null&&D.commands[Pq.played].name==='Anti-Capture Protocols'&&u1.deployed&&!u1.defeated&&cardKey(D.units[u1.def].name)==='IG11'&&!S.cur.done.includes('ucard:Self-Destruct')){const sd=ucardActions(D,S,S.cur.uid).find(o=>o.name==='Self-Destruct');if(sd&&(sd.free||S.cur.actions>0||S.cur.freeGrant))return err('Anti-Capture Protocols: IG-11 debe hacer la acción Self-Destruct 4 durante su Activación')}}
+  if((a.t==='attack'||a.t==='standby')&&S.cur&&S.cur.wdDone&&!S.cur.retreatWd&&!/Creature|Heavy/.test((D.units[S.units[a.uid].def]||{}).type||''))return err('no puede combinar Withdraw con ataque o Standby en la misma activación');
   if(a.t==='attack'&&S.cur.mcNoRe&&(S.cur.attacked||[]).includes(a.target))return err('Mechanical Carnage: no puede atacar de nuevo a una unidad a la que ya atacó este Turno');
   if(S.cur.aiList&&S.cur.actions>0&&!S.cur.needRally){if(aiFeasible(D,S))return err('AI: la unidad debe hacer una de estas acciones: '+S.cur.aiList.join(', '));S.cur.aiList=null}
   {const u0=S.units[S.cur.uid];if(!S.cur.comp&&u0.deployed&&!u0.defeated&&!S.cur.panicked&&Attack.hasK(D,u0,/^(Speeder( \d+)?|Mobile)$/i)&&D.units[u0.def].speed-(u0.tokens.immobilize||0)>=1){ // movimiento obligatorio no hecho: se resuelve recto (completo; si no cabe, parcial)
@@ -393,7 +394,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
    if(!liveMinisOf(D,V).some(x=>liveMinisOf(D,M).some(y=>Geo.gap(x,y)<=6.001)))return err('Helping Hand: el Trooper debe estar a Range 1 de la unidad con la carta');(M.kwAdd=M.kwAdd||[]).push('Jump 1');a.jump=true;hh={V,M}}
   let R=a.t==='move'?doMove(D,S,a,ev,err):a.t==='ucard'?doUcard(D,S,a,ev,err):doAction(D,S,a,ev,err);
   if(hh){const k=hh.M.kwAdd.lastIndexOf('Jump 1');if(k>=0)hh.M.kwAdd.splice(k,1);if(!R.error){Attack.upExhaust(hh.V,'Helping Hand');hh.M.tokens.dodge=(hh.M.tokens.dodge||0)+1;ev.push({t:'upfx',unit:a.helpHand,up:'Helping Hand',txt:'se agota: el Movimiento pasa a ser un Jump 1 y la unidad gana 1 Dodge'})}}
-  if(!R.error&&S.cur&&S.cur.aiList&&S.cur.uid===a.uid&&(a.t==='move'||a.t==='dodge'||a.t==='attack'))S.cur.aiList=null;if(!R.error&&S.cur&&S.cur.uid===a.uid&&a.t==='attack')S.cur.didAtk=true;if(!R.error&&S.cur&&a.t==='attack'&&a.target)(S.cur.attacked=S.cur.attacked||[]).push(a.target);
+  if(!R.error&&S.cur&&S.cur.aiList&&S.cur.uid===a.uid&&(a.t==='move'||a.t==='dodge'||a.t==='attack'))S.cur.aiList=null;if(!R.error&&S.cur&&S.cur.uid===a.uid&&a.t==='attack')S.cur.didAtk=true;if(!R.error&&S.cur&&a.t==='move'&&a.withdraw&&S.cur.uid===a.uid)S.cur.wdDone=true;if(!R.error&&S.cur&&a.t==='attack'&&a.target)(S.cur.attacked=S.cur.attacked||[]).push(a.target);
   return R}
 
  case 'graffiti':{ // Symbol of Rebellion: Sabine Wren gana la acción libre «coloca 1 ficha Graffiti a Range 1 y en LOS de Sabine, tocando terreno que no sea de área» (Graffiti: reglas p.64, Fichas Graffiti)
