@@ -337,7 +337,8 @@ val=Math.max(0,Math.min(2,val));
  // p.34: "the defending player MAY spend any number of them" -> decide el defensor cuántas (por defecto, el máximo útil)
  {const PB=S.players[B.owner];if(PB.played!==null&&D.commands[PB.played].name==='Come and Prove It'&&/^Seventh Sister/.test(dB.name)&&B.order&&B.order.faceup){B.tokens.dodge=(B.tokens.dodge||0)+1;ev.push({t:'cmdfx',card:'Come and Prove It',unit:defId,txt:'gana 1 ficha de Esquiva al comenzar Aplicar Esquiva y Cobertura'})}}
  let dodged=0,dodgeSpentN=0;{const outm=hasK(D,B,/^Outmaneuver$/i);const dAl=clones(B,defId,'dodge');const dTot=(lockB?0:(B.tokens.dodge||0))+dAl.reduce((t,id)=>t+S.units[id].tokens.dodge,0);const maxD=(onlyHV||upHas(D,B,'Offensive Stance'))?0:Math.min(dTot,hits+(outm?crits:0));
-  if(maxD>0){const L=[];for(let k=maxD;k>=0;k--)L.push(String(k));let n=+askDef('dodge',L,{hits,crits,tokens:dTot});spend(B,defId,'dodge',n,dAl,'dsrc');dodgeSpentN=n;
+  const maxAll=(onlyHV||upHas(D,B,'Offensive Stance'))?0:dTot; // p.35: puede gastar Dodge aunque no haya impactos que cancelar
+  if(maxAll>0){const L=[];for(let k=maxD;k>=0;k--)L.push(String(k));for(let k=maxD+1;k<=maxAll;k++)L.push(String(k));let n=+askDef('dodge',L,{hits,crits,tokens:dTot});spend(B,defId,'dodge',n,dAl,'dsrc');dodgeSpentN=n;
    const nh=Math.min(n,hits);if(nh>0){hits-=nh;dodged+=nh;ev.push({t:'dodge',n:nh})}
    const nc=Math.min(n-nh,outm?crits:0);if(nc>0){crits-=nc;dodged+=nc;ev.push({t:'dodge',n:nc,outmaneuver:true})}}}
  if(dodged>0&&hasK(D,B,/^Nimble$/))B.tokens.dodge++;
