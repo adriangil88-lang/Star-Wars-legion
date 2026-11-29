@@ -275,3 +275,11 @@ Pendiente / sin fuente accesible: Fliers y Flying Vehicles (sin unidades en los 
 - BLOQUEADO por falta de fuente oficial: unidades Flier (V-Wing, Vulture Droid, T-65 X-Wing, TIE/ln, Fang Fighter): las cartas de unidad y las dimensiones de la peana de vuelo se publican en febrero de 2027; ningún PDF de AMG (DOC61) las contiene. El Apéndice F (reglas) sí está en el reglamento. Pendiente de datos: Swarm, Elusive, Strafe X, Bomb (dependen de Cruising Move/arcos de un Flier). Rango Flier ya admitido en el ejército Estándar (máx. 2).
 - SIN FUENTE / BLOQUEADO: Fliers (no hay unidades Flier en datos ni cartas), keywords Jink/Hard Break/Wingman/Concussive/Tough/Elusive/Swarm (ninguna carta conocida las usa), Covert (el reglamento no lo define).
 - Tests: ctraits, ctfx, ctgame, irreg, cold, dev2, dev3 + ligeros + combos 1400/0 + fuzz/sim OK.
+
+## Pasada 29-nov-2026 (mañana)
+- Duplicados de cartas (Bo-Katan ×3, Gar Saxon ×2): causa `dup_of=0` tratado como falso; corregido con `dup_of==null` en todo el código; Weequay Pirates intercambiado entre facciones deduplicado; Mercenary: <Facción> restringe por facción.
+- Glosario: las 135 keywords tienen texto en español (data/kw_es.json) y TODAS aparecen en el motor (We're Not Regs: attack.js clones() y Backup). Botón «Claves» por unidad en el ejército.
+- Imágenes: 23 cartas con emparejado erróneo restauradas; 300 más reescaladas con Real-ESRGAN.
+- «Jugar»: bando y formato fijados al ejército creado; deshabilitado hasta ejército válido; misión con carta; mapa con formato.
+- Tests: ligeros OK, fuzz 40/0, fuzz2 40/0, fuzztp 4/0 (combos supera 280 s, no concluido en esta pasada).
+- Sigue BLOQUEADO por falta de fuente oficial: Fliers/Rule the Skies (cartas y peana en febrero 2027). Pendiente: cartas de mejora en español (texto, 510).
