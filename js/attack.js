@@ -80,6 +80,7 @@ function upgrade(cols,n,dir){// mejora (dir=1) o empeora (dir=-1) n dados; los q
 // Reúne las armas de la reserva aplicando Spray, Cumbersome, Anti-Materiel/Personnel, Assault y Sniper Team
 function buildPool(D,S,atkId,defId,choices,po,ask){const A=S.units[atkId],B=S.units[defId],dA=D.units[A.def],dB=D.units[B.def];const colors=[],kws=[];
  const moved=!!(S.cur&&S.cur.uid===atkId&&(S.cur.moved||(S.cur.done||[]).includes('move')));
+ const sniperLOS=(()=>{const am=liveMinis(D,A),dm=liveMinis(D,B);return am.length>0&&am.every(a=>dm.some(d=>Los.hasLOS(a,d,po.W)))})(); // Sniper Team: cada miniatura de la unidad atacante tiene LOS a 1 o más miniaturas de la defensora
  const sniperOnly=choices.length>0&&choices.every(ch=>(weaponsOf(D,A)[ch.weapon].kw||[]).includes('Sniper Team'));
  {const ars=kwVal(ukw(D,A),'Arsenal')||1,per={};for(const ch of choices){const k=ch.mini;per[k]=per[k]||[];if(per[k].includes(ch.weapon))return {error:'arma repetida'};per[k].push(ch.weapon);if(per[k].length>ars)return {error:'demasiadas armas por miniatura (Arsenal '+ars+')'}}}
  {const cnt={};for(const ch of choices){const w=weaponsOf(D,A)[ch.weapon];if(w&&w.one){cnt[ch.weapon]=(cnt[ch.weapon]||0)+1;if(cnt[ch.weapon]>1)return {error:w.n+': solo 1 miniatura puede usarla por ataque'}}}}
@@ -98,7 +99,7 @@ function buildPool(D,S,atkId,defId,choices,po,ask){const A=S.units[atkId],B=S.un
   const am_=kwVal(wk,'Anti-Materiel');if(am_!==null&&/Vehicle$/.test(dB.type.trim()))upgrade(cols,am_,1);
   const ap_=kwVal(wk,'Anti-Personnel');if(ap_!==null&&/Trooper$/.test(dB.type.trim()))upgrade(cols,ap_,1);
   const as_=kwVal(wk,'Assault');if(as_!==null&&po.gapLeader<=6.001)upgrade(cols,as_,1);
-  if(sniperOnly&&wk.includes('Sniper Team')&&!moved)upgrade(cols,cols.length,1);
+  if(sniperOnly&&wk.includes('Sniper Team')&&!moved&&sniperLOS)upgrade(cols,cols.length,1);
   colors.push(...cols);kws.push(...wk)}
  // Brains and Brawn: cada vez que Leia Organa hace un ataque a distancia, si Chewbacca tiene LOS y esta a Range 3 del defensor, se anade 1 arma a distancia de Chewbacca a la reserva
  {const PA=S.players[A.owner];if(PA.played!==null&&D.commands[PA.played].name==='Brains and Brawn'&&/^Leia Organa/.test(dA.name)&&choices.length&&choices.every(ch=>!/melee/.test(weaponsOf(D,A)[ch.weapon].rng))){

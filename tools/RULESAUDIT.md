@@ -283,3 +283,4 @@ Pendiente / sin fuente accesible: Fliers y Flying Vehicles (sin unidades en los 
 - «Jugar»: bando y formato fijados al ejército creado; deshabilitado hasta ejército válido; misión con carta; mapa con formato.
 - Tests: ligeros OK, fuzz 40/0, fuzz2 40/0, fuzztp 4/0 (combos supera 280 s, no concluido en esta pasada).
 - Sigue BLOQUEADO por falta de fuente oficial: Fliers/Rule the Skies (cartas y peana en febrero 2027). Pendiente: cartas de mejora en español (texto, 510).
+- (29-nov, tarde) Revisión de palabras clave de arma con el texto del reglamento 12.01.2026 (p.62-65): Sniper Team corregido (exige LOS de CADA miniatura atacante a ≥1 miniatura defensora); Cumbersome, Primitive, Ram, Poison, Spray, Scatter, Long Shot, Lethal, Immune: Deflect, Tow Cable, Impact, Ion, Immobilize verificados contra el código.
