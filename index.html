@@ -191,16 +191,17 @@ Promise.all([fetch('data/data.json').then(r=>r.json()),window.PACKS]).then(([d])
  $('fac').innerHTML=Object.entries(FN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
  buildFacs();fillBf();
  load();sync();draw()});
-const FACS=[['Rebel','Alianza Rebelde','AR','#ff6a4d'],['Empire','Imperio Galáctico','IG','#8fa6c8'],['Republic','República Galáctica','RG','#f2cf62'],['Separatist','Separatistas','SC','#4fb0ee']];
+const FACS=[['Rebel','Alianza Rebelde','AR','#ff6a4d'],['Empire','Imperio Galáctico','IG','#8fa6c8'],['Republic','República Galáctica','RG','#f2cf62'],['Separatist','Separatistas','SC','#4fb0ee'],['Mercenary','Mercenarios','MC','#b07cff'],['Mandalorian','Mandalorianos','MD','#d8a93c']];
+const MBF={Mercenary:['ohnaka','shadow'],Mandalorian:['mando']};const tileOf=a=>a.faction==='Mercenary'?(a.battleForce==='mando'?'Mandalorian':'Mercenary'):a.faction;
 const RK={Commander:'Comandantes',Operative:'Operativos',Corps:'Cuerpo','Special Forces':'Fuerzas Esp.',Support:'Apoyo',Heavy:'Pesadas'};
 let RF='';
-function buildFacs(){$('facs').innerHTML='';FACS.forEach(([k,n,g,c])=>{const b=document.createElement('button');b.className='ft';b.dataset.g=g;b.dataset.k=k;b.style.setProperty('--c',c);b.innerHTML=`<b>${n}</b><span>${D.units.filter(u=>u.img&&u.dup_of==null&&Army.facOf(u)===k).length} unidades</span>`;b.onclick=()=>{if(A.faction===k)return;A.faction=k;A.units=[];A.battleForce='';fillBf();sync();draw()};$('facs').append(b)});
+function buildFacs(){$('facs').innerHTML='';FACS.forEach(([k,n,g,c])=>{const b=document.createElement('button');b.className='ft';b.dataset.g=g;b.dataset.k=k;b.style.setProperty('--c',c);b.innerHTML=`<b>${n}</b><span>${MBF[k]?'Fuerza de batalla':D.units.filter(u=>u.img&&u.dup_of==null&&Army.facOf(u)===k).length+' unidades'}</span>`;b.onclick=()=>{if(tileOf(A)===k)return;A.units=[];if(MBF[k]){A.faction='Mercenary';A.battleForce=MBF[k][0]}else{A.faction=k;A.battleForce=''}fillBf();sync();draw()};$('facs').append(b)});
  $('fseg').innerHTML='';Object.entries(Army.FORMATS).forEach(([k,f])=>{const b=document.createElement('button');b.textContent=f.label;b.dataset.k=k;b.onclick=()=>{A.format=k;A.limit=Army.FORMATS[k].default;sync();draw()};$('fseg').append(b)})}
 const BFF={'Republique':'República','Empire':'Imperio','Alliance Rebelle':'Rebeldes','Séparatiste':'Separatistas','Mercenaires':'Mercenarios','Mercenaires/Mandalorien':'Mercenarios'};
 const BFFAC={'Republique':'Republic','Empire':'Empire','Alliance Rebelle':'Rebel','Séparatiste':'Separatist'};
-function fillBf(){$('bf').innerHTML='<option value="">Sin fuerza armada</option>'+D.battleforces.map(b=>`<option value="${b.id}">${b.name} · ${BFF[b.faction]||b.faction}</option>`).join('')}
+function fillBf(){const only=A.faction==='Mercenary'?MBF[tileOf(A)]:null;$('bf').innerHTML=(only?'':'<option value="">Sin fuerza armada</option>')+D.battleforces.filter(b=>!only||only.includes(b.id)).map(b=>`<option value="${b.id}">${b.name} · ${BFF[b.faction]||b.faction}</option>`).join('')}
 function sync(){$('fmt').value=A.format;$('lim').value=A.limit;$('fac').value=A.faction;$('bf').value=A.battleForce||'';document.body.dataset.fac=A.faction;
- document.querySelectorAll('#facs .ft').forEach(b=>b.classList.toggle('on',b.dataset.k===A.faction));document.querySelectorAll('#fseg button').forEach(b=>b.classList.toggle('on',b.dataset.k===A.format))}
+ document.querySelectorAll('#facs .ft').forEach(b=>b.classList.toggle('on',b.dataset.k===tileOf(A)));document.querySelectorAll('#fseg button').forEach(b=>b.classList.toggle('on',b.dataset.k===A.format))}
 $('fmt').onchange=()=>{A.format=$('fmt').value;A.limit=Army.FORMATS[A.format].default;sync();draw()};
 $('lim').onchange=()=>{A.limit=+$('lim').value||A.limit;draw()};
 $('lm').onclick=()=>{A.limit=Math.max(50,(+A.limit||0)-50);sync();draw()};$('lp').onclick=()=>{A.limit=(+A.limit||0)+50;sync();draw()};
@@ -236,7 +237,7 @@ $('vc').onclick=()=>setView('cat');$('vr').onclick=()=>setView('ros');
 const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
 function draw(){if(!D)return;setTimeout(gatePlay,0);
  const q=$('q').value.toLowerCase();
- const pool=D.units.filter(u=>u.img&&u.dup_of==null&&(Army.facOf(u)===A.faction||Army.isMerc(u)&&Army.mercAllows(u,A.faction))&&(!A.battleForce||Army.bfAllows(D,A.battleForce,u)));
+ const pool=D.units.filter(u=>u.img&&u.dup_of==null&&(A.faction==='Mercenary'?(A.battleForce&&Army.bfAllows(D,A.battleForce,u)):(Army.facOf(u)===A.faction||Army.isMerc(u)&&Army.mercAllows(u,A.faction)))&&(!A.battleForce||Army.bfAllows(D,A.battleForce,u)));
  const rc={};pool.forEach(u=>rc[u.rank]=(rc[u.rank]||0)+1);
  $('rf').innerHTML='';[['','Todas']].concat(RO.filter(r=>rc[r]).map(r=>[r,(RK[r]||r)+' '+rc[r]])).forEach(([v,t])=>{const b=mk('button','chip'+(RF===v?' on':''),t);b.onclick=()=>{RF=v;draw()};$('rf').append(b)});
  const av=pool.filter(u=>(!RF||u.rank===RF)&&(u.name+' '+(u.title||'')).toLowerCase().includes(q)).sort((a,b)=>RO.indexOf(a.rank)-RO.indexOf(b.rank)||a.name.localeCompare(b.name));

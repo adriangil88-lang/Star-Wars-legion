@@ -67,10 +67,11 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
  function resume(){const g=savedGame();if(!g)return false;if(NET){NET.close();NET=null}H=0;A=1;S=g.S;LEVEL=g.LEVEL||'easy';learned=false;rng=root.AI.mk((Math.random()*2**32)>>>0);if(root.AI2){root.AI2.loadAll();root.AI2.resetDec();root.AI2.pick.rec=[];root.AI2.startGame()}
   if(!BD){BD=new root.BoardUI.Board(boardCanvas,D,()=>S,{onPick:onPick});addEventListener('resize',()=>BD.fit())}
   delete o._specs;logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.fit();log('Partida reanudada (ronda '+S.round+')');render();return true}
+ const NF=f=>f==='Mandalorian'?'Mercenary':f,mTile=a=>a&&a.faction==='Mercenary'?(a.battleForce==='mando'?'Mandalorian':'Mercenary'):(a&&a.faction);
  const pretty=s=>s.toLowerCase().replace(/(^|[ ,])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
  const SETK='legion_setup';let PREF={};try{PREF=JSON.parse(localStorage.getItem(SETK)||'{}')||{}}catch(e){}
  const savePref=(k,v)=>{PREF[k]=v;try{localStorage.setItem(SETK,JSON.stringify(PREF))}catch(e){}};
- const FACT=[['Empire','Imperio Galáctico','IG','#8fa6c8'],['Rebel','Alianza Rebelde','AR','#ff6a4d'],['Republic','República Galáctica','RG','#f2cf62'],['Separatist','Separatistas','SC','#4fb0ee']];
+ const FACT=[['Empire','Imperio Galáctico','IG','#8fa6c8'],['Rebel','Alianza Rebelde','AR','#ff6a4d'],['Republic','República Galáctica','RG','#f2cf62'],['Separatist','Separatistas','SC','#4fb0ee'],['Mercenary','Mercenarios','MC','#b07cff'],['Mandalorian','Mandalorianos','MD','#d8a93c']];
  const FMTS=[['demo','Demo rápida','4 unidades · para probar','⚡'],['standard','Estándar','800 puntos · partida completa','⚔'],['skirmish','Escaramuza','500 puntos · compacta','🎯'],['recon','Recon','600 puntos · exploración','🛰']];
  const CLASSIC=[['desert','Desierto'],['desert2','Desierto 2'],['volcano','Volcán'],['city1','Ciudad 1'],['city2','Ciudad 2'],['beach','Playa'],['snow','Nieve'],['jungle','Jungla'],['mud','Barro'],['hangar','Hangar Imperial'],['bespin','Ciudad de las Nubes']];
  function mapThumb(id,cv){const W=cv.width,Hh=cv.height,g=cv.getContext('2d'),M=window.Maps&&window.Maps.MAPS[id];
@@ -89,7 +90,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const sT=mkSel([['preset','Predefinido por mapa (ya colocado)'],['declare','Declarar y colocar por turnos (reglamento)']],'sT','preset');
   const sS=mkSel([['','Aleatoria'],['none','Ninguna']].concat(C.SECONDARIES.map(n=>[n,pretty(n)])),'sS','');
   const FACS=FACT.map(f=>[f[0],f[1]]);
-  const adv=(fac)=>[['','Aleatoria'],['none','Ninguna']].concat(Object.keys(C.ADV).filter(n=>C.advAllowed(n,fac)).map(n=>[n,pretty(n)]));
+  const adv=(fac)=>[['','Aleatoria'],['none','Ninguna']].concat(Object.keys(C.ADV).filter(n=>C.advAllowed(n,NF(fac))).map(n=>[n,pretty(n)]));
   const fill=(sl,fac)=>{const cur=sl.value;sl.innerHTML='';adv(fac).forEach(([v,t])=>{const o=$('option','',t);o.value=v;sl.append(o)});if([...sl.options].some(o=>o.value===cur))sl.value=cur};
   const fH=mkSel(FACS,'fH','Empire'),fA=mkSel(FACS,'fA','Rebel');
   const sA=mkSel(adv(fH.value),'sA',''),sB=mkSel(adv(fA.value),'sB','');
@@ -98,8 +99,8 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const sL=mkSel([['easy','Fácil'],['medium','Media'],['hard','Difícil']],'sL','easy');
   let MY=null;try{MY=JSON.parse(localStorage.getItem('legion_army')||'null')}catch(e){}
   const FORCED=!!(MY&&MY.units&&MY.units.length&&root.Builder.playable(D,MY));
-  if(FORCED){pick(fH,MY.faction);pick(sF,MY.format||'standard');pick(bfS,MY.battleForce||'')}
-  const myOk=()=>MY&&MY.faction===fH.value&&MY.format===sF.value&&(MY.battleForce||'')===(bfS.value||'')&&root.Builder.playable(D,MY)?MY:null;
+  if(FORCED){pick(fH,mTile(MY));pick(sF,MY.format||'standard');pick(bfS,MY.battleForce||'')}
+  const myOk=()=>MY&&mTile(MY)===fH.value&&MY.format===sF.value&&(MY.battleForce||'')===(bfS.value||'')&&root.Builder.playable(D,MY)?MY:null;
   const cfg=()=>({level:'easy',mission:sP.value||true,secondary:sS.value==='none'?false:(sS.value||true),factions:[fH.value,fA.value],format:sF.value,bf:bfS.value||null,armies:[myOk(),null],ground:sG.value||undefined,terr:sT.value,advantage:[sA.value==='none'?null:(sA.value||undefined),sB.value==='none'?null:(sB.value||undefined)],net:true});
   const refs=[];const upd=()=>refs.forEach(f=>f());
   // cabecera
@@ -111,7 +112,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const modeSeg=$('div','seg wide');const bAi=btn('🤖 Contra la IA',()=>{MODE='ai';savePref('mode',MODE);upd()}),bNet=btn('🌐 Humano vs humano',()=>{MODE='net';savePref('mode',MODE);upd()});modeSeg.append(bAi,bNet);s1.append(modeSeg);
   refs.push(()=>{bAi.className=MODE==='ai'?'on':'';bNet.className=MODE==='net'?'on':''});
   const tiles=(sl,fill2)=>{const w=$('div','facs2');const bs=FACT.map(([k,n,g,c])=>{const b=$('button','ft','<b>'+n+'</b>');b.dataset.g=g;b.style.setProperty('--c',c);b.onclick=()=>{pick(sl,k);if(fill2)fill2();upd()};w.append(b);return [k,b]});refs.push(()=>bs.forEach(([k,b])=>b.classList.toggle('on',sl.value===k)));return w};
-  if(FORCED){const fn=(FACT.find(f=>f[0]===MY.faction)||[MY.faction,MY.faction])[1];const fl=$('div','armyst ok','<i>✓</i><div><b>Tu bando: '+fn+'</b><span>Es el del ejército que has creado ('+MY.units.length+' unidades). Para cambiarlo, edita tu ejército.</span></div>');s1.append(fl);fill(sA,fH.value)}else s1.append($('div','lab2','Tu bando'),tiles(fH,()=>{fill(sA,fH.value)}));
+  if(FORCED){const fn=(FACT.find(f=>f[0]===mTile(MY))||[MY.faction,MY.faction])[1];const fl=$('div','armyst ok','<i>✓</i><div><b>Tu bando: '+fn+'</b><span>Es el del ejército que has creado ('+MY.units.length+' unidades). Para cambiarlo, edita tu ejército.</span></div>');s1.append(fl);fill(sA,fH.value)}else s1.append($('div','lab2','Tu bando'),tiles(fH,()=>{fill(sA,fH.value)}));
   const rv=$('div','','');rv.append($('div','lab2','Bando rival'),tiles(fA,()=>{fill(sB,fA.value)}));s1.append(rv);
   const dif=$('div','','');dif.append($('div','lab2','Dificultad de la IA <small>(aprende de tus partidas)</small>'));const dseg=$('div','seg wide');[['easy','Fácil'],['medium','Media'],['hard','Difícil']].forEach(([v,t])=>dseg.append(btn(t,()=>{pick(sL,v);upd()})));dif.append(dseg);s1.append(dif);
   refs.push(()=>{[...dseg.children].forEach((b,i)=>b.className=['easy','medium','hard'][i]===sL.value?'on':'');dif.style.display=rv.style.display=MODE==='ai'?'':'none'});
@@ -222,8 +223,9 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const find=(fac,rank)=>D.units.filter(u=>(u.faction||'').toUpperCase()===fac.toUpperCase()&&u.rank===rank&&u.img&&u.dup_of==null&&!/Vehicle/.test(u.type||''));
   const fmt=o.format&&o.format!=='demo'?o.format:null;const mkA=(fac,army)=>({faction:fac,traitRec:army.traitRec||null,bf:army.battleForce||null,creed:army.creedless||null,traits:army.traits||null,assets:(army.assets||[]).slice(),pcards:(army.pcards||[]).slice(),units:army.units.map(e=>({id:e.id,upgrades:(e.upgrades||[]).slice(),tours:e.tours})),hand:root.AI.buildHand(D,fac,r,army.units.map(e=>e.id))});
   const mk0=fac=>{const cmd=find(fac,'Commander'),corps=find(fac,'Corps');const pk=a=>a[Math.floor(r()*a.length)];const us=[pk(cmd),corps[0],corps[Math.min(1,corps.length-1)],pk(corps)];return {faction:fac,units:us.map(x=>({id:D.units.indexOf(x)})),hand:root.AI.buildHand(D,fac,r,us.map(x=>D.units.indexOf(x)))}};
-  const mk=(fac,p)=>{if(fmt){const a=(o.armies&&o.armies[p])||root.Builder.gen(D,fac,fmt,0,r,p===0?o.bf:null,(!o.net&&p!==H&&o.level)?{p,level:o.level}:null);if(a)return mkA(fac,a)}return mk0(fac)};
-  const fs=o.factions||['Empire','Rebel'];if(!o._specs){const sp=[mk(fs[0],0),mk(fs[1],1)];o._specs=sp;if(!o.net)return pickHand(sp[H],fs[H],()=>start(o));netO=o;o._hostReady=false;NET.send({t:'cfg',fac:fs[1],hostFac:fs[0],format:o.format||'demo',bf:o.bf||null});return pickHand(sp[0],fs[0],()=>{o._hostReady=true;netTry()})}LEVEL=o.level||'easy';learned=false;if(root.AI2){root.AI2.loadAll();root.AI2.resetDec();root.AI2.pick.rec=[];root.AI2.startGame();try{(o._specs||[]).forEach((sp,i)=>{if(sp&&sp.traitRec&&i!==H)root.AI2.recTrait(i,LEVEL,sp.traitRec)})}catch(e){}}
+  const BFOF=(f,p)=>f==='Mandalorian'?'mando':f==='Mercenary'?(p===0&&o.bf&&/^(ohnaka|shadow)$/.test(o.bf)?o.bf:['ohnaka','shadow'][Math.floor(r()*2)]):(p===0?o.bf:null);
+  const mk=(fac0,p)=>{const fac=NF(fac0);const bfx=BFOF(fac0,p);if(fmt){const a=(o.armies&&o.armies[p])||root.Builder.gen(D,fac,fmt,0,r,bfx,(!o.net&&p!==H&&o.level)?{p,level:o.level}:null);if(a)return mkA(fac,a)}return mk0(fac)};
+  const fs=o.factions||['Empire','Rebel'];if(!o._specs){const sp=[mk(fs[0],0),mk(fs[1],1)];o._specs=sp;if(!o.net)return pickHand(sp[H],NF(fs[H]),()=>start(o));netO=o;o._hostReady=false;NET.send({t:'cfg',fac:NF(fs[1]),hostFac:NF(fs[0]),format:o.format||'demo',bf:o.bf||null});return pickHand(sp[0],NF(fs[0]),()=>{o._hostReady=true;netTry()})}LEVEL=o.level||'easy';learned=false;if(root.AI2){root.AI2.loadAll();root.AI2.resetDec();root.AI2.pick.rec=[];root.AI2.startGame();try{(o._specs||[]).forEach((sp,i)=>{if(sp&&sp.traitRec&&i!==H)root.AI2.recTrait(i,LEVEL,sp.traitRec)})}catch(e){}}
   window.G3OVR='';try{document.getElementById('bg3').value=''}catch(e){}
   const GRD=o.ground||(()=>{const L=window.Maps&&window.Maps.ORDER.length?window.Maps.ORDER:['desert','desert2','volcano','city1','city2','beach','snow','jungle','mud','hangar'];return L[Math.floor(r()*L.length)]})();
   S=root.Engine.newGame(D,o._specs,(Math.random()*2**32)>>>0,

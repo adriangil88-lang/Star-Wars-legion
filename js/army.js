@@ -58,6 +58,7 @@ function validate(D,army,opts){
  const bfFaction=bf&&({Republica:'Republic','Republique':'Republic','Empire':'Empire','Alliance Rebelle':'Rebel','Séparatiste':'Separatist'}[bf.faction]);
  const faction=army.faction||bfFaction;
  if(!faction&&!(bf&&/Mercenaires/.test(bf.faction)))errs.push('Falta facción');
+ if(faction==='Mercenary'&&!(bf&&/Mercenaires/.test(bf.faction)))errs.push('Un ejército Mercenario o Mandaloriano necesita una Fuerza de Batalla (Ohnaka Gang, Shadow Collective o Mandalorian Clans)');
  const bfMerc=bf&&/Mercenaires/.test(bf.faction);
  const mercCount={};const toolFree={};
  for(const e of army.units){

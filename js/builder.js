@@ -1,7 +1,7 @@
 // Constructor de ejército (formatos Estándar/Escaramuza/Recon) + generador automático para la IA
 (function(root){
 const AR=()=>root.Army||(typeof require!=='undefined'?require('./army.js'):null);
-const FACNAME={Empire:'EMPIRE',Rebel:'REBEL',Republic:'REPUBLIC',Separatist:'SEPARATIST'};
+const FACNAME={Empire:'EMPIRE',Rebel:'REBEL',Republic:'REPUBLIC',Separatist:'SEPARATIST',Mercenary:'MERCENARY'};
 const RANKS=['Commander','Operative','Corps','Special Forces','Support','Heavy'];
 const RN={Commander:'Comandante',Operative:'Agente',Corps:'Cuerpo','Special Forces':'Fuerzas Especiales',Support:'Apoyo',Heavy:'Pesada'};
 const pool=(D,fac)=>D.units.map((u,i)=>({u,i})).filter(({u})=>u.dup_of==null&&!u.retired&&u.img&&u.faction===(FACNAME[fac]||fac));
@@ -11,7 +11,7 @@ function playable(D,army){const v=AR().validate(D,army);return v.ok||v.errors.ev
 // Generador: rellena mínimos y luego añade al azar mientras sea válido
 const BFR={cmd:'Commander',op:'Operative',corps:'Corps',sf:'Special Forces',sup:'Support',hv:'Heavy'};
 function bfRanks(D,bfid,format){const bf=D.battleforces.find(b=>b.id===bfid);if(!bf)return null;const b=format==='standard'?bf.ranks_std:bf.ranks_skirmish;const rr={};for(const k in BFR)rr[BFR[k]]=b[k]||[0,0];if(b.cmdop){rr.Commander=[b.cmd_min||0,b.cmdop[1]];rr.Operative=[0,b.cmdop[1]]}return rr}
-function gen(D,fac,format,limit,r,bfid,ai){const F=Object.assign({},AR().FORMATS[format||'standard']);limit=limit||F.default;const P0=pool(D,fac);let P=P0;if(bfid){P=P0.filter(({u})=>AR().bfAllows(D,bfid,u));const rr=bfRanks(D,bfid,format||'standard');if(rr)F.ranks=rr}
+function gen(D,fac,format,limit,r,bfid,ai){const F=Object.assign({},AR().FORMATS[format||'standard']);limit=limit||F.default;const bfX=bfid?(D.battleforces||[]).find(b=>b.id===bfid):null;const bfM=!!(bfX&&/Mercenaires/.test(bfX.faction));const P0=bfM?D.units.map((u,i)=>({u,i})).filter(({u})=>u.dup_of==null&&!u.retired&&u.img):pool(D,fac);let P=P0;if(bfid){P=P0.filter(({u})=>AR().bfAllows(D,bfid,u));const rr=bfRanks(D,bfid,format||'standard');if(rr)F.ranks=rr}
  const F0=F.ranks;
  for(let t=0;t<60;t++){const army={faction:fac,format:format||'standard',limit,units:[]};if(bfid)army.battleForce=bfid;
   if(bfid==='custclone'){const CT=AR().CLONE_TRAITS,pk=a=>a[Math.floor(r()*a.length)];if(ai&&ai.level&&root.AI2&&root.AI2.traitPick){army.traits={};army.traitRec=[];for(const k of ['bat','jedi','vet']){const t=root.AI2.traitPick(ai.level,r,'cttrait|'+k,CT[k]);army.traits[k]=t.ch;army.traitRec.push(...t.keys)}}else army.traits={bat:pk(CT.bat),jedi:pk(CT.jedi),vet:pk(CT.vet)};P=P0.filter(({u})=>AR().bfAllows(D,bfid,u,army.traits));F.ranks=Object.assign({},F0);if(army.traits.vet==='Reinforced'){F.ranks['Special Forces']=[F0['Special Forces'][0],F0['Special Forces'][1]+1];F.ranks.Operative=[F0.Operative[0],F0.Operative[1]+1]}}
