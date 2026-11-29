@@ -314,7 +314,7 @@ let PL=null,BD=null;
 $('d3d').onclick=async function(){var b=this;if(b.dis)return;b.dis=1;try{if(window.PK3all){var nn=await window.PK3all(function(n,t){b.textContent=n+'/'+t});if(nn){b.textContent='✔3D';b.dis=0;return}}var m=await (await fetch('models3d/map.json')).json();var L=Object.keys(m.m).map(function(i){return 'models3d/g/'+i+'.glb'}),T={};Object.values(m.t).forEach(function(a){a.forEach(function(t){if(t)T[t]=1})});Object.keys(T).forEach(function(t){L.push('models3d/t/'+t+'.jpg')});var n=0,k=0;async function w(){while(k<L.length){var u=L[k++];try{await fetch(u)}catch(e){}b.textContent=(++n)+'/'+L.length}}await Promise.all([w(),w(),w(),w()]);b.textContent='✔3D'}catch(e){b.textContent='⬇ Offline';alert('Error: '+e.message)}b.dis=0};
 $('bv').onchange=function(){var B=PL&&PL.bd;if(B&&B.v3)B.v3.view(this.value)};
 $('demo').onclick=()=>{if(!PL)PL=new Play(D,$('cv'),$('panel'),$('plog'),$('info'));PL.start()};
-</script><script>try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script>
+</script><script>try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})}catch(e){}</script>
 <script>/* FAQ / glosario: buscador de keywords y erratas (data/faq.json) */
 (function(){var F=null,box=null;
 function load(cb){if(F)return cb();fetch('data/faq.json').then(function(r){return r.json()}).then(function(j){F=j;cb()}).catch(function(){F={kw:{},errata:[]};cb()})}
@@ -344,15 +344,6 @@ document.addEventListener('contextmenu',function(e){if(cardSrc(e.target))e.preve
 </script>
 <script src="js/hud.js"></script>
 
-<script>/* Descarga completa para jugar sin conexión: cartas completas, mapas y modelos */
-(function(){var b=document.createElement('button');b.textContent='⬇';b.title='Descargar todas las cartas, mapas y modelos para jugar sin conexión';b.style.cssText='position:fixed;left:8px;bottom:84px;z-index:97;width:38px;height:38px;padding:0;border-radius:50%;border:0;background:#3c8dff;color:#fff;font:bold 15px system-ui;opacity:.85';
-var run=async function(){if(b.dis)return;b.dis=1;try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-var ix=await (await fetch('pack/idx2.json')).json();var names=[];var seen={};Object.keys(ix).forEach(function(k){var f=ix[k][0];if(!seen[f]){seen[f]=1;names.push(f)}});
-var todo=[];for(var i=0;i<names.length;i++){var c=null;try{c=await caches.match('pack/'+names[i])}catch(e){}if(!c)todo.push(names[i])}
-if(!todo.length){b.textContent='✔ Offline listo';b.style.width='auto';b.style.padding='0 10px';setTimeout(function(){b.style.display='none'},3500);b.dis=0;return}
-var done=0,fail=0,q=todo.slice();async function w(){while(q.length){var f=q.shift();try{var r=await fetch('pack/'+f);if(!r.ok)throw 0;await r.arrayBuffer()}catch(e){fail++}b.style.display='';b.style.width='auto';b.style.padding='0 10px';b.textContent='⬇ '+(++done)+'/'+todo.length}}
-await Promise.all([w(),w(),w()]);b.dis=0;if(fail){b.textContent='⚠ faltan '+fail+' · reintentando';setTimeout(run,20000)}else{b.textContent='✔ Offline listo';setTimeout(function(){b.style.display='none'},3500)}}catch(e){b.textContent='⚠ sin conexión';b.dis=0;setTimeout(run,30000)}};
-b.style.display='none';b.onclick=run;b.title='Descarga automática de cartas, mapas y modelos para jugar sin conexión';document.body.append(b);setTimeout(run,1500);
-window.addEventListener('online',function(){setTimeout(run,500)})})();
-</script>
+<script>window.OFFLINE_CFG={key:'legion',data:'legion-data',list:async function(){var ix=await (await fetch('pack/idx2.json')).json(),s={},a=['pack/idx2.json'];for(var k in ix){var f=ix[k][0];if(!s[f]){s[f]=1;a.push('pack/'+f)}}return a}};</script>
+<script src="offline.js"></script>
 </body></html>

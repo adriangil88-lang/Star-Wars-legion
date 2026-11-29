@@ -967,3 +967,9 @@ FASE 3c COMPLETA para standard (b0-b33) y skirmish (b34-b42, duplicados) -> batt
 - Todas las demás cartas con fx:false del data.json tienen referencias en el código (el flag está desfasado).
 - 22-nov (fin de ronda de auditoría): textos AMG verificados por cobertura OCR (sin discrepancias nuevas); mejoras con acción/disparo todas con código salvo Force Lift (legacy) y Nanny Programming (ambigua); cartas de mando bloqueadas: I Make the Rules Now, Symbol of Rebellion (Graffiti); cartas Flaw sin reglas de obtención. Pendientes de UI/datos que requieren decisión o pruebas en pantalla: selector de mano/ejército del invitado en red (el anfitrión define ambos ejércitos), emparejar fotos del Workshop con mapas, 5 variantes BETA de unidades. NO publicado: la última publicación es anterior a todo el trabajo del 19–22 nov.
 - Auditoría 74: mecánicas nuevas This Is the Way / Nanny / Force Lift; pendientes conocidos: 5 variantes BETA, Force Lift sin altura (barricadas 2D), Commanding Presence/Long-Range Comlink sin efecto (sin rango de orden), 25 piezas de mapa sin modelo original.
+
+
+## Service worker / modo sin conexión (IMPORTANTE)
+`sw.js` se genera con `python3 tools/mk_sw.py` (sube la versión V; `--keep` para no subirla). Ejecutarlo tras cada build de paquetes
+(los `pack/t*.wasm` cambian de nombre). No regenerar `sw.js` con otro script: la versión de este repo tiene instalación atómica y
+caché persistente de paquetes; las anteriores dejaban la caché vacía si fallaba la red durante una actualización.
