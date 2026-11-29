@@ -6,9 +6,10 @@ A='/home/claude/x/app/'
 for f in glob.glob(A+'pack/*'):os.remove(f)
 D=json.load(open(A+'data/data.json'));M=json.load(open(A+'models3d/map.json'))
 idx={};packs=[]
+import time;TAG=format(int(time.time())%(36**4),'x')
 class P:
     def __init__(s,pre,lim):s.pre=pre;s.lim=lim;s.n=0;s.buf=bytearray();s.name=None;s.start()
-    def start(s):s.name='%s%d.wasm'%(s.pre,s.n);s.n+=1;s.buf=bytearray()
+    def start(s):s.name='%s%d.%s.wasm'%(s.pre,s.n,TAG);s.n+=1;s.buf=bytearray()
     def add(s,key,b):
         if s.buf and len(s.buf)+len(b)>s.lim:s.flush();s.start()
         idx[key]=[s.name,len(s.buf),len(b)];s.buf+=b
@@ -18,7 +19,11 @@ class P:
 imgs=sorted(os.listdir(A+'img'),key=lambda f:(f.split('_')[0] if '_' in f else f[:2],f))
 T=P('t',600_000);F=P('f',1_200_000)
 for f in imgs:
-    im=Image.open(A+'img/'+f).convert('RGBA' if f.endswith('.png') else 'RGB')
+    im=Image.open(A+'img/'+f)
+    if f.endswith('.png'):im=im.convert('RGBA')
+    elif 'A' in im.getbands():
+        bg=Image.new('RGB',im.size,(10,12,18));im=im.convert('RGBA');bg.paste(im,mask=im.split()[-1]);im=bg
+    else:im=im.convert('RGB')
     w=260;h=max(1,round(im.height*w/im.width)) if im.width>w else im.height
     th=im.resize((w,h),Image.LANCZOS) if im.width>w else im;b=io.BytesIO();th.save(b,'WEBP',quality=55,method=4)
     T.add('th/img/'+f,b.getvalue());F.add('img/'+f,open(A+'img/'+f,'rb').read())
