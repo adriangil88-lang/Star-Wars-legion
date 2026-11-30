@@ -9,12 +9,34 @@ const TER=()=>(typeof require!=='undefined')?require('./terrain.js'):root.Terrai
 function samples(m,z0,dense){ // puntos 3D de la silueta: centro y perímetro, a 3 alturas (z0 = elevación del terreno sobre el que se apoya)
  z0=z0||0;const h=silHeight(m),out=[],sh=m.shape;
  let ring=[];
- const N=dense?16:8;
+ const N=dense===2?32:dense?16:8;
  if(sh.t==='c'){for(let k=0;k<N;k++){const a=k*2*Math.PI/N;ring.push([sh.x+sh.r*Math.cos(a),sh.y+sh.r*Math.sin(a)])}}
- else{ring=sh.pts.slice();if(dense)for(let k=0;k<sh.pts.length;k++){const p=sh.pts[k],q=sh.pts[(k+1)%sh.pts.length];ring.push([(p[0]+q[0])/2,(p[1]+q[1])/2])}}
+ else{ring=sh.pts.slice();if(dense){const M=dense===2?4:1;for(let k=0;k<sh.pts.length;k++){const p=sh.pts[k],q=sh.pts[(k+1)%sh.pts.length];for(let j=1;j<=M;j++){const f=j/(M+1);ring.push([p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f])}}}}
  ring.push([sh.x,sh.y]);
- for(const p of ring)for(const z of [0.15,h/2,h])out.push([p[0],p[1],z0+z]);
+ const ZS=dense===2?[0.05,h*.25,h*.5,h*.75,h]:[0.15,h/2,h];for(const p of ring)for(const z of ZS)out.push([p[0],p[1],z0+z]);
  return out}
+function ringOf(m,N,M){const sh=m.shape;let ring=[];
+ if(sh.t==='c'){for(let k=0;k<N;k++){const a=k*2*Math.PI/N;ring.push([sh.x+sh.r*Math.cos(a),sh.y+sh.r*Math.sin(a)])}}
+ else{for(let k=0;k<sh.pts.length;k++){const p=sh.pts[k],q=sh.pts[(k+1)%sh.pts.length];for(let j=0;j<=M;j++){const f=j/(M+1);ring.push([p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f])}}}
+ ring.push([sh.x,sh.y]);return ring}
+// Intervalos (t0,t1) del segmento 2D a->b dentro del polígono de tr (independiente de la altura)
+function intervals(a,b,P){const dx=b[0]-a[0],dy=b[1]-a[1],ts=[0,1];
+ for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[j],q=P[i],ex=q[0]-p[0],ey=q[1]-p[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;
+  const t=((p[0]-a[0])*ey-(p[1]-a[1])*ex)/den,u=((p[0]-a[0])*dy-(p[1]-a[1])*dx)/den;if(t>0&&t<1&&u>=-1e-9&&u<=1+1e-9)ts.push(t)}
+ ts.sort((x,y)=>x-y);const out=[];
+ for(let k=0;k+1<ts.length;k++){const t0=ts[k],t1=ts[k+1];if(t1-t0<1e-12)continue;if(inPoly([a[0]+dx*(t0+t1)/2,a[1]+dy*(t0+t1)/2],P))out.push([t0,t1])}
+ return out}
+// ¿Existe algún rayo libre entre las siluetas (muestreo fino: 2D primero, luego alturas)? Sale en cuanto encuentra uno.
+function fineFree(A,B,W){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>nearSeg(t,A,B));if(!bl.length)return true;
+ const Tn=TER();const zA=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},A.shape):0,zB=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},B.shape):0;
+ const hA=silHeight(A),hB=silHeight(B),HA=[0.05,hA*.25,hA*.5,hA*.75,hA].map(v=>zA+v),HB=[0.05,hB*.25,hB*.5,hB*.75,hB].map(v=>zB+v);
+ const RA=ringOf(A,32,4),RB=ringOf(B,32,4);
+ for(const pa of RA)for(const pb of RB){const iv=bl.map(t=>[t,intervals(pa,pb,t.poly)]).filter(x=>x[1].length);
+  if(!iv.length)return true;
+  for(const za of HA)for(const zb of HB){let ok=true;
+   for(const [t,L] of iv){for(const [t0,t1] of L){if(Math.min(za+(zb-za)*t0,za+(zb-za)*t1)<t.h){ok=false;break}}if(!ok)break}
+   if(ok)return true}}
+ return false}
 function blockedBy(a,b,tr){ // ¿el rayo a->b atraviesa el prisma de tr (poly, altura h)? Exacto: recorta el segmento 2D con el polígono (sin muestreo, no se cuela por muros finos)
  const P=tr.poly,dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],ts=[0,1];
  for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[j],q=P[i],ex=q[0]-p[0],ey=q[1]-p[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;
@@ -46,16 +68,23 @@ function rays(A,B,W,dense){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>ne
  if(!bl.length){res.length=SA.length*SB.length;res.fill(null);return res}
  for(const a of SA)for(const b of SB){const hit=bl.find(t=>blockedBy(a,b,t));res.push(hit||null)}
  return res}
-function hasLOS(A,B,W){return rays(A,B,W).some(r=>r===null)||rays(A,B,W,true).some(r=>r===null)}
+// Bloqueo total EXACTO en la práctica: muestreo normal, denso y fino (64 puntos de borde x 8 alturas); un rayo libre en cualquiera de ellos = hay LOS (rendijas incluidas)
+function convex(P){let sg=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],c=P[(i+2)%P.length],z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(Math.abs(z)<1e-12)continue;if(sg&&Math.sign(z)!==sg)return false;sg=Math.sign(z)}return true}
+// Refinamiento fino solo cuando un bloqueo total podría ser una rendija: varias piezas distintas, pieza cóncava o pieza más baja que la silueta.
+// Una sola pieza alta y convexa que tapa todos los rayos densos no deja rendijas.
+function fullyBlocked(A,B,W){if(!rays(A,B,W).every(r=>r!==null))return false;const R=rays(A,B,W,true);if(R.some(r=>r===null))return false;
+ const ids=new Set(R.map(t=>t.id));let risky=ids.size>1;if(!risky){const t=R[0];risky=!convex(t.poly)||t.h<=Math.max(silHeight(A),silHeight(B))+(TER()&&W&&(W.terrain||[]).length?Math.max(TER().elev({terrain:W.terrain},A.shape),TER().elev({terrain:W.terrain},B.shape)):0)}
+ return risky?!fineFree(A,B,W):true}
+function hasLOS(A,B,W){return !fullyBlocked(A,B,W)}
 // Obscured (defensor B visto desde líder atacante A): bloqueo total, o algún rayo bloqueado por terreno que A no toca y que está a <= Half-Range de B
 function obscured(A,B,W){const R=rays(A,B,W,true);
- if(!R.some(r=>r===null))return true;
+ if(fullyBlocked(A,B,W))return true;
  return R.some(t=>t&&!t.veh&&!touches(A,t)&&distToTerrain(B,t)<=G.HALF)||(overlappingArea(B,W))}
 function overlappingArea(B,W){return (W.terrain||[]).some(t=>t.type==='area'&&overlapsTerrain(B,t))}
 // Cobertura de una unidad defensora: obscured >= mitad -> cobertura; heavy si alguna obscured por terreno heavy; si no light
 function coverOf(leader,defMinis,W){let n=0,heavy=false;
  W=wp(W);
- for(const m of defMinis){const R=rays(leader,m,W,true);const blockedAll=!R.some(r=>r===null);
+ for(const m of defMinis){const R=rays(leader,m,W,true);const blockedAll=fullyBlocked(leader,m,W);
   const q=R.filter(t=>t&&!touches(leader,t)&&distToTerrain(m,t)<=G.HALF);
   const area=(W.terrain||[]).filter(t=>t.type==='area'&&overlapsTerrain(m,t));
   if(blockedAll||q.length||area.length){n++;const ts=q.concat(area);if(ts.some(t=>t.cover==='heavy'))heavy=true}}
