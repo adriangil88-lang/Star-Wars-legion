@@ -10,8 +10,9 @@ function baseKey(unit){const s=unit.size;if(s==='medium'&&/Vehicle$/.test((unit.
 function baseShape(size,x,y,ang){ // devuelve {type,...}
  const b=BASES[size]||BASES.small;
  if(b.length===1)return {t:'c',x,y,r:b[0]/2};
+ // b=[ancho,largo]. El frente (rumbo = ang) es el eje X local, así que el LARGO va a lo largo del rumbo y el ANCHO de través (antes iba al revés y la peana salía girada 90° respecto al modelo)
  const [w,h]=b,c=Math.cos(ang||0),s=Math.sin(ang||0),hw=w/2,hh=h/2;
- const pts=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([px,py])=>[x+px*c-py*s,y+px*s+py*c]);
+ const pts=[[-hh,-hw],[hh,-hw],[hh,hw],[-hh,hw]].map(([px,py])=>[x+px*c-py*s,y+px*s+py*c]);
  return {t:'p',pts,x,y};}
 function segDist(a,b,c,d){ // distancia mínima entre segmentos ab y cd
  const dp=(p,q,r)=>{const vx=r[0]-q[0],vy=r[1]-q[1],L=vx*vx+vy*vy;let t=L?((p[0]-q[0])*vx+(p[1]-q[1])*vy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-(q[0]+t*vx),p[1]-(q[1]+t*vy))};

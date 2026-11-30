@@ -18,6 +18,7 @@ function overlaps(s,P){const pts=samplePts(s);if(pts.some(p=>inPoly(p,P)))return
  for(let i=0;i<s.pts.length;i++)for(let j=0;j<P.length;j++)if(Geo.segDist(s.pts[i],s.pts[(i+1)%s.pts.length],P[j],P[(j+1)%P.length])<=eps)return true;return P.some(q=>inPoly(q,s.pts))}
 const inside=(s,P)=>samplePts(s).every(p=>inPoly(p,P)||distPoly(p,P)<=0.02);
 // ¿el corredor de la plantilla (segmento a-b con semiancho w) solapa el polígono?
+function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of P.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}lo.pop();up.pop();return lo.concat(up)}
 function toolHits(a,b,w,P){if(inPoly(a,P)||inPoly(b,P))return true;for(let i=0;i<P.length;i++)if(Geo.segDist(a,b,P[i],P[(i+1)%P.length])<=w+eps)return true;return false}
 const feats=S=>(S.terrain||[]).filter(t=>t&&t.poly&&!t.barricade);
 const mvOf=(t,cls)=>(cls&&t.mvc&&t.mvc[cls])||t.mv||'open'; // cls: 'g' vehículo terrestre, 'r' repulsor (reglas por clase de la descripción de la pieza); Trooper = mv
@@ -35,8 +36,14 @@ function analyze(D,S,u,ctx){const T=feats(S);const out={cap:null,climb:false};if
  const jx=ctx.jumpX?ctx.jumpX*SEG:0;
  let diff=false,needClimb=false;const lr=L.t==='c'?L.r:Math.max(...L.pts.map(p=>Math.hypot(p[0]-L.x,p[1]-L.y)));
  const A=start?[start.shape.x,start.shape.y]:null,B=[L.x,L.y];
+ // Peanas rectangulares (snail/long/laat…): barrido exacto = casco convexo de la peana inicial, la final y la peana orientada según el rumbo en ambos extremos (antes: círculo circunscrito, que bloqueaba pasos por los que la peana sí cabe)
+ let sweep=null;if(start&&L.t==='p'&&start.shape.pts){const hd=Math.atan2(B[1]-A[1],B[0]-A[0]);const dim=Math.max(...L.pts.map(p=>Math.hypot(p[0]-L.x,p[1]-L.y)));const sh=start.shape.pts,e=L.pts;
+  const ll=Math.hypot(L.pts[1][0]-L.pts[0][0],L.pts[1][1]-L.pts[0][1]),ww=Math.hypot(L.pts[2][0]-L.pts[1][0],L.pts[2][1]-L.pts[1][1]); // largo (a lo largo del rumbo) y ancho
+  const rect=(cx,cy,a)=>{const c=Math.cos(a),s2=Math.sin(a),hl=ll/2,hw=ww/2;return [[-hl,-hw],[hl,-hw],[hl,hw],[-hl,hw]].map(([px,py])=>[cx+px*c-py*s2,cy+px*s2+py*c])};
+  const heading=Math.hypot(B[0]-A[0],B[1]-A[1])>1e-6?hd:null;const pts=sh.concat(e);if(heading!==null)for(const q of [A,B])pts.push(...rect(q[0],q[1],heading));
+  sweep=hull(pts)}
  const pass=ctx.passSeg||0; // FAQ: Speeder X mueve sobre/termina en terreno de altura <= X; Hover: Air X ignora terreno de altura <= X
- for(const t of T){const mv=mvOf(t,ctx.cls);const toolHit=A?toolHits(A,B,lr,t.poly):false;if(pass&&hseg(t.h)<=pass&&(ctx.hoverAir||mvOf(t,ctx.cls)!=='difficult')){continue}
+ for(const t of T){const mv=mvOf(t,ctx.cls);const toolHit=A?(sweep?Geo.polyDist(sweep,t.poly)<=eps:toolHits(A,B,lr,t.poly)):false;if(pass&&hseg(t.h)<=pass&&(ctx.hoverAir||mvOf(t,ctx.cls)!=='difficult')){continue}
   const endIn=live.some(i=>overlaps(shapes[i],t.poly));
   const startIn=start&&start.minis?start.minis.some(s=>overlaps(s,t.poly)):false;
   if(!toolHit&&!endIn&&!startIn)continue;
