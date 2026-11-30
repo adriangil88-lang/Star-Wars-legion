@@ -161,6 +161,11 @@ function stage1(D,S,X){ // Desplegar en Posiciones Preparadas (alternando, azul 
 
  if(S.mission&&S.mission.name==='tp:THE BIG ONE'&&!S.ppStaged){S.ppStaged=true;const red=1-S.blue,tr=alive(S,red).filter(id=>isTrooper(D,S.units[id]));if(tr.length){unitsDec(S,red,'bigOnePP',tr,0,Math.ceil(tr.length/2));return}}
 
+ // Detachment (reglamento): en el paso «Deploy in Prepared Positions», la unidad con Detachment gana Infiltrate o Prepared Position el resto de la partida si su unidad base (nombre o tipo indicado, sin Detachment, una por destacamento) la tiene
+ if(!S.detInh){S.detInh=true;for(const p of [0,1]){const ids=alive(S,p),used=new Set(),detKw=id=>((D.units[S.units[id].def].kw||[]).map(k=>/^Detachment: (.+)$/i.exec(k)).filter(Boolean).map(m=>m[1]));
+  const hostOk=(h,x)=>{const d=D.units[S.units[h].def];return !detKw(h).length&&(d.name===x||d.type===x)};const has=h=>hasKw(D,S.units[h],/^(Prepared Position|Infiltrate)$/);
+  for(const id of ids){const xs=detKw(id);if(!xs.length||S.units[id].deployed)continue;const hs=ids.filter(h=>h!==id&&!used.has(h)&&xs.some(x=>hostOk(h,x)));hs.sort((q,r)=>(has(r)?1:0)-(has(q)?1:0));const h=hs[0];if(h===undefined)continue;used.add(h);
+   for(const k of ['Prepared Position','Infiltrate'])if(hasKw(D,S.units[h],new RegExp('^'+k+'$'))&&!hasKw(D,S.units[id],new RegExp('^'+k+'$'))){(S.units[id].kwAdd=S.units[id].kwAdd||[]).push(k)}}}}
  const lists=order(S).map(p=>alive(S,p).filter(id=>!S.units[id].deployed&&hasKw(D,S.units[id],/^Prepared Position$/)));
  const n=Math.max(lists[0].length,lists[1].length);
  for(let i=0;i<n;i++)for(let k=0;k<2;k++)if(lists[k][i])push(S,{k:'place',p:order(S)[k],eff:'prepDeploy',uid:lists[k][i],r:1,optional:!S.units[lists[k][i]].ppForced,c:{terr:'allied',p:order(S)[k]},data:{}});
