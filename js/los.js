@@ -20,7 +20,7 @@ function ringOf(m,N,M){const sh=m.shape;let ring=[];
  else{for(let k=0;k<sh.pts.length;k++){const p=sh.pts[k],q=sh.pts[(k+1)%sh.pts.length];for(let j=0;j<=M;j++){const f=j/(M+1);ring.push([p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f])}}}
  ring.push([sh.x,sh.y]);return ring}
 // Intervalos (t0,t1) del segmento 2D a->b dentro del polígono de tr (independiente de la altura)
-function intervals(a,b,P){const dx=b[0]-a[0],dy=b[1]-a[1],ts=[0,1];
+function intervals(a,b,P){if(segOut(a,b,P))return [];const dx=b[0]-a[0],dy=b[1]-a[1],ts=[0,1];
  for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[j],q=P[i],ex=q[0]-p[0],ey=q[1]-p[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;
   const t=((p[0]-a[0])*ey-(p[1]-a[1])*ex)/den,u=((p[0]-a[0])*dy-(p[1]-a[1])*dx)/den;if(t>0&&t<1&&u>=-1e-9&&u<=1+1e-9)ts.push(t)}
  ts.sort((x,y)=>x-y);const out=[];
@@ -37,7 +37,9 @@ function fineFree(A,B,W){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>near
    for(const [t,L] of iv){for(const [t0,t1] of L){if(Math.min(za+(zb-za)*t0,za+(zb-za)*t1)<t.h){ok=false;break}}if(!ok)break}
    if(ok)return true}}
  return false}
-function blockedBy(a,b,tr){ // ¿el rayo a->b atraviesa el prisma de tr (poly, altura h)? Exacto: recorta el segmento 2D con el polígono (sin muestreo, no se cuela por muros finos)
+function bbox(P){let b=P._bb;if(!b){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of P){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}b=[x0,y0,x1,y1];try{Object.defineProperty(P,'_bb',{value:b,enumerable:false})}catch(e){}}return b}
+function segOut(a,b,P){const B=bbox(P);return (a[0]<B[0]&&b[0]<B[0])||(a[0]>B[2]&&b[0]>B[2])||(a[1]<B[1]&&b[1]<B[1])||(a[1]>B[3]&&b[1]>B[3])}
+function blockedBy(a,b,tr){if(segOut(a,b,tr.poly))return false; // ¿el rayo a->b atraviesa el prisma de tr (poly, altura h)? Exacto: recorta el segmento 2D con el polígono (sin muestreo, no se cuela por muros finos)
  const P=tr.poly,dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],ts=[0,1];
  for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[j],q=P[i],ex=q[0]-p[0],ey=q[1]-p[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;
   const t=((p[0]-a[0])*ey-(p[1]-a[1])*ex)/den,u=((p[0]-a[0])*dy-(p[1]-a[1])*dx)/den;if(t>0&&t<1&&u>=-1e-9&&u<=1+1e-9)ts.push(t)}
@@ -72,7 +74,14 @@ function rays(A,B,W,dense){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>ne
 function convex(P){let sg=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],c=P[(i+2)%P.length],z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(Math.abs(z)<1e-12)continue;if(sg&&Math.sign(z)!==sg)return false;sg=Math.sign(z)}return true}
 // Refinamiento fino solo cuando un bloqueo total podría ser una rendija: varias piezas distintas, pieza cóncava o pieza más baja que la silueta.
 // Una sola pieza alta y convexa que tapa todos los rayos densos no deja rendijas.
-function fullyBlocked(A,B,W){if(!rays(A,B,W).every(r=>r!==null))return false;const R=rays(A,B,W,true);if(R.some(r=>r===null))return false;
+const FBC=typeof WeakMap!=='undefined'?new WeakMap():null;
+const sg=m=>{const q=m.shape;return (q.t==='c'?'c'+q.x.toFixed(3)+','+q.y.toFixed(3)+','+q.r:'p'+q.pts.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(';'))+'h'+silHeight(m)+(m.unit||'')+(m.id||'')};
+function fullyBlocked(A,B,W){ // con caché: mismo terreno (misma tabla), mismas siluetas y mismos bloqueadores -> mismo resultado
+ const tr=W&&W.terrain;if(!FBC||!tr||W.pois&&W.pois.length||typeof tr!=='object')return fullyBlocked0(A,B,W);
+ let c=FBC.get(tr);if(!c||c.n!==tr.length){c={n:tr.length,m:new Map()};FBC.set(tr,c)}
+ const k=sg(A)+'|'+sg(B)+'|'+(W.blockers||[]).map(v=>v.shape?sg(v):(v.id+':'+JSON.stringify(v.poly))).map(x=>x).join(',');
+ let r=c.m.get(k);if(r===undefined){r=fullyBlocked0(A,B,W);if(c.m.size>20000)c.m.clear();c.m.set(k,r)}return r}
+function fullyBlocked0(A,B,W){if(!rays(A,B,W).every(r=>r!==null))return false;const R=rays(A,B,W,true);if(R.some(r=>r===null))return false;
  const ids=new Set(R.map(t=>t.id));let risky=ids.size>1;if(!risky){const t=R[0];risky=!convex(t.poly)||t.h<=Math.max(silHeight(A),silHeight(B))+(TER()&&W&&(W.terrain||[]).length?Math.max(TER().elev({terrain:W.terrain},A.shape),TER().elev({terrain:W.terrain},B.shape)):0)}
  return risky?!fineFree(A,B,W):true}
 function hasLOS(A,B,W){return !fullyBlocked(A,B,W)}
