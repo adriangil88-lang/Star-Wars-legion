@@ -135,14 +135,34 @@ header.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;g
 .hv .hc.on:after{content:"✓";position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#1a1405;display:grid;place-items:center;font-weight:900}
 .hv .hc img{width:100%;display:block}.hv .hn{padding:6px 8px;font-size:12px;line-height:1.25}.hv .hn small{color:var(--mut)}
 .hv .hft{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#07091200,#070912f8 30%);flex-wrap:wrap}.hv .hmsg{width:100%;text-align:center;font-size:12px;color:var(--bad)}.hv .hft button{padding:12px 20px;border-radius:12px;min-height:48px}
+
+/* ===== UI móvil: facciones deslizables, ajustes plegables, zonas táctiles 44px, estado de guardado ===== */
+@media(max-width:959px){
+ button{min-height:44px}.seg button{min-height:44px;white-space:nowrap}.ibtn{width:44px;min-height:44px}.step button{width:44px;min-height:44px}.chip{min-height:40px;padding:8px 14px}
+ .add{width:44px;height:44px;min-height:44px;font-size:24px}.uc.cnt:after{right:58px}.rc .ac button{min-height:44px}.abar button{min-height:44px}
+ .facs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px!important;padding:2px 2px 6px;scrollbar-width:none;min-width:0;max-width:100%}.facs::-webkit-scrollbar{display:none}
+ .facs .ft{flex:0 0 112px;scroll-snap-align:start;min-height:58px!important}.facs .ft b{font-size:12px!important}
+ .chips{flex-wrap:nowrap!important;scroll-snap-type:x proximity;max-width:100%}.chip{flex:0 0 auto;min-height:44px}.hero,.cols>div,.panel{min-width:0;max-width:100%}.ph .search{min-width:0}
+ .cfgtg{display:flex!important}.cfg.fold{display:none!important}
+ .appbar .hp{display:inline-flex!important}.sw{display:none}header.appbar{gap:6px;padding-left:10px;padding-right:10px}.brand{display:none}
+}
+.cfgtg{display:none;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:var(--pn);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;min-height:48px}
+.cfgtg b{font-size:14px}.cfgtg span{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cfgtg i{font-style:normal;transition:transform .2s}.cfgtg.open i{transform:rotate(180deg)}
+.appbar .hp{display:none;align-items:baseline;gap:3px;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;padding:4px 10px;border-radius:99px;background:#0d1424;border:1px solid var(--line)}.appbar .hp small{color:var(--mut);font-weight:600;font-size:11px}.appbar .hp.over{color:var(--bad);border-color:#7a2f2b}.appbar .hp.ok{border-color:#1f6b4f}
+#svst{font-size:11px;color:var(--mut);white-space:nowrap}#svst.err{color:var(--bad)}
+.toastx{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:130;display:flex;gap:12px;align-items:center;background:#1b2742;color:#fff;border:1px solid #34405a;border-radius:12px;padding:8px 8px 8px 16px;font:14px system-ui;max-width:92vw}.toastx button{min-height:36px;padding:4px 12px;background:var(--ac);color:#1a1405;border:0;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(min-width:700px){.facs{grid-template-columns:repeat(6,1fr)!important}.ft{min-height:68px}.ft span{font-size:10.5px}}
+@media(min-width:960px){.cols{align-items:start}.ptsbig{font-size:30px}}
 </style></head><body>
 <header class="appbar"><div class="brand"><i>✦</i><span>LEGION</span></div>
- <div class="seg"><button id="tabB" class="pri">⚔ Ejército</button><button id="tabP">▶ Jugar</button></div><div class="sp"></div>
+ <div class="seg"><button id="tabB" class="pri">⚔ Ejército</button><button id="tabP">▶ Jugar</button></div><div class="sp"></div><span class="hp" id="hp"></span><span id="svst" title="Estado del guardado"></span>
  <button id="sv" class="ibtn" title="Guardar ejército">💾</button><button id="clr" class="ibtn" title="Vaciar ejército">🗑</button></header>
 <div class="hid"><select id="fmt"><option value="standard">Estándar</option><option value="skirmish">Escaramuza</option><option value="recon">Recon</option></select><select id="fac"></select></div>
 <main class="wrap"><div class="hero">
  <div class="facs" id="facs"></div>
- <div class="cfg"><div><div class="lab">Formato</div><div class="seg" id="fseg"></div></div>
+ <button class="cfgtg" id="cfgtg" aria-expanded="false"><b>Ajustes</b><span id="cfgsum"></span><i>▾</i></button>
+ <div class="cfg fold" id="cfgbox"><div><div class="lab">Formato</div><div class="seg" id="fseg"></div></div>
   <div><div class="lab">Puntos del ejército</div><div style="display:flex;align-items:center;gap:12px"><div class="ptsbig"><span id="pts"></span></div><div class="meter" id="mt" style="flex:1"><i></i></div></div></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap"><div><div class="lab">Límite</div><div class="step"><button id="lm" aria-label="menos">−</button><input id="lim" type="number" inputmode="numeric"><button id="lp" aria-label="más">＋</button></div></div>
    <div><div class="lab">Fuerza de batalla</div><select id="bf" style="max-width:210px"></select></div></div></div></div>
@@ -155,7 +175,7 @@ header.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;g
 
 <section id="play" style="display:none;padding:8px"><div id="ptb" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><button id="demo">Nueva partida</button><button id="b3d" style="display:none">3D</button><button id="d3d" title="Descarga todos los modelos 3D (unos 60 MB) para jugar sin conexión. Es opcional.">⬇ Offline</button><select id="bg3" style="display:none" title="Terreno del campo (solo vista 3D)"><option value="">Campo de la partida</option><option value="desert">Desierto</option><option value="desert2">Desierto 2</option><option value="volcano">Volcán</option><option value="city1">Ciudad 1</option><option value="city2">Ciudad 2 (generada)</option><option value="beach">Playa</option><option value="snow">Nieve (generada)</option><option value="jungle">Jungla (generada)</option><option value="mud">Barro (generado)</option><option value="hangar">Hangar Imperial</option><option value="bespin">Ciudad de las Nubes (Bespin)</option></select><select id="bv" style="display:none"><option value="tilt">Inclinada</option><option value="top">Cenital</option><option value="side">Lateral</option></select><select id="bq" title="Calidad gráfica 3D" style="display:none"><option value="">Calidad: auto</option><option value="max">Máxima</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select><span id="info" class="sm">Pulsa «Nueva partida» para empezar</span></div><canvas id="cv" style="width:100%;height:min(52vh,86vw);background:#0b0e14;border-radius:10px"></canvas><div id="panel" style="margin:8px 0"></div><div id="plog" class="sm" style="max-height:22vh;overflow:auto;border-top:1px solid #333;padding-top:4px"></div></section>
 <div id="sheet"></div><div id="pop"><img id="pi"></div>
-<script src="js/persist.js"></script>
+<script src="js/persist.js"></script><script src="js/ux.js"></script>
 <script>/* paquetes binarios: pack/idx2.json (ruta -> [archivo, offset, longitud]); miniaturas 'th/img/..' y completas; modelos 3D */
 (function(){var IDX=null,IP=null,BP={},U={},ACT=0,WQ=[];
 function retry(f,t){return f().catch(function(e){if(t>=4)throw e;return new Promise(function(r){setTimeout(r,700*(t+1))}).then(function(){return retry(f,t+1)})})}
@@ -186,7 +206,11 @@ const FN={Rebel:'Alianza Rebelde',Empire:'Imperio',Republic:'República',Separat
 function zoom(src){$('pi').src=src;$('pop').style.display='flex'}
 $('pop').onclick=()=>$('pop').style.display='none';
 function img(src,cls){const e=document.createElement('img');e.src=src;e.loading='lazy';e.draggable=false;return e}
-function save(){try{localStorage.setItem('legion_army',JSON.stringify(A))}catch(e){}}
+function setSt(ok){const e=$('svst');if(!e)return;e.className=ok?'':'err';e.innerHTML=ok?'✓<span class="sw"> Guardado</span>':'⚠<span class="sw"> Sin guardar</span>';e.title=ok?'Ejército guardado en este dispositivo':'No se pudo guardar: este navegador bloquea el almacenamiento'}
+function save(){try{localStorage.setItem('legion_army',JSON.stringify(A));setSt(true)}catch(e){setSt(false)}}
+function toastU(msg,label,fn){document.querySelectorAll('.toastx').forEach(x=>x.remove());const d=document.createElement('div');d.className='toastx';d.append(document.createTextNode(msg));const b=document.createElement('button');b.textContent=label;b.onclick=()=>{d.remove();fn()};d.append(b);document.body.append(d);setTimeout(()=>d.remove(),7000)}
+function cfgToggle(open){const t=$('cfgtg'),c=$('cfgbox');if(!t||!c)return;const o=open===undefined?c.classList.contains('fold'):open;c.classList.toggle('fold',!o);t.classList.toggle('open',o);t.setAttribute('aria-expanded',o)}
+document.addEventListener('DOMContentLoaded',()=>{const t=$('cfgtg');if(t)t.onclick=()=>cfgToggle()});
 function load(){try{const s=JSON.parse(localStorage.getItem('legion_army'));if(s)A=s}catch(e){}}
 Promise.all([fetch('data/data.json').then(r=>r.json()),window.PACKS,window.PERSIST_READY]).then(([d])=>{D=d;
  $('fac').innerHTML=Object.entries(FN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
@@ -208,14 +232,14 @@ $('lim').onchange=()=>{A.limit=+$('lim').value||A.limit;draw()};
 $('lm').onclick=()=>{A.limit=Math.max(50,(+A.limit||0)-50);sync();draw()};$('lp').onclick=()=>{A.limit=(+A.limit||0)+50;sync();draw()};
 $('fac').onchange=()=>{A.faction=$('fac').value;A.units=[];sync();draw()};
 $('bf').onchange=()=>{A.battleForce=$('bf').value;const b=D.battleforces.find(x=>x.id===A.battleForce);if(b&&BFFAC[b.faction]&&A.faction!==BFFAC[b.faction]){A.faction=BFFAC[b.faction];A.units=[];sync()}draw()};
-$('clr').onclick=()=>{if(A.units.length&&!confirm('¿Vaciar el ejército?'))return;A.units=[];draw()};
+$('clr').onclick=()=>{if(!A.units.length)return;const old=A.units;A.units=[];draw();toastU('Ejército vaciado','Deshacer',()=>{A.units=old;draw()})};
 $('sv').onclick=()=>{save();const b=$('sv'),o=b.textContent;b.textContent='✓';setTimeout(()=>b.textContent=o,900)};
 /* ---- ejércitos guardados para todas las partidas ---- */
 const SK='legion_armies';
 function savedList(){try{const l=JSON.parse(localStorage.getItem(SK)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}}
 function putList(l){try{localStorage.setItem(SK,JSON.stringify(l));return true}catch(e){return false}}
 function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1b2742;color:#fff;border:1px solid #34405a;border-radius:12px;padding:10px 16px;z-index:120;font:14px system-ui;max-width:88vw;text-align:center';document.body.append(d);setTimeout(()=>d.remove(),2200)}
-$('aDel').onclick=()=>{if(!A.units.length){toast('El ejército ya está vacío');return}if(!confirm('¿Eliminar el ejército que has montado? (los ejércitos guardados no se tocan)'))return;A.units=[];draw();toast('Ejército eliminado')};
+$('aDel').onclick=()=>{if(!A.units.length){toast('El ejército ya está vacío');return}const old=A.units;A.units=[];draw();toastU('Ejército eliminado (los guardados no se tocan)','Deshacer',()=>{A.units=old;draw()})};
 $('aSave').onclick=()=>{if(!A.units.length){toast('Añade unidades antes de guardar');return}
  const res=Army.validate(D,A),key=JSON.stringify([A.faction,A.format,A.battleForce||'',A.units]);let l=savedList();
  const name=(FN[A.faction]||A.faction)+' · '+((Army.FORMATS[A.format]||{}).label||A.format)+' · '+res.points+' pts · '+A.units.length+' uds';
@@ -254,7 +278,7 @@ function draw(){if(!D)return;setTimeout(gatePlay,0);try{if(A.units.length||local
  const res=Army.validate(D,A);const pct=Math.min(100,res.points/res.limit*100);
  $('pts').innerHTML=`${res.points}<small> / ${res.limit}</small>`;$('pts').style.color=res.ok?'':'var(--bad)';
  [$('mt'),$('mt2')].forEach(m=>{m.querySelector('i').style.width=pct+'%';m.classList.toggle('over',res.points>res.limit)});
- $('dk1').textContent=(Army.FORMATS[A.format]||{}).label||'';$('dk2').textContent=`${res.points} / ${res.limit} pts · ${A.units.length} uds`;$('ucount').textContent=A.units.length+' unidades';
+ $('dk1').textContent=(Army.FORMATS[A.format]||{}).label||'';{const hp=$('hp');if(hp){hp.innerHTML=res.points+'<small>/'+res.limit+'</small>';hp.className='hp'+(res.points>res.limit?' over':(res.ok?' ok':''))}const bfN=(D.battleforces.find(x=>x.id===A.battleForce)||{}).name;const cs=$('cfgsum');if(cs)cs.textContent=((Army.FORMATS[A.format]||{}).label||'')+' · '+A.limit+' pts'+(bfN?' · '+bfN:'')}$('dk2').textContent=`${res.points} / ${res.limit} pts · ${A.units.length} uds`;$('ucount').textContent=A.units.length+' unidades';
  $('val').innerHTML=res.errors.map(e=>`<div class="bad">✗ ${e}</div>`).join('')+res.warnings.map(e=>`<div class="wr">⚠ ${e}</div>`).join('')||'<div class="okk">✓ Ejército válido</div>';
  const ar=$('army');ar.innerHTML='';const F=Army.FORMATS[A.format].ranks;
  if(!A.units.length)ar.append(mk('div','empty','Toca una unidad del catálogo para añadirla.<br><span class="sm">Necesitas al menos un comandante.</span>'));

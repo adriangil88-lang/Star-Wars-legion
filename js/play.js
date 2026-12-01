@@ -35,6 +35,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const R=root.Engine.apply(D,S,a);if(R.error){if(snap)S=JSON.parse(snap);log('<i>⚠ '+R.error+'</i>');return false}
   if(snap){HIST.push(snap);if(HIST.length>60)HIST.shift();recOpen=false}
   if(!NET&&root.AI2&&a.p===H)root.AI2.observe(D,S,a,H); // modelo del humano: la IA anticipa sus decisiones
+  try{if(root.Haptic){const ts=R.events.map(e=>e.t);if(ts.includes('defeated'))root.Haptic.pulse('hard');else if(ts.includes('down'))root.Haptic.pulse('hit');else if(ts.includes('roll')||ts.includes('defense'))root.Haptic.pulse('tick')}}catch(e){}
   S=R.state;const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log(t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});if(NET)NET.send({t:'st',S,ev:evs});BD.draw();render();announce();learnCheck();saveGame();return true}
 
 

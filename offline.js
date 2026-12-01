@@ -22,6 +22,14 @@
     var b = box(); clearTimeout(hideT);
     var st = { prog: ['#1c2a3f', '1px solid #3c8dff'], ok: ['#12331f', '2px solid #38c172'], warn: ['#3a2a10', '2px solid #f0a020'] }[kind];
     b.style.background = st[0]; b.style.border = st[1]; b.style.display = 'block';
+    if (kind === 'prog') {
+      var pill = !b._open;
+      b.style.top = 'calc(env(safe-area-inset-top,0px) + 58px)'; b.style.bottom = 'auto'; b.style.left = 'auto'; b.style.right = '10px'; b.style.transform = 'none';
+      b.style.padding = pill ? '5px 10px' : '10px 14px'; b.style.fontSize = pill ? '12px' : '14px'; b.style.maxWidth = pill ? '210px' : 'min(94vw,420px)'; b.style.opacity = pill ? '.92' : '1'; b.style.cursor = 'pointer';
+      b.onclick = function () { b._open = !b._open; show('prog', b._full, null, null); };
+      b._full = html; var m = html.match(/(\d+\/\d+)(?: · ([\d.,]+ ?MB))?/); b._short = '<b>⬇ Offline</b> ' + (m ? m[1] : '') + (html.match(/width:(\d+)%/) ? '<div style="height:4px;background:#ffffff33;border-radius:2px;margin-top:4px;overflow:hidden"><div style="height:100%;width:' + html.match(/width:(\d+)%/)[1] + '%;background:#3c8dff"></div></div>' : '');
+      html = pill ? b._short : html; b.title = 'Toca para ver el detalle';
+    } else { b.style.top = 'auto'; b.style.bottom = '14px'; b.style.left = '50%'; b.style.right = 'auto'; b.style.transform = 'translateX(-50%)'; b.style.padding = '10px 14px'; b.style.fontSize = '14px'; b.style.maxWidth = 'min(94vw,520px)'; b.style.cursor = 'default'; b.onclick = null; b._open = false; }
     b.innerHTML = html;
     if (btnText) {
       var x = document.createElement('button'); x.textContent = btnText;

@@ -101,6 +101,7 @@ function buildMenu(){menu.innerHTML=''; var ptb=$('ptb');menu.append(ptb);
   mk('🎴 Unidades y cartas',function(){openTab('units')}),mk('📖 Reglas de esta fase',function(){openTab('rules')}),mk('📜 Registro',function(){openTab('log')}),
   mk('❓ FAQ / palabras clave',function(){var f=document.querySelector('.faqb');if(f)f.click()}),
   mk('3D / 2D',function(){var b=$('b3d');b.style.display='';b.click();b.style.display='none'}),
+  mk((window.Haptic&&window.Haptic.on?'📳 Vibración: sí':'📳 Vibración: no'),function(){if(window.Haptic){window.Haptic.set(!window.Haptic.on);if(window.Haptic.on)window.Haptic.pulse('hit')}}),
   mk('⚔ Volver al ejército',function(){$('tabB').click()}))}
 function restoreMenu(){var play=$('play');if($('ptb')&&$('ptb').parentNode===menu)play.prepend($('ptb'))}
 top.querySelector('#hudBtn').onclick=function(e){e.stopPropagation();document.body.classList.toggle('hmenu')};
