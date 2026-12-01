@@ -155,6 +155,7 @@ header.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;g
 
 <section id="play" style="display:none;padding:8px"><div id="ptb" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><button id="demo">Nueva partida</button><button id="b3d" style="display:none">3D</button><button id="d3d" title="Descarga todos los modelos 3D (unos 60 MB) para jugar sin conexión. Es opcional.">⬇ Offline</button><select id="bg3" style="display:none" title="Terreno del campo (solo vista 3D)"><option value="">Campo de la partida</option><option value="desert">Desierto</option><option value="desert2">Desierto 2</option><option value="volcano">Volcán</option><option value="city1">Ciudad 1</option><option value="city2">Ciudad 2 (generada)</option><option value="beach">Playa</option><option value="snow">Nieve (generada)</option><option value="jungle">Jungla (generada)</option><option value="mud">Barro (generado)</option><option value="hangar">Hangar Imperial</option><option value="bespin">Ciudad de las Nubes (Bespin)</option></select><select id="bv" style="display:none"><option value="tilt">Inclinada</option><option value="top">Cenital</option><option value="side">Lateral</option></select><select id="bq" title="Calidad gráfica 3D" style="display:none"><option value="">Calidad: auto</option><option value="max">Máxima</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select><span id="info" class="sm">Pulsa «Nueva partida» para empezar</span></div><canvas id="cv" style="width:100%;height:min(52vh,86vw);background:#0b0e14;border-radius:10px"></canvas><div id="panel" style="margin:8px 0"></div><div id="plog" class="sm" style="max-height:22vh;overflow:auto;border-top:1px solid #333;padding-top:4px"></div></section>
 <div id="sheet"></div><div id="pop"><img id="pi"></div>
+<script src="js/persist.js"></script>
 <script>/* paquetes binarios: pack/idx2.json (ruta -> [archivo, offset, longitud]); miniaturas 'th/img/..' y completas; modelos 3D */
 (function(){var IDX=null,IP=null,BP={},U={},ACT=0,WQ=[];
 function retry(f,t){return f().catch(function(e){if(t>=4)throw e;return new Promise(function(r){setTimeout(r,700*(t+1))}).then(function(){return retry(f,t+1)})})}
@@ -187,7 +188,7 @@ $('pop').onclick=()=>$('pop').style.display='none';
 function img(src,cls){const e=document.createElement('img');e.src=src;e.loading='lazy';e.draggable=false;return e}
 function save(){try{localStorage.setItem('legion_army',JSON.stringify(A))}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem('legion_army'));if(s)A=s}catch(e){}}
-Promise.all([fetch('data/data.json').then(r=>r.json()),window.PACKS]).then(([d])=>{D=d;
+Promise.all([fetch('data/data.json').then(r=>r.json()),window.PACKS,window.PERSIST_READY]).then(([d])=>{D=d;
  $('fac').innerHTML=Object.entries(FN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
  buildFacs();fillBf();
  load();sync();draw()});
@@ -223,7 +224,9 @@ $('aSave').onclick=()=>{if(!A.units.length){toast('Añade unidades antes de guar
 $('aLoad').onclick=()=>{const l=savedList();const m=document.createElement('div');m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:98;display:flex;align-items:center;justify-content:center';
  const p=document.createElement('div');p.style.cssText='background:#1b2430;color:#eee;width:min(94vw,520px);max-height:80vh;overflow:auto;border-radius:12px;padding:12px;font:14px system-ui';
  const close=()=>m.remove();m.onclick=e=>{if(e.target===m)close()};
- function draw2(){const L=savedList();p.innerHTML='<div style="display:flex;align-items:center;margin-bottom:8px"><b style="flex:1;font-size:16px">Ejércitos guardados</b><button id="xx">✕</button></div>';p.querySelector('#xx').onclick=close;
+ function draw2(){const L=savedList();p.innerHTML='<div style="display:flex;align-items:center;margin-bottom:8px"><b style="flex:1;font-size:16px">Ejércitos guardados</b><button id="ex" title="Exportar copia de seguridad">⬇</button> <button id="im" title="Importar copia">⬆</button> <button id="xx">✕</button></div>';p.querySelector('#xx').onclick=close;
+  p.querySelector('#ex').onclick=()=>{const b=new Blob([JSON.stringify({v:1,armies:savedList(),current:A})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='legion-ejercitos.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+  p.querySelector('#im').onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);const L=Array.isArray(d.armies)?d.armies:[];const cur=savedList();L.forEach(x=>{if(x&&x.k&&x.A&&!cur.some(y=>y.k===x.k))cur.push(x)});putList(cur.slice(0,40));toast('Importados '+L.length+' ejércitos');draw2()}catch(e){toast('Archivo no válido')}};r.readAsText(f.files[0])};f.click()};
   if(!L.length){p.insertAdjacentHTML('beforeend','<p>Todavía no has guardado ningún ejército. Usa «Guardar ejército» y aparecerá aquí en todas tus partidas.</p>');return}
   L.forEach((r,i)=>{const row=document.createElement('div');row.style.cssText='display:flex;gap:6px;align-items:center;border:1px solid #34405a;border-radius:10px;padding:8px;margin-bottom:6px';
    row.innerHTML='<div style="flex:1;min-width:0"><div style="font-weight:700">'+r.name+'</div><div style="opacity:.6;font-size:12px">'+new Date(r.t).toLocaleString()+'</div></div>';
@@ -235,7 +238,7 @@ const RO=['Commander','Operative','Corps','Special Forces','Support','Heavy'];
 function setView(v){$('cols').className='cols v-'+v;$('vc').className=v==='cat'?'on':'';$('vr').className=v==='ros'?'on':''}
 $('vc').onclick=()=>setView('cat');$('vr').onclick=()=>setView('ros');
 const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
-function draw(){if(!D)return;setTimeout(gatePlay,0);
+function draw(){if(!D)return;setTimeout(gatePlay,0);try{if(A.units.length||localStorage.getItem('legion_army')===null)save()}catch(e){}
  const q=$('q').value.toLowerCase();
  const pool=D.units.filter(u=>u.img&&u.dup_of==null&&!u.old&&(A.faction==='Mercenary'?(A.battleForce&&Army.bfAllows(D,A.battleForce,u)):(Army.facOf(u)===A.faction||Army.isMerc(u)&&Army.mercAllows(u,A.faction)))&&(!A.battleForce||Army.bfAllows(D,A.battleForce,u)));
  const rc={};pool.forEach(u=>rc[u.rank]=(rc[u.rank]||0)+1);
