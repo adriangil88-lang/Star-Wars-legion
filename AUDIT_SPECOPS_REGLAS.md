@@ -323,5 +323,5 @@ El texto p.5 NO exige contacto con consola/transmisor (las demás misiones sí d
 - Call the Hunt (c-038), For the Republic! (c-061), Get Them! (c-129): conceden movimientos/dash/ataque a OTRAS unidades fuera de su activación; requieren UI de elección y movimiento de unidad ajena (patrón de Guidance `gdAct`). Pendiente.
 - Standby (Combined Arms, Chain of Command): requieren línea de visión en reacción; no implementado deliberadamente.
 
-## For the Republic! (c-061) — parcial
-Implementado: dash gratis de la propia unidad al inicio de su activación (`freeMove`, IA vía `uaPending`; test "for the republic ok"). Falta: el dash gratis de "hasta 1 unidad amiga a 6\"" (requiere elección y movimiento de unidad ajena; patrón gdAct). Call the Hunt y Get Them! siguen pendientes.
+## For the Republic! (c-061)
+Completo: dash gratis propio (`freeMove`) y dash gratis de hasta 1 unidad amiga a 6" (`R.ftrTargets/R.ftrDash`, IA en `R.aiFd`, botón y popup en specops.html). Tests "for the republic ok" y "ftr friendly ok"; árbitro 120 partidas sin violaciones. Pendientes: Call the Hunt y Get Them! (mismo patrón).

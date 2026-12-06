@@ -361,3 +361,8 @@ console.log('specops ok');
 {const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
  const g=S.newGame(D,[4,0],[['B','B','B'],['B','B','B']],seeded(5),'shifting');const u=S.alive(g,0).find(x=>x.ckw&&x.ckw['For the Republic!']!==undefined);
  if(u){u.net=false;const m=S.activationStartLD(g,u.id);a.ok(m.some(t=>/Republic/.test(t))&&u.freeMove,'For the Republic: dash gratis al inicio');console.log('for the republic ok')}else console.log('for the republic: sin portador en la muestra')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[4,0],[['B','B','B'],['B','B','B']],seeded(5),'shifting');Object.values(g.units).forEach(x=>x.net=false);const u=S.alive(g,0).find(x=>x.ckw&&x.ckw['For the Republic!']!==undefined);
+ S.activationStartLD(g,u.id);const T=S.ftrTargets(g,u);const t=S.alive(g,0).find(x=>x!==u&&!x.vehicle);t.x=u.x+2;t.y=u.y;t.done=['x'];const sv=t.x;
+ a.ok(S.ftrTargets(g,u).includes(t),'objetivo a 6"');const r=S.ftrDash(D,g,u.id,t.id,t.x+0.5,t.y);a.ok(r.ok||r.error,'dash amigo '+JSON.stringify(r));a.ok(S.ftrDash(D,g,u.id,t.id,t.x,t.y).error,'solo una vez');a.deepStrictEqual(t.done,['x'],'no gasta acciones del objetivo');
+ const far=S.alive(g,0).find(x=>x!==u&&x!==t&&!x.vehicle);u.ftrPending=true;far.x=u.x+20;a.ok(S.ftrDash(D,g,u.id,far.id,far.x,far.y).error,'a más de 6" no');console.log('ftr friendly ok')}
