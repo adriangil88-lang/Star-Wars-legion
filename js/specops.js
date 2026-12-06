@@ -105,7 +105,7 @@ R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,
   if(!(du.type==='Droid Trooper')||true)R.gainSupp(D,S,d,1+(a._sx||0),rnd);a._sx=0; a.acted=true;a.done.push('attack');return{hits,crits,blocks:bl,dmg,dead:d.dead}};
 // Arcos de fuego (Fixed X): frontal/trasero/laterales de 90° respecto a la orientación u.face; el defensor basta que esté parcialmente dentro (tolerancia = radio de peana)
 R.inArc=(a,d,spec)=>{const f=typeof a.face==='number'?a.face:0,dx=d.x-a.x,dy=d.y-a.y,dist=Math.hypot(dx,dy)||1e-9,ang=Math.atan2(dy,dx),tol=Math.asin(Math.min(1,0.7/dist));
-  const inside=c=>{let df=Math.abs(((ang-(f+c)+Math.PI*3)%(Math.PI*2))-Math.PI);df=Math.PI-df;return df<=Math.PI/4+tol};
+  const inside=c=>{let df=Math.abs(((ang-(f+c)+Math.PI*3)%(Math.PI*2))-Math.PI);return df<=Math.PI/4+tol};
   const L=String(spec).toLowerCase();return(L.includes('front')&&inside(0))||(L.includes('rear')&&inside(Math.PI))||(L.includes('side')&&(inside(Math.PI/2)||inside(-Math.PI/2)))};
 R.aim=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'aim'))return{error:'acción repetida'};u.aim=true;u.aimedNow=true;u.done.push('aim');return{ok:true}};
 R.dodge=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'dodge'))return{error:'acción repetida'};u.dodge=(u.dodge||0)+1;u.done.push('dodge');return{ok:true}};

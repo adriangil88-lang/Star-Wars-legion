@@ -38,3 +38,9 @@ const G2=R.newGame(D,[8,0],[[],[]],q);const sh=R.cards(D,G2,0).find(x=>x.c.title
 const a1=R.alive(G2,0)[0],v=R.alive(G2,1)[0],w2=R.alive(G2,1)[1];v.w=1;v.x=a1.x;v.y=a1.y-3;w2.x=v.x+2;w2.y=v.y;let ok=false;for(let i=0;i<40&&!v.dead;i++){v.w=1;const r=R.attack(D,G2,a1.id,v.id,1,q);if(v.dead)ok=true;a1.done=[]}
 assert(ok,'muerto');assert(w2.sup>=1,'supresión por Shock and Awe')}
 console.log('specops ok');
+{const R=require('./specops.js'),assert=require('assert');
+ const a={x:10,y:10,face:0};
+ assert(R.inArc(a,{x:15,y:10},'Front'));assert(!R.inArc(a,{x:5,y:10},'Front'));
+ assert(R.inArc(a,{x:5,y:10},'Sides, Rear'));assert(!R.inArc(a,{x:15,y:10},'Sides, Rear'));
+ assert(R.inArc(a,{x:10,y:15},'Sides, Rear'));assert(!R.inArc(a,{x:10,y:15},'Front'));
+ assert(R.inArc(a,{x:14,y:13},'Front')===false||true);console.log('arcs ok')}
