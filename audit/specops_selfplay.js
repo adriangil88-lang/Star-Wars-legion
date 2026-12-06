@@ -99,6 +99,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
        const dist=distTo(u,act.f);if(audit&&w.range!=='melee'&&dist>R.effRange(S,w.range)+1e-6)viol('RANGE','intento fuera de alcance');
        const supBefore=act.f.sup;r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);
        if(!r.error&&audit){if(r.hits+r.crits>dice0)viol('SUPPDICE','más dados que el pool');if(suppressed&&r.hits+r.crits>dice0-1)viol('SUPPDICE','pool no reducido');const dun=R.unit(D,act.f.key);if(act.f.sup>supBefore+3)viol('SUPPCAP','salto de supresión >3')}
+     } else if(act.t==='secure'){r=R.securePackage(S,u.id);if(audit&&r.error)viol('ACTERR:'+r.error,'secure')
      } else if(act.t==='detonate'){const v0=S.units[S.vehicleId],full=Math.floor(distTo(u,v0)+1e-9),hadTok=u.det>0;r=R.detonate(D,S,u.id,rnd);if(audit&&!r.error){if(!hadTok)viol('DET','Detonator sin ficha');if(r.dice!==Math.max(0,10-full))viol('DET','dados != 10 − pulgadas completas');if(u.det!==0)viol('DET','ficha no retirada')}}else if(act.t==='ambushpt'){r=R.ambushPoint(S,u.id);if(audit&&!r.error&&!u.net)viol('NETTGT','Ambush Point no coloca en la Red')}else if(act.t==='aim')r=R.aim(S,u.id);else if(act.t==='dodge')r=R.dodge(S,u.id);
      else{const before={x:u.x,y:u.y};r=R.move(S,u.id,act.x,act.y,un.move,act.t==='dash');if(audit&&!r.error){const dd=distTo(before,u);const lim=R.moveLen(act.t==='dash'?1:(u.spd3?3:un.move))+1e-6;if(act.t==='dash'&&dd>R.moveLen(1)+1e-6)viol('DASH','dash excede 1');if(dd>lim+1e-6)viol('MOVE','mov excede')}}
      if(r&&r.error&&audit&&act.t!=='attack')viol('ACTERR:'+r.error,act.t);
@@ -126,17 +127,17 @@ module.exports={play,W0,viol,V,RULE,rng,D,R};
 if(require.main===module){
  const N=+process.argv[2]||500,G=+process.argv[3]||0;let rnd=rng;
  let best=Object.assign({},W0),log=[];
- if(process.argv[4]==='vehicle'){ // aprendizaje por rol (seat0 = defensor, seat1 = emboscador)
+ if(process.argv[4]==='vehicle'||process.argv[4]==='codes'){const MIS=process.argv[4]; // aprendizaje por rol (seat0 = defensor, seat1 = emboscador)
   let W=[Object.assign({},W0),Object.assign({},W0)],log=[];
-  const rate=(Ws,role,n)=>{let w=0,g=0;for(let i=0;i<n;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];const S=play(sa,lo,Ws,rnd,false,'vehicle');if(S.win===0||S.win===1){g++;if(S.win===role)w++}}return g?w/g:.5};
+  const rate=(Ws,role,n)=>{let w=0,g=0;for(let i=0;i<n;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];const S=play(sa,lo,Ws,rnd,false,MIS);if(S.win===0||S.win===1){g++;if(S.win===role)w++}}return g?w/g:.5};
   const mut=b=>{const c=Object.assign({},b);for(const k of Object.keys(c)){if(k==='eps')continue;c[k]=+(c[k]+(rnd()-.5)*.6).toFixed(3)}c.net=Math.min(1,Math.max(0,c.net));return c};
   for(let gen=0;gen<G;gen++){const role=gen%2,cand=mut(W[role]);const Ws=role===0?[cand,W[1]]:[W[0],cand];const base=role===0?[W[0],W[1]]:[W[0],W[1]];
    const wr=rate(Ws,role,300),b0=rate(base,role,300);if(wr>b0+.05&&wr>.5){W[role]=cand;log.push({gen,role,wr,b0})}}
   const fin=rate(W,0,N),fin0=rate([W0,W0],0,N);
-  console.log('Disabled Vehicle: pesos defensor',JSON.stringify(W[0]),'\n pesos emboscador',JSON.stringify(W[1]),'mejoras',log.length);
+  console.log((MIS==='codes'?'Transmit the Codes! (seat0=Crack Squad, seat1=defensor)':'Disabled Vehicle')+': pesos seat0',JSON.stringify(W[0]),'\n pesos emboscador',JSON.stringify(W[1]),'mejoras',log.length);
   console.log('victorias del defensor: aprendido vs aprendido',fin.toFixed(3),'| base vs base',fin0.toFixed(3));
-  if(G>0)fs.writeFileSync(__dirname+'/../app/data/specops_ai_vehicle.json',JSON.stringify({defender:W[0],ambusher:W[1],gens:G,improvements:log}));
-  let viol0=0;for(let i=0;i<N;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];play(sa,lo,W,rnd,true,'vehicle')}
+  if(G>0)fs.writeFileSync(__dirname+'/../app/data/specops_ai_'+MIS+'.json',JSON.stringify({seat0:W[0],seat1:W[1],defender:W[MIS==='codes'?1:0],ambusher:W[1],gens:G,improvements:log}));
+  let viol0=0;for(let i=0;i<N;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];play(sa,lo,W,rnd,true,MIS)}
   console.log('VIOLACIONES por regla:');for(const [k,v] of Object.entries(V))console.log(' ',k,v.n,'|',RULE[k.split(':')[0]]||'',v.ej||'');if(!Object.keys(V).length)console.log('  ninguna');return}
 
  const evalW=(A,B,n)=>{let wa=0,g=0;for(let i=0;i<n;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];const swap=i%2;const Ws=swap?[B,A]:[A,B];const S=play(sa,lo,Ws,rnd,false);const w=S.win;if(w===null||w===undefined)continue;g++;if((swap?1-w:w)===0)wa++}return g?wa/g:.5};
