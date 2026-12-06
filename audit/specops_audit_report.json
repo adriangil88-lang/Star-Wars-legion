@@ -1,0 +1,29 @@
+{
+ "V": {},
+ "RULE": {
+  "REPEAT": "Actions: a unit cannot perform the same action twice in an activation (incl. move/dash)",
+  "DASH": "Dash: speed-1 move, no climbing",
+  "MOVE": "Movement: no más que la herramienta de velocidad",
+  "BOARD": "Battlefield 36\"x36\": unidades dentro del tablero",
+  "SUPPDICE": "Suppression: unidad suprimida quita 1 dado rojo→negro→blanco antes de tirar",
+  "PANIC": "Courage: tras el pánico las fichas quedan = Valor (nunca más)",
+  "DROIDSUPP": "Droid Trooper no puede estar suprimido",
+  "COVER": "Cover: solo convierte Surge de defensa en Block (ligera 1, pesada 2)",
+  "ACT1": "Cada unidad se activa una vez por ronda",
+  "ALT": "Los jugadores alternan activaciones",
+  "ROUNDS": "Cuatro rondas (+1 solo en empate)",
+  "VP": "Shifting Priorities: gana con ≥7 PV; si no, más PV tras ronda 4",
+  "DEAD": "Unidad con 0 heridas se retira; no actúa",
+  "SURGE": "Fichas de Surge se gastan (no negativas)",
+  "TOKENS": "Fichas no negativas",
+  "RANGE": "Arma: no se puede atacar fuera de alcance",
+  "ATK2": "Una acción de ataque por activación (salvo que el arma lo diga)",
+  "SUPPCAP": "Supresión no acumula tras pánico por encima del Valor al final de ronda"
+ },
+ "wins": [
+  247,
+  149
+ ],
+ "ties": 4,
+ "tot": 400
+}
