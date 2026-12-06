@@ -69,7 +69,13 @@ R.FX={ // efectos implementados por título (el resto se registra como pendiente
  'Ruthless':(S,p)=>{S.fx[p].ruthless=true;return'ataques de unidades con orden contra enemigas sin orden: Suppressive 1'},
  'Occupation Protocols':(S,p)=>{S.fx[p].occupation=true;return'unidades a 3" de un objetivo: Critical 1'},
  'For the Empire!':(S,p)=>{let n=0;R.alive(S,p).forEach(u=>{if((S.obj||[]).some(o=>Math.hypot(o.x-u.x,o.y-u.y)<=3)){grant([u],'aim');n++}});return n+' unidad(es) a 3" de un objetivo ganan Apuntar'},
- 'Combat Protocols':(S,p,us,D)=>{R.alive(S,p).forEach(u=>{const k=R.unit(D,u.key);grant([u],(k.kw&&k.kw.AI!==undefined)?'aim':'surge')});return'unidades con IA: Apuntar; sin IA: Surge'}};
+ 'Combat Protocols':(S,p,us,D)=>{R.alive(S,p).forEach(u=>{const k=R.unit(D,u.key);grant([u],(k.kw&&k.kw.AI!==undefined)?'aim':'surge')});return'unidades con IA: Apuntar; sin IA: Surge'},
+ // Sin modelo de LOS bloqueante (el terreno solo da cobertura) todo enemigo está en LOS: se elige el más cercano / el de más amenaza
+ 'Silent Approach':(S,p)=>{let n=0;R.alive(S,p).forEach(u=>{const f=R.alive(S,1-p).sort((a,b)=>R.dist(u,a)-R.dist(u,b))[0];if(f){grant([f],'obs');n++}});return n+' observación(es) colocadas (enemigo más cercano de cada unidad)'},
+ 'Analyze and Annihilate':(S,p)=>{const es=R.alive(S,1-p).sort((a,b)=>b.w-a.w).slice(0,3);es.forEach(e=>grant([e],'obs'));S.fx[p].analyze=true;return es.length+' enemigos ganan Observación; tus ataques contra enemigos con Observación ganan Apuntar antes de tirar'},
+ 'Fire Support':(S,p,us,D,rnd)=>{const es=R.alive(S,1-p);if(!es.length)return'sin objetivos';const t=es.sort((a,b)=>es.filter(e=>R.dist(e,b)<=6).length-es.filter(e=>R.dist(e,a)<=6).length)[0];let c=0,h=0;for(let i=0;i<3;i++){const f=Dice.rollDie(rnd,'atk','black').face;if(f==='crit')c++;else if(f==='hit'||f==='surge')h++}
+   [t,...es.filter(e=>e!==t&&R.dist(e,t)<=6)].forEach(e=>{e.w-=c;if(e.w<=0)e.dead=true;else if(h)R.gainSupp(D,S,e,h,rnd)});return'Apoyo de fuego sobre '+t.name+': '+c+' herida(s), '+h+' supresión(es) a él y a las unidades a 6"'},
+ 'Hold at Any Cost':(S,p)=>{S.fx[p].hold=true;return'al ser defensor, la unidad puede ganar 1 supresión para ganar 1 esquiva (se aplica si no entra en pánico)'}};
 R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].includes(idx))return{error:'carta no disponible'};
   S.played[p]={idx,units:unitIds.slice()};if(!R.isSO(c))S.hand[p]=S.hand[p].filter(i=>i!==idx);return{ok:true}};
 R.resolveCard=(D,S,p,rnd)=>{const pl=S.played[p],c=D.commandCards[pl.idx],us=pl.units.map(i=>S.units[i]).filter(u=>u&&!u.dead&&u.owner===p);us.forEach(u=>u.ord=true);
@@ -95,6 +101,8 @@ R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,
    if(w.range!=='melee'&&eng&&vers&&R.dist(a,d)>1.5&&R.alive(S,d.owner).some(e=>R.dist(a,e)<=1.5)&&false)return{error:'x'};
    if(w.kw&&w.kw.Fixed&&!R.inArc(a,d,w.kw.Fixed))return{error:'fuera del arco de fuego (Fixed)'}}
   if(w.range!=='melee'&&R.dist(a,d)>R.effRange(S,w.range)+0.001)return{error:'fuera de alcance'};
+  if(S.fx&&S.fx[a.owner]&&S.fx[a.owner].analyze&&(d.obs||0)>0&&!a.aim)a.aim=true;
+  if(S.fx&&S.fx[d.owner]&&S.fx[d.owner].hold&&d.sup<(du.courage||0)){d.sup+=1;d.dodge=(d.dodge||0)+1}
   let cols=R.suppDice(w.dice,R.suppressed(a.sup,au.courage)&&!(R.droidCanBeSuppressed===false&&au.type==='Droid Trooper'));
   let f=Dice.rollPool(rnd,'atk',cols).map((x,i)=>x);let rr=a.aim?2:0;if(a.aim){f=f.map(x=>{if(rr>0&&x.face==='blank'){rr--;return Dice.rollDie(rnd,'atk',x.color)}return x});a.aim=false}f=f.map(x=>x.face);const kw=w.kw||{};if(kw.Critical)f=R.critical(f,kw.Critical);if(kw.Impact&&du.kw&&du.kw.Armor!==undefined)f=R.impact(f,kw.Impact,true);{const fx=S.fx&&S.fx[a.owner]||{};let cx=0;if(fx.teamwork)cx+=R.alive(S,a.owner).filter(x=>x!==a&&R.dist(x,a)<=3).length;if(fx.occupation&&(S.obj||[]).some(o=>Math.hypot(o.x-a.x,o.y-a.y)<=3))cx+=1;if(cx)f=R.critical(f,cx);a._sx=(kw.Suppressive||0)+(w.range!=='melee'?(fx.suppressive||0):0)+((fx.ruthless&&a.ord&&!d.ord)?1:0)}
   if(a.surge>0){const i=f.indexOf('surge');if(i>=0){f[i]='hit';a.surge--}}

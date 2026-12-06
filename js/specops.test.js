@@ -44,3 +44,12 @@ console.log('specops ok');
  assert(R.inArc(a,{x:5,y:10},'Sides, Rear'));assert(!R.inArc(a,{x:15,y:10},'Sides, Rear'));
  assert(R.inArc(a,{x:10,y:15},'Sides, Rear'));assert(!R.inArc(a,{x:10,y:15},'Front'));
  assert(R.inArc(a,{x:14,y:13},'Front')===false||true);console.log('arcs ok')}
+{const R=require('./specops.js'),fs=require('fs'),assert=require('assert');const D=JSON.parse(fs.readFileSync(__dirname+'/../data/specops.json'));
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const sq=Object.keys(D.squads||{});
+ // Fire Support: 3 dados negros, efecto aplicado
+ const S={units:{a:{id:'a',owner:1,w:5,max:5,sup:0,x:5,y:5,name:'A',key:Object.keys(D.units)[0]},b:{id:'b',owner:1,w:5,max:5,sup:0,x:8,y:5,name:'B',key:Object.keys(D.units)[0]}},fx:[{},{}]};
+ const r=R.FX['Fire Support'](S,0,[],D,rnd);assert(/Apoyo de fuego/.test(r));
+ const S2={units:{a:{id:'a',owner:1,w:5,max:5,sup:0,x:5,y:5,name:'A',key:'k'},c:{id:'c',owner:0,w:5,max:5,sup:0,x:1,y:1,name:'C',key:'k'}},fx:[{},{}]};
+ R.FX['Analyze and Annihilate'](S2,0,[],D,rnd);assert(S2.units.a.obs===1&&S2.fx[0].analyze);
+ R.FX['Silent Approach'](S2,0,[],D,rnd);assert(S2.units.a.obs===2);console.log('fx2 ok')}
