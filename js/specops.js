@@ -31,7 +31,7 @@ R.newGame=(D,sq,lo,rnd,mission,W)=>{ // sq:[idx,idx], lo:[['A'|'B' x3],[...]]; D
   const S={round:1,max:R.board.rounds,first:0,cur:0,units:{},log:[],score:[0,0],over:false,lo,sq,pass:[false,false],hand:[R.handOf(D,sq[0]),R.handOf(D,sq[1])],played:[null,null],fx:[{},{}]};let n=0;
   for(let p=0;p<2;p++){const q=D.squads[sq[p]];q.units.forEach((nm,i)=>{const m=/^(\d+)x\s*(.+)$/.exec(nm),cnt=m?+m[1]:1,base=(m?m[2]:nm).trim();
     const keys=Object.keys(D.units).filter(k=>{const u=R.unit(D,k);return u&&u.name&&(base.toLowerCase().includes(u.name.toLowerCase())||u.name.toLowerCase().includes(base.toLowerCase()))&&u.faction===q.faction});
-    const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,face:p?Math.PI/2:-Math.PI/2,key:k,ic:u.ic,label:base,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?3:33,done:[],acted:false,dead:false}}})}
+    const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,face:p?Math.PI/2:-Math.PI/2,key:k,ic:u.ic,ut:u.type,label:base,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?3:33,done:[],acted:false,dead:false}}})}
   // Despliegue simétrico provisional (la zona real del mapa de la misión está pendiente): fila centrada en el borde de cada jugador
   for(let p=0;p<2;p++){const us=Object.values(S.units).filter(u=>u.owner===p),k=us.length;us.forEach((u,j)=>{u.x=Math.min(34,Math.max(2,18+(j-(k-1)/2)*3));u.y=p?3:33})}
   S.ld=[0,1].map(p=>[1,2,3].map(sl=>{const c=D.loadoutCards.find(c=>c.squad===sq[p]&&c.slot===sl&&c.side===lo[p][sl-1]);return c?c.title:null}).filter(Boolean));R.setupMission(S);S.terrain=R.terrain(rnd);if(mission==='codes')R.setupCodes(D,S,rnd,W);if(mission!=='vehicle'&&mission!=='codes')R.setupCovert(D,S);if(mission==='vehicle')R.setupVehicle(D,S,rnd,{netProb:W&&typeof W.net==='number'?Math.min(1,Math.max(0,W.net)):0.5});return S};
@@ -119,27 +119,30 @@ R.effRange=(S,r,u)=>(typeof r==='number'&&R.condActive(S,'dark')&&!(u&&R.ign(S,u
 R.weaponsOf=(D,S,u)=>{const un=R.unit(D,u.key),ws=un.weapons.slice();const fx=S.fx&&S.fx[u.owner];
   if(fx&&fx.charges&&/Commando|Saboteur/.test(u.name))ws.push({name:'Set Charges',range:6,dice:['red','red','red','red','red','red'],kw:{Critical:3,Impact:3}});return ws};
 R.unitW=(D,S,u)=>Object.assign({},R.unit(D,u.key),{weapons:R.weaponsOf(D,S,u)});
-R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,a.key),du=R.unit(D,d.key),w=R.weaponsOf(D,S,a)[wi];if(a.dead||d.dead)return{error:'unidad retirada'};if(a.net||d.net)return{error:'en la Red de Emboscada'};if(a.done.includes('detonator'))return{error:'ya hizo Detonator esta activación'};const nAtk=a.done.filter(x=>x==='attack').length,rapid=au.kw&&au.kw['Rapid Fire']!==undefined;if(nAtk>=(rapid?2:1))return{error:'acción repetida (ataque)'};if(!w||w.range==='melee'&&R.dist(a,d)>R.MELEE)return{error:'fuera de alcance'};
+R.attack=(D,S,aid,did,wi,rnd,opts)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,a.key),du=R.unit(D,d.key),w=R.weaponsOf(D,S,a)[wi];if(a.dead||d.dead)return{error:'unidad retirada'};if(a.net||d.net)return{error:'en la Red de Emboscada'};if(a.done.includes('detonator'))return{error:'ya hizo Detonator esta activación'};const nAtk=a.done.filter(x=>x==='attack').length,rapid=au.kw&&au.kw['Rapid Fire']!==undefined;if(nAtk>=(rapid?2:1))return{error:'acción repetida (ataque)'};if(!w||w.range==='melee'&&R.dist(a,d)>R.MELEE)return{error:'fuera de alcance'};
   {const eng=R.alive(S,d.owner).some(e=>R.dist(a,e)<=R.MELEE),vers=w.kw&&w.kw.Versatile!==undefined;
    if(w.range!=='melee'&&eng&&!vers)return{error:'trabada: ataque a distancia no permitido'};
    if(du.kw&&typeof du.kw['Heavy Armor']==='string'&&!(w.kw&&w.kw.Impact!==undefined)&&R.inArc(d,a,du.kw['Heavy Armor']))return{error:'Heavy Armor: arma sin Impact no puede añadirse desde los arcos protegidos'};
    if(w.kw&&w.kw.Fixed&&!R.inArc(a,d,w.kw.Fixed))return{error:'fuera del arco de fuego (Fixed)'}}
   if(w.range!=='melee'&&R.dist(a,d)>R.effRange(S,w.range,a)+0.001)return{error:'fuera de alcance'};
-  if(S.fx&&S.fx[a.owner]&&S.fx[a.owner].analyze&&(d.obs||0)>0&&!a.aim)a.aim=true;
+  if(S.fx&&S.fx[a.owner]&&S.fx[a.owner].analyze&&(d.obs||0)>0&&!a.aim)a.aim=1;
   if(S.fx&&S.fx[d.owner]&&S.fx[d.owner].hold&&d.sup<(du.courage||0)){d.sup+=1;d.dodge=(d.dodge||0)+1}
   let cols=R.suppDice(w.dice,R.suppressed(a.sup,au.courage)&&!(R.droidCanBeSuppressed===false&&au.type==='Droid Trooper'));
-  let f=Dice.rollPool(rnd,'atk',cols).map((x,i)=>x);let rr=a.aim?2:0;if(a.aim){f=f.map(x=>{if(rr>0&&x.face==='blank'){rr--;return Dice.rollDie(rnd,'atk',x.color)}return x});a.aim=false}f=f.map(x=>x.face);const kw=w.kw||{};if(kw.Critical)f=R.critical(f,kw.Critical);if(kw.Impact&&du.kw&&du.kw.Armor!==undefined)f=R.impact(f,kw.Impact,true);{const fx=S.fx&&S.fx[a.owner]||{};let cx=0;if(fx.teamwork)cx+=R.alive(S,a.owner).filter(x=>x!==a&&R.dist(x,a)<=3).length;if(fx.occupation&&(S.obj||[]).some(o=>Math.hypot(o.x-a.x,o.y-a.y)<=3))cx+=1;if(cx)f=R.critical(f,cx);a._sx=(kw.Suppressive||0)+(w.range!=='melee'?(fx.suppressive||0):0)+((fx.ruthless&&a.ord&&!d.ord)?1:0)}
-  if(a.surge>0){const i=f.indexOf('surge');if(i>=0){f[i]='hit';a.surge--}}
+  let f=Dice.rollPool(rnd,'atk',cols).map((x,i)=>x);{const asAim=R.has(S,a.owner,'Calm and Collected')||R.has(S,a.owner,'Unorthodox Tactics'),maxA=opts&&opts.aimMax!==undefined?opts.aimMax:99;let used=0;a._au=0; // cada ficha de apuntar: hasta 2 dados distintos (se gasta solo mientras haya dados en blanco)
+   while(used<maxA){const bl=f.map((x,i)=>x.face==='blank'?i:-1).filter(i=>i>=0);if(!bl.length)break;let src=a.aim>0?'aim':(asAim&&a.dodge>0?'dodge':null);if(!src)break;a[src]--;used++;bl.slice(0,2).forEach(i=>{f[i]=Dice.rollDie(rnd,'atk',f[i].color)});R.spendHook(S,a,'aim')}a._au=used}
+  f=f.map(x=>x.face);const kw=w.kw||{};if(kw.Critical)f=R.critical(f,kw.Critical);if(kw.Impact&&du.kw&&du.kw.Armor!==undefined)f=R.impact(f,kw.Impact,true);{const fx=S.fx&&S.fx[a.owner]||{};let cx=0;if(fx.teamwork)cx+=R.alive(S,a.owner).filter(x=>x!==a&&R.dist(x,a)<=3).length;if(fx.occupation&&(S.obj||[]).some(o=>Math.hypot(o.x-a.x,o.y-a.y)<=3))cx+=1;if(cx)f=R.critical(f,cx);a._sx=(kw.Suppressive||0)+(w.range!=='melee'?(fx.suppressive||0):0)+((fx.ruthless&&a.ord&&!d.ord)?1:0)}
+  if(a.surge>0){const i=f.indexOf('surge');if(i>=0){f[i]='hit';a.surge--;R.spendHook(S,a,'surge')}}
   const hits=f.filter(x=>x==='hit').length,crits=f.filter(x=>x==='crit').length;
-  const noDef=du.type==='Vehicle'&&(!du.def||du.def==='None');const df=noDef?[]:Dice.rollPool(rnd,'def',Array(hits+crits).fill(du.def||'white')).map(x=>x.face);if(d.surge>0){const i=df.indexOf('surge');if(i>=0){df[i]='block';d.surge--}}const dfc=R.coverConvert(df,R.coverLevel(S,d,a)===2?'heavy':R.coverLevel(S,d,a)===1?'light':'none');let bl=dfc.filter(x=>x==='block').length;let dodged=0;if(d.dodge>0&&hits>0){d.dodge--;dodged=1}
+  const noDef=du.type==='Vehicle'&&(!du.def||du.def==='None');const df=noDef?[]:Dice.rollPool(rnd,'def',Array(hits+crits).fill(du.def||'white')).map(x=>x.face);if(d.surge>0){const i=df.indexOf('surge');if(i>=0){df[i]='block';d.surge--;R.spendHook(S,d,'surge')}}const dfc=R.coverConvert(df,R.coverLevel(S,d,a)===2?'heavy':R.coverLevel(S,d,a)===1?'light':'none');let bl=dfc.filter(x=>x==='block').length;let dodged=0;if(d.dodge>0&&hits>0){dodged=Math.min(d.dodge,hits);d.dodge-=dodged;for(let k=0;k<dodged;k++)R.spendHook(S,d,'dodge')}
   bl=R.pierce(bl,kw.Pierce||0);const dmg=Math.max(0,hits-dodged+crits-bl);d.w-=dmg;if(d.w<=0){d.dead=true;a.killedAct=true;if(d.vehicle&&S.mission==='vehicle'){S.over=true;S.win=1}const fx=S.fx&&S.fx[a.owner]||{};if(fx.shock)R.alive(S,d.owner).forEach(e=>{if(R.dist(e,d)<=6)R.gainSupp(D,S,e,1,rnd)});if(fx.onward&&a.ord)a.freeMove=true}
   {const fx=S.fx&&S.fx[a.owner]||{};if(fx.target&&w.range!=='melee')d.obs=(d.obs||0)+1};
-  if(!(du.type==='Droid Trooper')||true)R.gainSupp(D,S,d,1+(a._sx||0),rnd);a._sx=0; a.acted=true;a.done.push('attack');return{hits,crits,blocks:bl,dmg,dead:d.dead}};
+  {const sg=R.has(S,a.owner,'Surgical Strike')?Math.min(a.aim||0,opts&&opts.surgical!==undefined?opts.surgical:Math.floor((a.aim||0)*0.5)):0;if(sg){a.aim-=sg;a._sx=(a._sx||0)+sg;for(let k=0;k<sg;k++)R.spendHook(S,a,'aim')}}
+  R.gainSupp(D,S,d,1+(a._sx||0),rnd);a._sx=0; a.acted=true;a.done.push('attack');return{hits,crits,blocks:bl,dmg,dead:d.dead,aimSpent:a._au||0}};
 // Arcos de fuego (Fixed X): frontal/trasero/laterales de 90° respecto a la orientación u.face; el defensor basta que esté parcialmente dentro (tolerancia = radio de peana)
 R.inArc=(a,d,spec)=>{const f=typeof a.face==='number'?a.face:0,dx=d.x-a.x,dy=d.y-a.y,dist=Math.hypot(dx,dy)||1e-9,ang=Math.atan2(dy,dx),tol=Math.asin(Math.min(1,0.7/dist));
   const inside=c=>{let df=Math.abs(((ang-(f+c)+Math.PI*3)%(Math.PI*2))-Math.PI);return df<=Math.PI/4+tol};
   const L=String(spec).toLowerCase();return(L.includes('front')&&inside(0))||(L.includes('rear')&&inside(Math.PI))||(L.includes('side')&&(inside(Math.PI/2)||inside(-Math.PI/2)))};
-R.aim=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'aim'))return{error:'acción repetida'};u.aim=true;u.aimedNow=true;u.done.push('aim');if(R.has(S,u.owner,'Flexible Training'))u.surge=(u.surge||0)+1;return{ok:true}};
+R.aim=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'aim'))return{error:'acción repetida'};u.aim=(u.aim||0)+1;u.aimedNow=true;u.done.push('aim');if(R.has(S,u.owner,'Flexible Training'))u.surge=(u.surge||0)+1;return{ok:true}};
 R.dodge=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'dodge'))return{error:'acción repetida'};u.dodge=(u.dodge||0)+1;u.done.push('dodge');if(R.has(S,u.owner,'Flexible Training'))u.surge=(u.surge||0)+1;return{ok:true}};
 R.moveLen=sp=>[75,125,175][Math.max(1,Math.min(3,Math.round(sp)))-1]/25.4; // herramientas de velocidad estándar (mm→")
 R.freeMove=(S,id,x,y)=>{const u=S.units[id];if(!u.freeMove)return{error:'sin movimiento gratis'};if(Math.hypot(u.x-x,u.y-y)>R.moveLen(1)+0.001)return{error:'movimiento inválido'};u.x=x;u.y=y;u.freeMove=false;return{ok:true}};
@@ -157,7 +160,7 @@ R.rollPriority=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','black').face;S.prio=f==
 R.control=(S,o)=>{const c=[0,0];for(const u of Object.values(S.units))if(!u.dead&&R.dist(u,{x:o.x,y:o.y,rad:0})<=3)c[u.owner]++;return c[0]>c[1]?0:c[1]>c[0]?1:null};
 R.scoreEnd=S=>{if(!S.obj)return;S.obj.forEach((o,i)=>{const c=R.control(S,o);if(c!==null)S.score[c]+=1+(S.prio===i?1:0)})};
 R.winner=S=>{const[a,b]=S.score;if(a>=7||b>=7)return a>b?0:b>a?1:null;return undefined}; // undefined = sigue
-R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;u.done=[];u.acted=false;u.aim=false;u.dodge=0;u.aimedNow=false;u.ord=false;u.spd3=false;u.obsOnMove=false}
+R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;u.done=[];u.acted=false;u.aim=0;u.dodge=0;u.obs=0;u.surge=0;u.aimedNow=false;u.ord=false;u.spd3=false;u.obsOnMove=false}
   S.fx=[{},{}];
   if(S.mission==='codes'){R.sweep(D,S);const c=R.codesWin(S);if(c){S.over=true;S.win=0}else if(S.round>=S.max){S.over=true;S.win=1}S.round++;S.first=1-S.first;return S}
   if(S.mission==='vehicle'){const v=S.units[S.vehicleId];if(v&&v.dead){S.over=true;S.win=1}else if(S.round>=S.max){S.over=true;S.win=0}S.round++;S.first=1-S.first;return S}
@@ -200,6 +203,11 @@ R.detonate=(D,S,id,rnd)=>{const u=S.units[id],v=S.units[S.vehicleId];if(S.missio
 // ===== Cargas (Loadout cards): efectos implementados =====
 // Elección opcional: si el jugador humano tiene S.ask[p] se le pregunta (popup); si no, heurística de la IA (no aprendida: pendiente de autoaprendizaje)
 R.pick=(S,p,label,opts,score)=>{if(!opts.length)return null;if(S.ask&&S.ask[p])return S.ask[p](label,opts);return opts.reduce((a,b)=>score(b)>score(a)?b:a)};
+
+// Ganchos al GASTAR fichas: Pack Hunters (otra unidad amiga del mismo rango a ≤6" puede ganar una ficha igual) y Linked Learned (droide trooper → otro droide trooper sin ficha de apuntar a ≤6")
+R.spendHook=(S,u,kind)=>{if(!S.ld||u.vehicle)return;const p=u.owner;
+  if(R.has(S,p,'Pack Hunters')){const o=R.alive(S,p).filter(x=>x!==u&&!x.vehicle&&!x.cov&&x.ic===u.ic&&R.dist(u,x)<=6);const t=R.pick(S,p,'Pack Hunters: ¿qué unidad gana 1 ficha de '+kind+'?',o,x=>-(x[kind]||0));if(t){t[kind]=(t[kind]||0)+1;S.note&&S.note('Pack Hunters: '+t.name+' gana 1 ficha de '+kind)}}
+  if(kind==='aim'&&R.has(S,p,'Linked Learned')&&u.ut==='Droid Trooper'){const o=R.alive(S,p).filter(x=>x!==u&&x.ut==='Droid Trooper'&&!x.aim&&R.dist(u,x)<=6);const t=R.pick(S,p,'Linked Learned: ¿qué droide gana 1 ficha de apuntar?',o,x=>x.w);if(t){t.aim=(t.aim||0)+1;S.note&&S.note('Linked Learned: '+t.name+' gana 1 ficha de apuntar')}}};
 // Al inicio de la Fase de Activación (tras resolver las cartas): Dug In (1.ª ronda), Desperation (última), Priority Target
 R.roundStartLD=(D,S,rnd)=>{const out=[];for(let p=0;p<2;p++){const us=R.alive(S,p).filter(u=>!u.vehicle&&!u.cov);
   if(S.round===1&&R.has(S,p,'Dug In')){us.forEach(u=>u.dodge=(u.dodge||0)+1);out.push('Dug In: cada unidad de '+(p?'rival':'tu')+' escuadra gana 1 ficha de esquiva')}
@@ -209,11 +217,11 @@ R.roundStartLD=(D,S,rnd)=>{const out=[];for(let p=0;p<2;p++){const us=R.alive(S,
 R.activationStartLD=(S,id)=>{const u=S.units[id],out=[];if(!u||u.dead||!S.obj)return out;if(!S.obj.some(o=>R.dist(u,{x:o.x,y:o.y,rad:0})<=3))return out;
   if(R.has(S,u.owner,'Complete the Mission')){u.surge=(u.surge||0)+1;if(u.sup>0)u.sup--;out.push('Complete the Mission: +1 surge y −1 supresión')}
   if(R.has(S,u.owner,'Mission Tactics')){u.surge=(u.surge||0)+1;out.push('Mission Tactics: +1 surge')}
-  if(R.has(S,u.owner,'Aggressive Strategy')){u.aim=true;if(u.sup>0)u.sup--;out.push('Aggressive Strategy: +1 apuntar y −1 supresión')}return out};
+  if(R.has(S,u.owner,'Aggressive Strategy')){u.aim=(u.aim||0)+1;if(u.sup>0)u.sup--;out.push('Aggressive Strategy: +1 apuntar y −1 supresión')}return out};
 // Push them Back!: cuando un enemigo entra en pánico, una unidad amiga elegida pierde 1 supresión
 R.onPanic=(D,S,u)=>{const p=1-u.owner;if(!R.has(S,p,'Push them Back!'))return null;const o=R.alive(S,p).filter(x=>x.sup>0&&!x.vehicle);const t=R.pick(S,p,'Push them Back!: elige una unidad amiga que pierde 1 supresión',o,x=>x.sup);if(t){t.sup--;S.note&&S.note('Push them Back!: '+t.name+' pierde 1 supresión');return t}return null};
 // Avengers: tras ser derrotada una unidad amiga, otra unidad amiga elegida gana Apuntar o Esquiva
-R.ldAfterAttack=(D,S)=>{for(const u of Object.values(S.units))if(u.dead&&!u._av&&!u.vehicle){u._av=true;const p=u.owner;if(!R.has(S,p,'Avengers'))continue;const o=R.alive(S,p).filter(x=>!x.vehicle&&!x.cov);const t=R.pick(S,p,'Avengers: elige otra unidad amiga',o,x=>x.w);if(t){if(!t.aim){t.aim=true;S.note&&S.note('Avengers: '+t.name+' gana 1 ficha de apuntar')}else{t.dodge=(t.dodge||0)+1;S.note&&S.note('Avengers: '+t.name+' gana 1 ficha de esquiva')}}}};
+R.ldAfterAttack=(D,S)=>{for(const u of Object.values(S.units))if(u.dead&&!u._av&&!u.vehicle){u._av=true;const p=u.owner;if(!R.has(S,p,'Avengers'))continue;const o=R.alive(S,p).filter(x=>!x.vehicle&&!x.cov);const t=R.pick(S,p,'Avengers: elige otra unidad amiga',o,x=>x.w);if(t){if(!t.aim){t.aim=1;S.note&&S.note('Avengers: '+t.name+' gana 1 ficha de apuntar')}else{t.dodge=(t.dodge||0)+1;S.note&&S.note('Avengers: '+t.name+' gana 1 ficha de esquiva')}}}};
 
 // ===== Covert Deploy (Spec-Ops p.2, «Covert Deploy») =====
 // Cartas de carga que lo conceden (texto leído de la imagen de la carta): slot 3 de Bright Tree Allies (3B Home Territory: Ewok Hunter), ARC Troopers (3A Covert Deployment: ARC Trooper, DC-15x Long Rifle y ARC Trooper, Jet Pack) e Imperial Special Forces (3A Ambush: Captain y Trooper; al colocarse gana 1 ficha de apuntar o esquivar)

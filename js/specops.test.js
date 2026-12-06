@@ -149,3 +149,23 @@ console.log('specops ok');
  // Avengers (escuadra 1, 1B)
  G=mk([1,0],[['B','A','A'],['A','A','A']]);const v=S.alive(G,0);v[0].dead=true;S.ldAfterAttack(D,G);a.ok(v.slice(1).some(x=>x.aim||x.dodge));
  console.log('loadouts ok')}
+
+// ---- Fichas múltiples de apuntar/esquivar, Calm and Collected, Pack Hunters, Linked Learned, Surgical Strike ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=5;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const mk=(sq,lo)=>S.newGame(D,sq,lo,rnd,'shifting');
+ // varias fichas de apuntar: se gastan solo si hay dados en blanco, máx. 2 dados por ficha
+ let spentMax=0,kept=0;for(let i=0;i<60;i++){const G=mk([0,2],[['A','A','A'],['A','A','A']]);const x=S.alive(G,0)[0],y=S.alive(G,1)[0];x.aim=3;y.x=x.x+3;y.y=x.y;const wi=S.weaponsOf(D,G,x).findIndex(w=>w.range!=='melee');if(wi<0)continue;const r=S.attack(D,G,x.id,y.id,wi,rnd);if(r.error)continue;a.ok(x.aim===3-r.aimSpent&&x.aim>=0);spentMax=Math.max(spentMax,r.aimSpent);if(r.aimSpent<3)kept++}
+ a.ok(spentMax>=1&&kept>0,'las fichas no se gastan todas siempre');
+ // varias fichas de esquiva: cada una cancela 1 impacto
+ {const G=mk([0,2],[['A','A','A'],['A','A','A']]);const x=S.alive(G,0)[0],y=S.alive(G,1)[0];y.dodge=5;y.x=x.x+3;y.y=x.y;const wi=S.weaponsOf(D,G,x).findIndex(w=>w.range!=='melee');const d0=y.dodge;const r=S.attack(D,G,x.id,y.id,wi,rnd);a.ok(d0-y.dodge<=r.hits+0&&d0-y.dodge>=0,'esquiva: máx. 1 ficha por impacto')}
+ // fin de ronda: fichas aim/dodge/surge/obs se retiran
+ {const G=mk([0,2],[['A','A','A'],['A','A','A']]);const x=S.alive(G,0)[0];x.aim=2;x.dodge=2;x.surge=1;x.obs=1;S.endRound(D,G,rnd);a.ok(!x.aim&&!x.dodge&&!x.surge&&!x.obs,'Remove Tokens')}
+ // Calm and Collected (escuadra 0, 1B): dodge como aim
+ {let ok=false;for(let i=0;i<80&&!ok;i++){const G=mk([0,2],[['B','A','A'],['A','A','A']]);a.ok(S.has(G,0,'Calm and Collected'));const x=S.alive(G,0)[0],y=S.alive(G,1)[0];x.dodge=2;x.aim=0;y.x=x.x+3;y.y=x.y;const wi=S.weaponsOf(D,G,x).findIndex(w=>w.range!=='melee');if(wi<0)continue;const r=S.attack(D,G,x.id,y.id,wi,rnd);if(r.aimSpent>0&&x.dodge<2)ok=true}a.ok(ok,'gasta dodge como aim')}
+ // Pack Hunters (escuadra 6, 1B)
+ {const G=mk([6,0],[['B','A','A'],['A','A','A']]);a.ok(S.has(G,0,'Pack Hunters'));const us=S.alive(G,0);const x=us[0];const mate=us.find(o=>o!==x&&o.ic===x.ic);if(mate){mate.x=x.x+2;mate.y=x.y;mate.aim=0;S.spendHook(G,x,'aim');a.strictEqual(mate.aim,1)}}
+ // Linked Learned (escuadra 5, 1B)
+ {const G=mk([5,0],[['B','A','A'],['A','A','A']]);a.ok(S.has(G,0,'Linked Learned'));const dr=S.alive(G,0).filter(u=>u.ut==='Droid Trooper');a.ok(dr.length>=2);dr[1].x=dr[0].x+2;dr[1].y=dr[0].y;dr.forEach(u=>u.aim=0);S.spendHook(G,dr[0],'aim');a.strictEqual(dr[1].aim+dr.slice(2).reduce((t,u)=>t+u.aim,0),1)}
+ // Surgical Strike (escuadra 8, 1B): +1 supresión por ficha gastada
+ {const G=mk([8,0],[['B','A','A'],['A','A','A']]);a.ok(S.has(G,0,'Surgical Strike'));const x=S.alive(G,0).filter(u=>!u.cov)[0],y=S.alive(G,1)[0];x.aim=2;y.x=x.x+3;y.y=x.y;y.sup=0;const wi=S.weaponsOf(D,G,x).findIndex(w=>w.range!=='melee');const r=S.attack(D,G,x.id,y.id,wi,rnd,{surgical:2,aimMax:0});a.ok(!r.error);a.strictEqual(x.aim,0);a.ok(y.sup>=3||y.dead||y.panics>0,'gana 1 + 2 supresiones')}
+ console.log('tokens ok')}

@@ -29,6 +29,7 @@ const RULE={ // frase del reglamento → id
  COVERT:'Despliegue Encubierto: ficha boca abajo en vez de la unidad; sin órdenes hasta estar en el campo; se revela en la Fase Final y se despliega a ≤10" de la ficha',
  LDSTART:'Cargas: Dug In (ronda 1: +1 esquiva a cada unidad), Desperation (última ronda: se recuperan), Priority Target (2 enemigos distintos ganan observación)',
  LDCOND:'Cargas que ignoran Cover of Darkness / Inclement Weather / Comms Disruption',
+ TOKENS:'Fichas de apuntar/esquiva/surge/observación: enteros ≥0; todas se retiran en la Fase Final (Remove Tokens); apuntar se gasta solo con dados en blanco y esquiva cancela 1 impacto por ficha',
  VEHSTAT:'Stationary: el vehículo no mueve',
  NETTGT:'La unidad en la Red de Emboscada no se puede medir ni atacar',
  DET:'Detonator: requiere ficha, máx. 1, excluyente con atacar, 10 dados blancos −1 por pulgada',
@@ -39,7 +40,7 @@ const RULE={ // frase del reglamento → id
  SUPPCAP:'Supresión no acumula tras pánico por encima del Valor al final de ronda',
 };
 const viol=(id,ej)=>{const v=V[id]||(V[id]={n:0,ej:ej});v.n++};
-const checks=(S)=>{for(const u of Object.values(S.units)){if(!u.net&&(u.x<-1e-6||u.y<-1e-6||u.x>36+1e-6||u.y>36+1e-6))viol('BOARD',u.id);if(u.sup<0||(u.surge||0)<0||(u.dodge||0)<0)viol('TOKENS',u.id);if(u.w<=0&&!u.dead)viol('DEAD','vivo con 0 heridas');const un=R.unit(D,u.key);if(typeof un.courage==='number'&&u.sup>un.courage&&!u.dead)viol('PANIC','supresión por encima del Valor sin pánico inmediato')}};
+const checks=(S)=>{for(const u of Object.values(S.units)){for(const k of ['aim','dodge','surge','obs','sup'])if(u[k]!==undefined&&(!Number.isInteger(u[k])||u[k]<0))viol('TOKENS',k+'='+u[k]);if(!u.net&&(u.x<-1e-6||u.y<-1e-6||u.x>36+1e-6||u.y>36+1e-6))viol('BOARD',u.id);if(u.sup<0||(u.surge||0)<0||(u.dodge||0)<0)viol('TOKENS',u.id);if(u.w<=0&&!u.dead)viol('DEAD','vivo con 0 heridas');const un=R.unit(D,u.key);if(typeof un.courage==='number'&&u.sup>un.courage&&!u.dead)viol('PANIC','supresión por encima del Valor sin pánico inmediato')}};
 // -------- IA con pesos aprendibles --------
 const W0=Object.assign({},R.AI.W0);
 function distTo(a,b){return R.dist(a,b)}
@@ -131,6 +132,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
    if(dfd&&cs.length){const t=cs[0],h=dfd;const sx=[h.x,h.y,h.done.slice()];t.adv=t.adv||0;h.x=t.x+(t.adv?8:1);h.y=t.y;h.done=[];const r=R.halt(S,h.id,t.id);if(t.adv&&!r.error)viol('CODACT','Halt! aceptado a 8"');if(!t.adv&&!r.error)viol('CODACT','Halt! sobre unidad sin ficha');h.x=sx[0];h.y=sx[1];h.done=sx[2]}
    if(cs.length){const u0=cs[0];const dh=Object.values(S.units).find(x=>x.owner===1&&!x.dead);if(dh){const r=R.securePackage(S,dh.id);if(!r.error)viol('CODACT','Secure the Package aceptado al defensor')}}}
   R.endRound(D,S,rnd);
+  if(audit&&Object.values(S.units).some(u=>!u.dead&&(u.aim||u.dodge||u.surge||u.obs)))viol('TOKENS','fichas sin retirar en la Fase Final');
   if(audit&&S.mission==='codes'){if(expC&&!(S.over&&S.win===0))viol('CODWIN','Códigos en contacto y la Crack Squad no gana');if(!expC&&rBefore>=S.max&&!(S.over&&S.win===1))viol('CODWIN','fin de ronda 4 y el defensor no gana');if(!expC&&rBefore<S.max&&S.over&&!(S.units&&0))viol('CODWIN','partida terminada antes de tiempo sin victoria de los Códigos')}
   if(audit){for(const x of Object.values(S.units)){if(x.dead)continue;const un=R.unit(D,x.key);if(typeof un.courage==='number'&&x.sup>un.courage)viol('PANIC','sup>valor tras fin de ronda');}
    if(S.round-1>5)viol('ROUNDS','>5 rondas');const wn=R.winner(S);if(wn!==undefined&&wn!==null&&!S.over)viol('VP','≥7 PV y partida sigue');if(S.score.some(v=>v>=7)&&!S.over)viol('VP','7PV sin terminar')}
