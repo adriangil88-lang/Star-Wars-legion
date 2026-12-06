@@ -271,3 +271,10 @@ console.log('specops ok');
  const ins=S.alive(g,0).find(u=>(u.ckw||{}).Inspire!==undefined),oth=S.alive(g,0).find(u=>u!==ins);
  if(ins&&oth){ins.x=10;ins.y=10;oth.x=14;oth.y=10;oth.sup=2;const m=S.activationStartLD(g,ins.id);a.ok(m.some(x=>/Inspire/.test(x)),'Inspire msg');a.strictEqual(oth.sup,1,'Inspire 1 quita 1');oth.x=20;oth.sup=2;S.activationStartLD(g,ins.id);a.strictEqual(oth.sup,2,'Inspire: >6" no')}
  const e=S.alive(g,1).find(u=>(S.unit(D,u.key).kw||{}).Immune!==undefined);console.log('keywords2 ok',!!ins,!!e)}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=11;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[3,0],[['B','B','B'],['B','B','B']],rnd,'shifting');g.ld=[[],[]];S.alive(g,0).forEach(u=>{u.cov=false});
+ const arc=S.alive(g,0).find(u=>(S.unit(D,u.key).kw||{})['Concentrated Fire']!==undefined);
+ if(arc){const e=S.alive(g,1)[0];arc.x=18;arc.y=18;e.x=22;e.y=18;const wi=S.weaponsOf(D,g,arc).findIndex(w=>w.range!=='melee');let more=0;const sup0=(S.weaponsOf(D,g,arc)[wi].kw||{}).Suppressive||0;
+  for(let i=0;i<200;i++){arc.done=[];e.sup=0;e.w=e.max=99;e.dodge=0;const r=S.attack(D,g,arc.id,e.id,wi,rnd);if(e.sup>1+((S.weaponsOf(D,g,arc)[wi].kw||{}).Suppressive||0))more++}
+  a.ok(more>0,'Concentrated Fire: algún ataque da supresión extra');}
+ console.log('concfire ok',!!arc)}
