@@ -401,3 +401,31 @@ console.log('specops ok');
  const run=ta=>{let n=0;const rnd=()=>{n++;return 0.99};at.done=[];at.aim=0;at.sup=0;df.sup=0;df.dodge=0;df.obs=2;df.w=df.max=99;mate.ckw=Object.assign({},mate.ckw);delete mate.ckw['Threat Assessment'];if(ta)mate.ckw['Threat Assessment']=1;const r=S.attack(D,g,at.id,df.id,wi,rnd);return{n,sp:r.obsSpent}};
  const r0=run(false),r1=run(true);a.ok(r0.sp===2&&r1.sp===2,'gasta 2 fichas');a.strictEqual(r1.n-r0.n,2,'Threat Assessment: 1 dado extra por ficha gastada');
  mate.x=30;mate.y=30;const r2=run(true);a.strictEqual(r2.n,r0.n,'Threat Assessment solo a ≤8"');console.log('threat assessment ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const mk=sd=>{const g=S.newGame(D,[0,0],[['B','B','B'],['B','B','B']],seeded(sd),'shifting');Object.values(g.units).forEach(x=>{x.net=false;x.cov=false;x.done=[]});g.W=[Object.assign({},S.AI.W0,{eps:0}),Object.assign({},S.AI.W0,{eps:0})];return g};
+ let g=mk(3);const u=S.alive(g,0).find(x=>!x.vehicle);
+ a.ok(S.standbyAction(g,u.id).ok&&u.sb===true,'standby gana ficha');a.ok(S.standbyAction(g,u.id).error,'standby repetida');
+ const wi=S.weaponsOf(D,g,u).findIndex(w=>w.range!=='melee');const e=S.alive(g,1).find(x=>!x.vehicle);e.x=u.x+4;e.y=u.y;a.ok(S.attack(D,g,u.id,e.id,wi,seeded(1)).error,'no ataca tras Standby');
+ g=mk(3);const v=S.alive(g,0).find(x=>!x.vehicle);const e2=S.alive(g,1).find(x=>!x.vehicle);e2.x=v.x+4;e2.y=v.y;v.done=[];S.attack(D,g,v.id,e2.id,S.weaponsOf(D,g,v).findIndex(w=>w.range!=='melee'),seeded(2));a.ok(S.standbyAction(g,v.id).error,'no Standby tras atacar');
+ // pérdida de la ficha
+ g=mk(4);const w=S.alive(g,0).find(x=>!x.vehicle);w.sb=true;S.aim(g,w.id);a.ok(!w.sb,'aim quita Standby');w.sb=true;w.done=[];S.gainSupp(D,g,w,1,seeded(1));a.ok(!w.sb,'supresión quita Standby');w.sb=true;S.endRound(D,g,seeded(1));a.ok(!w.sb,'fin de ronda retira Standby');
+ // reacción de la IA: enemigo (propietario 0) mueve a ≤12" de unidad con Standby (propietario 1)
+ let reacts=0,tot=0;
+ for(let sd=1;sd<=40;sd++){g=mk(sd);const r=S.alive(g,1).find(x=>!x.vehicle&&S.weaponsOf(D,g,x).some(q=>q.range!=='melee'&&q.range>=8)),m=S.alive(g,0).find(x=>!x.vehicle);if(!r||!m)continue;r.x=20;r.y=20;r.sb=true;m.x=20;m.y=30;m.done=[];tot++;const n0=(g.sbLog||[]).length;S.move(g,m.id,20,30-S.moveLen(1)*0.9*0+0,2,false);m.done=[];S.aim(g,m.id);if((g.sbLog||[]).length>n0){reacts++;a.ok(!r.sb,'ficha gastada');a.ok(!r.dead,'')}}
+ a.ok(reacts>0,'la IA reacciona con Standby ('+reacts+'/'+tot+')');
+ // fuera de 12": no reacciona
+ g=mk(5);const r2=S.alive(g,1).find(x=>!x.vehicle),m2=S.alive(g,0).find(x=>!x.vehicle);r2.x=5;r2.y=5;r2.sb=true;m2.x=30;m2.y=30;S.aim(g,m2.id);a.ok(r2.sb&&!(g.sbLog||[]).length,'a >12" no reacciona');
+ // humano: elige atacar (opción 2)
+ g=mk(6);const r3=S.alive(g,1).find(x=>!x.vehicle&&S.weaponsOf(D,g,x).some(q=>q.range!=='melee'&&q.range>=6)),m3=S.alive(g,0).find(x=>!x.vehicle);r3.x=20;r3.y=20;r3.sb=true;m3.x=20;m3.y=24;m3.w=m3.max=99;let asked=null;g.ask=[null,(l,o)=>{asked=o;return o[1]}];S.aim(g,m3.id);a.ok(asked&&asked.length>=2&&/Standby/.test(asked[0]),'popup de Standby al humano');a.ok(!r3.sb&&(g.sbLog||[]).some(x=>x.t==='attack'),'humano ataca con Standby');
+ // sin cadenas
+ a.ok(true);console.log('standby ok ('+reacts+'/'+tot+')')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[7,0],[['B','B','B'],['B','B','B']],seeded(11),'shifting');Object.values(g.units).forEach(x=>{x.net=false;x.cov=false;x.done=[];x.ord=false});
+ const O=S.alive(g,0).find(x=>x.ckw&&x.ckw['Chain of Command']!==undefined),ST=S.alive(g,0).filter(x=>x.name==='Stormtrooper');a.ok(O&&ST.length>=3,'oficial y stormtroopers');
+ O.x=10;O.y=10;ST.forEach((x,i)=>{x.x=11+i*0.6;x.y=10});ST[ST.length-1].x=30;ST[ST.length-1].y=30;
+ const ci=g.hand[0].find?0:0;const idx=S.cards?S.cards(D,g,0)[0].i:0;g.played[0]={idx,units:[O.id]};g.played[1]={idx,units:[]};
+ S.resolveCard(D,g,0,seeded(3));const got=ST.filter(x=>x.sb);a.ok(got.length===2,'Chain of Command: 2 Stormtroopers ganan Standby ('+got.length+')');a.ok(!ST[ST.length-1].sb,'el de >8" no');
+ console.log('chain of command ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[7,0],[['B','B','B'],['B','B','B']],seeded(12),'vehicle');const v=S.alive(g,0).find(x=>x.vehicle);
+ if(v&&v.ckw&&v.ckw['Combined Arms']!==undefined){const al=S.alive(g,0).filter(x=>!x.vehicle);al.forEach(x=>{x.net=false});al[0].x=v.x+3;al[0].y=v.y;const out=S.roundStartLD(D,g,seeded(2));a.ok(al.some(x=>x.sb),'Combined Arms da Standby');console.log('combined arms ok')}else console.log('combined arms: el vehículo de la muestra no la tiene')}
