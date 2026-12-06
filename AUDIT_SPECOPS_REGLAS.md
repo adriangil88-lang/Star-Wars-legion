@@ -84,12 +84,12 @@ Resumen: N/A (sin crédito/lore/cumplido por diseño): 11, IMPLEMENTADO (con pru
 | 75 | PARCIAL | terreno: sin difícil; piezas simplificadas sin bloqueo de LOS ni intransitable | TERRAIN Remove the Difficult Terrain type from the game. |
 | 76 | PARCIAL | terreno: sin difícil; piezas simplificadas sin bloqueo de LOS ni intransitable | Terrain is either open or impassable. |
 | 77 | IMPLEMENTADO (con prueba unitaria) | COVER: ligera 1/pesada 2 convierten Surge de defensa en Block | COVER Instead of canceling results, during the Roll Defense Dice step, a unit that has light cover may change  |
-| 78 | PENDIENTE | Fixed X | To add a weapon that has the Fixed: X keyword to an attack pool, the defending unit must be partially inside t |
+| 78 | IMPLEMENTADO (con prueba unitaria) | Fixed X | To add a weapon that has the Fixed: X keyword to an attack pool, the defending unit must be partially inside t |
 | 79 | IMPLEMENTADO (con prueba unitaria) | Pierce X | PIERCE X When attacking, cancel up to X of the defender’s Block (◆) results. |
 | 80 | IMPLEMENTADO (con prueba unitaria) | Suppressive X | SUPPRESSIVE X After the attack is resolved, the defending unit gains X suppression tokens. |
-| 81 | PENDIENTE | Versatile / trabadas | V E R S AT I L E Some ranged weapons have the Versatile keyword. |
-| 82 | PENDIENTE | Versatile / trabadas | Units can perform ranged attacks using a weapon with the Versatile keyword even while engaged. |
-| 83 | PENDIENTE | Versatile / trabadas | A weapon with the Versatile can be used to perform either a ranged attack or a melee attack. |
+| 81 | IMPLEMENTADO (con prueba unitaria) | Versatile / trabadas | V E R S AT I L E Some ranged weapons have the Versatile keyword. |
+| 82 | IMPLEMENTADO (con prueba unitaria) | Versatile / trabadas | Units can perform ranged attacks using a weapon with the Versatile keyword even while engaged. |
+| 83 | IMPLEMENTADO (con prueba unitaria) | Versatile / trabadas | A weapon with the Versatile can be used to perform either a ranged attack or a melee attack. |
 | 84 | PENDIENTE | Covert Deploy y fichas de orden boca abajo | C O V E R T D E P L OY Some Loadouts allow certain units in a Squad to Covert Deploy. |
 | 85 | PENDIENTE | Covert Deploy y fichas de orden boca abajo | Units with the Covert Deploy rule are not deployed normally. |
 | 86 | PENDIENTE | Covert Deploy y fichas de orden boca abajo | When a unit that Covert Deploys would normally be deployed, their controlling player places an order token wit |

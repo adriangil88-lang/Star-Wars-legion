@@ -20,6 +20,8 @@ const RULE={ // frase del reglamento → id
  TOKENS:'Fichas no negativas',
  RANGE:'Arma: no se puede atacar fuera de alcance',
  ATK2:'Una acción de ataque por activación (salvo que el arma lo diga)',
+ ARC:'Fixed X: el defensor debe estar parcialmente en el arco indicado',
+ ENGAGED:'Trabada: sin ataques a distancia salvo Versatile',
  SUPPCAP:'Supresión no acumula tras pánico por encima del Valor al final de ronda',
 };
 const viol=(id,ej)=>{const v=V[id]||(V[id]={n:0,ej:ej});v.n++};
@@ -63,6 +65,12 @@ function play(sq,lo,Ws,rnd,audit=true){const S=R.newGame(D,sq,lo,rnd);let guard=
      // atacar dos veces (si hay objetivo en alcance)
      const w0=un.weapons.findIndex(w=>foes.some(f=>distTo(u,f)<=(w.range==='melee'?1.5:R.effRange(S,w.range))));
      if(w0>=0){const f=foes.find(f=>distTo(u,f)<=(un.weapons[w0].range==='melee'?1.5:R.effRange(S,un.weapons[w0].range)));const a1=R.attack(D,S,u.id,f.id,w0,rnd);const a2=R.attack(D,S,u.id,f.id,w0,rnd);if(!a1.error&&!a2.error)viol('ATK2','segundo ataque en la misma activación aceptado por el motor');u.done=[]}
+     // Fixed: objetivo en el arco contrario debe rechazarse
+     {const wi=un.weapons.findIndex(w=>w.kw&&w.kw.Fixed&&String(w.kw.Fixed).toLowerCase().includes('front')&&!String(w.kw.Fixed).toLowerCase().includes('rear'));const f0=foes[0];
+      if(wi>=0&&f0){const sv={x:f0.x,y:f0.y,face:u.face};f0.x=u.x-Math.cos(u.face)*4;f0.y=u.y-Math.sin(u.face)*4;const r=R.attack(D,S,u.id,f0.id,wi,rnd);if(!r.error)viol('ARC','arma Fixed Front acepta objetivo en el arco trasero');f0.x=sv.x;f0.y=sv.y;u.done=JSON.parse(snap)[2]}}
+     // trabada: arma a distancia sin Versatile con un enemigo a 1"
+     {const wi=un.weapons.findIndex(w=>w.range!=='melee'&&!(w.kw&&w.kw.Versatile!==undefined)&&!(w.kw&&w.kw.Fixed));const f0=foes[0];
+      if(wi>=0&&f0){const sv={x:f0.x,y:f0.y};f0.x=u.x+1;f0.y=u.y;const r=R.attack(D,S,u.id,f0.id,wi,rnd);if(!r.error)viol('ENGAGED','ataque a distancia aceptado estando trabada');f0.x=sv.x;f0.y=sv.y;u.done=JSON.parse(snap)[2]}}
      // atacar fuera de alcance
      const far=foes.find(f=>distTo(u,f)>40-0);const fr=foes.sort((a,b)=>distTo(u,b)-distTo(u,a))[0];if(fr){const maxr=Math.max(...un.weapons.map(w=>w.range==='melee'?1.5:R.effRange(S,w.range)));if(distTo(u,fr)>maxr+.01){const rr=R.attack(D,S,u.id,fr.id,un.weapons.length-1,rnd);if(!rr.error)viol('RANGE','ataque fuera de alcance aceptado');u.done=[]}}
    }
