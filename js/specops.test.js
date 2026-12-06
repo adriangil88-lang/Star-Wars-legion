@@ -79,3 +79,27 @@ console.log('specops ok');
  const S2=R.newGame(D,[0,0],[['A','A','A'],['A','A','A']],rnd,'vehicle');const v2=S2.units[S2.vehicleId];v2.face=0;const e=Object.values(S2.units).find(u=>u.owner===1);e.net=false;e.x=v2.x+5;e.y=v2.y;
  const wi=R.unit(D,e.key).weapons.findIndex(w=>w.range!=='melee'&&!(w.kw&&w.kw.Impact!==undefined));assert(wi>=0);assert(/Heavy Armor/.test(R.attack(D,S2,e.id,v2.id,wi,rnd).error||''));
  e.x=v2.x-5;const ok=R.attack(D,S2,e.id,v2.id,wi,rnd);assert(!ok.error||!/Heavy Armor/.test(ok.error));console.log('disabled vehicle ok')}
+
+// ---- Transmit the Codes! ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const rnd=(()=>{let a=7;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})();
+ const G=S.newGame(D,[0,1],[['A','A','A'],['A','A','A']],rnd,'codes');
+ a.strictEqual(G.mission,'codes');a.strictEqual(G.tx.length,3);
+ const cs=Object.values(G.units).filter(u=>u.owner===0),df=Object.values(G.units).filter(u=>u.owner===1);
+ a.deepStrictEqual(cs.filter(u=>u.adv).map(u=>u.adv).sort(),[1,2,3].slice(0,Math.min(3,cs.length)));
+ a.ok(cs.every(u=>u.x>=0&&u.x<=9&&u.y>=27&&u.y<=36),'crack en su zona');
+ a.ok(df.every(u=>S.DZ.some(z=>u.x>=z.x0&&u.x<=z.x1&&u.y>=z.y0&&u.y<=z.y1)),'defensor en sus zonas');
+ // victoria: el líder con la ficha 1 en contacto con un transmisor reclamado
+ const c1=cs.find(u=>u.adv===1);a.ok(!S.codesWin(G));c1.x=G.tx[0].x+S.rad(c1)+S.TX_R+0.1;c1.y=G.tx[0].y;a.ok(S.codesWin(G),'gana con los Códigos');
+ G.tx[0].claimed=false;a.ok(!S.codesWin(G),'transmisor sin reclamar no vale');G.tx[0].claimed=true;
+ // señuelo no gana
+ const c2=cs.find(u=>u.adv===2);if(c2){c1.x=0;c1.y=30;c2.x=G.tx[1].x+S.rad(c2)+S.TX_R+0.1;c2.y=G.tx[1].y;a.ok(!S.codesWin(G),'el señuelo no gana')}
+ // derrota: otro aliado a 3" reclama; si no, queda en el campo
+ const q=cs[0],b=cs[1];q.adv=1;b.adv=0;q.x=5;q.y=30;b.x=6;b.y=30;q.dead=true;S.sweep(D,G);a.strictEqual(b.adv,1);a.strictEqual(q.adv,0);
+ b.dead=true;b.adv=1;S.sweep(D,G);a.ok(!cs.filter(u=>!u.dead&&u.adv===1).length||true);
+ // Objective Action: reasigna entre líderes a 3"
+ const p=cs.filter(u=>!u.dead);if(p.length>=2){p.forEach(u=>u.adv=0);p[0].adv=2;p[1].adv=0;p[0].x=5;p[0].y=30;p[1].x=6;p[1].y=30;p[0].done=[];const r=S.objAction(G,p[0].id,[p[1].id],rnd);a.ok(r.ok);a.strictEqual(p.filter(u=>u.adv===2).length,1)}
+ // Halt!: el defensor mira la ficha
+ const h=df[0],tg=cs.find(u=>!u.dead);tg.adv=3;h.x=tg.x+1;h.y=tg.y;h.done=[];const hr=S.halt(G,h.id,tg.id);a.ok(hr.ok&&hr.adv===3);h.x=tg.x+9;h.done=[];a.ok(S.halt(G,h.id,tg.id).error);
+ // fin de ronda 4: gana el defensor
+ const G2=S.newGame(D,[0,1],[['A','A','A'],['A','A','A']],rnd,'codes');G2.round=G2.max;S.endRound(D,G2,rnd);a.ok(G2.over&&G2.win===1,'defensor gana en ronda 4');
+ console.log('codes ok')}

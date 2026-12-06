@@ -22,6 +22,9 @@ const RULE={ // frase del reglamento → id
  ATK2:'Una acción de ataque por activación (salvo que el arma lo diga)',
  VEHWIN:'Disabled Vehicle: vehículo destruido ⇒ gana el emboscador; fin de la ronda 4 ⇒ gana el defensor',
  VEHORD:'El Immobilized Vehicle no recibe órdenes (Last Stand)',
+ CODWIN:'Transmit the Codes!: Códigos (ficha 1) en contacto con un Transmisor reclamado al inicio de la Fase Final ⇒ gana la Crack Squad; fin de la ronda 4 ⇒ gana el defensor',
+ CODTOK:'Cada unidad ≤1 ficha de ventaja; las fichas 1,2,3 son únicas (en unidades vivas o en el campo)',
+ CODACT:'Halt!/Secure the Package/Objective Action solo en las condiciones del texto (3", bando correcto, sin repetir)',
  VEHSTAT:'Stationary: el vehículo no mueve',
  NETTGT:'La unidad en la Red de Emboscada no se puede medir ni atacar',
  DET:'Detonator: requiere ficha, máx. 1, excluyente con atacar, 10 dados blancos −1 por pulgada',
@@ -105,7 +108,14 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
   if(audit&&(acts[0]===0&&acts[1]===0))viol('ALT','ronda sin activaciones');
   // pánico: comprobar antes/después
   const pre=Object.values(S.units).filter(x=>!x.dead).map(x=>({id:x.id,sup:x.sup,w:x.w}));
+  if(audit&&S.mission==='codes'&&S.round===2&&rnd()<0.3){const c=Object.values(S.units).find(x=>!x.dead&&x.owner===0&&x.adv===1);if(c){c.x=S.tx[1].x+1.05;c.y=S.tx[1].y;S.tx[1].claimed=true}} // inyección: Códigos en contacto
+  const expC=S.mission==='codes'?(R.sweep(D,S),(()=>{const u=Object.values(S.units).find(x=>!x.dead&&x.owner===0&&x.adv===1);return !!u&&S.tx.some(t=>t.claimed&&Math.hypot(u.x-t.x,u.y-t.y)-0.49-0.5<=0.15)})()):null,rBefore=S.round;
+  if(audit&&S.mission==='codes'){const hold=Object.values(S.units).filter(x=>!x.dead&&x.adv),ids=hold.map(x=>x.adv).concat(S.advTokens.map(t=>t.n));if(new Set(ids).size!==ids.length||hold.some(x=>![1,2,3].includes(x.adv)))viol('CODTOK','fichas de ventaja duplicadas o inválidas');
+   const cs=Object.values(S.units).filter(x=>x.owner===0&&!x.dead),dfd=Object.values(S.units).find(x=>x.owner===1&&!x.dead);
+   if(dfd&&cs.length){const t=cs[0],h=dfd;const sx=[h.x,h.y,h.done.slice()];t.adv=t.adv||0;h.x=t.x+(t.adv?8:1);h.y=t.y;h.done=[];const r=R.halt(S,h.id,t.id);if(t.adv&&!r.error)viol('CODACT','Halt! aceptado a 8"');if(!t.adv&&!r.error)viol('CODACT','Halt! sobre unidad sin ficha');h.x=sx[0];h.y=sx[1];h.done=sx[2]}
+   if(cs.length){const u0=cs[0];const dh=Object.values(S.units).find(x=>x.owner===1&&!x.dead);if(dh){const r=R.securePackage(S,dh.id);if(!r.error)viol('CODACT','Secure the Package aceptado al defensor')}}}
   R.endRound(D,S,rnd);
+  if(audit&&S.mission==='codes'){if(expC&&!(S.over&&S.win===0))viol('CODWIN','Códigos en contacto y la Crack Squad no gana');if(!expC&&rBefore>=S.max&&!(S.over&&S.win===1))viol('CODWIN','fin de ronda 4 y el defensor no gana');if(!expC&&rBefore<S.max&&S.over&&!(S.units&&0))viol('CODWIN','partida terminada antes de tiempo sin victoria de los Códigos')}
   if(audit){for(const x of Object.values(S.units)){if(x.dead)continue;const un=R.unit(D,x.key);if(typeof un.courage==='number'&&x.sup>un.courage)viol('PANIC','sup>valor tras fin de ronda');}
    if(S.round-1>5)viol('ROUNDS','>5 rondas');const wn=R.winner(S);if(wn!==undefined&&wn!==null&&!S.over)viol('VP','≥7 PV y partida sigue');if(S.score.some(v=>v>=7)&&!S.over)viol('VP','7PV sin terminar')}
  }
