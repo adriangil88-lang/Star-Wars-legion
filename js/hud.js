@@ -99,6 +99,7 @@ function mk(txt,fn){var b=document.createElement('button');b.textContent=txt;b.o
 function buildMenu(){menu.innerHTML=''; var ptb=$('ptb');menu.append(ptb);
  var sep=document.createElement('div');sep.className='sep';menu.append(sep,
   mk('🎴 Unidades y cartas',function(){openTab('units')}),mk('📖 Reglas de esta fase',function(){openTab('rules')}),mk('📜 Registro',function(){openTab('log')}),
+  mk('🏆 Evento Conquista Galáctica',function(){if(window.EventUI)window.EventUI.open()}),
   mk('❓ FAQ / palabras clave',function(){var f=document.querySelector('.faqb');if(f)f.click()}),
   mk('3D / 2D',function(){var b=$('b3d');b.style.display='';b.click();b.style.display='none'}),
   mk((window.Haptic&&window.Haptic.on?'📳 Vibración: sí':'📳 Vibración: no'),function(){if(window.Haptic){window.Haptic.set(!window.Haptic.on);if(window.Haptic.on)window.Haptic.pulse('hit')}}),

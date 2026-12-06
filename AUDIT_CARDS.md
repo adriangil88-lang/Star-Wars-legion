@@ -19,3 +19,6 @@ Hooks necesarios: S.mode='dangerous', S.calamity, S.advTok[], ronda start roll p
 ## Estado implementación Entornos Peligrosos
 HECHO: js/calamity.js (tabla, init, placeErr, nearTok, roundStart+popup calAck, efectos inmediatos Flying Debris y Apex Predator), opción newGame {calamity:'weather|fusion|fauna|base'}, colocación 2 fichas Advantage/jugador (calPlace), test js/calamity.test.js verde.
 PENDIENTE (hooks): Reduced Visibility (declarar defensor), Storm Shelter (inicio activación), Radiation Storm (fin activación), Glassed Surface (movimiento+opción supresión), Magnetic Field (órdenes), Incoming Stampede (vel -1 y dodge), Grazing Herd (Low Profile + recolocar ficha fin End Phase), In the Clouds (cobertura), Transit System (Jump 2, vel 3), Buckle Up; UI (selector de Calamity Card en menú, dibujar fichas Advantage en board.js/view3d, añadir calamity.js a index.html y sw.js), SW cache bump.
+
+## ACTUALIZACIÓN: Entornos Peligrosos COMPLETO en motor+UI (commit fd944f6)
+Los 12 efectos enlazados, selector en menú (Entornos Peligrosos), fichas dibujadas en 2D (círculo Range 1), popup Glassed Surface. Pendiente: dibujar fichas en vista 3D, verificar que la IA responde a calAck/calHerdPick/calReady/calBuckleMove (partida IA completa con calamity), test de integración de movimiento. Siguiente: Spec-Ops, Conquista Galáctica, re-render mejoras ES.
