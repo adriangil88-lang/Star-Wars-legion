@@ -22,3 +22,13 @@ PENDIENTE (hooks): Reduced Visibility (declarar defensor), Storm Shelter (inicio
 
 ## ACTUALIZACIÓN: Entornos Peligrosos COMPLETO en motor+UI (commit fd944f6)
 Los 12 efectos enlazados, selector en menú (Entornos Peligrosos), fichas dibujadas en 2D (círculo Range 1), popup Glassed Surface. Pendiente: dibujar fichas en vista 3D, verificar que la IA responde a calAck/calHerdPick/calReady/calBuckleMove (partida IA completa con calamity), test de integración de movimiento. Siguiente: Spec-Ops, Conquista Galáctica, re-render mejoras ES.
+
+## Spec-Ops (Special Operations v1.1) — alcance medido (6-dic)
+Es un juego aparte: 11 Squads prefabricados (Rebel Troopers/Commandos/Bright Tree, ARC/Clone, Separatist Invasion Force/Droid Commandos, Imperial Infantry/Special Forces, Mando Super Commandos) con ~9 cartas de unidad propias + 3 Loadouts dobles (A/B) c/u, cartas de mando por facción y por Squad, 5 misiones narrativas (Bring Down the Shields, Transmit the Codes, Disabled Vehicle, Shifting Priorities + 1) con acciones propias, Condition Chart, reglas propias (36"x36", sin herramientas de rango, Dash, Panic/Suppression nuevos, cobertura por conversión de surges, Covert Deploy, 4 rondas). Datos en imágenes (32 págs) -> transcripción visual de ~100+ cartas. Se aborda por fases tras el re-render de mejoras (petición explícita del usuario).
+
+## Auditoría de unidades vs PDFs DOC61 (OCR de nombres, 6 de 8 facciones)
+- Método: OCR del nombre en el frente de cada carta de unidad (PDFs Republic/Empire/Separatist/Rebel/Mercenary/Shadow Collective) y comparación difusa con data.json. Cobertura parcial: ~40-60% de los frentes dan nombre legible; el resto (OCR basura) no se pudo verificar.
+- Todos los nombres legibles están en data.json (0 cartas de unidad inexistentes en el juego).
+- Posibles duplicados cruzados de facción a verificar visualmente (aparecen en el PDF de otra facción y no en data.json con esa facción): Saber-Class Tank (Separatist), Shoretroopers (Republic), ARF Troopers / BARC Speeder / Anakin Skywalker / Arc Troopers (Rebel), Sabine Wren (Empire). Pueden ser OCR confundido o versiones de "Fuerzas Armadas" de otra facción.
+- MandalorianClans y ToD (BrightTree, DevUpdate, Battle, Upgrade packs) no se pudieron auditar por OCR (hojas CMYK/diseño no legible): pendiente de lectura visual.
+- Mejoras: 404/510 re-renderizadas en español con luz uniforme; 106 conservan imagen original (doble cara, cartas con ilustración, texto largo); su texto en español se muestra en la ficha.
