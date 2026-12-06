@@ -61,7 +61,7 @@ R.FX={ // efectos implementados por título (el resto se registra como pendiente
  'They\'re in the TREES':(S,p)=>{R.alive(S,p).forEach(u=>u.spd3=true);return'todas tus unidades: velocidad 3 (y Disengage)'},
  'Brash Tactics':(S,p,us)=>{us.forEach(u=>{u.spd3=true;u.obsOnMove=true});return'las unidades ordenadas pueden mover a velocidad 3; si lo hacen ganan Observación'},
  'Victory or Death':(S,p)=>{S.fx[p].vod=true;return'cargan; si al final de su activación no derrotaron ni están trabadas, ganan 2 Supresión'},
- 'Log Traps':(S,p,us,D,rnd)=>{let n=0;R.alive(S,1-p).forEach(u=>{if((S.obj||[]).some(o=>Math.hypot(o.x-u.x,o.y-u.y)<=3)){const b=Dice.rollPool(rnd,'def',['red','red','red']).filter(x=>x.face==='block').length;u.sup+=b;n++}});return n+' enemigo(s) a 3" de un objetivo reciben Supresión'},
+ 'Log Traps':(S,p,us,D,rnd)=>{let n=0;R.alive(S,1-p).forEach(u=>{if((S.obj||[]).some(o=>Math.hypot(o.x-u.x,o.y-u.y)<=3)){const b=Dice.rollPool(rnd,'def',['red','red','red']).filter(x=>x.face==='block').length;R.gainSupp(D,S,u,b,rnd);n++}});return n+' enemigo(s) a 3" de un objetivo reciben Supresión'},
  'Good Intel':(S,p)=>{S.fx[p].intel=true;return'tras emitir órdenes el rival, sus unidades sin orden ganan Observación'},
  'Feel Like a Hundred':(S,p)=>{S.fx[p].suppressive=1;return'tus ataques a distancia tienen Suppressive 1 esta ronda'},
  'Defiant Defense':(S,p)=>{S.fx[p].defiant=true;return'en pánico solo sufres herida con Crit; con Surge retiras 1 herida'},
@@ -75,24 +75,30 @@ R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].inclu
 R.resolveCard=(D,S,p,rnd)=>{const pl=S.played[p],c=D.commandCards[pl.idx],us=pl.units.map(i=>S.units[i]).filter(u=>u&&!u.dead&&u.owner===p);us.forEach(u=>u.ord=true);
   const f=R.FX[c.title];return f?c.title+': '+f(S,p,us,D,rnd):c.title+': efecto aún sin implementar ('+c.effect+')'};
 R.resolveAll=(D,S,rnd)=>{const out=[R.resolveCard(D,S,0,rnd),R.resolveCard(D,S,1,rnd)];for(let p=0;p<2;p++)if(S.fx[p].intel){let n=0;R.alive(S,1-p).forEach(u=>{if(!u.ord){grant([u],'obs');n++}});out.push('Good Intel: '+n+' enemigo(s) sin orden ganan Observación')}return out};
-R.endActivation=(S,id)=>{const u=S.units[id];if(!u)return;const fx=S.fx&&S.fx[u.owner]||{};if(fx.vod&&!u.dead){const engaged=Object.values(S.units).some(e=>!e.dead&&e.owner!==u.owner&&R.dist(e,u)<=1.5);if(!u.killedAct&&!engaged)u.sup+=2}u.killedAct=false};
+R.endActivation=(S,id,D,rnd)=>{const u=S.units[id];if(!u)return;const fx=S.fx&&S.fx[u.owner]||{};if(fx.vod&&!u.dead){const engaged=Object.values(S.units).some(e=>!e.dead&&e.owner!==u.owner&&R.dist(e,u)<=1.5);if(!u.killedAct&&!engaged){if(D&&rnd)R.gainSupp(D,S,u,2,rnd);else u.sup+=2}}u.killedAct=false};
 R.rally=(S,id,rnd)=>{const u=S.units[id];let rem=0;for(let i=0;i<u.sup;i++){const f=Dice.rollDie(rnd,'def','white').face;if(f!=='blank')rem++}
   if(S.fx&&S.fx[1-u.owner]&&S.fx[1-u.owner].oppression)rem=Math.max(0,rem-1);u.sup-=rem;return rem};
+// Pánico inmediato (reglamento: «any time a unit gains suppression tokens that would cause it to have more than its courage»)
+R.gainSupp=(D,S,u,n,rnd)=>{u.sup+=n;const un=R.unit(D,u.key);const c=un&&un.courage;if(typeof c!=='number'||u.sup<=c)return null;
+  const df=S.fx&&S.fx[u.owner]&&S.fx[u.owner].defiant;let w=0,rr=[];const ex=u.sup-c;for(let i=0;i<ex;i++){const f=Dice.rollDie(rnd,'atk','black').face;rr.push(f);if(f==='crit'||f==='hit')w++}
+  if(df){w=rr.filter(f=>f==='crit').length;u.w+=Math.min(u.max-u.w,rr.filter(f=>f==='surge').length)}
+  u.w-=w;u.sup=c;if(S.fx&&S.fx[u.owner]&&S.fx[u.owner].hope)u.sup=Math.max(0,u.sup-1);u.panics=(u.panics||0)+1;if(u.w<=0){u.dead=true}
+  S.log&&S.log.push({t:'panic',id:u.id,wounds:w});return{wounds:w,dead:u.dead}};
 R.alive=(S,p)=>Object.values(S.units).filter(u=>u.owner===p&&!u.dead);
 R.rollCondition=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','white').face,b=Dice.rollDie(rnd,'def','red').face;
   S.cond={type:{crit:'inclement',hit:'dark',surge:'comms',blank:'clear'}[f],rounds:b==='block'?[1,2]:[3,4]};return S.cond};
 R.condActive=(S,t)=>!!(S.cond&&S.cond.type===t&&S.cond.rounds.includes(S.round));
 R.effRange=(S,r)=>(typeof r==='number'&&R.condActive(S,'dark'))?Math.min(r,Math.max(6,r-4)):r;
-R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,a.key),du=R.unit(D,d.key),w=au.weapons[wi];if(!w||w.range==='melee'&&R.dist(a,d)>1.5)return{error:'fuera de alcance'};
+R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,a.key),du=R.unit(D,d.key),w=au.weapons[wi];if(a.dead||d.dead)return{error:'unidad retirada'};const nAtk=a.done.filter(x=>x==='attack').length,rapid=au.kw&&au.kw['Rapid Fire']!==undefined;if(nAtk>=(rapid?2:1))return{error:'acción repetida (ataque)'};if(!w||w.range==='melee'&&R.dist(a,d)>1.5)return{error:'fuera de alcance'};
   if(w.range!=='melee'&&R.dist(a,d)>R.effRange(S,w.range)+0.001)return{error:'fuera de alcance'};
   let cols=R.suppDice(w.dice,R.suppressed(a.sup,au.courage)&&!(R.droidCanBeSuppressed===false&&au.type==='Droid Trooper'));
-  let f=Dice.rollPool(rnd,'atk',cols).map((x,i)=>x);let rr=a.aim?2:0;if(a.aim){f=f.map(x=>{if(rr>0&&x.face==='blank'){rr--;return Dice.rollDie(rnd,'atk',x.color)}return x});a.aim=false}f=f.map(x=>x.face);const kw=w.kw||{};if(kw.Critical)f=R.critical(f,kw.Critical);{const fx=S.fx&&S.fx[a.owner]||{};let cx=0;if(fx.teamwork)cx+=R.alive(S,a.owner).filter(x=>x!==a&&R.dist(x,a)<=3).length;if(fx.occupation&&(S.obj||[]).some(o=>Math.hypot(o.x-a.x,o.y-a.y)<=3))cx+=1;if(cx)f=R.critical(f,cx);a._sx=(w.range!=='melee'?(fx.suppressive||0):0)+((fx.ruthless&&a.ord&&!d.ord)?1:0)}
+  let f=Dice.rollPool(rnd,'atk',cols).map((x,i)=>x);let rr=a.aim?2:0;if(a.aim){f=f.map(x=>{if(rr>0&&x.face==='blank'){rr--;return Dice.rollDie(rnd,'atk',x.color)}return x});a.aim=false}f=f.map(x=>x.face);const kw=w.kw||{};if(kw.Critical)f=R.critical(f,kw.Critical);if(kw.Impact&&du.kw&&du.kw.Armor!==undefined)f=R.impact(f,kw.Impact,true);{const fx=S.fx&&S.fx[a.owner]||{};let cx=0;if(fx.teamwork)cx+=R.alive(S,a.owner).filter(x=>x!==a&&R.dist(x,a)<=3).length;if(fx.occupation&&(S.obj||[]).some(o=>Math.hypot(o.x-a.x,o.y-a.y)<=3))cx+=1;if(cx)f=R.critical(f,cx);a._sx=(kw.Suppressive||0)+(w.range!=='melee'?(fx.suppressive||0):0)+((fx.ruthless&&a.ord&&!d.ord)?1:0)}
   if(a.surge>0){const i=f.indexOf('surge');if(i>=0){f[i]='hit';a.surge--}}
   const hits=f.filter(x=>x==='hit').length,crits=f.filter(x=>x==='crit').length;
   const df=Dice.rollPool(rnd,'def',Array(hits+crits).fill(du.def||'white')).map(x=>x.face);if(d.surge>0){const i=df.indexOf('surge');if(i>=0){df[i]='block';d.surge--}}const dfc=R.coverConvert(df,R.coverLevel(S,d,a)===2?'heavy':R.coverLevel(S,d,a)===1?'light':'none');let bl=dfc.filter(x=>x==='block').length;let dodged=0;if(d.dodge>0&&hits>0){d.dodge--;dodged=1}
-  bl=R.pierce(bl,kw.Pierce||0);const dmg=Math.max(0,hits-dodged+crits-bl);d.w-=dmg;if(d.w<=0){d.dead=true;a.killedAct=true;const fx=S.fx&&S.fx[a.owner]||{};if(fx.shock)R.alive(S,d.owner).forEach(e=>{if(R.dist(e,d)<=6)e.sup+=1});if(fx.onward&&a.ord)a.freeMove=true}
+  bl=R.pierce(bl,kw.Pierce||0);const dmg=Math.max(0,hits-dodged+crits-bl);d.w-=dmg;if(d.w<=0){d.dead=true;a.killedAct=true;const fx=S.fx&&S.fx[a.owner]||{};if(fx.shock)R.alive(S,d.owner).forEach(e=>{if(R.dist(e,d)<=6)R.gainSupp(D,S,e,1,rnd)});if(fx.onward&&a.ord)a.freeMove=true}
   {const fx=S.fx&&S.fx[a.owner]||{};if(fx.target&&w.range!=='melee')d.obs=(d.obs||0)+1};
-  if(!(du.type==='Droid Trooper')||true)d.sup+=1+(a._sx||0);a._sx=0; a.acted=true;a.done.push('attack');return{hits,crits,blocks:bl,dmg,dead:d.dead}};
+  if(!(du.type==='Droid Trooper')||true)R.gainSupp(D,S,d,1+(a._sx||0),rnd);a._sx=0; a.acted=true;a.done.push('attack');return{hits,crits,blocks:bl,dmg,dead:d.dead}};
 R.aim=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'aim'))return{error:'acción repetida'};u.aim=true;u.aimedNow=true;u.done.push('aim');return{ok:true}};
 R.dodge=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'dodge'))return{error:'acción repetida'};u.dodge=(u.dodge||0)+1;u.done.push('dodge');return{ok:true}};
 R.moveLen=sp=>[75,125,175][Math.max(1,Math.min(3,Math.round(sp)))-1]/25.4; // herramientas de velocidad estándar (mm→")
@@ -111,7 +117,7 @@ R.rollPriority=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','black').face;S.prio=f==
 R.control=(S,o)=>{const c=[0,0];for(const u of Object.values(S.units))if(!u.dead&&Math.hypot(u.x-o.x,u.y-o.y)<=3)c[u.owner]++;return c[0]>c[1]?0:c[1]>c[0]?1:null};
 R.scoreEnd=S=>{if(!S.obj)return;S.obj.forEach((o,i)=>{const c=R.control(S,o);if(c!==null)S.score[c]+=1+(S.prio===i?1:0)})};
 R.winner=S=>{const[a,b]=S.score;if(a>=7||b>=7)return a>b?0:b>a?1:null;return undefined}; // undefined = sigue
-R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;const un=R.unit(D,u.key);const df=S.fx&&S.fx[u.owner]&&S.fx[u.owner].defiant;let rr=[];const p=R.panic(u.sup,un.courage,()=>{const f=Dice.rollDie(rnd,'atk','black').face;rr.push(f);return df?(f==='crit'?'crit':'x'):f});if(p.panic){u.w-=p.wounds;if(df)u.w+=Math.min(u.max-u.w,rr.filter(f=>f==='surge').length);u.sup=p.sup;if(S.fx&&S.fx[u.owner]&&S.fx[u.owner].hope)u.sup=Math.max(0,u.sup-1);if(u.w<=0)u.dead=true}u.done=[];u.acted=false;u.aim=false;u.dodge=0;u.aimedNow=false;u.ord=false;u.spd3=false;u.obsOnMove=false}
+R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;u.done=[];u.acted=false;u.aim=false;u.dodge=0;u.aimedNow=false;u.ord=false;u.spd3=false;u.obsOnMove=false}
   S.fx=[{},{}];R.scoreEnd(S);const w=R.winner(S);const [a,b]=S.score;
   if(w!==undefined&&w!==null){S.over=true;S.win=w}
   else if(S.round>=S.max&&a!==b){S.over=true;S.win=a>b?0:1}

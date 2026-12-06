@@ -39,7 +39,7 @@ cv.onclick=e=>{if(!S||S.over||S.turn)return;const r=cv.getBoundingClientRect(),x
   const r=R().attack(D,S,u.id,hit.id,best,rnd);log(`${u.name} → ${hit.name} (${un.weapons[best].name}): ${r.hits} imp., ${r.crits} crít., ${r.blocks} bloq. → ${r.dmg} daño${r.dead?' ¡baja!':''}`);use()}
  else{const un=U(u),dash=mode==='dash',r=R().move(S,u.id,x,y,un.move*1,dash);if(r.error)return log(r.error);use()}};
 function use(){left--;if(left<=0)endAct();else{bar();draw()}checkEnd()}
-function endAct(){if(cur){S.units[cur].aimedNow=false;R().endActivation(S,cur)}cur=null;left=0;S.turn=1;bar();draw();setTimeout(ai,500)}
+function endAct(){if(cur){S.units[cur].aimedNow=false;R().endActivation(S,cur,D,rnd)}cur=null;left=0;S.turn=1;bar();draw();setTimeout(ai,500)}
 function ai(){if(S.over||pick)return;const mine=Object.values(S.units).filter(u=>u.owner===1&&!u.dead&&!u.act);
  if(mine.length){const u=mine[0];u.act=true;const rm=R().rally(S,u.id,rnd);const un=U(u),foes=R().alive(S,0);if(foes.length){let f=foes.sort((a,b)=>R().dist(u,a)-R().dist(u,b))[0];
   const rng=un.weapons.reduce((m,w)=>Math.max(m,w.range==='melee'?1.5:w.range),0);if(R().dist(u,f)>rng){const d=R().dist(u,f),s=Math.min(R().moveLen(un.move),d-rng*.8);if(s>0)R().move(S,u.id,u.x+(f.x-u.x)/d*s,u.y+(f.y-u.y)/d*s,un.move,false)}
