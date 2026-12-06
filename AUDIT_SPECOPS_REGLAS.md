@@ -324,4 +324,7 @@ El texto p.5 NO exige contacto con consola/transmisor (las demás misiones sí d
 - Standby (Combined Arms, Chain of Command): requieren línea de visión en reacción; no implementado deliberadamente.
 
 ## For the Republic! (c-061)
-Completo: dash gratis propio (`freeMove`) y dash gratis de hasta 1 unidad amiga a 6" (`R.ftrTargets/R.ftrDash`, IA en `R.aiFd`, botón y popup en specops.html). Tests "for the republic ok" y "ftr friendly ok"; árbitro 120 partidas sin violaciones. Pendientes: Call the Hunt y Get Them! (mismo patrón).
+Completo: dash gratis propio (`freeMove`) y dash gratis de hasta 1 unidad amiga a 6" (`R.ftrTargets/R.ftrDash`, IA en `R.aiFd`, botón y popup en specops.html). Tests "for the republic ok" y "ftr friendly ok"; árbitro 120 partidas sin violaciones. 
+
+## Call the Hunt (c-038) y Get Them! (c-129)
+Motor: `R.cthBegin/cthMove` (cada Ewok Hunter amigo a 6" mueve ≤ velocidad 1, sin gastar sus acciones, puede omitirse) y `R.gtBegin/gtMove/gtAttack/gtEnd` (un Stormtrooper amigo a 8" mueve y luego ataca solo cuerpo a cuerpo, sin gastar sus acciones). IA: `R.aiCth`, `R.aiGt`. Tests "call the hunt ok", "get them ok"; árbitro con reglas CTH y GETTHEM (200 partidas sin violaciones; en 60 partidas forzadas con esos escuadrones: 48 Call the Hunt, 21 Get Them!). Pendiente: botones/popups para el jugador humano (patrón ftrUI) — hasta entonces el humano no puede usarlas.

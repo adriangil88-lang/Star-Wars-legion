@@ -366,3 +366,19 @@ console.log('specops ok');
  S.activationStartLD(g,u.id);const T=S.ftrTargets(g,u);const t=S.alive(g,0).find(x=>x!==u&&!x.vehicle);t.x=u.x+2;t.y=u.y;t.done=['x'];const sv=t.x;
  a.ok(S.ftrTargets(g,u).includes(t),'objetivo a 6"');const r=S.ftrDash(D,g,u.id,t.id,t.x+0.5,t.y);a.ok(r.ok||r.error,'dash amigo '+JSON.stringify(r));a.ok(S.ftrDash(D,g,u.id,t.id,t.x,t.y).error,'solo una vez');a.deepStrictEqual(t.done,['x'],'no gasta acciones del objetivo');
  const far=S.alive(g,0).find(x=>x!==u&&x!==t&&!x.vehicle);u.ftrPending=true;far.x=u.x+20;a.ok(S.ftrDash(D,g,u.id,far.id,far.x,far.y).error,'a más de 6" no');console.log('ftr friendly ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ // Call the Hunt
+ let g=S.newGame(D,[1,0],[['B','B','B'],['B','B','B']],seeded(5),'shifting');Object.values(g.units).forEach(x=>{x.net=false;x.cov=false});
+ const L=S.alive(g,0).find(x=>x.ckw&&x.ckw['Call the Hunt']!==undefined),H=S.alive(g,0).filter(x=>x.name==='Ewok Hunter');a.ok(L&&H.length,'líder y cazadores');
+ L.x=10;L.y=10;H.forEach((h,i)=>{h.x=11+i*0.5;h.y=10;h.done=['z']});const far=S.alive(g,0).find(x=>x.name==='Ewok Hunter');
+ const b=S.cthBegin(g,L.id);a.ok(b.ok&&b.ids.length===H.length,'cthBegin '+JSON.stringify(b));a.ok(S.cthBegin(g,L.id).error,'una vez');
+ const h0=H[0],ml=S.moveLen(1);a.ok(S.cthMove(D,g,L.id,h0.id,h0.x+ml*3,h0.y).error,'más de velocidad 1 no');const r=S.cthMove(D,g,L.id,h0.id,h0.x+ml*0.9,h0.y);a.ok(r.ok,'mueve speed 1');a.deepStrictEqual(h0.done,['z'],'no gasta acciones');a.ok(S.cthMove(D,g,L.id,h0.id,h0.x,h0.y).error,'cada cazador una vez');
+ if(H[1])a.ok(S.cthMove(D,g,L.id,H[1].id).skipped,'puede omitir');console.log('call the hunt ok');
+ // Get Them!
+ g=S.newGame(D,[7,0],[['B','B','B'],['B','B','B']],seeded(5),'shifting');Object.values(g.units).forEach(x=>{x.net=false;x.cov=false});
+ const O=S.alive(g,0).find(x=>x.ckw&&x.ckw['Get Them!']!==undefined),St=S.alive(g,0).find(x=>x.name==='Stormtrooper');a.ok(O&&St,'oficial y stormtrooper');
+ O.x=10;O.y=10;St.x=14;St.y=10;St.done=['z'];const e=S.alive(g,1).find(x=>!x.vehicle);
+ a.ok(S.gtBegin(g,O.id,St.id).ok,'gtBegin');a.ok(S.gtBegin(g,O.id,St.id).error,'una vez');
+ const sv=St.x;a.ok(S.gtMove(D,g,O.id,St.x+1,St.y).ok,'mueve');a.ok(S.gtMove(D,g,O.id,St.x+1,St.y).error,'solo un movimiento');
+ const wr=S.weaponsOf(D,g,St).findIndex(w=>w.range!=='melee');if(wr>=0)a.ok(S.gtAttack(D,g,O.id,e.id,wr,seeded(3)).error,'solo cuerpo a cuerpo');
+ a.deepStrictEqual(St.done,['z'],'no gasta acciones del Stormtrooper');console.log('get them ok')}
