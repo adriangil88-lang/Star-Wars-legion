@@ -8,6 +8,7 @@ const CardCmd=(typeof require!=='undefined')?require('./cardcmd.js'):root.CardCm
 const Dice=(typeof require!=='undefined')?require('./dice.js'):root.Dice;
 const Terrain=(typeof require!=='undefined')?require('./terrain.js'):root.Terrain;
 const TFX=(typeof require!=='undefined')?require('./tfx.js'):root.TFX;
+const Calamity=(typeof require!=='undefined')?require('./calamity.js'):root.Calamity;
 const LosM=(typeof require!=='undefined')?require('./los.js'):root.Los;
 if(typeof require!=='undefined'){try{CardFx.setSec(require('./cardsec.js'))}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}}else if(root.CardsSec)CardFx.setSec(root.CardsSec);
 const RANKS=['Commander','Operative','Corps','Special Forces','Support','Heavy'];
@@ -131,6 +132,7 @@ function newGame(D,specs,seed,opts){opts=opts||{};
   if(opts.blue===undefined){const roll=()=>{let h=0,c=0,su=0;for(let i=0;i<4;i++){const r=Math.floor(rnd(S)*8);if(r<3)h++;else if(r===3)c++;else if(r===4)su++}return [c,h,su]};
    let a,b;do{a=roll();b=roll()}while(a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]);S.blue=(a[0]!==b[0]?a[0]>b[0]:a[1]!==b[1]?a[1]>b[1]:a[2]>b[2])?0:1}
   S.mission=Mission.setup(D,S,()=>rnd(S),opts.mission);
+  if(opts.calamity&&Calamity.init(S,opts.calamity))opts=Object.assign({},opts,{advantage:[null,null]}); // Entornos Peligrosos: sin Advantage Cards
   if(opts.cards!==false&&S.mission){CardFx.setup(D,S,mkX(S),opts);settle(D,S,[])}}
  return S}
 const rankOf=(D,u)=>u.rank||D.units[u.def].rank;
@@ -219,7 +221,7 @@ function wingmanScan(D,S,ev){const first=!S.wmSnap;const snap=S.wmSnap||(S.wmSna
     if(g.length>1)CardFx.push(S,{k:'choice',p:U.owner,eff:'wingType',opts:g,data:{uid:id,cand,txt:k+': has ganado Aim y Dodge a la vez; ¿qué ficha gana la unidad aliada?',optl:{aim:'Aim',dodge:'Dodge'}}});
     else CardFx.push(S,{k:'units',p:U.owner,eff:'wingman',cand,min:1,max:1,data:{uid:id,tok:g[0],txt:k+': elige la unidad aliada que gana 1 ficha de '+g[0]}})}}}}
  if(S.pend&&S.pend.length)return;for(const id in S.units){const U=S.units[id];snap[id]={aim:U.tokens.aim||0,dodge:U.tokens.dodge||0}}}
-function settle(D,S,ev){try{CardCmd.noteDefeats(D,S,ev)}catch(e){}wingmanScan(D,S,ev);if(TFX)TFX.settleFx(D,S,ev);newLeaderAsk(D,S,ev);defeatFlipAsk(D,S,ev);vehicleDamage(D,S,ev);lostUpgrades(D,S,ev);CardCmd.refreshDyn(D,S);let guard=0;
+function settle(D,S,ev){if(S.cal)Calamity.refresh(D,S);try{CardCmd.noteDefeats(D,S,ev)}catch(e){}wingmanScan(D,S,ev);if(TFX)TFX.settleFx(D,S,ev);newLeaderAsk(D,S,ev);defeatFlipAsk(D,S,ev);vehicleDamage(D,S,ev);lostUpgrades(D,S,ev);CardCmd.refreshDyn(D,S);let guard=0;
  while(guard++<20){
   if(S.pend&&S.pend.length)return;
   if(S.phase==='setup'){const r=CardFx.afterPend(D,S,mkX(S));if(S.pend&&S.pend.length)continue;if(r==='startGame'){startCommand(S,D,ev);continue}return}
@@ -314,7 +316,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   else return err('estado');
   S.smokeFree=null;const frcd=S.forced;S.forced=null;
   S.cur={uid:a.uid,actions:2+((Attack.hasK(D,S.units[a.uid],/^Juyo Mastery$/i)&&Attack.woundsOn(S.units[a.uid])>0)?1:0),done:[],suppressed:false,needRally:true,fromPool:S.sub==='drawn'};if(frcd&&frcd.sith)S.cur.sith={had:!!u.order};S.sub='acting';S.drawn=null;S.lastPass[a.p]=false;
-  CardCmd.onAct(D,S,mkX(S),a.uid,'start',ev);TFX.actStart(D,S,a.uid,ev);
+  CardCmd.onAct(D,S,mkX(S),a.uid,'start',ev);TFX.actStart(D,S,a.uid,ev);if(S.cal)Calamity.actStart(D,S,a.uid,ev,CardFx.push);
   for(const id of withinFoes(D,S,a.uid,6)){const F=S.units[id];if(Attack.upHas(D,F,'Into The Fray'))CardFx.push(S,{k:'choice',p:F.owner,eff:'upActOpt',opts:['surge','skip'],data:{uid:id,name:'Into The Fray',txt:'Into The Fray: una unidad enemiga se activa a Range 1. ¿Ganar 1 Surge?',optl:{surge:'Ganar 1 Surge',skip:'No'}}})}
   { // mejoras "At the start of this unit's Activation"
    if(Attack.upHas(D,u,'Plo Koon (Squad Leader)')&&u.upx&&u.upx['Plo Koon (Squad Leader)']==='x'){delete u.upx['Plo Koon (Squad Leader)'];ev.push({t:'upfx',unit:a.uid,up:'Plo Koon',txt:'se endereza'})}
@@ -354,7 +356,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
     for(const f of [1,0.8,0.6,0.4,0.2]){for(const b of [0,0.35,-0.35,0.7,-0.7]){const dir=a0+b/2,pos=CardFx.formation(D,u0,m0.x+Math.cos(dir)*L*f,m0.y+Math.sin(dir)*L*f,a0+b);const ev2=[];
       const r=doMove(D,S,{t:'move',p:a.p,uid:S.cur.uid,speed:D.units[u0.def].speed,pos,compulsory:true,atEnd:true},ev2,m=>({error:m}));if(!r.error){ev.push({t:'compAuto',unit:S.cur.uid},...ev2);done=true;break}}if(done)break}
     if(!done)ev.push({t:'compNone',unit:S.cur.uid});if(S.pend&&S.pend.length){S.cur.comp=true;return {state:S,events:ev}}}}
-  const u=S.units[S.cur.uid];u.activated=true;u.actN=(u.actN||0)+1;u.rngPlus=false;CardFx.ctActEnd(D,S,S.cur.uid,ev);if(Attack.upHas(D,u,'Cold Blooded')&&!u.defeated){const wN=Attack.woundsOn(u);if(wN>0){const L=[];for(let q=Math.min(2,wN);q>=0;q--)L.push(String(q));CardFx.push(S,{k:'choice',p:u.owner,eff:'cbRemove',opts:L,data:{uid:S.cur.uid,txt:'Cold Blooded: ¿cuántas fichas de Herida retiras? (hasta 2)',optl:Object.fromEntries(L.map(q=>[q,q==='0'?'Ninguna':q+' Herida(s)']))}})}}if(u.flawKal===S.round&&S.cur.didAtk){u.flawKal=0;CardFx.addSupp(D,S,S.cur.uid,4,ev);ev.push({t:'cmdfx',card:'Developing Sympathies',unit:S.cur.uid,txt:'Agent Kallus ha atacado: gana 4 fichas de Supresión'})}
+  const u=S.units[S.cur.uid];u.activated=true;u.actN=(u.actN||0)+1;u.rngPlus=false;CardFx.ctActEnd(D,S,S.cur.uid,ev);if(S.cal)Calamity.actEnd(D,S,S.cur.uid,ev);if(Attack.upHas(D,u,'Cold Blooded')&&!u.defeated){const wN=Attack.woundsOn(u);if(wN>0){const L=[];for(let q=Math.min(2,wN);q>=0;q--)L.push(String(q));CardFx.push(S,{k:'choice',p:u.owner,eff:'cbRemove',opts:L,data:{uid:S.cur.uid,txt:'Cold Blooded: ¿cuántas fichas de Herida retiras? (hasta 2)',optl:Object.fromEntries(L.map(q=>[q,q==='0'?'Ninguna':q+' Herida(s)']))}})}}if(u.flawKal===S.round&&S.cur.didAtk){u.flawKal=0;CardFx.addSupp(D,S,S.cur.uid,4,ev);ev.push({t:'cmdfx',card:'Developing Sympathies',unit:S.cur.uid,txt:'Agent Kallus ha atacado: gana 4 fichas de Supresión'})}
   if(u.upx){const cyc=new Set((u.xw||[]).filter(w=>w.cycle).map(w=>w.upName));for(const nm of cyc)if(u.upx[nm]==='x'&&!(S.cur.usedUp||[]).includes(nm)){delete u.upx[nm];ev.push({t:'upfx',unit:S.cur.uid,up:nm,txt:'Cycle: se endereza'})}}
   if(u.upx&&u.upx['Battlemind']==='x'&&Attack.upHas(D,u,'Battlemind')){delete u.upx['Battlemind'];ev.push({t:'upfx',unit:S.cur.uid,up:'Battlemind',txt:'se endereza'})}
   if(Attack.upHas(D,u,'Stuck In')&&!u.defeated&&S.mission&&Mission.contestingPoi(D,S,S.cur.uid)){u.tokens.dodge++;ev.push({t:'upfx',unit:S.cur.uid,up:'Stuck In',txt:'gana 1 Dodge'})}
@@ -544,6 +546,7 @@ function startCommand(S,D,ev){S.players.forEach(q=>{q.noSel=[]});for(const p of 
   if(ok)CardFx.push(S,{k:'choice',p,eff:'flawPlay',opts:['play','skip'],data:{fid:f.id,fname:f.name,src:f.src,txt:'Carta Flaw «'+f.name+'»: ¿la juegas ahora contra '+D.units[U.def].name+'? ('+D.upgrades[f.id].txt+')',optl:{play:'Jugar la carta Flaw',skip:'No jugarla'}}})}
  for(const id in S.units){const u=S.units[id];if(u.defeated||!u.deployed||!Attack.upHas(D,u,'War Grove Wookiee Chieftain'))continue;const cr=Attack.courOf(D,u);if(typeof cr==='number'&&(u.tokens.suppression||0)>=cr+(u.cbonus||0)){u.tokens.aim=(u.tokens.aim||0)+1;u.tokens.dodge=(u.tokens.dodge||0)+1;ev.push({t:'upfx',unit:id,up:'War Grove Wookiee Chieftain',txt:'Suprimida al inicio de la Fase de Mando: gana 1 Aim y 1 Dodge'})}}
  CardCmd.baneRound(D,S,ev);S.phase='command';S.sub='select';S.turn=null;S.priority=null;
+ Calamity.roundStart&&Calamity.roundStart(D,S,ev,{rollRedDef:()=>rollRedDef(S),push:CardFx.push,addSupp:CardFx.addSupp,alive:p=>alive(S,p)});
  if(!hasCommander(S,D,0)&&!hasCommander(S,D,1)){const first=rollRedDef(S)==='block'?S.blue:1-S.blue;S.priority=first;ev.push({t:'noCommanders',priority:first});createPools(S,D,ev)}}
 // Ascenso (Fase Final, paso 5): si un jugador no tiene Commander y tiene Troopers, debe ascender uno (elige el jugador)
 function promotionNeeds(S,D){const order=S.priority===null?[0,1]:[S.priority,1-S.priority];
@@ -594,6 +597,7 @@ function endPhase3(S,D,ev){TFX.endRound(D,S); // Fase Final (2): bonus de Payloa
   if(a!==b)S.winner=a>b?0:1;else{const lost=[0,1].map(p=>S.players[p].units.filter(id=>S.units[id].defeated).reduce((t,id)=>t+(D.units[S.units[id].def].points||0),0));
    S.winner=lost[0]!==lost[1]?(lost[0]<lost[1]?0:1):null;S.reason='desempate por puntos derrotados';if(S.winner===null)S.draw=true}
   Mission.finalize(D,S,ev);ev.push({t:'gameOver',winner:S.winner});return}
+ if(S.cal)Calamity.endRound(D,S,ev,CardFx.push);
  S.round++;
  const needs=[]; // Nov-2026: Promote eliminado
  if(needs.length){S.phase='promote';S.sub='choose';S.turn=needs[0];S.promoQueue=needs;ev.push({t:'promoteNeeded',players:needs})}
@@ -685,9 +689,10 @@ function doMove(D,S,a,ev,err){
  if(engaged&&!a.free&&!a.withdraw&&!diseng)return err('Engaged: solo puede hacer Withdraw');
  if(a.withdraw){if(!engaged)return err('Withdraw: la unidad no está Engaged');if(def.speed<1)return err('Withdraw: Speed 0');
   if(S.cur.done.includes('standby')||(S.cur.done.includes('attack')&&!S.cur.retreatWd&&!/Creature|Heavy/.test(def.type)))return err('no puede combinar Withdraw con ataque o Standby en la misma activación')}
- let maxSpeed=a.withdraw?1:speedOf(D,u)-(u.tokens.immobilize||0);if(a.reverse&&maxSpeed>=1)maxSpeed=Math.max(1,maxSpeed-1);if(!a.free&&maxSpeed<1)return err('inmovilizada: no puede moverse');
+ let maxSpeed=a.withdraw?1:speedOf(D,u)-(u.tokens.immobilize||0);const calStart=S.cal?Calamity.moveStart(D,S,u,a.uid,utype):null;if(a.reverse&&maxSpeed>=1)maxSpeed=Math.max(1,maxSpeed-1);if(!a.free&&maxSpeed<1)return err('inmovilizada: no puede moverse');
  if(Attack.upHas(D,u,'Imperial March')&&S.cur&&S.cur.uid===a.uid&&(S.cur.nMoves||0)>=1&&!a.pivot&&!a.jump&&!a.withdraw)maxSpeed+=1; // Imperial March: segundo Move de la activación +1 Velocidad
  if(u.advSpd&&!a.withdraw&&!a.pivot&&!a.jump){maxSpeed=Math.max(1,Math.min(3,maxSpeed+u.advSpd));u.advSpd=0} // Advantage: +/-1 de Velocidad en un Movimiento
+ if(calStart&&!a.withdraw&&u.deployed){if(calStart.dec)maxSpeed=Math.max(1,maxSpeed-1);if(calStart.set)maxSpeed=calStart.set} // Entornos Peligrosos
  let marchUsed=false;if(a.march){if(!Attack.upReady(D,u,'Imperial March')||a.withdraw||a.jump||a.pivot||a.climb)return err('Imperial March: no disponible para este Movimiento');marchUsed=true}
  let spurUsed=false;if(a.spur){if(!canSpur(D,S,a.uid)||a.free||a.withdraw||a.jump||a.pivot)return err('Spur: no disponible para este Movimiento');if(maxSpeed<1)return err('Spur: su Velocidad seguiría siendo 0');maxSpeed=Math.min(3,maxSpeed+1);spurUsed=true}
  let agileUsed=false;let ryderUsed=false;if(a.ryder){if((a.ryder!==1&&a.ryder!==-1)||!Attack.upReady(D,u,'Ryder Azadi')||a.withdraw||a.jump||a.pivot||a.reverse||a.climb)return err('Ryder Azadi: no disponible para este Movimiento');maxSpeed+=a.ryder;if(maxSpeed<1)return err('Ryder Azadi: la Velocidad máxima quedaría en 0');ryderUsed=true}
@@ -708,6 +713,7 @@ function doMove(D,S,a,ev,err){
   const ignoreDiff=!!(a.jump||a.ignoreDiff||u.ignoreDiffOnce||Attack.hasK(D,u,/^(Unhindered|Scale)$/i));
   const TR=Terrain.analyze(D,S,u,{a,shapes,live,start:st0,jumpX:a.jump?Attack.kwVal(Attack.ukw(D,u),'Jump'):null,climbMax,ignoreDiff,passSeg,hoverAir:hovX>0,repulsor:utype==='Repulsor Vehicle',cls:utype==='Repulsor Vehicle'?'r':/Ground Vehicle/.test(utype)?'g':null,trooper:trooperT});
   if(TR.error)return err(TR.error);
+  if(calStart&&calStart.glass&&!TR.diff&&u.deployed&&!a.free){if(a.calIgnore){CardFx.addSupp(D,S,a.uid,1,ev);ev.push({t:'cmdfx',card:'Glassed Surface',unit:a.uid,txt:'gana 1 Supresión para ignorar el terreno difícil'})}else TR.diff=true}
   if(TR.diff&&speed>1){speed=Math.max(1,speed-1);ev.push({t:'difficult',unit:a.uid,speed})}
   if(a.climb){ev.push({t:'climb',unit:a.uid});if(wookClimb&&S.cur)S.cur.wookClimb=true}}
  if(!u.deployed&&a.fromTank){const T1=S.units[a.fromTank];if(!(S.players[u.owner].bf==='ohnaka'&&def.name==='Hondo Ohnaka'&&T1&&T1.owner===u.owner&&T1.deployed&&!T1.defeated&&D.units[T1.def].name==='WLO-5 Speeder Tank'))return err('Hondo: solo puede desplegar desde la peana de un WLO-5 aliado en el campo');if(speed>1)return err('Hondo: el Movimiento de despliegue es de Velocidad 1');u.transportFrom=a.fromTank} // Ohnaka Gang: Hondo despliega con un Movimiento de Velocidad 1 desde un WLO-5
@@ -744,7 +750,7 @@ function doMove(D,S,a,ev,err){
  if(!a.free)chargeTrigger(D,S,a.uid,ev);
  if(!a.withdraw)coldTrigger(D,S,a.uid,ev);
  if(!a.free&&!a.withdraw)freeAtkTrigger(D,S,a.uid,ev);
- if(!a.free&&startL&&!a.withdraw)overrunTrigger(D,S,a.uid,ev,startL,speed);
+ if(!a.free&&startL&&!a.withdraw)overrunTrigger(D,S,a.uid,ev,startL,speed);if(calStart&&u.deployed)Calamity.moveEnd(D,S,a.uid,calStart,ev,CardFx.push,()=>rollRedDef(S));
  return {state:S,events:ev}}
 // Movimiento gratuito (Reinforcements): Speed-n desde la posición actual hacia pt, con formación automática
 function freePos(D,S,uid,pt,speed){const u=S.units[uid];if(pt.pos&&pt.pos.length===u.minis.length)return pt.pos; // el jugador coloca las miniaturas en Cohesión (ans.pos); si no, formación propuesta

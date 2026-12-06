@@ -29,7 +29,9 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
  let flipAct=null;
  function flipOpts(u,kind){return (u.upgrades||[]).map(i=>D.upgrades[i]).filter(x=>x&&new RegExp('When this unit makes an? '+kind+' action, you may flip this card').test(x.txt||''))}
  let HIST=[],REC={base:null,acts:[]},recOpen=false,replaying=false,replayTm=0;
- function dispatch(a){if(replaying)return false;if(flipAct&&(a.t==='move'||a.t==='attack')&&a.p===H){const k=a.t==='move'?'Move':'Attack';if(S.units[a.uid]&&flipOpts(S.units[a.uid],k).some(x=>x.name===flipAct))a.flip=[flipAct];flipAct=null}
+ function askYN(msg,yes,no,cb){const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:#000b;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';const bx=document.createElement('div');bx.style.cssText='background:#16202c;color:#e8eef5;border:1px solid #e0a02a;border-radius:12px;padding:16px;max-width:360px;font:15px system-ui;white-space:pre-line';bx.textContent=msg;const r=document.createElement('div');r.style.cssText='display:flex;gap:10px;margin-top:14px';[[yes,true],[no,false]].forEach(([l,v])=>{const b=document.createElement('button');b.textContent=l;b.style.cssText='flex:1;padding:12px;border-radius:10px;border:0;font:600 15px system-ui;background:'+(v?'#e0a02a':'#33414f')+';color:'+(v?'#111':'#fff');b.onclick=()=>{ov.remove();cb(v)};r.append(b)});bx.append(r);ov.append(bx);document.body.append(ov)}
+ function dispatch(a){if(replaying)return false;if(a.t==='move'&&S&&S.cal&&a.p===H&&!a.calAsked&&!a.free&&!a.pivot&&root.Calamity.glassPrompt(D,S,a.uid)){const b=Object.assign({},a,{calAsked:true});askYN('Glassed Surface: todo el terreno abierto es difícil en este movimiento.\n¿Ganar 1 Supresión para ignorar el efecto?','Ganar 1 Supresión','No, terreno difícil',v=>{if(v)b.calIgnore=true;dispatch(b)});return false}
+ if(flipAct&&(a.t==='move'||a.t==='attack')&&a.p===H){const k=a.t==='move'?'Move':'Attack';if(S.units[a.uid]&&flipOpts(S.units[a.uid],k).some(x=>x.name===flipAct))a.flip=[flipAct];flipAct=null}
   if(NET&&NET.role==='guest'){if(NETWAIT)return false;NETWAIT=setTimeout(()=>{NETWAIT=0},4000);NET.send({t:'act',a});return true}
   const snap=(!NET&&a.p===H)?JSON.stringify(S):null;
   const R=root.Engine.apply(D,S,a);if(R.error){if(snap)S=JSON.parse(snap);log('<i>⚠ '+R.error+'</i>');return false}
@@ -88,6 +90,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const sP=mkSel([['','Aleatorio']].concat(names.map(n=>[n,pretty(n)])).concat(((D.tours&&D.tours.turning_points)||[]).map(t=>['tp:'+t.name.toUpperCase(),'Turning Point: '+t.name])),'sP','');
   const GR=[['','Aleatorio']].concat(CLASSIC).concat((window.Maps?window.Maps.ORDER:[]).map(k=>[k,window.Maps.MAPS[k].name]));
   const sG=mkSel(GR,'sG','');
+  const sCal=mkSel([['','No'],['weather','Severe Weather (clima severo)'],['fusion','Fusion Bombed Planet (planeta bombardeado)'],['fauna','Fearsome Fauna (fauna temible)'],['base','Flying Base (base voladora)']],'sCal','');
   const sT=mkSel([['preset','Predefinido por mapa (ya colocado)'],['declare','Declarar y colocar por turnos (reglamento)']],'sT','preset');
   const sS=mkSel([['','Aleatoria'],['none','Ninguna']].concat(C.SECONDARIES.map(n=>[n,pretty(n)])),'sS','');
   const FACS=FACT.map(f=>[f[0],f[1]]);
@@ -102,7 +105,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const FORCED=!!(MY&&MY.units&&MY.units.length&&root.Builder.playable(D,MY));
   if(FORCED){pick(fH,mTile(MY));pick(sF,MY.format||'standard');pick(bfS,MY.battleForce||'')}
   const myOk=()=>MY&&mTile(MY)===fH.value&&MY.format===sF.value&&(MY.battleForce||'')===(bfS.value||'')&&root.Builder.playable(D,MY)?MY:null;
-  const cfg=()=>({level:'easy',mission:sP.value||true,secondary:sS.value==='none'?false:(sS.value||true),factions:[fH.value,fA.value],format:sF.value,bf:bfS.value||null,armies:[myOk(),null],ground:sG.value||undefined,terr:sT.value,advantage:[sA.value==='none'?null:(sA.value||undefined),sB.value==='none'?null:(sB.value||undefined)],net:true});
+  const cfg=()=>({cal:sCal.value||undefined,level:'easy',mission:sP.value||true,secondary:sS.value==='none'?false:(sS.value||true),factions:[fH.value,fA.value],format:sF.value,bf:bfS.value||null,armies:[myOk(),null],ground:sG.value||undefined,terr:sT.value,advantage:[sA.value==='none'?null:(sA.value||undefined),sB.value==='none'?null:(sB.value||undefined)],net:true});
   const refs=[];const upd=()=>refs.forEach(f=>f());
   // cabecera
   const sv=savedGame();
@@ -145,10 +148,10 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const setImg=(im,p)=>{(window.PKG?window.PKG(p,'image/webp'):Promise.resolve(p)).then(u=>{im.src=u},()=>{im.src=p})};
   refs.push(()=>{mcs.forEach(([v,b])=>b.classList.toggle('on',sP.value===v));const c=sP.value?bcard(sP.value):null;if(!c||!c.img){mpv.style.display='none';return}mpv.style.display='flex';mpv.innerHTML='<img alt="" style="width:46%;max-width:240px;border-radius:10px"><div style="font-size:13px"><b>'+pretty(c.name)+'</b><br>'+String(c.txt||'').slice(0,400)+'</div>';setImg(mpv.querySelector('img'),c.img)});
   const dt=$('details','adv','<summary>Opciones avanzadas</summary>');const fld=(l,s)=>{const w=$('label','fld','<span>'+l+'</span>');w.append(s);return w};
-  const grid=$('div','advg');grid.append(fld('Terreno',sT),fld('Secundaria',sS),fld('Tu ventaja',sA),fld('Ventaja del rival',sB));dt.append(grid);
+  const grid=$('div','advg');grid.append(fld('Entornos Peligrosos',sCal),fld('Terreno',sT),fld('Secundaria',sS),fld('Tu ventaja',sA),fld('Ventaja del rival',sB));dt.append(grid);
   const mbW=$('label','chk');const mbC=$('input');mbC.type='checkbox';mbC.id='mbC';mbC.checked=!!PREF.mb;mbC.onchange=()=>savePref('mb',mbC.checked);mbW.append(mbC,$('span','','Construir la misión con mazos de batalla (reglamento p.19)'));dt.append(mbW);s4.append(dt);
   // CTA
-  const cta=$('div','cta');const sum=$('div','sum');const go=btn('Empezar partida ▶',()=>{const o=({level:sL.value,mission:sP.value||true,secondary:sS.value==='none'?false:(sS.value||true),factions:[fH.value,fA.value],format:sF.value,ground:sG.value||undefined,terr:sT.value,bf:bfS.value||null,armies:[myOk(),null],advantage:[sA.value==='none'?null:(sA.value||undefined),sB.value==='none'?null:(sB.value||undefined)]});
+  const cta=$('div','cta');const sum=$('div','sum');const go=btn('Empezar partida ▶',()=>{const o=({cal:sCal.value||undefined,level:sL.value,mission:sP.value||true,secondary:sS.value==='none'?false:(sS.value||true),factions:[fH.value,fA.value],format:sF.value,ground:sG.value||undefined,terr:sT.value,bf:bfS.value||null,armies:[myOk(),null],advantage:[sA.value==='none'?null:(sA.value||undefined),sB.value==='none'?null:(sB.value||undefined)]});
    if(mbC.checked)buildMission(o,names,C.SECONDARIES,f=>Object.keys(C.ADV).filter(n=>C.advAllowed(n,f)));else start(o)},'pri');go.id='go';cta.append(sum,go);panel.append(cta);
   const FN2=Object.fromEntries(FACT.map(f=>[f[0],f[1]]));
   refs.push(()=>{cta.style.display=MODE==='ai'?'':'none';const gn=(cards.find(x=>x[0]===sG.value)||[])[2]||'Campo aleatorio';sum.innerHTML='<b>'+FN2[fH.value].split(' ')[0]+' vs '+FN2[fA.value].split(' ')[0]+'</b><span>'+(FMTS.find(f=>f[0]===sF.value)||[])[1]+' · '+gn+'</span>'});
@@ -230,7 +233,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   window.G3OVR='';try{document.getElementById('bg3').value=''}catch(e){}
   const GRD=o.ground||(()=>{const L=window.Maps&&window.Maps.ORDER.length?window.Maps.ORDER:['desert','desert2','volcano','city1','city2','beach','snow','jungle','mud','hangar'];return L[Math.floor(r()*L.length)]})();
   S=root.Engine.newGame(D,o._specs,(Math.random()*2**32)>>>0,
-   {ground:GRD,terrain:GRD==='hangar'?[root.Terrain.make('pit',55.5,19.9,0,'t_pit_mod')]:[],terrainPreset:o.terr!=='declare',format:fmt||'standard',edgeChoice:true,mission:o.mission,secondary:/^tp:/.test(o.mission)?false:o.secondary,advantage:/^tp:/.test(o.mission)?[null,null]:o.advantage,blue:o.blue,tpOwner:/^tp:/.test(o.mission)?H:undefined,terrainSetup:o.terr==='declare'});
+   {ground:GRD,terrain:GRD==='hangar'?[root.Terrain.make('pit',55.5,19.9,0,'t_pit_mod')]:[],terrainPreset:o.terr!=='declare',format:fmt||'standard',edgeChoice:true,mission:o.mission,calamity:o.cal||undefined,secondary:/^tp:/.test(o.mission)?false:o.secondary,advantage:/^tp:/.test(o.mission)?[null,null]:o.advantage,blue:o.blue,tpOwner:/^tp:/.test(o.mission)?H:undefined,terrainSetup:o.terr==='declare'});
   if(!BD){BD=new root.BoardUI.Board(boardCanvas,D,()=>S,{onPick:onPick});addEventListener('resize',()=>BD.fit())}
   delete o._specs;logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.fit();if(S.terrPreset){const m=S.terrain.length,t='Terreno predefinido del mapa: '+m+' piezas ya colocadas (distribución simétrica).';log(t);annQ.push(t)}log('Nueva partida: '+fs[0]+' (tú) contra '+fs[1]+(o.net?' (rival humano)':' (IA)'));if(S.sec)log('Secundaria: '+pretty(S.sec.name));[H,A].forEach(p=>{if(S.adv&&S.adv[p])log((p===H?'Tu':'Su')+' Ventaja: '+pretty(S.adv[p].name))});if(o.net&&NET)NET.send({t:'init',S});render()}
  // filtro de unidades elegibles según fase

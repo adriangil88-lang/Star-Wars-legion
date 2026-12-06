@@ -27,6 +27,7 @@ function addSupp(D,S,uid,n,ev){const u=S.units[uid];if(u.defeated||n<=0)return;{
 const roll3=(r)=>{let h=0,c=0;return (n=>{for(let i=0;i<n;i++){const k=Math.floor(r()*8);if(k<3)h++;else if(k===3)c++}return {h,c}})};
 // ---------- configuración inicial ----------
 function setup(D,S,X,opts){const r=X.rnd;S.objs=[];S.adv=[null,null];S.sec=null;S.pend=[];S.setupStage=0;
+ if(S.cal){for(let k=1;k<=2;k++)for(const p of [S.blue,1-S.blue])push(S,{k:'place',p,eff:'calPlace',r:0,c:{},data:{txt:'Entornos Peligrosos: coloca tu ficha Advantage '+k+'/2 (no a Range 2 de un borde ni de otra ficha Advantage)'}})}
  const secs=opts.secondary===false?[]:SECONDARIES;
  if(secs.length){const nm=(opts.secondary&&opts.secondary!==true)?String(opts.secondary).toUpperCase():pickR(r,secs);S.sec={name:nm,st:{}}}
  for(const p of [0,1]){let nm=opts.advantage?opts.advantage[p]:undefined;if(nm===null||nm===false)continue;
@@ -199,7 +200,7 @@ function beginIssue(D,S,X,p,ev){const a=S.adv[p];if(!a||a.tok<=0)return;
  if(a.name==='COMMAND OVERRIDE'){const cand=alive(S,p).filter(id=>!S.units[id].order&&hasKw(D,S.units[id],/^AI(:|$)/));if(cand.length)push(S,{k:'choice',p,eff:'advIssue',opts:['use','skip'],data:{}})}}
 // ¿puede esta unidad recibir una Orden? (Scrambled Orders enemigo)
 function gapUnits(D,a,b){let g=1e9;const A=AttackL();a.minis.forEach((m,i)=>{if(m.dead)return;const sa=A.miniShape(D,a,i).shape;b.minis.forEach((n,j)=>{if(n.dead)return;g=Math.min(g,Geo.gap(sa,A.miniShape(D,b,j).shape))})});return g}
-function canBeIssued(D,S,uid,issuer){const u=S.units[uid];
+function canBeIssued(D,S,uid,issuer){const u=S.units[uid];{const CL=(typeof require!=='undefined')?require('./calamity.js'):root.Calamity;if(CL&&S.cal&&!CL.orderOk(D,S,uid))return false}
  if(u&&irrOn(S,u.owner)&&issuer!==uid&&!(issuer===undefined&&S.players[u.owner].commander===uid)&&!(u.deployed&&alive(S,u.owner).some(x=>x!==uid&&S.units[x].deployed&&!S.units[x].defeated&&D.units[S.units[x].def].rank==='Operative'&&gapUnits(D,u,S.units[x])<=6.001)))return false; // Irregulars: solo se emiten Órdenes a unidades a Range 1 de un Operative aliado (o a sí mismas)
  if(u&&u.tours&&AttackL().tfx(u,'Disillusioned'))return false; // Disillusioned: la unidad no puede recibir Órdenes
  if(CCx().issueBlocked(D,S,uid,issuer))return false;
@@ -346,6 +347,8 @@ function resolve(D,S,X,pd,ans,ev){
  eff(D,S,X,pd,ans,ev);
  if(pd.k==='place'&&pd.uid&&!ans.skip&&S.units[pd.uid]&&CCx().baneMove)CCx().baneMove(D,S,X,pd.uid,null,ev);return {}}
 function placeCheck(D,S,X,pd,ans){const x=ans.x,y=ans.y;if(typeof x!=='number'||typeof y!=='number')return 'posición';
+ if(pd.eff==='calHerdPlace'){const [W,H]=Geo.FIELD[S.format];if(x<0||y<0||x>W||y>H)return 'fuera del campo';if(Math.hypot(x-pd.data.ox,y-pd.data.oy)>6+1e-6)return 'debe quedar a Range 1 de su posición actual';return null}
+ if(pd.eff==='calPlace'){const [W,H]=Geo.FIELD[S.format];const CL=(typeof require!=='undefined')?require('./calamity.js'):root.Calamity;return CL.placeErr(S,x,y,W,H)}
  if(pd.eff==='trenchPlace'){const [W,H]=Geo.FIELD[S.format];if(x<.5||y<.5||x>W-.5||y>H-.5)return 'fuera del campo';if(S.mission&&!Mission.inAllied(S,pd.p,x,y))return 'fuera del Territorio aliado';return null}
  if(pd.eff==='chgPlace')return CCx().chgCheck(D,S,pd,ans);
  if(pd.eff==='bnPlace')return CCx().bnCheck(D,S,pd,ans);
@@ -370,7 +373,7 @@ function placeCheck(D,S,X,pd,ans){const x=ans.x,y=ans.y;if(typeof x!=='number'||
   for(const q of (S.smoke||[]))if(Math.hypot(q.x-x,q.y-y)<2*SR-1e-9)return 'no puede solaparse con otra ficha de Humo';return null}
  if(pd.eff==='mtPlace'||pd.eff==='tokDrop'){const [W,H]=Geo.FIELD[S.format];if(dist(pd.data.from,{x,y})>pd.data.max+0.001)return 'fuera del alcance permitido';if(x<0||y<0||x>W||y>H)return 'fuera del campo';return null}
  if(pd.eff==='reinf'){return X.testFree(D,S,pd.uid,{x,y},1)?null:'movimiento no válido'}
- if(pd.eff==='sbMove'||pd.eff==='cmdMove'||pd.eff==='upActMove'||pd.eff==='ocMove'||pd.eff==='irrMove'){return X.testFree(D,S,pd.uid,{x,y},pd.data.speed)?null:'movimiento no válido'}
+ if(pd.eff==='sbMove'||pd.eff==='calBuckleMove'||pd.eff==='cmdMove'||pd.eff==='upActMove'||pd.eff==='ocMove'||pd.eff==='irrMove'){return X.testFree(D,S,pd.uid,{x,y},pd.data.speed)?null:'movimiento no válido'}
  if(pd.eff==='flMove'){const t=(S.terrain||[]).find(q=>q.id===pd.data.bar);if(!t)return 'barricada inexistente';if(dist({x:t.cx,y:t.cy},{x,y})>6.001)return 'fuera de Range 1 de su posición';const ang=ans.ang||0,c=Math.cos(ang),s_=Math.sin(ang);
   const S2=Object.assign({},S,{terrain:(S.terrain||[]).filter(q=>q.id!==t.id)});{const T_=Terr(),bp=(px,py,a_)=>({t:'p',x:px,y:py,pts:[[-1.5,-.5],[1.5,-.5],[1.5,.5],[-1.5,.5]].map(([qx,qy])=>[px+qx*Math.cos(a_)-qy*Math.sin(a_),py+qx*Math.sin(a_)+qy*Math.cos(a_)])});const z0=T_.elev(S2,{t:'p',x:t.cx,y:t.cy,pts:t.poly}),z1=T_.elev(S2,bp(x,y,ans.ang||0));if(Math.abs(z1-z0)>1.001)return 'Force Lift: la altura de destino difiere más de 1 de la actual'}return placeOk(D,S2,x,y,1.5,{...pd.c,near:{names:['Barricade'],d:6}})?null:'posición no válida'}
  if(pd.eff==='flBar'){const U=S.units[pd.data.uid];const ang=ans.ang||0,c=Math.cos(ang),s_=Math.sin(ang);const pts=[[-1.5,-.5],[1.5,-.5],[1.5,.5],[-1.5,.5]].map(([px,py])=>[x+px*c-py*s_,y+px*s_+py*c]);
@@ -533,6 +536,7 @@ const effects={
   else if(k==='smoke'){ev.push({t:'cmdfx',card:'I Make the Rules Now',unit:pd.data.uid,txt:'Smoke and Mirrors: hace un Movimiento de Velocidad 2'});push(S,{k:'place',p:pd.p,eff:'cmdMove',uid:pd.data.uid,r:0,optional:true,c:{},data:{speed:2,card:'I Make the Rules Now'}})}
   else if(k==='kab'){const A_=AttackL();const cand=Object.keys(S.units).filter(i=>{const t=S.units[i];return t.owner!==u.owner&&!t.defeated&&t.deployed&&A_.standbyOk(D,S,pd.data.uid,i,12.001)});ev.push({t:'cmdfx',card:'I Make the Rules Now',unit:pd.data.uid,txt:'Kablamo!: 1 acción de Ataque gratuita inmediata'});if(cand.length)push(S,{k:'units',p:pd.p,eff:'kabAtk',cand,min:1,max:1,data:{uid:pd.data.uid,txt:'Kablamo!: elige el objetivo de tu acción de Ataque gratuita'}})}},
  kabAtk:(D,S,X,pd,ans,ev)=>{const A=S.units[pd.data.uid],id=(ans.uids||[])[0],T=S.units[id];if(!A||A.defeated||!T||T.defeated)return;const r=freeRes(D,S,X,ans,pd.data.uid,id);if(!r)return;ev.push({t:'charge',unit:pd.data.uid,target:id},...r.events);for(const e of r.events){if(e.t==='suppress')onSuppressed(null,D,S,e.unit,ev);else if(e.t==='defeated')onDefeated(null,D,S,e.unit,pd.data.uid,ev)}},
+ calPlace:(D,S,X,pd,ans,ev)=>{S.cal.toks.push({x:ans.x,y:ans.y,owner:pd.p});ev.push({t:'cmdfx',card:'Entornos Peligrosos',txt:'coloca una ficha Advantage'})},
  trenchPlace:(D,S,X,pd,ans,ev)=>{(S.trench=S.trench||[]).push({x:ans.x,y:ans.y,owner:pd.p,r:.5});ev.push({t:'cmdfx',card:'224th Armored Division',txt:'coloca una ficha Trench'})},
  a224PP:(D,S,X,pd,ans,ev)=>{for(const id of ans.uids||[]){const u=S.units[id];if(!u)continue;u.trenchDep=1;if(hasKw(D,u,/^Prepared Position$/)){u.tokens.aim=(u.tokens.aim||0)+1;ev.push({t:'cmdfx',card:'224th Armored Division',unit:id,txt:'ya tiene Prepared Positions: gana 1 Aim'})}else{(u.kwAdd=u.kwAdd||[]).push('Prepared Position');ev.push({t:'cmdfx',card:'224th Armored Division',unit:id,txt:'gana Prepared Positions'})}}},
  kwGive:(D,S,X,pd,ans)=>{const k=pd.data&&pd.data.kw;ans.uids.forEach(id=>{(S.units[id].kwAdd=S.units[id].kwAdd||[]).push(k)})},
@@ -775,7 +779,7 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
    if(placeCheck(D,S,X,pd,q))continue;let sc=r();if(S.mission.name==='PAYLOAD')sc+=(pd.p===0?q.y-f.y:f.y-q.y);if(sc>bs){bs=sc;best=q}}return best||{skip:true}}
   if(pd.eff==='strafeDir'){const o=S.objs.find(q=>q.id===pd.data.tok);let best=null,bs=-99;for(let i=0;i<24;i++){const ang=i/24*6.2832,B={x:o.x+Math.cos(ang)*12,y:o.y+Math.sin(ang)*12};let sc=0;
     for(const id in S.units){const u=S.units[id];if(u.defeated||!u.deployed)continue;if(u.minis.some(m=>!m.dead&&segGap({x:o.x,y:o.y},B,Geo.baseShape(Geo.baseKey(D.units[u.def]),m.x,m.y,m.ang))<=0.5))sc+=u.owner===pd.p?-1:1}if(sc>bs){bs=sc;best=B}}return {x:best.x,y:best.y}}
-  if(pd.eff==='reinf'||pd.eff==='sbMove'||pd.eff==='cmdMove'||pd.eff==='upActMove'||pd.eff==='ocMove'||pd.eff==='irrMove'){return autoMove(D,S,X,pd)}
+  if(pd.eff==='reinf'||pd.eff==='sbMove'||pd.eff==='calBuckleMove'||pd.eff==='cmdMove'||pd.eff==='upActMove'||pd.eff==='ocMove'||pd.eff==='irrMove'){return autoMove(D,S,X,pd)}
   if(pd.eff==='goDeploy'){const ramp=S.mission.poi.find(q=>q.type==='Cargo Ramp');if(!ramp)return {skip:true};for(let t=0;t<200;t++){const a=r()*6.2832,d=Math.sqrt(r())*3,ans={x:Math.round((ramp.x+Math.cos(a)*d)*2)/2,y:Math.round((ramp.y+Math.sin(a)*d)*2)/2};if(!goDeployCheck(D,S,pd,ans))return ans}return {x:ramp.x,y:ramp.y}}
   if(pd.eff==='asideDeploy'){const [W,H]=Geo.FIELD[S.format];for(let t=0;t<400;t++){const ans={x:Math.round((3+r()*(W-6))*2)/2,y:Math.round((3+r()*(H-6))*2)/2};if(!prepDeployCheck(D,S,pd,ans,true))return ans}return {skip:true}}
   if(pd.eff==='prepDeploy'){const cells=Mission.cellsOf(S,pd.p);for(let t=0;t<80;t++){const c=cells[Math.floor(r()*cells.length)];const ans={x:c[0]+(r()-.5)*2,y:c[1]+(r()-.5)*2};if(!prepDeployCheck(D,S,pd,ans))return ans}return {skip:true}}
