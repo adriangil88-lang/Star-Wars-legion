@@ -154,6 +154,7 @@ export class View3D{
  syncExtras(S){if(this.ex)this.dyn.remove(this.ex);const g=this.ex=new THREE.Group();this.dyn.add(g);
   const disc=(x,y,r,col,hgt)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,hgt,24),new THREE.MeshLambertMaterial({color:col}));m.position.set(x,hgt/2,y);g.add(m);return m};
   if(S.mission)for(const q of S.mission.poi||[]){if(q.destroyed)continue;disc(q.x,q.y,1,0xe8f6ff,0.25);disc(q.x,q.y,0.4,0x112244,0.3)}
+  for(const q of (S.cal&&S.cal.toks)||[]){const ring=new THREE.Mesh(new THREE.RingGeometry(5.8,6,48),new THREE.MeshBasicMaterial({color:0xe0a02a,transparent:true,opacity:.7,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(q.x,0.05,q.y);g.add(ring);disc(q.x,q.y,0.8,0xe0a02a,0.6)}
   const cols={'Scanner':0x44ddff,'Bomb':0xff8844,'Supply Cache':0xffcc44,'Prisoner':0xcc88ff,'Comms Relay':0x66ff66,'Data Core':0xff66cc,'Base':0xff5555,'Exchange':0xffffff,'Comms Scrambler':0xffaa00,'Ordnance':0xff3333,'Air Support':0x99ccff};
   for(const o of S.objs||[]){if(o.holder||o.x===undefined)continue;disc(o.x,o.y,Math.max(o.r||0,0.6),cols[o.name]||0xcccccc,0.5)}
   for(const q of S.smoke||[]){const m=new THREE.Mesh(new THREE.SphereGeometry(Math.max(q.r,0.6),20,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshLambertMaterial({color:0x9aa4ae,transparent:true,opacity:0.55}));m.position.set(q.x,0,q.y);g.add(m)}
