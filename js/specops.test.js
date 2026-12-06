@@ -193,3 +193,12 @@ console.log('specops ok');
  // ronda 4: se despliega el resto y gana el defensor al final
  G2.round=4;S.shRound4(D,G2);a.ok(S.alive(G2,1).every(x=>!x.res));G2.round=G2.max;S.endRound(D,G2,rnd);a.ok(G2.over&&G2.win===1);
  console.log('shields ok')}
+// ---- Trabadas y Versatile (frases 81–83) ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=5;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const G=S.newGame(D,[0,2],[['A','A','A'],['A','A','A']],rnd,'shifting');const A=S.alive(G,0),B=S.alive(G,1);
+ const at=A.find(u=>S.weaponsOf(D,G,u).some(w=>w.range!=='melee'));const wi=S.weaponsOf(D,G,at).findIndex(w=>w.range!=='melee'),w=S.weaponsOf(D,G,at)[wi];const df=B[0];
+ at.x=18;at.y=18;df.x=18+S.rad(at)+S.rad(df)+0.1;df.y=18;
+ const eng=S.attack(D,G,at.id,df.id,wi,rnd);
+ if(w.kw&&w.kw.Versatile!==undefined)a.ok(!(eng.error&&/trabada/.test(eng.error)),'Versatile permite disparar trabada');else a.ok(eng.error&&/trabada/.test(eng.error),'sin Versatile no se dispara trabada');
+ const old=w.kw;w.kw=Object.assign({},old,{Versatile:1});at.done=[];const r2=S.attack(D,G,at.id,df.id,wi,rnd);a.ok(!(r2.error&&/trabada/.test(r2.error)),'con Versatile sí');
+ w.kw=old;console.log('versatile ok')}

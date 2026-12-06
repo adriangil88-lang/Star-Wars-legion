@@ -39,20 +39,20 @@ Resumen: N/A (sin crédito/lore/cumplido por diseño): 11, IMPLEMENTADO (con pru
 | 30 | AUDITADO (autojuego) | MOVE/RANGE: herramientas de velocidad estándar, rango en pulgadas (6"/incremento en datos) | Star Wars: Legion Special Operations uses the standard movement tools for unit movement but does not use the r |
 | 31 | AUDITADO (autojuego) | MOVE/RANGE: herramientas de velocidad estándar, rango en pulgadas (6"/incremento en datos) | Instead, use a measuring tape to measure the distances listed for weapons and special rules. |
 | 32 | AUDITADO (autojuego) | MOVE/RANGE: herramientas de velocidad estándar, rango en pulgadas (6"/incremento en datos) | When measuring the range for rules with standard Star Wars: Legion ranges, each numbered range increment is eq |
-| 33 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | OBJECTIV E T OKE N S Units in Star Wars: Legion Special Operations frequently capture objective tokens to scor |
-| 34 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | Some objective tokens can be interacted with, usually through card actions listed in that mission’s rules. |
-| 35 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | All objective tokens are placed with their unclaimed side faceup unless otherwise specified. |
-| 36 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | When placing objective tokens on the battlefield during Setup, an objective token cannot be placed overlapping |
-| 37 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | If an objective token would be placed partially overlapping terrain, players should adjust terrain placement i |
-| 38 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | If a mission states that an objective is placed in base contact with a unit during Setup, that objective token |
-| 39 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | A unit may not be in base contact with an unclaimed objective token at the end of Setup. |
-| 40 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | Some missions allow units to claim objective tokens thorugh various special rules. |
-| 41 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | A trooper unit must be in base contact with an unclaimed objective token in order to claim that objective toke |
-| 42 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | When a unit claims an objective token, flip the objective token to its claimed side and place it back on the b |
-| 43 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | The token will remain in base contact with the unit as it moves around the battlefield. |
-| 44 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | After the unit performs any movement, that unit’s controlling player may pick up any claimed objective tokens  |
-| 45 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | When a is defeated, before removing the unit, or when it panics, flip any claimed objective tokens to their un |
-| 46 | PENDIENTE | fichas de objetivo reclamables: solo existe control de objetivo de Shifting Priorities | These tokens may be claimed again as normal. |
+| 33 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | OBJECTIV E T OKE N S Units in Star Wars: Legion Special Operations frequently capture objective tokens to scor |
+| 34 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | Some objective tokens can be interacted with, usually through card actions listed in that mission’s rules. |
+| 35 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | All objective tokens are placed with their unclaimed side faceup unless otherwise specified. |
+| 36 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | When placing objective tokens on the battlefield during Setup, an objective token cannot be placed overlapping |
+| 37 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | If an objective token would be placed partially overlapping terrain, players should adjust terrain placement i |
+| 38 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | If a mission states that an objective is placed in base contact with a unit during Setup, that objective token |
+| 39 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | A unit may not be in base contact with an unclaimed objective token at the end of Setup. |
+| 40 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | Some missions allow units to claim objective tokens thorugh various special rules. |
+| 41 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | A trooper unit must be in base contact with an unclaimed objective token in order to claim that objective toke |
+| 42 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | When a unit claims an objective token, flip the objective token to its claimed side and place it back on the b |
+| 43 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | The token will remain in base contact with the unit as it moves around the battlefield. |
+| 44 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | After the unit performs any movement, that unit’s controlling player may pick up any claimed objective tokens  |
+| 45 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | When a is defeated, before removing the unit, or when it panics, flip any claimed objective tokens to their un |
+| 46 | IMPLEMENTADO (prueba «tokens ok» (modelo de fichas, contacto de peana, soltar al caer/entrar en pánico)) | These tokens may be claimed again as normal. |
 | 47 | PARCIAL | cartas de mando emiten órdenes a cualquier unidad elegible (hay fase de mando; falta pool de fichas de orden) | C O M M A N D C A R D S, O R D E R S, A N D T H E COMMAND PHASE When selecting and playing Command Cards playe |
 | 48 | PARCIAL | cartas de mando emiten órdenes a cualquier unidad elegible (hay fase de mando; falta pool de fichas de orden) | Instead, Command Cards issue orders to any eligible unit on the battlefield. |
 | 49 | PARCIAL | selección A/B hecha; efectos de las 60 cargas pendientes (sin revelado simultáneo) | LOADOUTS Each Squad has three double-sided Loadout cards. |
@@ -84,14 +84,14 @@ Resumen: N/A (sin crédito/lore/cumplido por diseño): 11, IMPLEMENTADO (con pru
 | 75 | PARCIAL | terreno: sin difícil; piezas simplificadas sin bloqueo de LOS ni intransitable | TERRAIN Remove the Difficult Terrain type from the game. |
 | 76 | PARCIAL | terreno: sin difícil; piezas simplificadas sin bloqueo de LOS ni intransitable | Terrain is either open or impassable. |
 | 77 | IMPLEMENTADO (con prueba unitaria) | COVER: ligera 1/pesada 2 convierten Surge de defensa en Block | COVER Instead of canceling results, during the Roll Defense Dice step, a unit that has light cover may change  |
-| 78 | PENDIENTE | Fixed X | To add a weapon that has the Fixed: X keyword to an attack pool, the defending unit must be partially inside t |
+| 78 | IMPLEMENTADO (prueba «arcs ok») | To add a weapon that has the Fixed: X keyword to an attack pool, the defending unit must be partially inside t |
 | 79 | IMPLEMENTADO (con prueba unitaria) | Pierce X | PIERCE X When attacking, cancel up to X of the defender’s Block (◆) results. |
 | 80 | IMPLEMENTADO (con prueba unitaria) | Suppressive X | SUPPRESSIVE X After the attack is resolved, the defending unit gains X suppression tokens. |
-| 81 | PENDIENTE | Versatile / trabadas | V E R S AT I L E Some ranged weapons have the Versatile keyword. |
-| 82 | PENDIENTE | Versatile / trabadas | Units can perform ranged attacks using a weapon with the Versatile keyword even while engaged. |
-| 83 | PENDIENTE | Versatile / trabadas | A weapon with the Versatile can be used to perform either a ranged attack or a melee attack. |
-| 84 | PENDIENTE | Covert Deploy y fichas de orden boca abajo | C O V E R T D E P L OY Some Loadouts allow certain units in a Squad to Covert Deploy. |
-| 85 | PENDIENTE | Covert Deploy y fichas de orden boca abajo | Units with the Covert Deploy rule are not deployed normally. |
+| 81 | IMPLEMENTADO (prueba «versatile ok») | V E R S AT I L E Some ranged weapons have the Versatile keyword. |
+| 82 | IMPLEMENTADO (prueba «versatile ok») | Units can perform ranged attacks using a weapon with the Versatile keyword even while engaged. |
+| 83 | IMPLEMENTADO (prueba «versatile ok») | A weapon with the Versatile can be used to perform either a ranged attack or a melee attack. |
+| 84 | IMPLEMENTADO (prueba «covert ok») | C O V E R T D E P L OY Some Loadouts allow certain units in a Squad to Covert Deploy. |
+| 85 | IMPLEMENTADO (prueba «covert ok») | Units with the Covert Deploy rule are not deployed normally. |
 | 86 | PENDIENTE | Covert Deploy y fichas de orden boca abajo | When a unit that Covert Deploys would normally be deployed, their controlling player places an order token wit |
 | 87 | PENDIENTE | Covert Deploy y fichas de orden boca abajo | This unit cannot be issued orders until its miniature is on the battlefield. |
 | 88 | PENDIENTE | Covert Deploy y fichas de orden boca abajo | During any End Step of the game, a player who controls a unit with Covert Deploy may reveal its order token an |
