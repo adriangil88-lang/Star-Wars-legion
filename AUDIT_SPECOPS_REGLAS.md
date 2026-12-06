@@ -307,3 +307,8 @@ El vehículo es de la facción de la escuadra defensora: Rebel c-007 **Field Tri
 - **Guidance** (➡ = acción): «Elige una unidad droid trooper amiga a 12". Realiza una acción gratuita que no sea de ataque.» Pendiente.
 - **Directive**: texto confirmado tal cual lo implementado.
 - Se relanza el autoaprendizaje (4000×60 principal; 600×40 vehicle/codes/shields) con las reglas nuevas; se espera a que acabe antes de seguir tocando el motor para que las 4 ejecuciones usen el mismo.
+
+## Command Node implementado (c-088 Tactical Droid, c-098 vehículo Separatist)
+`R.commandNode(S,p)` (se llama tras resolver la carta de mando de cada jugador): cada portador vivo (incluido el vehículo, que no puede RECIBIR órdenes pero sí darlas) puede dar una orden a una unidad amiga ▲ (`ic` 1) a 6" que aún no tenga orden y no esté en Despliegue Encubierto/Red. El jugador elige con popup (opción «Ninguna»); la IA: heurística no aprendida (la de más heridas). HIPÓTESIS: la orden es adicional a las de la carta y cada portador la da una vez por Fase de Mando. Test «command node ok»; árbitro: regla CMDNODE (toda orden sin carta debe venir de un portador a ≤6" y ser ic 1); 519 órdenes extra en 200 partidas, 0 violaciones; mutación (órdenes a unidades ic 3) detectada.
+**Hallazgo de auditoría**: `R.endRound` no limpia `ord` de las unidades muertas (irrelevante en juego, pero el oráculo debe ignorarlas).
+Aprendizaje re-lanzado con todas las reglas de palabras clave (lotes 1–4): principal 4000×60 → 1 mejora, sin ventaja demostrada (1915–2019); vehicle 0 mejoras (defensor 95%); codes 3 mejoras (defensor 18%); shields 0 mejoras (defensor 0,2%: el atacante sigue sin ganar → la misión parece muy desequilibrada o falta alguna regla del atacante; a investigar).

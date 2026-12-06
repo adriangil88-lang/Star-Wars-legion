@@ -336,3 +336,9 @@ console.log('specops ok');
  const got=S.alive(g,0).filter(u=>!u.vehicle&&u.aim===1&&u.dodge===1);a.strictEqual(got.length,1,'exactamente 1 unidad gana aim+dodge');a.ok(S.dist(v,got[0])<=6+1e-6,'a 6"');
  g.ask=[(l,o)=>o[0],null];S.alive(g,0).forEach(u=>{u.aim=0;u.dodge=0});S.roundStartLD(D,g,seeded(1));a.strictEqual(S.alive(g,0).filter(u=>!u.vehicle&&(u.aim||u.dodge)).length,0,'«Ninguna»: no se concede');
  console.log('supply cache ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[5,0],[['B','B','B'],['B','B','B']],seeded(4),'shifting');g.ld=[[],[]];Object.values(g.units).forEach(u=>{u.net=false;u.cov=false;u.ord=false});
+ const td=S.alive(g,0).find(u=>u.ckw&&u.ckw['Command Node']!==undefined),tr=S.alive(g,0).filter(u=>u.ic===1);a.ok(td&&tr.length>=2,'Tactical Droid + ▲ (ic '+(tr[0]&&tr[0].ic)+')');
+ td.x=10;td.y=10;tr[0].x=14;tr[0].y=10;tr[1].x=25;tr[1].y=10;g.ask=[(l,o)=>o[1],null];S.commandNode(g,0);a.ok(tr[0].ord&&!tr[1].ord,'orden solo a la unidad ▲ a 6"');
+ tr[0].ord=false;g.ask=[(l,o)=>o[0],null];S.commandNode(g,0);a.ok(!tr[0].ord,'«Ninguna»');
+ console.log('command node ok')}
