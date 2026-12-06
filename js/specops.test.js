@@ -29,4 +29,7 @@ assert(R.firstPlayer(D,G)===0,'menos pips primero');R.resolveCard(D,G,0);R.resol
 {const R=S,assert=a,D=require('../data/specops.json'),q=(()=>{let z=11;return()=>(z=(z*1103515245+12345)%2147483648)/2147483648})();const G=R.newGame(D,[0,3],[[],[]],q);
 const ct=R.cards(D,G,0).find(x=>x.c.title==='Feel Like a Hundred').i;R.playCard(D,G,0,ct,[]);R.playCard(D,G,1,R.cards(D,G,1)[0].i,[]);R.resolveCard(D,G,0);assert(G.fx[0].suppressive===1);
 const u=R.alive(G,0)[0],e=R.alive(G,1)[0];e.x=u.x;e.y=u.y-4;const s0=e.sup;R.attack(D,G,u.id,e.id,1,q);assert(e.sup===s0+2,'suppressive +1: '+(e.sup-s0));R.endRound(D,G,q);assert(!G.fx[0].suppressive)}
+{const R=S,assert=a,D=require('../data/specops.json'),q=(()=>{let z=13;return()=>(z=(z*1103515245+12345)%2147483648)/2147483648})();const G=R.newGame(D,[0,3],[[],[]],q);
+const tt=R.cards(D,G,0).find(x=>x.c.title==='Victory or Death');assert(!tt);const mand=R.newGame(D,[9,0],[[],[]],q);const v=R.cards(D,mand,0).find(x=>x.c.title==='Victory or Death').i;R.playCard(D,mand,0,v,[]);R.playCard(D,mand,1,R.cards(D,mand,1)[0].i,[]);const out=R.resolveAll(D,mand,q);assert(out.length>=2&&mand.fx[0].vod);const u=R.alive(mand,0)[0];u.x=0;u.y=0;R.endActivation(mand,u.id);assert(u.sup===2);
+const tr=R.newGame(D,[1,0],[[],[]],q);const t3=R.cards(D,tr,0).find(x=>x.c.title.startsWith('They')).i;R.playCard(D,tr,0,t3,[]);R.playCard(D,tr,1,R.cards(D,tr,1)[0].i,[]);R.resolveAll(D,tr,q);const w=R.alive(tr,0)[0];assert(R.move(tr,w.id,w.x+6.5,w.y,2,false).ok,'velocidad 3 → 6.9"');}
 console.log('specops ok');

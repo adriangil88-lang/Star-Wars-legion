@@ -51,6 +51,12 @@ R.FX={ // efectos implementados por título (el resto se registra como pendiente
  'Hero of the Rebellion':(S,p,us)=>{us.forEach(u=>{u.sup=0});grant(us,'aim');grant(us,'dodge');return'la unidad se recupera y gana apuntar y esquiva'},
  'Quick Response Team':(S,p,us)=>{grant(us,'dodge');return'esquiva (el movimiento de velocidad 1 queda a elección)'},
  'Standing Orders':()=>'sin efecto',
+ 'Built on Hope':(S,p)=>{S.fx[p].hope=true;return'cuando una unidad amiga entra en pánico, retira 1 Supresión'},
+ 'They\'re in the TREES':(S,p)=>{R.alive(S,p).forEach(u=>u.spd3=true);return'todas tus unidades: velocidad 3 (y Disengage)'},
+ 'Brash Tactics':(S,p,us)=>{us.forEach(u=>{u.spd3=true;u.obsOnMove=true});return'las unidades ordenadas pueden mover a velocidad 3; si lo hacen ganan Observación'},
+ 'Victory or Death':(S,p)=>{S.fx[p].vod=true;return'cargan; si al final de su activación no derrotaron ni están trabadas, ganan 2 Supresión'},
+ 'Log Traps':(S,p,us,D,rnd)=>{let n=0;R.alive(S,1-p).forEach(u=>{if((S.obj||[]).some(o=>Math.hypot(o.x-u.x,o.y-u.y)<=3)){const b=Dice.rollPool(rnd,'def',['red','red','red']).filter(x=>x.face==='block').length;u.sup+=b;n++}});return n+' enemigo(s) a 3" de un objetivo reciben Supresión'},
+ 'Good Intel':(S,p)=>{S.fx[p].intel=true;return'tras emitir órdenes el rival, sus unidades sin orden ganan Observación'},
  'Feel Like a Hundred':(S,p)=>{S.fx[p].suppressive=1;return'tus ataques a distancia tienen Suppressive 1 esta ronda'},
  'Defiant Defense':(S,p)=>{S.fx[p].defiant=true;return'en pánico solo sufres herida con Crit; con Surge retiras 1 herida'},
  'Teamwork':(S,p)=>{S.fx[p].teamwork=true;return'tus ataques ganan Critical 1 por cada otra unidad amiga a 3"'},
@@ -60,8 +66,10 @@ R.FX={ // efectos implementados por título (el resto se registra como pendiente
  'Combat Protocols':(S,p,us,D)=>{R.alive(S,p).forEach(u=>{const k=R.unit(D,u.key);grant([u],(k.kw&&k.kw.AI!==undefined)?'aim':'surge')});return'unidades con IA: Apuntar; sin IA: Surge'}};
 R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].includes(idx))return{error:'carta no disponible'};
   S.played[p]={idx,units:unitIds.slice()};if(!R.isSO(c))S.hand[p]=S.hand[p].filter(i=>i!==idx);return{ok:true}};
-R.resolveCard=(D,S,p)=>{const pl=S.played[p],c=D.commandCards[pl.idx],us=pl.units.map(i=>S.units[i]).filter(u=>u&&!u.dead&&u.owner===p);us.forEach(u=>u.ord=true);
-  const f=R.FX[c.title];return f?c.title+': '+f(S,p,us,D):c.title+': efecto aún sin implementar ('+c.effect+')'};
+R.resolveCard=(D,S,p,rnd)=>{const pl=S.played[p],c=D.commandCards[pl.idx],us=pl.units.map(i=>S.units[i]).filter(u=>u&&!u.dead&&u.owner===p);us.forEach(u=>u.ord=true);
+  const f=R.FX[c.title];return f?c.title+': '+f(S,p,us,D,rnd):c.title+': efecto aún sin implementar ('+c.effect+')'};
+R.resolveAll=(D,S,rnd)=>{const out=[R.resolveCard(D,S,0,rnd),R.resolveCard(D,S,1,rnd)];for(let p=0;p<2;p++)if(S.fx[p].intel){let n=0;R.alive(S,1-p).forEach(u=>{if(!u.ord){grant([u],'obs');n++}});out.push('Good Intel: '+n+' enemigo(s) sin orden ganan Observación')}return out};
+R.endActivation=(S,id)=>{const u=S.units[id];if(!u)return;const fx=S.fx&&S.fx[u.owner]||{};if(fx.vod&&!u.dead){const engaged=Object.values(S.units).some(e=>!e.dead&&e.owner!==u.owner&&R.dist(e,u)<=1.5);if(!u.killedAct&&!engaged)u.sup+=2}u.killedAct=false};
 R.alive=(S,p)=>Object.values(S.units).filter(u=>u.owner===p&&!u.dead);
 R.rollCondition=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','white').face,b=Dice.rollDie(rnd,'def','red').face;
   S.cond={type:{crit:'inclement',hit:'dark',surge:'comms',blank:'clear'}[f],rounds:b==='block'?[1,2]:[3,4]};return S.cond};
@@ -74,12 +82,13 @@ R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,
   if(a.surge>0){const i=f.indexOf('surge');if(i>=0){f[i]='hit';a.surge--}}
   const hits=f.filter(x=>x==='hit').length,crits=f.filter(x=>x==='crit').length;
   const df=Dice.rollPool(rnd,'def',Array(hits+crits).fill(du.def||'white')).map(x=>x.face);if(d.surge>0){const i=df.indexOf('surge');if(i>=0){df[i]='block';d.surge--}}const dfc=R.coverConvert(df,R.coverLevel(S,d,a)===2?'heavy':R.coverLevel(S,d,a)===1?'light':'none');let bl=dfc.filter(x=>x==='block').length;let dodged=0;if(d.dodge>0&&hits>0){d.dodge--;dodged=1}
-  bl=R.pierce(bl,kw.Pierce||0);const dmg=Math.max(0,hits-dodged+crits-bl);d.w-=dmg;if(d.w<=0)d.dead=true;
+  bl=R.pierce(bl,kw.Pierce||0);const dmg=Math.max(0,hits-dodged+crits-bl);d.w-=dmg;if(d.w<=0){d.dead=true;a.killedAct=true};
   if(!(du.type==='Droid Trooper')||true)d.sup+=1+(a._sx||0);a._sx=0; a.acted=true;a.done.push('attack');return{hits,crits,blocks:bl,dmg,dead:d.dead}};
 R.aim=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'aim'))return{error:'acción repetida'};u.aim=true;u.aimedNow=true;u.done.push('aim');return{ok:true}};
 R.dodge=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'dodge'))return{error:'acción repetida'};u.dodge=(u.dodge||0)+1;u.done.push('dodge');return{ok:true}};
+R.moveLen=sp=>[75,125,175][Math.max(1,Math.min(3,Math.round(sp)))-1]/25.4; // herramientas de velocidad estándar (mm→")
 R.move=(S,id,x,y,speed,dash)=>{const u=S.units[id],act=dash?'dash':'move';if(!R.canAct(u.done,act))return{error:'acción repetida'};
-  const max=(dash?R.dash.speed:speed)*R.board.rangeInch/6*6; // 1 velocidad = 6" (un rango = 6")
+  const max=R.moveLen(dash?R.dash.speed:(u.spd3?Math.max(speed,3):speed));
   if(Math.hypot(u.x-x,u.y-y)>max+0.001||x<0||y<0||x>R.board.w||y>R.board.h)return{error:'movimiento inválido'};u.x=x;u.y=y;u.done.push(act);return{ok:true}};
 // Misión «Shifting Priorities»: 3 objetivos; jugador 0 = azul (abajo), jugador 1 = rojo (arriba).
 R.OBJ=[{x:7,y:21},{x:18,y:18},{x:29,y:15}];
@@ -92,7 +101,7 @@ R.rollPriority=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','black').face;S.prio=f==
 R.control=(S,o)=>{const c=[0,0];for(const u of Object.values(S.units))if(!u.dead&&Math.hypot(u.x-o.x,u.y-o.y)<=3)c[u.owner]++;return c[0]>c[1]?0:c[1]>c[0]?1:null};
 R.scoreEnd=S=>{if(!S.obj)return;S.obj.forEach((o,i)=>{const c=R.control(S,o);if(c!==null)S.score[c]+=1+(S.prio===i?1:0)})};
 R.winner=S=>{const[a,b]=S.score;if(a>=7||b>=7)return a>b?0:b>a?1:null;return undefined}; // undefined = sigue
-R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;const un=R.unit(D,u.key);const df=S.fx&&S.fx[u.owner]&&S.fx[u.owner].defiant;let rr=[];const p=R.panic(u.sup,un.courage,()=>{const f=Dice.rollDie(rnd,'atk','black').face;rr.push(f);return df?(f==='crit'?'crit':'x'):f});if(p.panic){u.w-=p.wounds;if(df)u.w+=Math.min(u.max-u.w,rr.filter(f=>f==='surge').length);u.sup=p.sup;if(u.w<=0)u.dead=true}u.done=[];u.acted=false;u.aim=false;u.dodge=0;u.aimedNow=false;u.ord=false}
+R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;const un=R.unit(D,u.key);const df=S.fx&&S.fx[u.owner]&&S.fx[u.owner].defiant;let rr=[];const p=R.panic(u.sup,un.courage,()=>{const f=Dice.rollDie(rnd,'atk','black').face;rr.push(f);return df?(f==='crit'?'crit':'x'):f});if(p.panic){u.w-=p.wounds;if(df)u.w+=Math.min(u.max-u.w,rr.filter(f=>f==='surge').length);u.sup=p.sup;if(S.fx&&S.fx[u.owner]&&S.fx[u.owner].hope)u.sup=Math.max(0,u.sup-1);if(u.w<=0)u.dead=true}u.done=[];u.acted=false;u.aim=false;u.dodge=0;u.aimedNow=false;u.ord=false;u.spd3=false;u.obsOnMove=false}
   S.fx=[{},{}];R.scoreEnd(S);const w=R.winner(S);const [a,b]=S.score;
   if(w!==undefined&&w!==null){S.over=true;S.win=w}
   else if(S.round>=S.max&&a!==b){S.over=true;S.win=a>b?0:1}

@@ -16,7 +16,7 @@ function cmdPhase(){if(S.over){bar();draw();return}pick={};sel2=[];S.played=[nul
 function chooseCard(i){const c=D.commandCards[i];pick={idx:i,max:0};const ai=aiCard();S.played[1]=ai;pick.max=(()=>{S.played[0]={idx:i,units:[]};return R().maxOrders(D,S,0)})();sel2=[];if(pick.max===0)confirmCmd();else{bar();draw()}}
 function aiCard(){const hs=S.hand[1];const idx=hs[Math.floor(rnd()*hs.length)];const c=D.commandCards[idx];const al=R().alive(S,1).sort(()=>rnd()-.5);S.played[1]={idx,units:[]};const m=R().maxOrders(D,S,1);const us=al.slice(0,m).map(u=>u.id);R().playCard(D,S,1,idx,us);return {idx,units:us}}
 function confirmCmd(){const r=R().playCard(D,S,0,pick.idx,sel2);if(r.error)return log(r.error);S.played[1]={idx:S.played[1].idx,units:S.played[1].units};
- [0,1].forEach(p=>{const c=D.commandCards[S.played[p].idx];log((p?'Rival juega':'Juegas')+': <b>'+c.title+'</b> ('+c.pips+' pips) — '+R().resolveCard(D,S,p))});
+ {const out=R().resolveAll(D,S,rnd);[0,1].forEach(p=>{const c=D.commandCards[S.played[p].idx];log((p?'Rival juega':'Juegas')+': <b>'+c.title+'</b> ('+c.pips+' pips) — '+out[p])});out.slice(2).forEach(log)}
  pick=null;S.turn=R().firstPlayer(D,S);log(S.turn?'El rival activa primero (menos pips).':'Activas primero (menos pips).');bar();draw();if(S.turn)setTimeout(ai,500)}
 function bar(){if(!S)return;if(S.cmd0===undefined){}
  if(!S.over&&pick){if(!pick.idx&&pick.idx!==0){$('bar').innerHTML=`Ronda ${S.round}/${S.max} · Fase de mando — elige carta:<br>`+R().cards(D,S,0).map(x=>`<button onclick=chooseCard(${x.i}) title="${x.c.effect.replace(/"/g,"'")}">${x.c.title} (${x.c.pips}p · ${x.c.orders})</button>`).join('')+'<div style=font-size:12px;padding:4px>Toca un botón para elegir; mantén para ver el efecto.</div>';return}
@@ -38,10 +38,10 @@ cv.onclick=e=>{if(!S||S.over||S.turn)return;const r=cv.getBoundingClientRect(),x
   const r=R().attack(D,S,u.id,hit.id,best,rnd);log(`${u.name} → ${hit.name} (${un.weapons[best].name}): ${r.hits} imp., ${r.crits} crít., ${r.blocks} bloq. → ${r.dmg} daño${r.dead?' ¡baja!':''}`);use()}
  else{const un=U(u),dash=mode==='dash',r=R().move(S,u.id,x,y,un.move*1,dash);if(r.error)return log(r.error);use()}};
 function use(){left--;if(left<=0)endAct();else{bar();draw()}checkEnd()}
-function endAct(){if(cur)S.units[cur].aimedNow=false;cur=null;left=0;S.turn=1;bar();draw();setTimeout(ai,500)}
+function endAct(){if(cur){S.units[cur].aimedNow=false;R().endActivation(S,cur)}cur=null;left=0;S.turn=1;bar();draw();setTimeout(ai,500)}
 function ai(){if(S.over||pick)return;const mine=Object.values(S.units).filter(u=>u.owner===1&&!u.dead&&!u.act);
  if(mine.length){const u=mine[0];u.act=true;const un=U(u),foes=R().alive(S,0);if(foes.length){let f=foes.sort((a,b)=>R().dist(u,a)-R().dist(u,b))[0];
-  const rng=un.weapons.reduce((m,w)=>Math.max(m,w.range==='melee'?1.5:w.range),0);if(R().dist(u,f)>rng){const d=R().dist(u,f),s=Math.min(un.move*6,d-rng*.8);if(s>0)R().move(S,u.id,u.x+(f.x-u.x)/d*s,u.y+(f.y-u.y)/d*s,un.move,false)}
+  const rng=un.weapons.reduce((m,w)=>Math.max(m,w.range==='melee'?1.5:w.range),0);if(R().dist(u,f)>rng){const d=R().dist(u,f),s=Math.min(R().moveLen(un.move),d-rng*.8);if(s>0)R().move(S,u.id,u.x+(f.x-u.x)/d*s,u.y+(f.y-u.y)/d*s,un.move,false)}
   let bi=null;un.weapons.forEach((w,i)=>{if(w.range==='melee'?R().dist(u,f)<=1.5:R().dist(u,f)<=w.range)bi=i});if(bi!==null){const r=R().attack(D,S,u.id,f.id,bi,rnd);log(`Rival: ${u.name} → ${f.name}: ${r.dmg} daño${r.dead?' ¡baja!':''}`)}}}
  S.turn=0;const left0=Object.values(S.units).some(u=>u.owner===0&&!u.dead&&!u.act),leftR=Object.values(S.units).some(u=>u.owner===1&&!u.dead&&!u.act);
  if(!left0&&!leftR)endRound();else if(!left0&&leftR){S.turn=1;setTimeout(ai,400)}
