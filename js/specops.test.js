@@ -157,7 +157,7 @@ console.log('specops ok');
  let spentMax=0,kept=0;for(let i=0;i<60;i++){const G=mk([0,2],[['A','A','A'],['A','A','A']]);const x=S.alive(G,0)[0],y=S.alive(G,1)[0];x.aim=3;y.x=x.x+3;y.y=x.y;const wi=S.weaponsOf(D,G,x).findIndex(w=>w.range!=='melee');if(wi<0)continue;const r=S.attack(D,G,x.id,y.id,wi,rnd);if(r.error)continue;a.ok(x.aim===3-r.aimSpent&&x.aim>=0);spentMax=Math.max(spentMax,r.aimSpent);if(r.aimSpent<3)kept++}
  a.ok(spentMax>=1&&kept>0,'las fichas no se gastan todas siempre');
  // varias fichas de esquiva: cada una cancela 1 impacto
- {const G=mk([0,2],[['A','A','A'],['A','A','A']]);const x=S.alive(G,0)[0],y=S.alive(G,1)[0];y.dodge=5;y.x=x.x+3;y.y=x.y;const wi=S.weaponsOf(D,G,x).findIndex(w=>w.range!=='melee');const d0=y.dodge;const r=S.attack(D,G,x.id,y.id,wi,rnd);a.ok(d0-y.dodge<=r.hits+0&&d0-y.dodge>=0,'esquiva: máx. 1 ficha por impacto')}
+ {const G=mk([0,2],[['A','A','A'],['A','A','A']]);G.ld[1]=[];const x=S.alive(G,0)[0],y=S.alive(G,1)[0];y.dodge=5;y.x=x.x+3;y.y=x.y;const wi=S.weaponsOf(D,G,x).findIndex(w=>w.range!=='melee');const d0=y.dodge;const r=S.attack(D,G,x.id,y.id,wi,rnd);a.ok(d0-y.dodge<=r.hits+0&&d0-y.dodge>=0,'esquiva: máx. 1 ficha por impacto')}
  // fin de ronda: fichas aim/dodge/surge/obs se retiran
  {const G=mk([0,2],[['A','A','A'],['A','A','A']]);const x=S.alive(G,0)[0];x.aim=2;x.dodge=2;x.surge=1;x.obs=1;S.endRound(D,G,rnd);a.ok(!x.aim&&!x.dodge&&!x.surge&&!x.obs,'Remove Tokens')}
  // Calm and Collected (escuadra 0, 1B): dodge como aim
@@ -232,7 +232,7 @@ console.log('specops ok');
  const mk=(sq)=>{const g=S.newGame(D,[sq,0],[['A','A','A'],['A','A','A']],rnd,'shifting');return g};
  for(const [sq,slot,side,t,aim,dod] of [[6,3,'B','Offensive Calibration',1,0],[6,3,'A','Mobility Calibration',0,1]]){const g=mk(sq);g.ld[0]=[t];const us=S.alive(g,0);us.forEach(u=>{u.ord=false;u.aim=0;u.dodge=0});us[0].ord=true;S.roundStartLD(D,g,rnd);a.strictEqual(us[0].aim+us[0].dodge,0,'con ficha de orden no gana');us.slice(1).forEach(u=>{a.strictEqual(u.aim,aim);a.strictEqual(u.dodge,dod)})}
  {const g=mk(5);g.ld[0]=['Advanced AI'];const us=S.alive(g,0);us.forEach(u=>{u.ord=false;u.aim=0});S.roundStartLD(D,g,rnd);us.forEach(u=>a.strictEqual(u.aim,u.name==='B2 Super Battle Droid'?1:0,u.name))}
- {const g=mk(8);g.ld[0]=['Fan Out'];const us=S.alive(g,0);us.forEach(u=>{u.ord=false;u.aim=0;u.dodge=0});const cap=us.find(u=>u.name==='Imperial Special Forces'&&u.sub==='Captain'),tr=us.filter(u=>u.name==='Imperial Special Forces'&&u.sub==='Trooper');
+ {const g=mk(8);g.ld[0]=['Fan Out'];const us=S.alive(g,0);us.forEach(u=>{u.cov=false;u.ord=false;u.aim=0;u.dodge=0});const cap=us.find(u=>u.name==='Imperial Special Forces'&&u.sub==='Captain'),tr=us.filter(u=>u.name==='Imperial Special Forces'&&u.sub==='Trooper');
   a.ok(cap&&tr.length>=2,'Special Forces: capitán y tropas');{cap.x=0;cap.y=0;tr[0].x=5;tr[0].y=0;tr.slice(1).forEach(t=>{t.x=30;t.y=30});S.roundStartLD(D,g,rnd);a.strictEqual(tr[0].aim+tr[0].dodge,0,'a ≤8" del capitán: no');tr.slice(1).forEach(t=>a.strictEqual(t.aim+t.dodge,1))}}
  console.log('independent ok')}
 
@@ -241,7 +241,15 @@ console.log('specops ok');
  {const g=S.newGame(D,[2,0],[['A','A','A'],['A','A','A']],rnd,'shifting');g.ld[0]=['Withering Fire'];const a0=S.alive(g,0).find(u=>u.ic===4),d0=S.alive(g,1)[0];a.ok(a0,'unidad ic 4');a0.x=18;a0.y=18;d0.x=20;d0.y=18;
   const wi=S.weaponsOf(D,g,a0).findIndex(w=>w.range!=='melee');const run=(act,ld)=>{g.ld[0]=ld;a0.done=[];d0.act=act;d0.sup=0;d0.w=d0.max=99;S.attack(D,g,a0.id,d0.id,wi,rnd);return d0.sup};
   const base=run(false,[]);a.strictEqual(run(false,['Withering Fire']),base+1,'sin ficha facedown: Suppressive 1');a.strictEqual(run(true,['Withering Fire']),base,'defensor ya activado (facedown): sin efecto')}
- {const g=S.newGame(D,[8,0],[['A','A','A'],['A','A','A']],rnd,'shifting');g.ld[0]=['Follow my Lead'];const us=S.alive(g,0),cap=us.find(u=>u.name==='Imperial Special Forces Captain'),sc=us.filter(u=>u.name==='Scout Trooper');
+ {const g=S.newGame(D,[8,0],[['A','A','A'],['A','A','A']],rnd,'shifting');g.ld[0]=['Follow my Lead'];S.alive(g,0).forEach(u=>{u.cov=false});const us=S.alive(g,0),cap=us.find(u=>u.name==='Imperial Special Forces'&&u.sub==='Captain'),sc=us.filter(u=>u.name==='Scout Trooper');
   a.ok(cap&&sc.length>=2,'Scout Troopers');{cap.x=10;cap.y=10;sc.forEach((s,i)=>{s.x=10+(i?20:3);s.y=10;s.aim=0;s.dodge=0});S.aim(g,cap.id);a.strictEqual(sc[0].aim,1);if(sc[1])a.strictEqual(sc[1].aim,0);cap.done=[];S.dodge(g,cap.id);a.strictEqual(sc[0].dodge,1)}}
  {const g=S.newGame(D,[3,0],[['A','A','A'],['A','A','A']],rnd,'shifting');g.ld[0]=['Just Like the Simulations'];const us=S.alive(g,0).slice(0,2);us.forEach(u=>u.sup=2);g.played[0]={idx:g.hand[0][0],units:us.map(u=>u.id)};g.played[1]={idx:g.hand[1][0],units:[]};S.resolveCard(D,g,0,rnd);a.strictEqual(us.filter(u=>u.sup===0).length,1,'solo 1 unidad por ronda')}
  console.log('wf/fml/jls ok')}
+
+// ---- Agility Training (carta 2A: «gastar fichas de esquiva para anular resultados de Crítico») ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=51;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[2,0],[['A','A','A'],['A','A','A']],rnd,'shifting');const A=S.alive(g,1).find(u=>S.weaponsOf(D,g,u).some(w=>w.range!=='melee')),df=S.alive(g,0)[0];
+ const wi=S.weaponsOf(D,g,A).findIndex(w=>w.range!=='melee');A.x=18;A.y=18;df.x=22;df.y=18;
+ const trial=(ld,dod)=>{let tot=0;for(let i=0;i<300;i++){g.ld[0]=ld;A.done=[];df.w=df.max=999;df.dodge=dod;df.sup=0;S.attack(D,g,A.id,df.id,wi,(()=>{let z=i*7+3;return()=>(z=(z*16807)%2147483647)/2147483647})());tot+=df.max-df.w}return tot};
+ const base=trial([],3),agi=trial(['Agility Training'],3);a.ok(agi<base,'con Agility Training las esquivas anulan también Críticos (menos daño): '+agi+' vs '+base);
+ console.log('agility ok')}
