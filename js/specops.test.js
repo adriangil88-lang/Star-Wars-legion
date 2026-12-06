@@ -358,3 +358,6 @@ console.log('specops ok');
  a.ok(pan>0&&mv===pan,'Unrelenting Advance: movimiento gratis siempre que cause pánico ('+mv+'/'+pan+')');
  dt.x=10;dt.y=10;const r=S.freeMove(g,dt.id,10+S.moveLen(1)*0.9,10);a.ok(r.ok,'movimiento speed 1');a.ok(S.freeMove(g,dt.id,dt.x,dt.y).error,'una vez');
  console.log('unrelenting advance ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[4,0],[['B','B','B'],['B','B','B']],seeded(5),'shifting');const u=S.alive(g,0).find(x=>x.ckw&&x.ckw['For the Republic!']!==undefined);
+ if(u){u.net=false;const m=S.activationStartLD(g,u.id);a.ok(m.some(t=>/Republic/.test(t))&&u.freeMove,'For the Republic: dash gratis al inicio');console.log('for the republic ok')}else console.log('for the republic: sin portador en la muestra')}
