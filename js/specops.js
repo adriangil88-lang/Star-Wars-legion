@@ -31,10 +31,10 @@ R.newGame=(D,sq,lo,rnd,mission,W)=>{ // sq:[idx,idx], lo:[['A'|'B' x3],[...]]; D
   const S={round:1,max:R.board.rounds,first:0,cur:0,units:{},log:[],score:[0,0],over:false,lo,sq,pass:[false,false],hand:[R.handOf(D,sq[0]),R.handOf(D,sq[1])],played:[null,null],fx:[{},{}]};let n=0;
   for(let p=0;p<2;p++){const q=D.squads[sq[p]];q.units.forEach((nm,i)=>{const m=/^(\d+)x\s*(.+)$/.exec(nm),cnt=m?+m[1]:1,base=(m?m[2]:nm).trim();
     const keys=Object.keys(D.units).filter(k=>{const u=R.unit(D,k);return u&&u.name&&(base.toLowerCase().includes(u.name.toLowerCase())||u.name.toLowerCase().includes(base.toLowerCase()))&&u.faction===q.faction});
-    const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,face:p?Math.PI/2:-Math.PI/2,key:k,ic:u.ic,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?3:33,done:[],acted:false,dead:false}}})}
+    const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,face:p?Math.PI/2:-Math.PI/2,key:k,ic:u.ic,label:base,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?3:33,done:[],acted:false,dead:false}}})}
   // Despliegue simétrico provisional (la zona real del mapa de la misión está pendiente): fila centrada en el borde de cada jugador
   for(let p=0;p<2;p++){const us=Object.values(S.units).filter(u=>u.owner===p),k=us.length;us.forEach((u,j)=>{u.x=Math.min(34,Math.max(2,18+(j-(k-1)/2)*3));u.y=p?3:33})}
-  R.setupMission(S);S.terrain=R.terrain(rnd);if(mission==='codes')R.setupCodes(D,S,rnd,W);if(mission==='vehicle')R.setupVehicle(D,S,rnd,{netProb:W&&typeof W.net==='number'?Math.min(1,Math.max(0,W.net)):0.5});return S};
+  R.setupMission(S);S.terrain=R.terrain(rnd);if(mission==='codes')R.setupCodes(D,S,rnd,W);if(mission!=='vehicle'&&mission!=='codes')R.setupCovert(D,S);if(mission==='vehicle')R.setupVehicle(D,S,rnd,{netProb:W&&typeof W.net==='number'?Math.min(1,Math.max(0,W.net)):0.5});return S};
 R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
 // Distancias: Legion mide de borde de peana a borde de peana. Peana pequeña (25 mm) radio 0.49"; el Immobilized Vehicle usa R.VEH_R (HIPÓTESIS: el PDF no da su peana)
 R.VEH_R=2.0;R.MELEE=0.5; // melee/trabada: contacto de peanas con 0.5" de tolerancia de colocación
@@ -91,13 +91,13 @@ R.fitsSlots=(alt,gs)=>{const caps=alt.map(x=>x.n);const go=(i)=>{if(i===gs.lengt
 R.validOrders=(D,S,idx,ids)=>{const c=D.commandCards[idx];if(!c.og)return true;const gs=ids.map(i=>S.units[i].ic);return c.og.some(alt=>R.fitsSlots(alt,gs))};
 // Elige el mayor conjunto válido de unidades (orden de preferencia = orden recibido)
 R.pickOrders=(D,S,p,idx,cand,max)=>{const c=D.commandCards[idx];const out=[];for(const u of cand){if(out.length>=max)break;if(!c.og||R.validOrders(D,S,idx,out.concat(u.id)))out.push(u.id)}return out};
-R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].includes(idx))return{error:'carta no disponible'};if(!R.validOrders(D,S,idx,unitIds))return{error:'las unidades elegidas no cumplen la restricción de rango de la carta'};
+R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].includes(idx))return{error:'carta no disponible'};if(unitIds.some(i=>S.units[i]&&S.units[i].cov))return{error:'una unidad con Despliegue Encubierto no puede recibir órdenes hasta estar en el campo'};if(!R.validOrders(D,S,idx,unitIds))return{error:'las unidades elegidas no cumplen la restricción de rango de la carta'};
   S.played[p]={idx,units:unitIds.slice()};if(!R.isSO(c))S.hand[p]=S.hand[p].filter(i=>i!==idx);return{ok:true}};
 R.resolveCard=(D,S,p,rnd)=>{const pl=S.played[p],c=D.commandCards[pl.idx],us=pl.units.map(i=>S.units[i]).filter(u=>u&&!u.dead&&!u.vehicle&&u.owner===p);us.forEach(u=>u.ord=true);
   const f=R.FX[c.title];return f?c.title+': '+f(S,p,us,D,rnd):c.title+': efecto aún sin implementar ('+c.effect+')'};
 R.resolveAll=(D,S,rnd)=>{const out=[R.resolveCard(D,S,0,rnd),R.resolveCard(D,S,1,rnd)];for(let p=0;p<2;p++)if(S.fx[p].intel){let n=0;R.alive(S,1-p).forEach(u=>{if(!u.ord){grant([u],'obs');n++}});out.push('Good Intel: '+n+' enemigo(s) sin orden ganan Observación')}return out};
 R.endActivation=(S,id,D,rnd)=>{{const u0=S.units[id];if(u0){u0.noMove=false;u0.entered=false}}const u=S.units[id];if(!u)return;const fx=S.fx&&S.fx[u.owner]||{};if(fx.vod&&!u.dead){const engaged=Object.values(S.units).some(e=>!e.dead&&e.owner!==u.owner&&R.dist(e,u)<=R.MELEE);if(!u.killedAct&&!engaged){if(D&&rnd)R.gainSupp(D,S,u,2,rnd);else u.sup+=2}}u.killedAct=false};
-R.rally=(S,id,rnd)=>{const u=S.units[id];if(u.net)R.ambushEnter(S,u);let rem=0;for(let i=0;i<u.sup;i++){const f=Dice.rollDie(rnd,'def','white').face;if(f!=='blank')rem++}
+R.rally=(S,id,rnd)=>{const u=S.units[id];if(u.net&&S.mission==='vehicle')R.ambushEnter(S,u);let rem=0;for(let i=0;i<u.sup;i++){const f=Dice.rollDie(rnd,'def','white').face;if(f!=='blank')rem++}
   if(S.fx&&S.fx[1-u.owner]&&S.fx[1-u.owner].oppression)rem=Math.max(0,rem-1);u.sup-=rem;return rem};
 // Pánico inmediato (reglamento: «any time a unit gains suppression tokens that would cause it to have more than its courage»)
 R.gainSupp=(D,S,u,n,rnd)=>{u.sup+=n;const un=R.unit(D,u.key);const c=un&&un.courage;if(typeof c!=='number'||u.sup<=c)return null;
@@ -189,6 +189,24 @@ R.detonate=(D,S,id,rnd)=>{const u=S.units[id],v=S.units[S.vehicleId];if(S.missio
   if(!(u.det>0))return{error:'sin Detonador'};if(u.done.includes('attack'))return{error:'ya atacó esta activación'};if(!R.canAct(u.done,'detonator'))return{error:'acción repetida'};
   const full=Math.floor(R.dist(u,v)+1e-9),n=Math.max(0,10-full);let dmg=0;for(let i=0;i<n;i++){const f=Dice.rollDie(rnd,'atk','white').face;if(f==='crit'||f==='hit'||f==='surge')dmg++}
   v.w-=dmg;if(v.w<=0){v.dead=true;S.over=true;S.win=1}u.det=0;u.acted=true;u.done.push('detonator');return{dice:n,dmg,dead:v.dead}};
+
+
+// ===== Covert Deploy (Spec-Ops p.2, «Covert Deploy») =====
+// Cartas de carga que lo conceden (texto leído de la imagen de la carta): slot 3 de Bright Tree Allies (3B Home Territory: Ewok Hunter), ARC Troopers (3A Covert Deployment: ARC Trooper, DC-15x Long Rifle y ARC Trooper, Jet Pack) e Imperial Special Forces (3A Ambush: Captain y Trooper; al colocarse gana 1 ficha de apuntar o esquivar)
+R.COVERT_RULES={'Home Territory':l=>/^Ewok Hunter/i.test(l),'Covert Deployment':l=>/^ARC Trooper, (DC-15x Long Rifle|Jet Pack)$/i.test(l),'Ambush':l=>/^Imperial Special Forces, (Captain|Trooper)$/i.test(l)};
+R.covert.range=10; // «deploy a unit … at 10” of the revealed order token» (HIPÓTESIS: «at» = a 10" o menos, como los demás «at 3”»)
+R.setupCovert=(D,S)=>{S.tokens=[[],[]];for(let p=0;p<2;p++){const side=S.lo&&S.lo[p]&&S.lo[p][2];const lc=D.loadoutCards.find(c=>c.squad===S.sq[p]&&c.slot===3&&c.side===side);const rule=lc&&R.COVERT_RULES[lc.title];if(!rule)continue;
+  for(const u of Object.values(S.units))if(u.owner===p&&rule(u.label||'')){u.cov=true;u.net=true;S.tokens[p].push({uid:u.id,ic:u.ic,x:u.x,y:u.y});u.x=-100;u.y=-100;if(lc.title==='Ambush')u.covGain=true}}return S};
+// En cualquier Fase Final el jugador revela una ficha y despliega una unidad del mismo rango a ≤10" de la ficha (uid = unidad de ese rango con Despliegue Encubierto)
+R.covertReveal=(S,p,ti,uid,x,y,gain)=>{const t=S.tokens&&S.tokens[p][ti];if(!t)return{error:'sin ficha'};const u=S.units[uid];if(!u||!u.cov||u.owner!==p||u.ic!==t.ic)return{error:'unidad no válida para esa ficha'};
+  if(Math.hypot(x-t.x,y-t.y)>R.covert.range+1e-6||x<0||y<0||x>R.board.w||y>R.board.h)return{error:'fuera de 10" de la ficha'};
+  u.cov=false;u.net=false;u.x=x;u.y=y;u.face=Math.atan2(R.board.h/2-y,R.board.w/2-x);if(u.covGain){const g=gain==='dodge'?'dodge':'aim';u[g]=(u[g]||0)+1;if(g==='aim')u.aimedNow=false}
+  S.tokens[p].splice(ti,1);return{ok:true,gain:u.covGain?(gain==='dodge'?'dodge':'aim'):null}};
+// IA: decisión opcional con peso aprendible W.cov (probabilidad por Fase Final) y punto elegido hacia el enemigo más cercano
+R.covertAI=(D,S,p,W,rnd)=>{const out=[];if(!S.tokens)return out;const pr=typeof W.cov==='number'?Math.min(1,Math.max(0,W.cov)):.5;
+  for(let ti=S.tokens[p].length-1;ti>=0;ti--){if(rnd()>=pr)continue;const t=S.tokens[p][ti];const cand=Object.values(S.units).filter(u=>u.owner===p&&u.cov&&u.ic===t.ic);if(!cand.length)continue;
+   const foes=R.alive(S,1-p).filter(f=>!f.net);let best=null;for(let a=0;a<8;a++)for(const r of[4,8,10]){const x=Math.min(36,Math.max(0,t.x+Math.cos(a*Math.PI/4)*r)),y=Math.min(36,Math.max(0,t.y+Math.sin(a*Math.PI/4)*r));const sc=foes.length?-Math.min.apply(null,foes.map(f=>Math.hypot(f.x-x,f.y-y))):0;if(!best||sc>best.sc)best={x,y,sc}}
+   const g=rnd()<.5?'aim':'dodge';const r=R.covertReveal(S,p,ti,cand[0].id,best.x,best.y,g);if(r.ok)out.push({uid:cand[0].id,x:best.x,y:best.y,gain:r.gain})}return out};
 
 // ===== Misión «Transmit the Codes!» (Spec-Ops p.6) =====
 // Medido sobre el mapa renderizado a 200 dpi (cotas blancas): T1 = 12" desde el borde izq. y 8" desde el borde sup.; T2 = 24" (12" desde el borde sup.? la cota vertical mide 12" hasta el borde superior) → (24,12); T3 = 8" del borde dcho. y 12" del inferior → (28,24).

@@ -112,3 +112,18 @@ console.log('specops ok');
  a.ok(S.validOrders(D,S0,ix('You Have Your Orders'),['a','d','e','f']));a.ok(!S.validOrders(D,S0,ix('You Have Your Orders'),['a','b','c','d','e']));
  a.deepStrictEqual(S.pickOrders(D,S0,0,ix('Quick Response Team'),[S0.units.a,S0.units.d,S0.units.e,S0.units.f].map((u,i)=>Object.assign({id:['a','d','e','f'][i]},u)),2),['d','e']);
  console.log('rank orders ok')}
+
+// ---- Covert Deploy ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=3;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const G=S.newGame(D,[3,8],[['A','A','A'],['A','A','A']],rnd,'shifting');
+ a.strictEqual(G.tokens[0].length,3,'ARC: DC-15x + 2 Jet Pack con ficha');a.strictEqual(G.tokens[1].length,3,'ISF: Captain + 2 Trooper');
+ const cv=Object.values(G.units).filter(u=>u.cov);a.ok(cv.every(u=>u.net&&u.x<0),'fuera del campo');
+ a.ok(Object.values(G.units).filter(u=>u.owner===0&&!u.cov).every(u=>!/DC-15x|Jet/.test(u.label)),'solo los que dicen la carta');
+ const u0=G.units[G.tokens[0][0].uid],t0=G.tokens[0][0];
+ a.ok(S.covertReveal(G,0,0,u0.id,t0.x+11,t0.y).error,'a más de 10" no');
+ G.played[0]={idx:0,units:[]};
+ a.ok(S.playCard(D,G,0,G.hand[0][0],[u0.id]).error,'no recibe órdenes hasta estar en el campo');
+ const r=S.covertReveal(G,0,0,u0.id,Math.min(36,t0.x+5),t0.y);a.ok(r.ok);a.ok(!u0.cov&&!u0.net&&u0.x>=0);a.strictEqual(G.tokens[0].length,2);
+ const ai=S.covertAI(D,G,1,{cov:1},rnd);a.ok(ai.length===3&&ai.every(o=>o.gain),'IA revela las 3 y gana aim/dodge (Ambush)');
+ const iso=G.tokens[1];a.strictEqual(iso.length,0);
+ console.log('covert ok')}

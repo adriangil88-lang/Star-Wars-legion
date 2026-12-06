@@ -26,6 +26,7 @@ const RULE={ // frase del reglamento → id
  CODTOK:'Cada unidad ≤1 ficha de ventaja; las fichas 1,2,3 son únicas (en unidades vivas o en el campo)',
  CODACT:'Halt!/Secure the Package/Objective Action solo en las condiciones del texto (3", bando correcto, sin repetir)',
  CARDRANK:'Órdenes de cartas con restricción de icono de rango: solo a unidades del grupo indicado en el encabezado de la carta',
+ COVERT:'Despliegue Encubierto: ficha boca abajo en vez de la unidad; sin órdenes hasta estar en el campo; se revela en la Fase Final y se despliega a ≤10" de la ficha',
  VEHSTAT:'Stationary: el vehículo no mueve',
  NETTGT:'La unidad en la Red de Emboscada no se puede medir ni atacar',
  DET:'Detonator: requiere ficha, máx. 1, excluyente con atacar, 10 dados blancos −1 por pulgada',
@@ -47,7 +48,8 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
  const cardPick=(p)=>{const h=R.cards(D,S,p);const W=Ws[p];h.sort((a,b)=>(a.c.pips-b.c.pips)*(W.pipPref>=0?1:-1)+(rnd()-.5)*.5);const non=h.filter(x=>!R.isSO(x.c));return (non.length?non[0]:h[0]).i};
  while(!S.over&&guard++<12){
   // fase de mando
-  for(let p=0;p<2;p++){const i=cardPick(p);R.playCard(D,S,p,i,[]);const m=R.maxOrders(D,S,p);const al=R.pickOrders(D,S,p,S.played[p].idx,R.alive(S,p).filter(u=>!u.vehicle).sort(()=>rnd()-.5),m);S.played[p].units=al}
+  for(let p=0;p<2;p++){const i=cardPick(p);R.playCard(D,S,p,i,[]);const m=R.maxOrders(D,S,p);const al=R.pickOrders(D,S,p,S.played[p].idx,R.alive(S,p).filter(u=>!u.vehicle&&!u.cov).sort(()=>rnd()-.5),m);S.played[p].units=al}
+  if(audit)for(let p=0;p<2;p++)if(S.played[p].units.some(i=>S.units[i].cov))viol('COVERT','orden a unidad con Despliegue Encubierto');
   if(audit)for(let p=0;p<2;p++){const c=D.commandCards[S.played[p].idx];if(c.og){const gs=S.played[p].units.map(i=>S.units[i].ic);const ok=c.og.some(alt=>{const cnt=alt.map(()=>0);let bad=false;const tot=alt.reduce((t,x)=>t+x.n,0);if(gs.length>tot)return false;const spec=gs.filter(g=>alt.some(x=>x.g&&x.g.includes(g)));const anyCap=alt.filter(x=>!x.g).reduce((t,x)=>t+x.n,0);const byGrp={};gs.forEach(g=>byGrp[g]=(byGrp[g]||0)+1);let used=0;for(const x of alt.filter(x=>x.g)){let k=x.n;for(const g of x.g){const t=Math.min(k,byGrp[g]||0);if(byGrp[g])byGrp[g]-=t;k-=t}}const rest=Object.values(byGrp).reduce((t,v)=>t+v,0);return rest<=anyCap});if(!ok)viol('CARDRANK',c.title+' grupos '+gs.join(','))}}
   const mp=S.played.map((pl,p)=>R.maxOrders(D,S,p));const out=R.resolveAll(D,S,rnd);S.turn=R.firstPlayer(D,S,rnd);
   if(audit){if(S.played.some((pl,p)=>pl.units.length>mp[p]))viol('ORDERS','órdenes>n')}
@@ -112,6 +114,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
   // pánico: comprobar antes/después
   const pre=Object.values(S.units).filter(x=>!x.dead).map(x=>({id:x.id,sup:x.sup,w:x.w}));
   if(audit&&S.mission==='codes'&&S.round===2&&rnd()<0.3){const c=Object.values(S.units).find(x=>!x.dead&&x.owner===0&&x.adv===1);if(c){c.x=S.tx[1].x+1.05;c.y=S.tx[1].y;S.tx[1].claimed=true}} // inyección: Códigos en contacto
+  if(S.tokens){for(let p=0;p<2;p++){const before=S.tokens[p].map(t=>({ic:t.ic,x:t.x,y:t.y}));const rv=R.covertAI(D,S,p,Ws[p],rnd);if(audit)for(const o of rv){const ic=S.units[o.uid].ic;if(!before.some(t=>t.ic===ic&&Math.hypot(S.units[o.uid].x-t.x,S.units[o.uid].y-t.y)<=10+1e-6))viol('COVERT','unidad desplegada a más de 10" de su ficha');const u=S.units[o.uid];if(u.cov||u.net)viol('COVERT','unidad revelada sigue fuera del campo')}}}
   const expC=S.mission==='codes'?(R.sweep(D,S),(()=>{const u=Object.values(S.units).find(x=>!x.dead&&x.owner===0&&x.adv===1);return !!u&&S.tx.some(t=>t.claimed&&Math.hypot(u.x-t.x,u.y-t.y)-0.49-0.5<=0.15)})()):null,rBefore=S.round;
   if(audit&&S.mission==='codes'){const hold=Object.values(S.units).filter(x=>!x.dead&&x.adv),ids=hold.map(x=>x.adv).concat(S.advTokens.map(t=>t.n));if(new Set(ids).size!==ids.length||hold.some(x=>![1,2,3].includes(x.adv)))viol('CODTOK','fichas de ventaja duplicadas o inválidas');
    const cs=Object.values(S.units).filter(x=>x.owner===0&&!x.dead),dfd=Object.values(S.units).find(x=>x.owner===1&&!x.dead);
