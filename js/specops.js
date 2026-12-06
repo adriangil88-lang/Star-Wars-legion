@@ -389,7 +389,7 @@ R.cthTargets=(S,u)=>(u&&!u.dead&&!u.net&&u.ckw&&u.ckw['Call the Hunt']!==undefin
 R.cthBegin=(S,lid)=>{const u=S.units[lid],T=R.cthTargets(S,u);if(!T.length)return{error:'Call the Hunt: ningún Ewok Hunter amigo a 6"'};u.done.push('card:Call the Hunt');u.acted=true;u.cthLeft=T.map(t=>t.id);return{ok:true,ids:u.cthLeft.slice()}};
 R.cthMove=(D,S,lid,tid,x,y)=>{const u=S.units[lid];if(!u||!u.cthLeft||!u.cthLeft.includes(tid))return{error:'Call the Hunt: unidad no disponible'};const t=S.units[tid];
  if(x===undefined){u.cthLeft=u.cthLeft.filter(i=>i!==tid);return{ok:true,skipped:true}}
- const saved=t.done;t.done=[];const r=R.move(S,tid,x,y,1,false);t.done=saved;if(r.error)return r;u.cthLeft=u.cthLeft.filter(i=>i!==tid);return{ok:true,target:t.name+' ('+t.id+')'}};
+ const saved=t.done,sp=t.spd3;t.done=[];t.spd3=false;const r=R.move(S,tid,x,y,1,false);t.done=saved;t.spd3=sp;if(r.error)return r;u.cthLeft=u.cthLeft.filter(i=>i!==tid);return{ok:true,target:t.name+' ('+t.id+')'}};
 R.gtTargets=(S,u)=>(u&&!u.dead&&!u.net&&u.ckw&&u.ckw['Get Them!']!==undefined&&R.canAct(u.done,'card:Get Them!'))?R.alive(S,u.owner).filter(x=>x!==u&&x.name==='Stormtrooper'&&!x.net&&!x.vehicle&&R.dist(u,x)<=8+1e-6):[];
 R.gtBegin=(S,lid,tid)=>{const u=S.units[lid];if(!R.gtTargets(S,u).some(t=>t.id===tid))return{error:'Get Them!: unidad no válida'};u.done.push('card:Get Them!');u.acted=true;u.gt={tid,moved:false,attacked:false};return{ok:true}};
 R.gtMove=(D,S,lid,x,y)=>{const u=S.units[lid],g=u&&u.gt;if(!g||g.moved||g.attacked)return{error:'Get Them!: movimiento no disponible'};const t=S.units[g.tid],saved=t.done;t.done=[];const r=R.move(S,t.id,x,y,R.unit(D,t.key).move,false);t.done=saved;if(r.error)return r;g.moved=true;return{ok:true}};

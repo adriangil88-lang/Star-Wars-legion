@@ -382,3 +382,7 @@ console.log('specops ok');
  const sv=St.x;a.ok(S.gtMove(D,g,O.id,St.x+1,St.y).ok,'mueve');a.ok(S.gtMove(D,g,O.id,St.x+1,St.y).error,'solo un movimiento');
  const wr=S.weaponsOf(D,g,St).findIndex(w=>w.range!=='melee');if(wr>=0)a.ok(S.gtAttack(D,g,O.id,e.id,wr,seeded(3)).error,'solo cuerpo a cuerpo');
  a.deepStrictEqual(St.done,['z'],'no gasta acciones del Stormtrooper');console.log('get them ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[1,0],[['B','B','B'],['B','B','B']],seeded(5),'shifting');Object.values(g.units).forEach(x=>{x.net=false;x.cov=false});
+ const L=S.alive(g,0).find(x=>x.ckw&&x.ckw['Call the Hunt']!==undefined),h=S.alive(g,0).find(x=>x.name==='Ewok Hunter');L.x=10;L.y=10;h.x=11;h.y=10;h.spd3=true;S.cthBegin(g,L.id);
+ a.ok(S.cthMove(D,g,L.id,h.id,h.x+S.moveLen(3)*0.9,h.y).error,'speed-1 fijo aunque la carta suba la velocidad a 3');a.ok(h.spd3===true,'spd3 restaurado');console.log('cth speed fijo ok')}

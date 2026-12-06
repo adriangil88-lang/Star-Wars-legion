@@ -328,3 +328,9 @@ Completo: dash gratis propio (`freeMove`) y dash gratis de hasta 1 unidad amiga 
 
 ## Call the Hunt (c-038) y Get Them! (c-129)
 Motor: `R.cthBegin/cthMove` (cada Ewok Hunter amigo a 6" mueve ≤ velocidad 1, sin gastar sus acciones, puede omitirse) y `R.gtBegin/gtMove/gtAttack/gtEnd` (un Stormtrooper amigo a 8" mueve y luego ataca solo cuerpo a cuerpo, sin gastar sus acciones). IA: `R.aiCth`, `R.aiGt`. Tests "call the hunt ok", "get them ok"; árbitro con reglas CTH y GETTHEM (200 partidas sin violaciones; en 60 partidas forzadas con esos escuadrones: 48 Call the Hunt, 21 Get Them!). UI humana: botones y popups `cthUI`/`gtUI` en specops.html (probado con Playwright: botón, omitir/mover, modo de toque en mapa, selección de ataque cuerpo a cuerpo; sin errores de consola).
+
+## Palabras clave restantes (revisión)
+- Last Stand (Immobilized Vehicle c-007/137/060/098/170): «no puede recibir órdenes» — ya cumplido: los vehículos nunca reciben órdenes (`!u.vehicle` en maxOrders/pickOrders/Command Node).
+- Pendientes: Arsenal 3 (c-166: combinar hasta 3 armas en un solo pool; requiere regla de combinación de alcance/palabras clave del reglamento), Bound (c-057: ignora miniaturas/terreno ≤ altura 2 al mover; el terreno del motor no bloquea movimiento), Threat Assessment (c-138: repetir 1 dado extra al gastar ficha de observación a 8"; requiere flujo de observación), Incapacitate/Observe (c-145 y otros: necesitan línea de visión, no modelada).
+
+Hallazgo del árbitro (regla CTH, 287 casos en 4000 partidas): con la carta «They're in the TREES» (velocidad 3) los Ewok Hunters de Call the Hunt movían hasta 4,92". HIPÓTESIS corregida: «speed-1 move» es una velocidad fija; las cartas que suben la velocidad no la modifican (`spd3` se ignora en `cthMove`, igual que en `freeMove`). Test «cth speed fijo ok».
