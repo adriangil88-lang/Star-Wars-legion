@@ -150,14 +150,14 @@ module.exports={play,W0,viol,V,RULE,rng,D,R};
 if(require.main===module){
  const N=+process.argv[2]||500,G=+process.argv[3]||0;let rnd=rng;
  let best=Object.assign({},W0),log=[];
- if(process.argv[4]==='vehicle'||process.argv[4]==='codes'){const MIS=process.argv[4]; // aprendizaje por rol (seat0 = defensor, seat1 = emboscador)
+ if(process.argv[4]==='vehicle'||process.argv[4]==='codes'||process.argv[4]==='shields'){const MIS=process.argv[4]; // aprendizaje por rol (seat0 = defensor, seat1 = emboscador)
   let W=[Object.assign({},W0),Object.assign({},W0)],log=[];
   const rate=(Ws,role,n)=>{let w=0,g=0;for(let i=0;i<n;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];const S=play(sa,lo,Ws,rnd,false,MIS);if(S.win===0||S.win===1){g++;if(S.win===role)w++}}return g?w/g:.5};
   const mut=b=>{const c=Object.assign({},b);for(const k of Object.keys(c)){if(k==='eps')continue;c[k]=+(c[k]+(rnd()-.5)*.6).toFixed(3)}c.net=Math.min(1,Math.max(0,c.net));return c};
   for(let gen=0;gen<G;gen++){const role=gen%2,cand=mut(W[role]);const Ws=role===0?[cand,W[1]]:[W[0],cand];const base=role===0?[W[0],W[1]]:[W[0],W[1]];
-   const wr=rate(Ws,role,300),b0=rate(base,role,300);if(wr>b0+.05&&wr>.5){W[role]=cand;log.push({gen,role,wr,b0})}}
+   const wr=rate(Ws,role,300),b0=rate(base,role,300);if(wr>b0+.05&&(wr>.5||MIS==='shields')){W[role]=cand;log.push({gen,role,wr,b0})}}
   const fin=rate(W,0,N),fin0=rate([W0,W0],0,N);
-  console.log((MIS==='codes'?'Transmit the Codes! (seat0=Crack Squad, seat1=defensor)':'Disabled Vehicle')+': pesos seat0',JSON.stringify(W[0]),'\n pesos emboscador',JSON.stringify(W[1]),'mejoras',log.length);
+  console.log((MIS==='shields'?'Bring Down the Shields (seat0=atacante, seat1=defensor)':MIS==='codes'?'Transmit the Codes! (seat0=Crack Squad, seat1=defensor)':'Disabled Vehicle')+': pesos seat0',JSON.stringify(W[0]),'\n pesos emboscador',JSON.stringify(W[1]),'mejoras',log.length);
   console.log('victorias del defensor: aprendido vs aprendido',fin.toFixed(3),'| base vs base',fin0.toFixed(3));
   if(G>0)fs.writeFileSync(__dirname+'/../app/data/specops_ai_'+MIS+'.json',JSON.stringify({seat0:W[0],seat1:W[1],defender:W[MIS==='codes'?1:0],ambusher:W[1],gens:G,improvements:log}));
   let viol0=0;for(let i=0;i<N;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];play(sa,lo,W,rnd,true,MIS)}
