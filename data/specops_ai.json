@@ -1,1 +1,1 @@
-{"weights":{"aggr":1,"shoot":1,"aim":0.3,"dodge":0.2,"obj":1,"cover":0.4,"pipPref":0,"orderSpread":0,"net":0.5,"det":2,"eps":0.05},"gens":60,"improvements":[]}
+{"weights":{"aggr":1.239,"shoot":0.948,"aim":0.079,"dodge":0.355,"obj":1.15,"cover":0.387,"pipPref":0.104,"orderSpread":-0.192,"net":0.485,"det":2.277,"eps":0.05},"gens":60,"improvements":[{"gen":11,"wr":0.5824915824915825}]}
