@@ -278,3 +278,15 @@ console.log('specops ok');
   for(let i=0;i<200;i++){arc.done=[];e.sup=0;e.w=e.max=99;e.dodge=0;const r=S.attack(D,g,arc.id,e.id,wi,rnd);if(e.sup>1+((S.weaponsOf(D,g,arc)[wi].kw||{}).Suppressive||0))more++}
   a.ok(more>0,'Concentrated Fire: algún ataque da supresión extra');}
  console.log('concfire ok',!!arc)}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));
+ const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ {const g=S.newGame(D,[1,6],[['B','B','B'],['B','B','B']],seeded(5),'shifting');g.ld=[[],[]];S.alive(g,0).forEach(u=>{u.cov=false});S.alive(g,1).forEach(u=>{u.cov=false});
+  const ew=S.alive(g,0).find(u=>u.name==='Ewok Hunter'),mg=S.alive(g,1).find(u=>u.name==='IG-100 MagnaGuard');a.ok(ew&&mg,'Ewok/MagnaGuard');ew.x=10;ew.y=10;mg.x=10+0.2;mg.y=10;ew.net=false;mg.net=false;
+  const wi=S.weaponsOf(D,g,ew).findIndex(w=>w.range==='melee'&&w.kw&&w.kw.Pierce);a.ok(wi>=0,'hacha');
+  const tot=()=>{let t=0;for(let i=0;i<300;i++){ew.done=[];mg.w=mg.max=99;mg.sup=0;mg.dodge=0;const r=S.attack(D,g,ew.id,mg.id,wi,seeded(100+i));t+=r.dmg||0}return t};
+  const kwc=S.unit(D,mg.key).kw;const withI=tot();const sv=kwc.Immune;delete kwc.Immune;const noI=tot();kwc.Immune=sv;
+  a.ok(withI<=noI&&noI>withI,'Immune: Pierce ignorado ('+withI+' < '+noI+')')}
+ {const g=S.newGame(D,[2,0],[['B','B','B'],['B','B','B']],seeded(5),'shifting');g.ld=[[],[]];const wk=S.alive(g,0).find(u=>u.name==='Wookiee Warrior');a.ok(wk,'Wookiee');
+  const run=ind=>{let t=0;for(let i=0;i<400;i++){wk.sup=3;wk.ckw=ind?{Indomitable:true}:{};S.rally(g,wk.id,seeded(300+i));t+=3-wk.sup}return t};
+  a.ok(run(true)>run(false),'Indomitable: rally con rojos quita más supresión ('+run(true)+' > '+run(false)+')')}
+ console.log('immune/indomitable ok')}
