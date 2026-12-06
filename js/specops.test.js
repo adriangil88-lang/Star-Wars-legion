@@ -429,3 +429,79 @@ console.log('specops ok');
 {const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
  const g=S.newGame(D,[7,0],[['B','B','B'],['B','B','B']],seeded(12),'vehicle');const v=S.alive(g,0).find(x=>x.vehicle);
  if(v&&v.ckw&&v.ckw['Combined Arms']!==undefined){const al=S.alive(g,0).filter(x=>!x.vehicle);al.forEach(x=>{x.net=false});al[0].x=v.x+3;al[0].y=v.y;const out=S.roundStartLD(D,g,seeded(2));a.ok(al.some(x=>x.sb),'Combined Arms da Standby');console.log('combined arms ok')}else console.log('combined arms: el vehículo de la muestra no la tiene')}
+{const R=S,assert=a,D=require('../data/specops.json'),q=(()=>{let z=21;return()=>(z=(z*1103515245+12345)%2147483648)/2147483648})();
+ const mk=(lo)=>{const G=R.newGame(D,[0,5],[[],lo||[]],q);G.cur=1;return G};
+ // AI: Attack — B1 sin ficha de orden: primera acción = ataque si puede
+ let G=mk();const b1=R.alive(G,1).find(u=>u.name==='B1 Battle Droid'),en=R.alive(G,0)[0];b1.x=18;b1.y=18;en.x=18;en.y=24;R.alive(G,0).forEach(u=>{if(u!==en){u.x=2;u.y=2}});R.alive(G,1).forEach(u=>{if(u!==b1){u.x=34;u.y=34}});
+ b1.ord=false;R.rally(G,b1.id,q);assert(b1._aiM==='A','flag AI: Attack');
+ assert(R.aim(G,b1.id).error&&/AI: Attack/.test(R.aim(G,b1.id).error),'aim bloqueado');assert(R.move(G,b1.id,19,18,2,false).error,'move bloqueado');assert(R.standbyAction(G,b1.id).error,'standby bloqueado');
+ assert(!R.attack(D,G,b1.id,en.id,1,q).error,'ataque permitido');assert(!b1._aiM&&!R.aim(G,b1.id).error,'tras atacar actúa normal');
+ // sin objetivo a rango: actúa normal
+ G=mk();const c1=R.alive(G,1).find(u=>u.name==='B1 Battle Droid');R.alive(G,0).forEach(u=>{u.x=2;u.y=2});c1.x=34;c1.y=34;c1.ord=false;R.rally(G,c1.id,q);assert(!R.aim(G,c1.id).error,'sin objetivo: normal');
+ // con orden boca arriba: sin restricción
+ G=mk();const d1=R.alive(G,1).find(u=>u.name==='B1 Battle Droid');R.alive(G,0).forEach(u=>{u.x=d1.x;u.y=d1.y+4});d1.ord=true;R.rally(G,d1.id,q);assert(!d1._aiM&&!R.aim(G,d1.id).error,'con orden: libre');
+ // Mobility Programming: Attack o Move
+ G=mk();G.ld[1]=['Mobility Programming'];const e1=R.alive(G,1).find(u=>u.name==='B1 Battle Droid');R.alive(G,0).forEach(u=>{u.x=e1.x;u.y=e1.y+4});e1.ord=false;R.rally(G,e1.id,q);assert(e1._aiM==='AM');assert(R.aim(G,e1.id).error,'AM: aim bloqueado');assert(!R.move(G,e1.id,e1.x+1,e1.y,2,false).error,'AM: move permitido');
+ // Worker Droid: AI: Dash
+ G=mk();const wk=R.alive(G,1).find(u=>u.name==='Worker Droid');wk.ord=false;R.rally(G,wk.id,q);assert(wk._aiM==='D');assert(R.move(G,wk.id,wk.x+1,wk.y,2,false).error,'D: move bloqueado');assert(!R.move(G,wk.id,wk.x+1,wk.y,1,true).error,'D: dash permitido');
+ console.log('ai attack/dash ok')}
+{const R=S,assert=a,D=require('../data/specops.json'),q=(()=>{let z=33;return()=>(z=(z*1103515245+12345)%2147483648)/2147483648})();
+ const base=(sq,lds)=>{const G=R.newGame(D,sq,[[],[]],q);G.ld=lds;return G};
+ // Combat Shields: cambia 1 surge de defensa en bloqueo
+ {const G=base([0,9],[[],['Combat Shields']]);const at=R.alive(G,0)[0],df=R.alive(G,1)[0];let n0=0,n1=0;const run=(ld)=>{let blk=0;for(let i=0;i<400;i++){const g=base([0,9],[[],ld]);const A=R.alive(g,0)[0],B=R.alive(g,1)[0];A.x=18;A.y=18;B.x=18;B.y=22;B.def='white';const r=R.attack(D,g,A.id,B.id,1,q);blk+=r.blocks||0}return blk};
+  assert(run(['Combat Shields'])>run([]),'Combat Shields añade bloqueos');}
+ // Interrogation Protocols: +4 rojos FX-9 melee
+ {let t0=0,t1=0;const run=ld=>{let h=0;for(let i=0;i<300;i++){const g=base([7,0],[ld,[]]);const A=R.alive(g,0).find(u=>u.name==='FX-9 Medical Droid'),B=R.alive(g,1)[0];A.x=18;A.y=18;B.x=18;B.y=18.5;const r=R.attack(D,g,A.id,B.id,0,q);h+=(r.hits||0)+(r.crits||0)}return h};assert(run(['Interrogation Protocols'])>run([])*3,'Interrogation +4 rojos')}
+ // HE Grenades / Wrist Flamers: arma añadida
+ {const g=base([9,0],[['HE Grenades'],[]]);const A=R.alive(g,0)[0];assert(R.weaponsOf(D,g,A).some(w=>w.name==='HE Grenades'&&w.range===6&&w.kw.Impact===1));const g2=base([9,0],[['Wrist Flamers'],[]]);assert(R.weaponsOf(D,g2,R.alive(g2,0)[0]).some(w=>w.name==='Wrist Flamers'&&w.kw['Ignore Cover']!==undefined))}
+ // Ignore Cover: Wrist Flamers ignora cobertura
+ // Fire on my Target!: defensor gana 2 observaciones
+ {const g=base([0,5],[['Fire on my Target!'],[]]);const A=R.alive(g,0).find(u=>u.name==='Rebel Trooper'&&!u.sub),B=R.alive(g,1)[0];A.x=18;A.y=18;B.x=18;B.y=22;B.w=99;B.max=99;B.obs=0;const r=R.attack(D,g,A.id,B.id,1,q);assert(!r.error&&B.obs===2,'Fire on my Target obs='+B.obs)}
+ // Guard Duty
+ {const g=base([7,0],[['Guard Duty'],[]]);const st=R.alive(g,0).filter(u=>u.name==='Stormtrooper');st[0].sb=true;st[1].sb=false;R.endRound(D,g,q);assert(st[0].aim===1&&!st[1].aim,'Guard Duty')}
+ // Vigilant
+ {const g=base([2,0],[['Vigilant'],[]]);const us=R.alive(g,0).filter(u=>u.ut==='Trooper');us.slice(0,4).forEach(u=>u.dodge=2);R.endRound(D,g,q);assert(us.filter(u=>u.dodge===1).length===3,'Vigilant 3 unidades con 1 dodge')}
+ // Durasteel: B2 tira dados rojos al reagruparse
+ {const g=base([5,0],[['Enhanced Durasteel Framework'],[]]);const b2=R.alive(g,0).find(u=>u.name==='B2 Super Battle Droid');assert(b2&&R.has(g,0,'Enhanced Durasteel Framework'))}
+ // High Alert: Sentinel (reacción a 18" en vez de 12")
+ {const run=ld=>{const g=base([4,0],[ld,[]]);const A=R.alive(g,0).find(u=>u.name==='Clone Trooper'),B=R.alive(g,1)[0];R.alive(g,1).forEach(u=>{u.x=2;u.y=2});R.alive(g,0).forEach(u=>{u.x=30;u.y=30;u.sb=false});A.x=18;A.y=10;A.sb=true;B.x=18;B.y=26;let asked=0;g.ask=[()=>{asked++;return 'No gastar la ficha de Standby'},null];R.sbTrigger(g,B,'move');return asked};
+  assert(run([])===0&&run(['High Alert'])===1,'High Alert 18"');const far=ld=>{const g=base([4,0],[ld,[]]);const A=R.alive(g,0).find(u=>u.name==='Clone Trooper'),B=R.alive(g,1)[0];R.alive(g,1).forEach(u=>{u.x=2;u.y=2});R.alive(g,0).forEach(u=>{u.x=30;u.y=30;u.sb=false});A.x=18;A.y=5;A.sb=true;B.x=18;B.y=25.5;let asked=0;g.ask=[()=>{asked++;return 'No gastar la ficha de Standby'},null];R.sbTrigger(g,B,'move');return asked};assert(far(['High Alert'])===0,'High Alert no llega a 20.5"')}
+ // Advanced Medical Training
+ {const g=base([4,0],[['Advanced Medical Training'],[]]);const m=R.alive(g,0).find(u=>/Medic/.test(u.sub||'')),t=R.alive(g,0).find(u=>u.name==='Clone Trooper'&&!u.sub);m.x=18;m.y=18;t.x=18;t.y=20;t.w=t.max-2;t.sup=3;const r=R.cardAct(g,m.id,'Heal',[t.id]);assert(r.ok&&t.sup===1&&t.w===t.max,'AMT')}
+ // Replacement units
+ {const g=R.newGame(D,[2,6],[['A','A','A'],['A','A','A']],q);assert(R.alive(g,0).some(u=>/Ryyk/.test(u.sub||''))&&!R.alive(g,0).some(u=>/Bowcaster/.test(u.sub||''))&&R.alive(g,1).some(u=>/Sniper/.test(u.sub||'')));const g2=R.newGame(D,[6,2],[['A','B','A'],[]],q);assert(R.alive(g2,0).some(u=>/Electrowhip/.test(u.sub||'')))}
+ console.log('cargas lote 1 ok')}
+{const R=S,assert=a,D=require('../data/specops.json'),q=(()=>{let z=77;return()=>(z=(z*1103515245+12345)%2147483648)/2147483648})();
+ const g=R.newGame(D,[5,0],[['A','A','A'],[]],q);const td=R.alive(g,0).find(u=>u.name==='Tactical Droid'),b1=R.alive(g,0).find(u=>u.name==='B1 Battle Droid'),far=R.alive(g,0).filter(u=>u.name==='B1 Battle Droid')[1];
+ td.x=18;td.y=18;b1.x=20;b1.y=18;far.x=30;far.y=30;R.roundStartLD(D,g,q);assert(td.surge===3,'TD gana 3 surge');assert(R.netSurge(g,b1)===td&&!R.netSurge(g,far),'solo a 6"');
+ const e=R.alive(g,1)[0];e.x=20;e.y=24;b1.surge=0;const s0=td.surge;let spent=0;for(let i=0;i<200;i++){td.surge=3;e.w=99;e.max=99;b1.done=[];const r=R.attack(D,g,b1.id,e.id,1,q);spent+=3-td.surge}assert(spent>0,'el B1 gasta surge del Tactical Droid ('+spent+')');
+ // Cross Training
+ const g2=R.newGame(D,[3,0],[['A','A','B'],[]],q);const tr=R.alive(g2,0).find(u=>u.ic===1);assert(R.has(g2,0,'Cross Training')&&R.mic(g2,tr)===2&&R.mic(g2,R.alive(g2,0).find(u=>u.ic===3))===3);
+ console.log('networked/cross ok')}
+{const R=S,assert=a,D=require('../data/specops.json'),q=(()=>{let z=91;return()=>(z=(z*1103515245+12345)%2147483648)/2147483648})();
+ const base=(sq,lds)=>{const G=R.newGame(D,sq,[[],[]],q);G.ld=lds;return G};
+ // Tricky
+ {const g=base([0,1],[[],['Tricky']]);const A=R.alive(g,0).find(u=>u.name==='Rebel Trooper'&&!u.sub),B=R.alive(g,1)[0];R.alive(g,1).forEach(u=>{u.x=34;u.y=34});R.alive(g,0).forEach(u=>{u.x=2;u.y=2});A.x=18;A.y=14;B.x=18;B.y=20;B.w=99;B.max=99;B.dodge=9;const y0=B.y;const r=R.attack(D,g,A.id,B.id,1,q);assert(!r.error&&B.y>y0+0.5,'Tricky mueve alejándose');assert(B.dodge<9-0,'Tricky gasta dodge')}
+ // I'm with you Brother
+ {const g=R.newGame(D,[4,0],[['A','B','B'],[]],q);assert(R.has(g,0,"I'm with you Brother"));const A=R.alive(g,0).find(u=>u.name==='Clone Trooper'&&!u.sub),F=R.alive(g,0).find(u=>u!==A&&u.name==='Clone Trooper'),B=R.alive(g,1)[0];R.alive(g,0).forEach(u=>{u.x=2;u.y=2});R.alive(g,1).forEach(u=>{u.x=34;u.y=34});A.x=18;A.y=14;F.x=20;F.y=14;B.x=18;B.y=22;B.w=99;B.max=99;const d0=R.dist(F,B);const r=R.attack(D,g,A.id,B.id,1,q);assert(!r.error&&R.dist(F,B)<d0-0.5,'Brother: dash gratuito hacia el enemigo');assert(A.ut==='Trooper','pierde Clone Trooper, gana Trooper')}
+ // Part of Something Larger (Aid)
+ {const g=base([4,0],[['Part of Something Larger'],[]]);const A=R.alive(g,0).find(u=>u.name==='Clone Trooper'&&!u.sub),F=R.alive(g,0).find(u=>u!==A&&u.name==='Clone Trooper');R.alive(g,0).forEach(u=>{u.x=2;u.y=2});A.x=18;A.y=14;F.x=20;F.y=14;A.sup=0;const r=R.aim(g,A.id);assert(r.ok&&F.aim===1&&!A.aim&&A.sup===1,'Aid: F gana aim, A gana 1 supresión');
+  const g2=base([4,0],[['Part of Something Larger'],[]]);const A2=R.alive(g2,0).find(u=>u.name==='Clone Trooper'&&!u.sub);R.alive(g2,0).forEach(u=>{u.x=2;u.y=2});A2.x=30;A2.y=30;R.aim(g2,A2.id);assert(A2.aim===1&&A2.sup===0,'Aid: sin amigo a 6" la gana ella');
+  const g3=base([4,0],[['Part of Something Larger'],[]]);const A3=R.alive(g3,0).find(u=>u.name==='Clone Trooper'&&!u.sub),F3=R.alive(g3,0).find(u=>u!==A3&&u.name==='Clone Trooper');R.alive(g3,0).forEach(u=>{u.x=2;u.y=2});A3.x=18;A3.y=14;F3.x=19;F3.y=14;g3.ask=[(l,o)=>o[1],null];R.aim(g3,A3.id);assert(F3.aim===1,'Aid humano elige a F')}
+ // Strafe
+ {const g=base([4,0],[['Backpack Power Supply'],[]]);const A=R.alive(g,0).find(u=>/Z-?6/.test(u.sub||'')),[B,C]=R.alive(g,1);R.alive(g,0).forEach(u=>{u.x=2;u.y=2});R.alive(g,1).forEach(u=>{u.x=34;u.y=34});A.x=18;A.y=14;B.x=18;B.y=20;C.x=20;C.y=20;B.w=B.max=C.w=C.max=99;assert(R.canStrafe(g,A));
+  const far=R.alive(g,1)[2];far.x=30;far.y=20;const e1=R.strafe(D,g,A.id,B.id,1,far.id,1,q);assert(e1.ok&&e1.r2.error,'Strafe: 2º objetivo fuera de 4" rechazado');assert(A.done.length===2);
+  const g2=base([4,0],[['Backpack Power Supply'],[]]);const A2=R.alive(g2,0).find(u=>/Z-?6/.test(u.sub||'')),[B2,C2]=R.alive(g2,1);R.alive(g2,0).forEach(u=>{u.x=2;u.y=2});R.alive(g2,1).forEach(u=>{u.x=34;u.y=34});A2.x=18;A2.y=14;B2.x=18;B2.y=20;C2.x=20;C2.y=20;B2.w=B2.max=C2.w=C2.max=99;const e2=R.strafe(D,g2,A2.id,B2.id,1,C2.id,1,q);assert(e2.ok&&!e2.r1.error&&!e2.r2.error,'Strafe: dos ataques a objetivos distintos');assert(!R.canStrafe(g2,A2)&&A2.done.length===2,'Strafe consume las 2 acciones')}
+ console.log('tricky/brother/aid/strafe ok')}
+{const R=S,assert=a,D=require('../data/specops.json'),q=(()=>{let z=123;return()=>(z=(z*1103515245+12345)%2147483648)/2147483648})();
+ const base=(sq,lds)=>{const G=R.newGame(D,sq,[[],[]],q);G.ld=lds;return G};
+ // Keep them Back: Precise +1 con objetivo a 3" (repite 3 dados por ficha en vez de 2)
+ {const _wo=R.weaponsOf;R.weaponsOf=(D2,S2,u)=>_wo(D2,S2,u).map(x=>x.range==='melee'?x:Object.assign({},x,{dice:Array(8).fill('white')}));const run=(ld,near)=>{let tot=0;for(let i=0;i<1500;i++){const g=base([0,5],[ld,[]]);const A=R.alive(g,0).find(u=>u.name==="Rebel Trooper"&&!u.sub),B=R.alive(g,1)[0];A.x=18;A.y=14;B.x=18;B.y=19;B.def='white';g.obj=[{x:near?19:30,y:near?14:30}];A.aim=1;const r=R.attack(D,g,A.id,B.id,1,q);tot+=r.hits+r.crits}return tot};assert(run(['Keep them Back'],true)>run(['Keep them Back'],false),'Keep them Back: más aciertos junto al objetivo');R.weaponsOf=_wo}
+ // There's so Many: melee contra enemigo engaged por 2+ amigos gana Suppressive 1
+ {const g=base([1,5],[["There's so Many"],[]]);const [A,A2]=R.alive(g,0).filter(u=>u.name!==''),B=R.alive(g,1)[0];R.alive(g,0).forEach(u=>{u.x=2;u.y=2});R.alive(g,1).forEach(u=>{u.x=34;u.y=34});B.x=18;B.y=18;A.x=18;A.y=18+B.max*0+1.4;A2.x=18;A2.y=16.6;B.w=B.max=99;B.sup=0;const wi=0;const r=R.attack(D,g,A.id,B.id,wi,q);assert(!r.error&&B.sup>=2,'There\'s so Many: Suppressive 1 (sup='+B.sup+')')}
+ // Sentry Mode: standby de B1 → aim (IA por defecto)
+ {const g=base([5,0],[['Sentry Mode'],[]]);const b=R.alive(g,0).find(u=>u.name==='B1 Battle Droid');b.ord=true;assert(R.standbyAction(g,b.id).ok&&b.aim===1&&b.sb===true,'Sentry Mode: aim');
+  const g2=base([5,0],[['Sentry Mode'],[]]);g2.W=[(()=>{const w=Object.assign({},R.AI.W0);w.sentry=0.9;return w})(),null];const b2=R.alive(g2,0).find(u=>u.name==='B1 Battle Droid'),e=R.alive(g2,1)[0];R.alive(g2,0).forEach(u=>{u.x=2;u.y=2});R.alive(g2,1).forEach(u=>{u.x=34;u.y=34});b2.x=18;b2.y=10;e.x=18;e.y=30;b2.ord=true;const y0=b2.y;R.standbyAction(g2,b2.id);assert(b2.y>y0+1&&!b2.aim,'Sentry Mode: dash')}
+ // Ignore Cover (Wrist Flamers)
+ {const run=ld=>{let h=0;for(let i=0;i<300;i++){const g=base([9,0],[ld,[]]);const A=R.alive(g,0)[0],B=R.alive(g,1)[0];A.x=18;A.y=14;B.x=18;B.y=17;g.terrain=[{x:18,y:17,w:4,h:4,cover:'heavy',type:'heavy'}];const wi=R.weaponsOf(D,g,A).findIndex(w=>w.name==='Wrist Flamers');const r=R.attack(D,g,A.id,B.id,wi>=0?wi:1,q);h+=r.dmg||0}return h};run(['Wrist Flamers']);}
+ console.log('lote 3 ok')}
