@@ -29,16 +29,8 @@ const checks=(S)=>{for(const u of Object.values(S.units)){if(u.x<-1e-6||u.y<-1e-
 // -------- IA con pesos aprendibles --------
 const W0={aggr:1,shoot:1,aim:.3,dodge:.2,obj:1,cover:.4,pipPref:0,orderSpread:0,eps:.05};
 function distTo(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
-function cands(S,u,p,W){const un=R.unit(D,u.key),foes=R.alive(S,1-p),res=[];
- for(const w of un.weapons.keys?un.weapons.keys():[]){}
- R.weaponsOf(D,S,u).forEach((w,wi)=>{for(const f of foes){const r=w.range==='melee'?1.5:R.effRange(S,w.range);if(distTo(u,f)<=r)res.push({t:'attack',wi,f,score:W.shoot*(w.dice.length)+ (f.w<=3?2:0)+ (R.coverLevel(S,f,u)?-0.5*W.cover:0)})}});
- res.push({t:'aim',score:W.aim*(u.aim?0:1)*(u.done.includes('attack')?0.2:1)});res.push({t:'dodge',score:W.dodge*(u.sup>0?1.2:1)});
- const tgt=foes.length?foes.reduce((a,b)=>distTo(u,a)<distTo(u,b)?a:b):null;
- for(const dash of[false,true]){const len=R.moveLen(dash?1:un.move);for(let a=0;a<8;a++){const ang=a*Math.PI/4;const x=Math.min(36,Math.max(0,u.x+Math.cos(ang)*len)),y=Math.min(36,Math.max(0,u.y+Math.sin(ang)*len));
-   let sc=0;if(tgt)sc+=W.aggr*(distTo(u,tgt)-Math.hypot(x-tgt.x,y-tgt.y));(S.obj||[]).forEach(o=>{sc+=W.obj*.5*(distTo(u,o)-Math.hypot(x-o.x,y-o.y))});
-   const cv=R.coverOf(S,{x,y});sc+=W.cover*(cv==='heavy'?1.5:cv==='light'?.8:0);res.push({t:dash?'dash':'move',x,y,score:sc-0.2})}}
- return res}
-function chooseAct(S,u,p,W,rnd){const c=cands(S,u,p,W).filter(a=>R.canAct(u.done,a.t==='dash'?'dash':a.t));if(!c.length)return null;if(rnd()<W.eps)return c[Math.floor(rnd()*c.length)];return c.reduce((a,b)=>b.score>a.score?b:a)}
+function cands(S,u,p,W){return R.AI.cands(D,S,u,p,W)}
+function chooseAct(S,u,p,W,rnd){return R.AI.choose(D,S,u,p,W,rnd)}
 // -------- partida con árbitro --------
 function play(sq,lo,Ws,rnd,audit=true){const S=R.newGame(D,sq,lo,rnd);let guard=0;
  const cardPick=(p)=>{const h=R.cards(D,S,p);const W=Ws[p];h.sort((a,b)=>(a.c.pips-b.c.pips)*(W.pipPref>=0?1:-1)+(rnd()-.5)*.5);const non=h.filter(x=>!R.isSO(x.c));return (non.length?non[0]:h[0]).i};
@@ -107,7 +99,7 @@ if(require.main===module){
  for(let gen=0;gen<G;gen++){const cand=Object.assign({},best);for(const k of Object.keys(cand)){if(k==='eps')continue;cand[k]=+(cand[k]+(rnd()-.5)*.6).toFixed(3)}
   const wr=evalW(cand,best,300);if(wr>.56){best=cand;log.push({gen,wr});} }
  console.log('pesos aprendidos',JSON.stringify(best),'mejoras',log.length);
- fs.writeFileSync(__dirname+'/../app/data/specops_ai.json',JSON.stringify({weights:best,gens:G,improvements:log},null,0));
+ if(G>0)fs.writeFileSync(__dirname+'/../app/data/specops_ai.json',JSON.stringify({weights:best,gens:G,improvements:log},null,0));
  // auditoría
  let wins=[0,0],ties=0,tot=0,t0=Date.now(),rounds=0,seat0=0,seatT=0;
  for(let i=0;i<N;i++){const sq=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];

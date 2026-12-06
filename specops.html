@@ -3,9 +3,9 @@
 <div id=top></div><canvas id=c width=720 height=720></canvas><div id=bar style="text-align:center"></div><div id=log></div>
 <script src="js/dice.js"></script><script src="js/specops.js"></script>
 <script>
-let D,S,sel=null,mode='move',cur=null,left=0,rnd=Math.random;const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),K=cv.width/36;
+let AIW=null,D,S,sel=null,mode='move',cur=null,left=0,rnd=Math.random;const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),K=cv.width/36;
 const log=t=>{$('log').insertAdjacentHTML('afterbegin',t+'<br>')};
-fetch('data/specops.json').then(r=>r.json()).then(d=>{D=d;setup()});
+fetch('data/specops_ai.json').then(r=>r.json()).then(a=>{AIW=a.weights}).catch(()=>{}).then(()=>{if(!AIW)AIW=SpecOps.AI.W0;return fetch('data/specops.json')}).then(r=>r.json()).then(d=>{D=d;setup()});
 function setup(){const o=D.squads.map((s,i)=>`<option value=${i}>${s.name} (${s.faction})</option>`).join('');
  $('top').innerHTML=`<b>Operaciones Especiales</b><br>Tú: <select id=s0>${o}</select> Rival: <select id=s1>${o}</select><br>Cartas de carga (secretas A/B): `+[0,1,2].map(i=>`<select id=l${i}><option>A</option><option>B</option></select>`).join('')+` <label><input type=checkbox id=cnd> Condición de clima</label> <button onclick=start()>Empezar</button>`}
 function start(){const sq=[+$('s0').value,+$('s1').value];S=R().newGame(D,sq,[[0,1,2].map(i=>$('l'+i).value),[0,1,2].map(()=>rnd()<.5?'A':'B')],rnd);
@@ -17,7 +17,7 @@ function chooseCard(i){const c=D.commandCards[i];pick={idx:i,max:0};const ai=aiC
 function aiCard(){const hs=S.hand[1];const idx=hs[Math.floor(rnd()*hs.length)];const c=D.commandCards[idx];const al=R().alive(S,1).sort(()=>rnd()-.5);S.played[1]={idx,units:[]};const m=R().maxOrders(D,S,1);const us=al.slice(0,m).map(u=>u.id);R().playCard(D,S,1,idx,us);return {idx,units:us}}
 function confirmCmd(){const r=R().playCard(D,S,0,pick.idx,sel2);if(r.error)return log(r.error);S.played[1]={idx:S.played[1].idx,units:S.played[1].units};
  {const out=R().resolveAll(D,S,rnd);[0,1].forEach(p=>{const c=D.commandCards[S.played[p].idx];log((p?'Rival juega':'Juegas')+': <b>'+c.title+'</b> ('+c.pips+' pips) — '+out[p])});out.slice(2).forEach(log)}
- pick=null;S.turn=R().firstPlayer(D,S,rnd);log((R().firstPlayer.tie?'':'')+(S.turn?'El rival activa primero.':'Activas primero.')+(S.tieRoll?' (empate de pips: dado rojo de defensa → '+S.tieRoll+')':' (menos pips)'));bar();draw();if(S.turn)setTimeout(ai,500)}
+ pick=null;S.turn=R().firstPlayer(D,S,rnd);log((S.turn?'El rival activa primero.':'Activas primero.')+(S.tieRoll?' (empate de pips: dado rojo de defensa → '+S.tieRoll+')':' (menos pips)'));bar();draw();if(S.turn)setTimeout(ai,500)}
 function bar(){if(!S)return;if(S.cmd0===undefined){}
  if(!S.over&&pick){if(!pick.idx&&pick.idx!==0){$('bar').innerHTML=`Ronda ${S.round}/${S.max} · Fase de mando — elige carta:<br>`+R().cards(D,S,0).map(x=>`<button onclick=chooseCard(${x.i}) title="${x.c.effect.replace(/"/g,"'")}">${x.c.title} (${x.c.pips}p · ${x.c.orders})</button>`).join('')+'<div style=font-size:12px;padding:4px>Toca un botón para elegir; mantén para ver el efecto.</div>';return}
   $('bar').innerHTML=`Elige hasta ${pick.max} unidad(es) para ordenar (${sel2.length}) <button onclick=confirmCmd()>Confirmar</button>`;return}
@@ -41,9 +41,7 @@ cv.onclick=e=>{if(!S||S.over||S.turn)return;const r=cv.getBoundingClientRect(),x
 function use(){left--;if(left<=0)endAct();else{bar();draw()}checkEnd()}
 function endAct(){if(cur){S.units[cur].aimedNow=false;R().endActivation(S,cur,D,rnd)}cur=null;left=0;S.turn=1;bar();draw();setTimeout(ai,500)}
 function ai(){if(S.over||pick)return;const mine=Object.values(S.units).filter(u=>u.owner===1&&!u.dead&&!u.act);
- if(mine.length){const u=mine[0];u.act=true;const rm=R().rally(S,u.id,rnd);const un=U(u),foes=R().alive(S,0);if(foes.length){let f=foes.sort((a,b)=>R().dist(u,a)-R().dist(u,b))[0];
-  const rng=un.weapons.reduce((m,w)=>Math.max(m,w.range==='melee'?1.5:w.range),0);if(R().dist(u,f)>rng){const d=R().dist(u,f),s=Math.min(R().moveLen(un.move),d-rng*.8);if(s>0)R().move(S,u.id,u.x+(f.x-u.x)/d*s,u.y+(f.y-u.y)/d*s,un.move,false)}
-  let bi=null;un.weapons.forEach((w,i)=>{if(w.range==='melee'?R().dist(u,f)<=1.5:R().dist(u,f)<=w.range)bi=i});if(bi!==null){const r=R().attack(D,S,u.id,f.id,bi,rnd);log(`Rival: ${u.name} → ${f.name}: ${r.dmg} daño${r.dead?' ¡baja!':''}`)}}}
+ if(mine.length){const u=mine[0];u.act=true;const rm=R().rally(S,u.id,rnd);const out=R().AI.activate(D,S,u,AIW,rnd);R().endActivation(S,u.id,D,rnd);out.forEach(o=>log(o.t==='attack'?`Rival: ${u.name} → ${o.to}: ${o.r.dmg} daño${o.r.dead?' ¡baja!':''}`:`Rival: ${u.name} ${o.t==='dash'?'corre':'se mueve'}`))}
  S.turn=0;const left0=Object.values(S.units).some(u=>u.owner===0&&!u.dead&&!u.act),leftR=Object.values(S.units).some(u=>u.owner===1&&!u.dead&&!u.act);
  if(!left0&&!leftR)endRound();else if(!left0&&leftR){S.turn=1;setTimeout(ai,400)}
  bar();draw();checkEnd()}
