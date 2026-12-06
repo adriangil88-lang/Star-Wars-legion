@@ -290,3 +290,12 @@ console.log('specops ok');
   const run=ind=>{let t=0;for(let i=0;i<400;i++){wk.sup=3;wk.ckw=ind?{Indomitable:true}:{};S.rally(g,wk.id,seeded(300+i));t+=3-wk.sup}return t};
   a.ok(run(true)>run(false),'Indomitable: rally con rojos quita más supresión ('+run(true)+' > '+run(false)+')')}
  console.log('immune/indomitable ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=3;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[4,0],[['B','B','B'],['B','B','B']],rnd,'shifting');g.ld=[[],[]];S.alive(g,0).concat(S.alive(g,1)).forEach(u=>{u.net=false});
+ const med=S.alive(g,0).find(u=>(u.ckw||{}).Heal!==undefined),ast=S.alive(g,0).find(u=>(u.ckw||{}).Resupply!==undefined),cmd=S.alive(g,0).find(u=>u.ckw&&u.ckw.Spotter&&u.ckw['Take Cover']);
+ a.ok(med,'Medic');const tr=S.alive(g,0).find(u=>u!==med&&u.ut==='Clone Trooper'&&!u.ckw.Heal);tr.max=5;tr.w=2;med.x=10;med.y=10;tr.x=12;tr.y=10;med.done=[];
+ a.ok(S.cardAct(g,med.id,'Heal',[tr.id]).ok,'Heal');a.strictEqual(tr.w,4,'Heal +2');a.ok(S.cardAct(g,med.id,'Heal',[tr.id]).error,'no repetir');
+ tr.x=14;med.done=[];a.ok(S.cardAct(g,med.id,'Heal',[tr.id]).error,'Heal >3"');
+ if(ast){ast.net=false;ast.done=[];tr.x=ast.x+3;tr.y=ast.y;tr.sup=2;a.ok(S.cardAct(g,ast.id,'Resupply',[tr.id],'sup').ok&&tr.sup===1,'Resupply supresión');a.ok(S.cardAct(g,ast.id,'Resupply',[tr.id]).error,'una vez')}
+ if(cmd){cmd.done=[];cmd.x=20;cmd.y=20;const o=S.alive(g,0).filter(u=>u!==cmd&&u!==med).slice(0,3);o.forEach((x,i)=>{x.x=22+i;x.y=20;x.net=false});a.ok(o.length>=2,'2 amigos a 6"');o.forEach(x=>{x.aim=0;x.dodge=0});a.ok(S.cardAct(g,cmd.id,'Spotter',[o[0].id,o[1].id]).ok,'Spotter 2');a.strictEqual(o[0].aim,1);a.ok(S.cardAct(g,cmd.id,'Take Cover',[o[0].id,o[1].id]).ok,'Take Cover 2');a.strictEqual(o[1].dodge,1);a.ok(S.cardAct(g,cmd.id,'Spotter',[o[0].id,o[1].id,o[2].id]).error,'Spotter máx 2 / repetida')}
+ console.log('cardacts ok',!!ast,!!cmd)}

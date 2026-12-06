@@ -361,9 +361,26 @@ R.shReinforce=(D,S,rnd,choose)=>{if(S.mission!=='shields')return[];const out=[];
 // Inicio de la ronda 4: las unidades aún sin desplegar entran en el «territorio» del defensor (HIPÓTESIS: su mitad del campo, y<18)
 R.shRound4=(D,S)=>{if(S.mission!=='shields'||S.round!==4)return[];const out=[];let k=0;for(const u of Object.values(S.units))if(u.owner===1&&u.res&&!u.dead){u.res=false;u.net=false;u.x=4+(k%8)*3.5;u.y=9+Math.floor(k/8)*2.5;k++;u.face=Math.PI/2;out.push('Ronda 4: '+u.name+' se despliega en el territorio del defensor')}return out};
 R.shTargets=(S,u,p)=>{if(S.mission!=='shields')return[];if(p===0)return R.filled(S)>=6?[S.stx]:S.cons.slice();return S.cons.slice()};
+// ---- Acciones de palabra clave de carta (cuestan 1 acción; una vez por activación y nombre) ----
+R.CARDACT=['Heal','Medical Aid','Resupply','Spotter','Take Cover','Pulse Scan'];
+R.cardActList=(S,u)=>{if(!u||u.dead||u.net||!u.ckw)return[];return R.CARDACT.filter(n=>u.ckw[n]!==undefined&&R.canAct(u.done,'card:'+n))};
+R.cardTargets=(S,u,n)=>{const al=R.alive(S,u.owner),en=R.alive(S,1-u.owner).filter(e=>!e.net);const near=(x,d)=>R.dist(u,x)<=d+1e-6;
+ if(n==='Heal'||n==='Medical Aid')return al.filter(x=>x.ut&&/Trooper/.test(x.ut)&&x.ut!=='Droid Trooper'&&x.w<x.max&&near(x,3)&&!x.vehicle);
+ if(n==='Resupply')return al.filter(x=>x!==u&&!x.net&&near(x,6));
+ if(n==='Spotter'||n==='Take Cover')return al.filter(x=>x!==u&&!x.net&&near(x,6));
+ if(n==='Pulse Scan')return en.filter(x=>near(x,10));return[]};
+R.cardAct=(S,id,n,tids,opt)=>{const u=S.units[id];if(!u||!R.cardActList(S,u).includes(n))return{error:'acción de carta no disponible'};const T=R.cardTargets(S,u,n),ts=(tids||[]).map(i=>S.units[i]);
+ const lim={Heal:1,'Medical Aid':1,Resupply:1,Spotter:u.ckw.Spotter||1,'Take Cover':u.ckw['Take Cover']||1,'Pulse Scan':2}[n];
+ if(!ts.length||ts.length>lim||new Set(tids).size!==tids.length||ts.some(t=>!t||!T.includes(t)))return{error:'objetivos no válidos'};
+ const out=[];ts.forEach(t=>{if(n==='Heal'||n==='Medical Aid'){const h=Math.min(2,t.max-t.w);t.w+=h;out.push(t.name+' recupera '+h+' herida(s)')}
+  else if(n==='Resupply'){if(opt==='sup'&&t.sup>0){t.sup--;out.push(t.name+' quita 1 supresión')}else{t.surge=(t.surge||0)+1;out.push(t.name+' gana 1 surge')}}
+  else if(n==='Spotter'){t.aim=(t.aim||0)+1;out.push(t.name+' gana 1 aim')}
+  else if(n==='Take Cover'){t.dodge=(t.dodge||0)+1;out.push(t.name+' gana 1 dodge')}
+  else if(n==='Pulse Scan'){t.dodge=0;t.obs=(t.obs||0)+1;out.push(t.name+' pierde su esquiva y gana 1 observación')}});
+ u.acted=true;u.done.push('card:'+n);return{ok:true,out}};
 // ---- IA con pesos aprendibles (compartida por la pantalla y el autojuego) ----
 const distTo=(a,b)=>R.dist(a,b);
-const cands=(D,S,u,p,W)=>{const un=R.unit(D,u.key),foes=R.alive(S,1-p).filter(f=>!f.net),res=[];if(u.net)return res;
+const cands=(D,S,u,p,W)=>{const un=R.unit(D,u.key),foes=R.alive(S,1-p).filter(f=>!f.net),res=[];if(u.net)return res;R.cardActList(S,u).forEach(n=>{const T=R.cardTargets(S,u,n);if(!T.length)return;const lim={Heal:1,'Medical Aid':1,Resupply:1,Spotter:u.ckw.Spotter||1,'Take Cover':u.ckw['Take Cover']||1,'Pulse Scan':2}[n];const pick=T.slice().sort((a,b)=>n==='Heal'||n==='Medical Aid'?(b.max-b.w)-(a.max-a.w):n==='Resupply'?b.sup-a.sup:n==='Pulse Scan'?(b.dodge||0)-(a.dodge||0):(a.aim||0)+(a.dodge||0)-(b.aim||0)-(b.dodge||0)).slice(0,lim);const sc=(n==='Heal'||n==='Medical Aid')?W.shoot*0.6*Math.min(2,pick[0].max-pick[0].w):n==='Pulse Scan'?W.aim*0.4*pick.length*(1+(pick[0].dodge||0)):W.aim*0.5*pick.length;res.push({t:'card',n,ids:pick.map(x=>x.id),opt:n==='Resupply'&&pick[0].sup>0?'sup':'surge',score:sc})});
  for(const w of un.weapons.keys?un.weapons.keys():[]){}
  R.weaponsOf(D,S,u).forEach((w,wi)=>{for(const f of foes){const r=w.range==='melee'?R.MELEE:R.effRange(S,w.range,u);if(distTo(u,f)<=r)res.push({t:'attack',wi,f,score:W.shoot*(w.dice.length)+ (f.w<=3?2:0)+ (R.coverLevel(S,f,u)?-0.5*W.cover:0)})}});
  res.push({t:'aim',score:W.aim*(u.aim?0:1)*(u.done.includes('attack')?0.2:1)});res.push({t:'dodge',score:W.dodge*(u.sup>0?1.2:1)});
@@ -386,7 +403,7 @@ const choose=(D,S,u,p,W,rnd)=>{const rapid=(R.unit(D,u.key).kw||{})['Rapid Fire'
 
 R.AI={W0:{aggr:1,shoot:1,aim:.3,dodge:.2,obj:1,cover:.4,pipPref:0,orderSpread:0,net:.5,det:2,eps:.05},cands,choose,
   // activación completa de la IA: 2 acciones, devuelve descripciones
-  activate(D,S,u,W,rnd){const p=u.owner,out=[];for(let k=0;k<2&&!u.dead;k++){const act=choose(D,S,u,p,W,rnd);if(!act)break;let r;if(act.t==='attack'){r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);if(!r.error)out.push({t:'attack',to:act.f.name,r})}else if(act.t==='rearm'){r=R.rearm(S,u.id);if(!r.error)out.push({t:'rearm',r})}else if(act.t==='repair'){r=R.repairVehicle(S,u.id);if(!r.error)out.push({t:'repair',r})}else if(act.t==='detonate'){r=R.detonate(D,S,u.id,rnd);if(!r.error)out.push({t:'detonate',r})}else if(act.t==='ambushpt'){r=R.ambushPoint(S,u.id)}else if(act.t==='secure'){r=R.securePackage(S,u.id)}else if(act.t==='shcon'){r=R.shConsole(D,S,u.id,rnd);if(!r.error)out.push({t:'shcon',r})}else if(act.t==='shtx'){r=R.shTransmit(S,u.id);if(!r.error)out.push({t:'shtx',r})}else if(act.t==='shdef'){r=R.shDefConsole(D,S,u.id,act.mode,rnd,{target:act.f&&act.f.id});if(!r.error)out.push({t:'shdef',r})}else if(act.t==='aim')r=R.aim(S,u.id);else if(act.t==='dodge')r=R.dodge(S,u.id);else{const un=R.unit(D,u.key);r=R.move(S,u.id,act.x,act.y,un.move,act.t==='dash');if(!r.error)out.push({t:act.t})}}return out}};
+  activate(D,S,u,W,rnd){const p=u.owner,out=[];for(let k=0;k<2&&!u.dead;k++){const act=choose(D,S,u,p,W,rnd);if(!act)break;let r;if(act.t==='attack'){r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);if(!r.error)out.push({t:'attack',to:act.f.name,r})}else if(act.t==='rearm'){r=R.rearm(S,u.id);if(!r.error)out.push({t:'rearm',r})}else if(act.t==='repair'){r=R.repairVehicle(S,u.id);if(!r.error)out.push({t:'repair',r})}else if(act.t==='detonate'){r=R.detonate(D,S,u.id,rnd);if(!r.error)out.push({t:'detonate',r})}else if(act.t==='ambushpt'){r=R.ambushPoint(S,u.id)}else if(act.t==='secure'){r=R.securePackage(S,u.id)}else if(act.t==='shcon'){r=R.shConsole(D,S,u.id,rnd);if(!r.error)out.push({t:'shcon',r})}else if(act.t==='shtx'){r=R.shTransmit(S,u.id);if(!r.error)out.push({t:'shtx',r})}else if(act.t==='shdef'){r=R.shDefConsole(D,S,u.id,act.mode,rnd,{target:act.f&&act.f.id});if(!r.error)out.push({t:'shdef',r})}else if(act.t==='card'){r=R.cardAct(S,u.id,act.n,act.ids,act.opt);if(!r.error)out.push({t:'card',n:act.n,r})}else if(act.t==='aim')r=R.aim(S,u.id);else if(act.t==='dodge')r=R.dodge(S,u.id);else{const un=R.unit(D,u.key);r=R.move(S,u.id,act.x,act.y,un.move,act.t==='dash');if(!r.error)out.push({t:act.t})}}return out}};
 {const _a=R.attack;R.attack=function(D,S){const r=_a.apply(R,arguments);R.sweep(D,S);R.ldAfterAttack(D,S);return r};const _m=R.move;R.move=function(S){const r=_m.apply(R,arguments);if(S.mission==='codes')R.sweep(null,S);return r}}
 if(typeof module!=='undefined')module.exports=R;else root.SpecOps=R;
 })(typeof self!=='undefined'?self:this);
