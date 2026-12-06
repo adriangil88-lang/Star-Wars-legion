@@ -57,3 +57,25 @@ console.log('specops ok');
  const S={units:{},fx:[{},{}]};const u={owner:0,key:'c-001',name:'Rebel Commando'};
  const n0=R.weaponsOf(D,S,u).length;S.fx[0].charges=true;assert.strictEqual(R.weaponsOf(D,S,u).length,n0+1);
  assert.strictEqual(R.weaponsOf(D,S,{owner:0,key:'c-001',name:'Rebel Trooper'}).length,n0);console.log('charges ok')}
+{const R=require('./specops.js'),fs=require('fs'),assert=require('assert');const D=JSON.parse(fs.readFileSync(__dirname+'/../data/specops.json'));
+ let z=31;const rnd=()=>{z=(z+0x6D2B79F5)|0;let t=Math.imul(z^(z>>>15),1|z);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+ // un vehículo por facción (incluido el Imperio, c-137)
+ for(const f of ['REBEL','REPUBLIC','SEPARATIST','EMPIRE','MERCENARY']){const sqi=D.squads.findIndex(s=>s.faction===f);const S=R.newGame(D,[sqi,0],[['A','A','A'],['A','A','A']],rnd,'vehicle');
+  const v=S.units[S.vehicleId];assert(v&&v.vehicle&&v.w===15&&v.x===18&&v.y===18,f);assert(R.unit(D,v.key).faction===f,'vehículo de la facción '+f);
+  // defensor en contacto con el vehículo
+  Object.values(S.units).filter(u=>u.owner===0&&!u.vehicle).forEach(u=>assert(R.dist(u,v)<=R.VEH_CONTACT));
+  assert(R.move(S,v.id,19,18,1,false).error==='Stationary');
+  assert(R.maxOrders(D,Object.assign(S,{played:[{idx:0,units:[]},{idx:0,units:[]}]}),0)>=0)}
+ // Red de Emboscada: entra al activarse, 1 Detonador, no mueve pero corre
+ const S=R.newGame(D,[0,0],[['A','A','A'],['A','A','A']],rnd,'vehicle');const a=Object.values(S.units).find(u=>u.owner===1);a.net=true;a.x=a.y=-100;
+ assert(R.attack(D,S,Object.values(S.units).find(u=>u.owner===0&&!u.vehicle).id,a.id,0,rnd).error);
+ R.rally(S,a.id,rnd);assert(!a.net&&a.det===1&&a.noMove&&S.pts.some(p=>Math.hypot(p.x-a.x,p.y-a.y)<=1.2));
+ assert(R.move(S,a.id,a.x,a.y,2,false).error);assert(!R.move(S,a.id,a.x+1,a.y,2,true).error);
+ // Detonator: 10 dados − pulgadas completas; vehículo destruido ⇒ gana el emboscador
+ a.x=18;a.y=18+R.VEH_R+0.49+3.5;const r=R.detonate(D,S,a.id,rnd);assert.strictEqual(r.dice,7);assert.strictEqual(a.det,0);assert(R.detonate(D,S,a.id,rnd).error);
+ const b=Object.values(S.units).find(u=>u.owner===1&&u.id!==a.id);b.net=false;b.det=1;b.x=18;b.y=19;const v=S.units[S.vehicleId];v.w=1;let g=0;while(!v.dead&&g++<60){b.det=1;b.done=[];R.detonate(D,S,b.id,rnd)}
+ assert(v.dead&&S.over&&S.win===1);
+ // Heavy Armor: desde el arco frontal un arma sin Impact no se añade
+ const S2=R.newGame(D,[0,0],[['A','A','A'],['A','A','A']],rnd,'vehicle');const v2=S2.units[S2.vehicleId];v2.face=0;const e=Object.values(S2.units).find(u=>u.owner===1);e.net=false;e.x=v2.x+5;e.y=v2.y;
+ const wi=R.unit(D,e.key).weapons.findIndex(w=>w.range!=='melee'&&!(w.kw&&w.kw.Impact!==undefined));assert(wi>=0);assert(/Heavy Armor/.test(R.attack(D,S2,e.id,v2.id,wi,rnd).error||''));
+ e.x=v2.x-5;const ok=R.attack(D,S2,e.id,v2.id,wi,rnd);assert(!ok.error||!/Heavy Armor/.test(ok.error));console.log('disabled vehicle ok')}

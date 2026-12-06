@@ -20,27 +20,35 @@ const RULE={ // frase del reglamento → id
  TOKENS:'Fichas no negativas',
  RANGE:'Arma: no se puede atacar fuera de alcance',
  ATK2:'Una acción de ataque por activación (salvo que el arma lo diga)',
+ VEHWIN:'Disabled Vehicle: vehículo destruido ⇒ gana el emboscador; fin de la ronda 4 ⇒ gana el defensor',
+ VEHORD:'El Immobilized Vehicle no recibe órdenes (Last Stand)',
+ VEHSTAT:'Stationary: el vehículo no mueve',
+ NETTGT:'La unidad en la Red de Emboscada no se puede medir ni atacar',
+ DET:'Detonator: requiere ficha, máx. 1, excluyente con atacar, 10 dados blancos −1 por pulgada',
+ NOMOVE:'Al salir de la Red no puede mover (sí correr)',
+ HEAVY:'Heavy Armor: arma sin Impact no se añade desde los arcos frontal/laterales',
  ARC:'Fixed X: el defensor debe estar parcialmente en el arco indicado',
  ENGAGED:'Trabada: sin ataques a distancia salvo Versatile',
  SUPPCAP:'Supresión no acumula tras pánico por encima del Valor al final de ronda',
 };
 const viol=(id,ej)=>{const v=V[id]||(V[id]={n:0,ej:ej});v.n++};
-const checks=(S)=>{for(const u of Object.values(S.units)){if(u.x<-1e-6||u.y<-1e-6||u.x>36+1e-6||u.y>36+1e-6)viol('BOARD',u.id);if(u.sup<0||(u.surge||0)<0||(u.dodge||0)<0)viol('TOKENS',u.id);if(u.w<=0&&!u.dead)viol('DEAD','vivo con 0 heridas');const un=R.unit(D,u.key);if(typeof un.courage==='number'&&u.sup>un.courage&&!u.dead)viol('PANIC','supresión por encima del Valor sin pánico inmediato')}};
+const checks=(S)=>{for(const u of Object.values(S.units)){if(!u.net&&(u.x<-1e-6||u.y<-1e-6||u.x>36+1e-6||u.y>36+1e-6))viol('BOARD',u.id);if(u.sup<0||(u.surge||0)<0||(u.dodge||0)<0)viol('TOKENS',u.id);if(u.w<=0&&!u.dead)viol('DEAD','vivo con 0 heridas');const un=R.unit(D,u.key);if(typeof un.courage==='number'&&u.sup>un.courage&&!u.dead)viol('PANIC','supresión por encima del Valor sin pánico inmediato')}};
 // -------- IA con pesos aprendibles --------
-const W0={aggr:1,shoot:1,aim:.3,dodge:.2,obj:1,cover:.4,pipPref:0,orderSpread:0,eps:.05};
-function distTo(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+const W0=Object.assign({},R.AI.W0);
+function distTo(a,b){return R.dist(a,b)}
 function cands(S,u,p,W){return R.AI.cands(D,S,u,p,W)}
 function chooseAct(S,u,p,W,rnd){return R.AI.choose(D,S,u,p,W,rnd)}
 // -------- partida con árbitro --------
-function play(sq,lo,Ws,rnd,audit=true){const S=R.newGame(D,sq,lo,rnd);let guard=0;
+function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mission,Ws&&Ws[1]);let guard=0;
  const cardPick=(p)=>{const h=R.cards(D,S,p);const W=Ws[p];h.sort((a,b)=>(a.c.pips-b.c.pips)*(W.pipPref>=0?1:-1)+(rnd()-.5)*.5);const non=h.filter(x=>!R.isSO(x.c));return (non.length?non[0]:h[0]).i};
  while(!S.over&&guard++<12){
   // fase de mando
-  for(let p=0;p<2;p++){const i=cardPick(p);R.playCard(D,S,p,i,[]);const m=R.maxOrders(D,S,p);const al=R.alive(S,p).sort(()=>rnd()-.5).slice(0,m).map(u=>u.id);S.played[p].units=al}
+  for(let p=0;p<2;p++){const i=cardPick(p);R.playCard(D,S,p,i,[]);const m=R.maxOrders(D,S,p);const al=R.alive(S,p).filter(u=>!u.vehicle).sort(()=>rnd()-.5).slice(0,m).map(u=>u.id);S.played[p].units=al}
   const mp=S.played.map((pl,p)=>R.maxOrders(D,S,p));const out=R.resolveAll(D,S,rnd);S.turn=R.firstPlayer(D,S,rnd);
   if(audit){if(S.played.some((pl,p)=>pl.units.length>mp[p]))viol('ORDERS','órdenes>n')}
   Object.values(S.units).forEach(u=>u.act=false);let acts=[0,0];
   for(let step=0;step<200;step++){
+   if(S.over)break;
    const left=[0,1].map(p=>R.alive(S,p).filter(u=>!u.act));if(!left[0].length&&!left[1].length)break;
    let p=S.turn;if(!left[p].length)p=1-p;S.turn=1-p;const pool=left[p];
    // IA elige la unidad: la de más valor (ordenadas primero)
@@ -55,16 +63,29 @@ function play(sq,lo,Ws,rnd,audit=true){const S=R.newGame(D,sq,lo,rnd);let guard=
      // dash dos veces
      const d1=R.move(S,u.id,u.x,u.y,un.move,true);const d2=R.move(S,u.id,u.x,u.y,un.move,true);if(!d1.error&&!d2.error)viol('REPEAT','dash repetido aceptado');u.done=JSON.parse(snap)[2];
      // atacar dos veces (si hay objetivo en alcance)
-     const w0=un.weapons.findIndex(w=>foes.some(f=>distTo(u,f)<=(w.range==='melee'?1.5:R.effRange(S,w.range))));
-     if(w0>=0){const f=foes.find(f=>distTo(u,f)<=(un.weapons[w0].range==='melee'?1.5:R.effRange(S,un.weapons[w0].range)));const a1=R.attack(D,S,u.id,f.id,w0,rnd);const a2=R.attack(D,S,u.id,f.id,w0,rnd);if(!a1.error&&!a2.error)viol('ATK2','segundo ataque en la misma activación aceptado por el motor');u.done=[]}
+     const w0=un.weapons.findIndex(w=>foes.some(f=>distTo(u,f)<=(w.range==='melee'?R.MELEE:R.effRange(S,w.range))));
+     if(w0>=0){const f=foes.find(f=>distTo(u,f)<=(un.weapons[w0].range==='melee'?R.MELEE:R.effRange(S,un.weapons[w0].range)));const a1=R.attack(D,S,u.id,f.id,w0,rnd);const a2=R.attack(D,S,u.id,f.id,w0,rnd);if(!a1.error&&!a2.error)viol('ATK2','segundo ataque en la misma activación aceptado por el motor');u.done=[]}
      // Fixed: objetivo en el arco contrario debe rechazarse
      {const wi=un.weapons.findIndex(w=>w.kw&&w.kw.Fixed&&String(w.kw.Fixed).toLowerCase().includes('front')&&!String(w.kw.Fixed).toLowerCase().includes('rear'));const f0=foes[0];
       if(wi>=0&&f0){const sv={x:f0.x,y:f0.y,face:u.face};f0.x=u.x-Math.cos(u.face)*4;f0.y=u.y-Math.sin(u.face)*4;const r=R.attack(D,S,u.id,f0.id,wi,rnd);if(!r.error)viol('ARC','arma Fixed Front acepta objetivo en el arco trasero');f0.x=sv.x;f0.y=sv.y;u.done=JSON.parse(snap)[2]}}
      // trabada: arma a distancia sin Versatile con un enemigo a 1"
      {const wi=un.weapons.findIndex(w=>w.range!=='melee'&&!(w.kw&&w.kw.Versatile!==undefined)&&!(w.kw&&w.kw.Fixed));const f0=foes[0];
       if(wi>=0&&f0){const sv={x:f0.x,y:f0.y};f0.x=u.x+1;f0.y=u.y;const r=R.attack(D,S,u.id,f0.id,wi,rnd);if(!r.error)viol('ENGAGED','ataque a distancia aceptado estando trabada');f0.x=sv.x;f0.y=sv.y;u.done=JSON.parse(snap)[2]}}
+     if(S.mission==='vehicle'){const v=S.units[S.vehicleId];
+      // Stationary
+      if(v&&!v.dead){const sv=[v.x,v.y];const r=R.move(S,v.id,v.x+1,v.y,1,false);if(!r.error){viol('VEHSTAT','el vehículo se movió');v.x=sv[0];v.y=sv[1];v.done=[]}}
+      // unidad en la Red de Emboscada: no atacable
+      const nu=Object.values(S.units).find(x=>x.net&&!x.dead);if(nu&&u.owner===0&&un.weapons.length){const r=R.attack(D,S,u.id,nu.id,0,rnd);if(!r.error)viol('NETTGT','se atacó a una unidad en la Red de Emboscada');u.done=JSON.parse(snap)[2]}
+      // Detonator sin ficha / tras atacar
+      if(u.owner===1&&!(u.det>0)){const r=R.detonate(D,S,u.id,rnd);if(!r.error)viol('DET','Detonator sin ficha aceptado')}
+      if(u.owner===1&&u.det>1)viol('DET','más de 1 ficha de Detonador');
+      // NOMOVE
+      if(u.noMove){const r=R.move(S,u.id,u.x,u.y,un.move,false);if(!r.error)viol('NOMOVE','movió tras salir de la Red');u.done=JSON.parse(snap)[2]}
+      // Heavy Armor: atacar desde el arco frontal con arma sin Impact
+      if(u.owner===1&&v&&!v.dead){const wi=un.weapons.findIndex(w=>w.range!=='melee'&&!(w.kw&&w.kw.Impact!==undefined)&&!(w.kw&&w.kw.Fixed));
+       if(wi>=0){const sv={x:u.x,y:u.y};u.x=v.x+Math.cos(v.face)*5;u.y=v.y+Math.sin(v.face)*5;const r=R.attack(D,S,u.id,v.id,wi,rnd);if(!r.error)viol('HEAVY','Heavy Armor no impidió el ataque desde el arco frontal');u.x=sv.x;u.y=sv.y;u.done=JSON.parse(snap)[2]}}}
      // atacar fuera de alcance
-     const far=foes.find(f=>distTo(u,f)>40-0);const fr=foes.sort((a,b)=>distTo(u,b)-distTo(u,a))[0];if(fr){const maxr=Math.max(...un.weapons.map(w=>w.range==='melee'?1.5:R.effRange(S,w.range)));if(distTo(u,fr)>maxr+.01){const rr=R.attack(D,S,u.id,fr.id,un.weapons.length-1,rnd);if(!rr.error)viol('RANGE','ataque fuera de alcance aceptado');u.done=[]}}
+     const far=foes.find(f=>distTo(u,f)>40-0);const fr=foes.sort((a,b)=>distTo(u,b)-distTo(u,a))[0];if(fr){const maxr=Math.max(...un.weapons.map(w=>w.range==='melee'?R.MELEE:R.effRange(S,w.range)));if(distTo(u,fr)>maxr+.01){const rr=R.attack(D,S,u.id,fr.id,un.weapons.length-1,rnd);if(!rr.error)viol('RANGE','ataque fuera de alcance aceptado');u.done=[]}}
    }
    const startPos={x:u.x,y:u.y};
    for(let a=0;a<2&&!u.dead;a++){
@@ -75,7 +96,7 @@ function play(sq,lo,Ws,rnd,audit=true){const S=R.newGame(D,sq,lo,rnd);let guard=
        const dist=distTo(u,act.f);if(audit&&w.range!=='melee'&&dist>R.effRange(S,w.range)+1e-6)viol('RANGE','intento fuera de alcance');
        const supBefore=act.f.sup;r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);
        if(!r.error&&audit){if(r.hits+r.crits>dice0)viol('SUPPDICE','más dados que el pool');if(suppressed&&r.hits+r.crits>dice0-1)viol('SUPPDICE','pool no reducido');const dun=R.unit(D,act.f.key);if(act.f.sup>supBefore+3)viol('SUPPCAP','salto de supresión >3')}
-     } else if(act.t==='aim')r=R.aim(S,u.id);else if(act.t==='dodge')r=R.dodge(S,u.id);
+     } else if(act.t==='detonate'){const v0=S.units[S.vehicleId],full=Math.floor(distTo(u,v0)+1e-9),hadTok=u.det>0;r=R.detonate(D,S,u.id,rnd);if(audit&&!r.error){if(!hadTok)viol('DET','Detonator sin ficha');if(r.dice!==Math.max(0,10-full))viol('DET','dados != 10 − pulgadas completas');if(u.det!==0)viol('DET','ficha no retirada')}}else if(act.t==='ambushpt'){r=R.ambushPoint(S,u.id);if(audit&&!r.error&&!u.net)viol('NETTGT','Ambush Point no coloca en la Red')}else if(act.t==='aim')r=R.aim(S,u.id);else if(act.t==='dodge')r=R.dodge(S,u.id);
      else{const before={x:u.x,y:u.y};r=R.move(S,u.id,act.x,act.y,un.move,act.t==='dash');if(audit&&!r.error){const dd=distTo(before,u);const lim=R.moveLen(act.t==='dash'?1:(u.spd3?3:un.move))+1e-6;if(act.t==='dash'&&dd>R.moveLen(1)+1e-6)viol('DASH','dash excede 1');if(dd>lim+1e-6)viol('MOVE','mov excede')}}
      if(r&&r.error&&audit&&act.t!=='attack')viol('ACTERR:'+r.error,act.t);
    }
@@ -88,12 +109,26 @@ function play(sq,lo,Ws,rnd,audit=true){const S=R.newGame(D,sq,lo,rnd);let guard=
   if(audit){for(const x of Object.values(S.units)){if(x.dead)continue;const un=R.unit(D,x.key);if(typeof un.courage==='number'&&x.sup>un.courage)viol('PANIC','sup>valor tras fin de ronda');}
    if(S.round-1>5)viol('ROUNDS','>5 rondas');const wn=R.winner(S);if(wn!==undefined&&wn!==null&&!S.over)viol('VP','≥7 PV y partida sigue');if(S.score.some(v=>v>=7)&&!S.over)viol('VP','7PV sin terminar')}
  }
- if(audit&&(S.round-1>5))viol('ROUNDS','rondas jugadas '+(S.round-1));
+ if(audit&&S.mission==='vehicle'){const v=S.units[S.vehicleId];if(S.over&&v.dead&&S.win!==1)viol('VEHWIN','vehículo destruido y no gana el emboscador');if(S.over&&!v.dead&&S.win!==0)viol('VEHWIN','vehículo vivo al final y no gana el defensor');if(S.over&&!v.dead&&S.round-1>S.max)viol('ROUNDS','más de 4 rondas en Disabled Vehicle');if(S.played.some(pl=>pl&&pl.units.includes(S.vehicleId)))viol('VEHORD','orden al vehículo')}
+ if(audit&&S.mission!=='vehicle'&&(S.round-1>5))viol('ROUNDS','rondas jugadas '+(S.round-1));
  return S}
 module.exports={play,W0,viol,V,RULE,rng,D,R};
 if(require.main===module){
  const N=+process.argv[2]||500,G=+process.argv[3]||0;let rnd=rng;
  let best=Object.assign({},W0),log=[];
+ if(process.argv[4]==='vehicle'){ // aprendizaje por rol (seat0 = defensor, seat1 = emboscador)
+  let W=[Object.assign({},W0),Object.assign({},W0)],log=[];
+  const rate=(Ws,role,n)=>{let w=0,g=0;for(let i=0;i<n;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];const S=play(sa,lo,Ws,rnd,false,'vehicle');if(S.win===0||S.win===1){g++;if(S.win===role)w++}}return g?w/g:.5};
+  const mut=b=>{const c=Object.assign({},b);for(const k of Object.keys(c)){if(k==='eps')continue;c[k]=+(c[k]+(rnd()-.5)*.6).toFixed(3)}c.net=Math.min(1,Math.max(0,c.net));return c};
+  for(let gen=0;gen<G;gen++){const role=gen%2,cand=mut(W[role]);const Ws=role===0?[cand,W[1]]:[W[0],cand];const base=role===0?[W[0],W[1]]:[W[0],W[1]];
+   const wr=rate(Ws,role,300),b0=rate(base,role,300);if(wr>b0+.05&&wr>.5){W[role]=cand;log.push({gen,role,wr,b0})}}
+  const fin=rate(W,0,N),fin0=rate([W0,W0],0,N);
+  console.log('Disabled Vehicle: pesos defensor',JSON.stringify(W[0]),'\n pesos emboscador',JSON.stringify(W[1]),'mejoras',log.length);
+  console.log('victorias del defensor: aprendido vs aprendido',fin.toFixed(3),'| base vs base',fin0.toFixed(3));
+  if(G>0)fs.writeFileSync(__dirname+'/../app/data/specops_ai_vehicle.json',JSON.stringify({defender:W[0],ambusher:W[1],gens:G,improvements:log}));
+  let viol0=0;for(let i=0;i<N;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];play(sa,lo,W,rnd,true,'vehicle')}
+  console.log('VIOLACIONES por regla:');for(const [k,v] of Object.entries(V))console.log(' ',k,v.n,'|',RULE[k.split(':')[0]]||'',v.ej||'');if(!Object.keys(V).length)console.log('  ninguna');return}
+
  const evalW=(A,B,n)=>{let wa=0,g=0;for(let i=0;i<n;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];const swap=i%2;const Ws=swap?[B,A]:[A,B];const S=play(sa,lo,Ws,rnd,false);const w=S.win;if(w===null||w===undefined)continue;g++;if((swap?1-w:w)===0)wa++}return g?wa/g:.5};
  // aprendizaje por estrategias evolutivas (autojuego)
  for(let gen=0;gen<G;gen++){const cand=Object.assign({},best);for(const k of Object.keys(cand)){if(k==='eps')continue;cand[k]=+(cand[k]+(rnd()-.5)*.6).toFixed(3)}

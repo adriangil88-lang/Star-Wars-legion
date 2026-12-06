@@ -18,19 +18,26 @@
   "TOKENS": "Fichas no negativas",
   "RANGE": "Arma: no se puede atacar fuera de alcance",
   "ATK2": "Una acción de ataque por activación (salvo que el arma lo diga)",
+  "VEHWIN": "Disabled Vehicle: vehículo destruido ⇒ gana el emboscador; fin de la ronda 4 ⇒ gana el defensor",
+  "VEHORD": "El Immobilized Vehicle no recibe órdenes (Last Stand)",
+  "VEHSTAT": "Stationary: el vehículo no mueve",
+  "NETTGT": "La unidad en la Red de Emboscada no se puede medir ni atacar",
+  "DET": "Detonator: requiere ficha, máx. 1, excluyente con atacar, 10 dados blancos −1 por pulgada",
+  "NOMOVE": "Al salir de la Red no puede mover (sí correr)",
+  "HEAVY": "Heavy Armor: arma sin Impact no se añade desde los arcos frontal/laterales",
   "ARC": "Fixed X: el defensor debe estar parcialmente en el arco indicado",
   "ENGAGED": "Trabada: sin ataques a distancia salvo Versatile",
   "SUPPCAP": "Supresión no acumula tras pánico por encima del Valor al final de ronda"
  },
  "wins": [
-  2283,
-  1663
+  304,
+  281
  ],
- "ties": 54,
- "tot": 4000,
+ "ties": 15,
+ "tot": 600,
  "seat": {
-  "s0": 1011,
-  "s1": 925,
-  "st": 64
+  "s0": 319,
+  "s1": 273,
+  "st": 8
  }
 }

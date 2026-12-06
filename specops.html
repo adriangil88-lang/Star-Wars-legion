@@ -35,7 +35,7 @@ cv.onclick=e=>{if(!S||S.over||S.turn)return;const r=cv.getBoundingClientRect(),x
  if(mode==='free'){const r=R().freeMove(S,u.id,x,y);if(r.error)return log(r.error);log(`${u.name}: movimiento gratis`);mode='move';bar();draw();return}
  if(mode==='aim'||mode==='dodge'){const r=R()[mode](S,u.id);if(r.error)return log(r.error);log(`${u.name}: ${mode==='aim'?'apunta (repite hasta 2 dados en blanco)':'esquiva (anula 1 impacto)'}`);return use()}
  if(mode==='attack'){if(!hit||hit.owner===0)return;if(!R().canAct(u.done,'attack'))return log('Ya atacó (no se repite).');const un=U(u);let wi=un.weapons.length-1;let best=null;
-  un.weapons.forEach((w,i)=>{const ok=w.range==='melee'?R().dist(u,hit)<=1.5:R().dist(u,hit)<=w.range;if(ok&&(best===null||i>best))best=i});if(best===null)return log('Fuera de alcance.');
+  un.weapons.forEach((w,i)=>{const ok=w.range==='melee'?R().dist(u,hit)<=R().MELEE:R().dist(u,hit)<=w.range;if(ok&&(best===null||i>best))best=i});if(best===null)return log('Fuera de alcance.');
   const r=R().attack(D,S,u.id,hit.id,best,rnd);log(`${u.name} → ${hit.name} (${un.weapons[best].name}): ${r.hits} imp., ${r.crits} crít., ${r.blocks} bloq. → ${r.dmg} daño${r.dead?' ¡baja!':''}`);use()}
  else{const un=U(u),dash=mode==='dash',r=R().move(S,u.id,x,y,un.move*1,dash);if(r.error)return log(r.error);use()}};
 function use(){left--;if(left<=0)endAct();else{bar();draw()}checkEnd()}

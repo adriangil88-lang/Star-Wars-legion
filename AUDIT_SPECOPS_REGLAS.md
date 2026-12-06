@@ -143,28 +143,28 @@ Resumen: N/A (sin crédito/lore/cumplido por diseño): 11, IMPLEMENTADO (con pru
 | 134 | PENDIENTE | Bring Down the Shields y Transmit the Codes!: mapas, consolas, transmisor, fichas de ventaja, refuerzos | You may look at the advantage token. |
 | 135 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | DI S AB L E D V E H I C L E (M I S S I ON ) An enemy vehicle has triggered an ambush and must defend itself un |
 | 136 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | The ambushing squad must destroy the tank before the air support arrives and obliterates the ambushers. 3” 3”  |
-| 137 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Place the Immobilized Vehicle for the corresponding faction in the center of the battlefield on the unclaimed  |
-| 138 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Place 4 Ambush Networks on the battlefield claimed side faceup. |
-| 139 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | The defender deploys all their units in base contact with their Immobilized Vehicle. |
-| 140 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | The red player is the ambusher. |
-| 141 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | When deploying units, the red player may choose to deploy them in their deployment zone or begin the game in t |
-| 142 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | WINNING THE GAME • If the Immobilized Vehicle is destroyed the ambushing player wins the game. 3” 3” 3” 3” 3”  |
-| 143 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | SCENARIO RULES Ambush Network: A unit in the Ambush Network is not on the battlefield and may never be measure |
-| 144 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit in the Ambush Network may be issued orders. |
-| 145 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | At the start of a unit’s activation, if it is in the Ambush Network it is placed in base contact with an Ambus |
-| 146 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit that is placed in this way cannot make a move action during its activation but may dash. |
-| 147 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Detonator Tokens: Set aside advantage tokens to use as Detonator tokens. |
-| 148 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | AMBUSHING SQUAD Ambush Point ◆: Remove this unit from the battlefield and place it in the Ambush Network. |
-| 149 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit may not perform this action during the same activation that it enters the battlefield. |
-| 150 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Detonator (◆): A unit may only use this action if it has a Detonator token. |
-| 151 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit may not have more than one Detonator token at any time. |
-| 152 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit may throw its Detonator at the Immobilized Vehicle if it is in LOS. |
-| 153 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Measure the distance from the unit to the Immobilized Vehicle. |
-| 154 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | The unit rolls 10 white attack dice, removing one die from the roll for each full inch the unit leader is away |
-| 155 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | The Immobilized Vehicle suffers one damage for each Critical (◆), Hit (◆), and Surge (◆) result in the roll. |
-| 156 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Then remove the Detonator token from this unit. |
-| 157 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit cannot make a Detonator action if it has already made an attack action this activation and cannot make  |
-| 158 | PENDIENTE | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | DEFENDING SQUAD Defensive Position: Units in base contact with the Immobilized Vehicle have heavy cover. ◆ Uni |
+| 137 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Place the Immobilized Vehicle for the corresponding faction in the center of the battlefield on the unclaimed  |
+| 138 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Place 4 Ambush Networks on the battlefield claimed side faceup. |
+| 139 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | The defender deploys all their units in base contact with their Immobilized Vehicle. |
+| 140 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | The red player is the ambusher. |
+| 141 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | When deploying units, the red player may choose to deploy them in their deployment zone or begin the game in t |
+| 142 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | WINNING THE GAME • If the Immobilized Vehicle is destroyed the ambushing player wins the game. 3” 3” 3” 3” 3”  |
+| 143 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | SCENARIO RULES Ambush Network: A unit in the Ambush Network is not on the battlefield and may never be measure |
+| 144 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit in the Ambush Network may be issued orders. |
+| 145 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | At the start of a unit’s activation, if it is in the Ambush Network it is placed in base contact with an Ambus |
+| 146 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit that is placed in this way cannot make a move action during its activation but may dash. |
+| 147 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Detonator Tokens: Set aside advantage tokens to use as Detonator tokens. |
+| 148 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | AMBUSHING SQUAD Ambush Point ◆: Remove this unit from the battlefield and place it in the Ambush Network. |
+| 149 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit may not perform this action during the same activation that it enters the battlefield. |
+| 150 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Detonator (◆): A unit may only use this action if it has a Detonator token. |
+| 151 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit may not have more than one Detonator token at any time. |
+| 152 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit may throw its Detonator at the Immobilized Vehicle if it is in LOS. |
+| 153 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Measure the distance from the unit to the Immobilized Vehicle. |
+| 154 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | The unit rolls 10 white attack dice, removing one die from the roll for each full inch the unit leader is away |
+| 155 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | The Immobilized Vehicle suffers one damage for each Critical (◆), Hit (◆), and Surge (◆) result in the roll. |
+| 156 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | Then remove the Detonator token from this unit. |
+| 157 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | A unit cannot make a Detonator action if it has already made an attack action this activation and cannot make  |
+| 158 | AUDITADO (autojuego) | Disabled Vehicle: red de emboscada, detonador, vehículo inmovilizado | DEFENDING SQUAD Defensive Position: Units in base contact with the Immobilized Vehicle have heavy cover. ◆ Uni |
 | 159 | PARCIAL | Shifting Priorities: objetivos, dado de prioridad, PV; falta contar doble a las unidades con icono (ilegible en el PDF) | SH I FT ING P R I OR I T I E S (M I SS I ON ) SPECIAL RULES 3” 15” ◆ ◆ ◆ 15” 3” Place 3 objective tokens uncla |
 | 160 | PARCIAL | Shifting Priorities: objetivos, dado de prioridad, PV; falta contar doble a las unidades con icono (ilegible en el PDF) | At the start of the second Command Phase and each subsequent Command Phase, the blue player rolls a black atta |
 | 161 | PARCIAL | Shifting Priorities: objetivos, dado de prioridad, PV; falta contar doble a las unidades con icono (ilegible en el PDF) | If the result is a Critical (◆), the right-most objective is the priority objective this round. |
@@ -207,3 +207,16 @@ Resumen: N/A (sin crédito/lore/cumplido por diseño): 11, IMPLEMENTADO (con pru
 ## Iconos de rango en cartas de mando (intento medido, NO resuelto)
 - Las cartas de unidad muestran su icono de rango arriba a la derecha y las de mando lo repiten en la banda de órdenes («1 [icono] Unit OR 1 [icono] Unit»). Se intentó agrupar los iconos de las 54 cartas de unidad por forma (umbral IoU 0,80 sobre máscaras binarias): salen 8 grupos, pero el recorte es inconsistente (algunos pierden el triángulo central o incluyen restos del recuadro) y el campo `rank` de `specops.json` (derivado de OCR) NO coincide con las formas (p. ej. «None» y «trooper» comparten icono, IoU 0,97).
 - Consecuencia: no se aplican restricciones por rango en las órdenes de las cartas de mando (Hero of the Rebellion, Built on Hope…) ni los efectos Gauntlet Support Run, Special Forces, Endless Legions e Imperial Training. Pendiente: recortar los iconos con una caja fija medida por carta o leer la lista de rangos de la sección «Squad Info» del PDF.
+
+
+## Disabled Vehicle (mapa medido sobre la cuadrícula del PDF)
+- Cuadrícula del mapa = 6x6 celdas de 6": Puntos de Emboscada en (18,3), (18,33), (3,18), (33,18) (marcas blancas = 3" desde el borde); vehículo en el centro (18,18); cuatro cuadrados de 3" en las esquinas = zona de despliegue del emboscador. (Una primera estimación a 4" fue errónea y se corrigió con la cuadrícula.)
+- Implementado y auditado por el árbitro (500 partidas, 0 violaciones): despliegue del defensor en contacto de peana con el vehículo; emboscador en esquinas o Red de Emboscada; entrada a la Red al activarse (Detonador, sin mover, sí correr); acción Ambush Point; Detonator (10 dados blancos −1 por pulgada completa, borde a borde; excluyente con atacar); vehículo Stationary y sin órdenes (Last Stand); cobertura pesada en contacto; Heavy Armor (Front, Sides); victoria del emboscador al destruirlo / del defensor al final de la ronda 4.
+- **Pendiente/hipótesis:** Rearm y Repair Vehicle (dependen del icono de rango, no leído); radio de peana del vehículo (R.VEH_R=2.0" HIPÓTESIS, el PDF no da la peana); línea de visión del Detonator; elección del arco frontal del vehículo (por defecto mira al sur).
+- Con la IA actual el defensor gana ~95 %: no es una medida de equilibrio del juego (la IA no usa Rearm/Repair ni coordina emboscadas).
+
+## Corrección de datos
+- `c-137` estaba marcado como duplicado de `c-098` (Immobilized Vehicle separatista), pero es el Immobilized Vehicle del Imperio (Combined Arms: ficha standby). Comprobado por diferencia de píxeles de los 30 duplicados: solo `c-137` difiere (2,3 % de píxeles). Corregido en `specops.json`.
+
+## Distancias
+- El motor medía centro a centro. Legion mide de borde a borde: `R.dist` ahora resta los radios de peana (0,49" peana pequeña; vehículo 2,0" HIPÓTESIS). Contacto/melee: tolerancia 0,5" entre bordes (`R.MELEE`).
