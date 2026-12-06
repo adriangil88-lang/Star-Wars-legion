@@ -24,5 +24,32 @@ R.critical=(faces,x)=>{let k=x;return faces.map(f=>(f==='surge'&&k-->0)?'crit':f
 R.impact=(faces,x,armor)=>{if(!armor)return faces.slice();let k=x;return faces.map(f=>(f==='hit'&&k-->0)?'crit':f)};
 R.pierce=(blocks,x)=>Math.max(0,blocks-x);
 R.board={w:36,h:36,rounds:4,rangeInch:6};
+// ---- Motor mínimo de partida (determinista con rnd inyectado) ----
+const Dice=(typeof require!=='undefined')?require('./dice.js'):root.Dice;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+R.newGame=(D,sq,lo,rnd)=>{ // sq:[idx,idx], lo:[['A'|'B' x3],[...]]; D = specops.json
+  const S={round:1,max:R.board.rounds,first:0,cur:0,units:{},log:[],score:[0,0],over:false,lo,sq,pass:[false,false]};let n=0;
+  for(let p=0;p<2;p++){const q=D.squads[sq[p]];q.units.forEach((nm,i)=>{const m=/^(\d+)x\s*(.+)$/.exec(nm),cnt=m?+m[1]:1,base=(m?m[2]:nm).trim();
+    const keys=Object.keys(D.units).filter(k=>{const u=R.unit(D,k);return u&&u.name&&(base.toLowerCase().includes(u.name.toLowerCase())||u.name.toLowerCase().includes(base.toLowerCase()))&&u.faction===q.faction});
+    const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,key:k,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?33:3,done:[],acted:false,dead:false}}})}
+  return S};
+R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
+R.dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+R.alive=(S,p)=>Object.values(S.units).filter(u=>u.owner===p&&!u.dead);
+R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,a.key),du=R.unit(D,d.key),w=au.weapons[wi];if(!w||w.range==='melee'&&R.dist(a,d)>1.5)return{error:'fuera de alcance'};
+  if(w.range!=='melee'&&R.dist(a,d)>w.range+0.001)return{error:'fuera de alcance'};
+  let cols=R.suppDice(w.dice,R.suppressed(a.sup,au.courage)&&!(R.droidCanBeSuppressed===false&&au.type==='Droid Trooper'));
+  let f=Dice.rollPool(rnd,'atk',cols).map(x=>x.face);const kw=w.kw||{};if(kw.Critical)f=R.critical(f,kw.Critical);
+  const hits=f.filter(x=>x==='hit').length,crits=f.filter(x=>x==='crit').length;
+  const df=Dice.rollPool(rnd,'def',Array(hits+crits).fill(du.def||'white')).map(x=>x.face);let bl=df.filter(x=>x==='block').length+df.filter(x=>x==='surge').length*0;
+  bl=R.pierce(bl,kw.Pierce||0);const dmg=Math.max(0,hits+crits-bl);d.w-=dmg;if(d.w<=0)d.dead=true;
+  if(!(du.type==='Droid Trooper')||true)d.sup+=1; a.acted=true;a.done.push('attack');return{hits,crits,blocks:bl,dmg,dead:d.dead}};
+R.move=(S,id,x,y,speed,dash)=>{const u=S.units[id],act=dash?'dash':'move';if(!R.canAct(u.done,act))return{error:'acción repetida'};
+  const max=(dash?R.dash.speed:speed)*R.board.rangeInch/6*6; // 1 velocidad = 6" (un rango = 6")
+  if(Math.hypot(u.x-x,u.y-y)>max+0.001||x<0||y<0||x>R.board.w||y>R.board.h)return{error:'movimiento inválido'};u.x=x;u.y=y;u.done.push(act);return{ok:true}};
+R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;const un=R.unit(D,u.key);const p=R.panic(u.sup,un.courage,()=>Dice.rollDie(rnd,'atk','black').face);if(p.panic){u.w-=p.wounds;u.sup=p.sup;if(u.w<=0)u.dead=true}u.done=[];u.acted=false}
+  for(let p=0;p<2;p++)S.score[p]=sum(R.alive(S,1-p).length?[0]:[1]);
+  S.round++;if(S.round>S.max||!R.alive(S,0).length||!R.alive(S,1).length)S.over=true;S.first=1-S.first;return S};
+
 if(typeof module!=='undefined')module.exports=R;else root.SpecOps=R;
 })(typeof self!=='undefined'?self:this);

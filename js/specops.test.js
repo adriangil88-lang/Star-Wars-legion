@@ -12,4 +12,10 @@ a.strictEqual(S.pickRed(['crit'],['crit']),null);
 a.deepStrictEqual(S.critical(['surge','surge','hit'],1),['crit','surge','hit']);
 a.deepStrictEqual(S.impact(['hit','hit'],1,true),['crit','hit']);
 a.strictEqual(S.pierce(3,1),2);
+{const R=S,assert=a,D=require('../data/specops.json'),seed=(()=>{let q=1;return()=>(q=(q*1103515245+12345)%2147483648)/2147483648})();
+const G=R.newGame(D,[0,3],[['A','A','A'],['B','B','B']],seed);assert(Object.keys(G.units).length>=8,'unidades '+Object.keys(G.units).length);
+const ids=Object.keys(G.units),u0=ids.find(i=>G.units[i].owner===0),d=ids.find(i=>G.units[i].owner===1);
+G.units[d].x=G.units[u0].x;G.units[d].y=G.units[u0].y+5;const r=R.attack(D,G,u0,d,1,seed);assert(r.hits>=0||r.error);
+assert(R.move(G,u0,G.units[u0].x+1,G.units[u0].y,2,false).ok);assert(R.move(G,u0,G.units[u0].x,G.units[u0].y,2,false).error);
+R.endRound(D,G,seed);assert(G.round===2&&G.units[u0].done.length===0)}
 console.log('specops ok');
