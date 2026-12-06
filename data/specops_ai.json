@@ -1,1 +1,1 @@
-{"weights":{"aggr":0.433,"shoot":1.367,"aim":0.302,"dodge":0.087,"obj":1.068,"cover":0.457,"pipPref":-0.081,"orderSpread":-0.028,"eps":0.05},"gens":60,"improvements":[{"gen":49,"wr":0.6094276094276094},{"gen":59,"wr":0.5694915254237288}]}
+{"weights":{"aggr":0.707,"shoot":0.812,"aim":0.083,"dodge":0.045,"obj":1.518,"cover":0.546,"pipPref":0.096,"orderSpread":-0.153,"net":0.405,"det":2.077,"eps":0.05},"gens":60,"improvements":[{"gen":8,"wr":0.5910652920962199},{"gen":17,"wr":0.5661016949152542},{"gen":50,"wr":0.5748299319727891}]}

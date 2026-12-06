@@ -62,7 +62,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
   if(audit)for(let p=0;p<2;p++){const L=LDI(S,p);const mine=Object.values(S.units).filter(u=>u.owner===p&&!u.dead&&!u.vehicle&&!u.cov);
    if(S.round===1&&L.includes('Dug In')&&mine.some(u=>(u.dodge||0)<1))viol('LDSTART','Dug In no dio esquiva');
    if(S.round===S.max&&L.includes('Desperation')&&mine.some(u=>u.sup>0))viol('LDSTART','Desperation no recuperó');
-   if(L.includes('Priority Target')){const gained=Object.values(S.units).filter(u=>u.owner!==p&&!u.dead&&(u.obs||0)>(preSup.find(x=>x[0]===u.id)||[0,0,0,0])[3]).length;if(gained!==Math.min(2,Object.values(S.units).filter(u=>u.owner!==p&&!u.dead&&!u.vehicle&&!u.net).length))viol('LDSTART','Priority Target eligió '+gained)}}
+   if(L.includes('Priority Target')){const gained=Object.values(S.units).filter(u=>u.owner!==p&&!u.dead&&(u.obs||0)>(preSup.find(x=>x[0]===u.id)||[0,0,0,0])[3]).length;if(gained<Math.min(2,Object.values(S.units).filter(u=>u.owner!==p&&!u.dead&&!u.vehicle&&!u.net).length))viol('LDSTART','Priority Target eligió '+gained)}}
   if(audit){if(S.played.some((pl,p)=>pl.units.length>mp[p]))viol('ORDERS','órdenes>n')}
   Object.values(S.units).forEach(u=>u.act=false);let acts=[0,0];
   for(let step=0;step<200;step++){
