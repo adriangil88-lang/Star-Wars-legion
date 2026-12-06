@@ -386,3 +386,18 @@ console.log('specops ok');
  const g=S.newGame(D,[1,0],[['B','B','B'],['B','B','B']],seeded(5),'shifting');Object.values(g.units).forEach(x=>{x.net=false;x.cov=false});
  const L=S.alive(g,0).find(x=>x.ckw&&x.ckw['Call the Hunt']!==undefined),h=S.alive(g,0).find(x=>x.name==='Ewok Hunter');L.x=10;L.y=10;h.x=11;h.y=10;h.spd3=true;S.cthBegin(g,L.id);
  a.ok(S.cthMove(D,g,L.id,h.id,h.x+S.moveLen(3)*0.9,h.y).error,'speed-1 fijo aunque la carta suba la velocidad a 3');a.ok(h.spd3===true,'spd3 restaurado');console.log('cth speed fijo ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[0,0],[['B','B','B'],['B','B','B']],seeded(9),'shifting');Object.values(g.units).forEach(x=>{x.net=false;x.cov=false});
+ const at=S.alive(g,0).find(u=>S.weaponsOf(D,g,u).some(w=>w.range!=='melee'&&w.range>=6)),df=S.alive(g,1).find(u=>!u.vehicle);const wi=S.weaponsOf(D,g,at).findIndex(w=>w.range!=='melee'&&w.range>=6);
+ at.x=10;at.y=10;df.x=14;df.y=10;let tot=0,spent=0,blanksLeft=0;
+ for(let i=0;i<60;i++){at.done=[];at.aim=0;df.obs=3;df.w=df.max=99;df.sup=0;const r=S.attack(D,g,at.id,df.id,wi,seeded(100+i));a.ok(!r.error,'ataque '+JSON.stringify(r));a.ok(df.obs>=0&&df.obs<=3&&r.obsSpent===3-df.obs,'obs gastadas coherentes');spent+=r.obsSpent;tot++}
+ a.ok(spent>0,'se gastan fichas de observación');
+ // sin fichas no se gasta
+ at.done=[];df.obs=0;a.ok(S.attack(D,g,at.id,df.id,wi,seeded(5)).obsSpent===0,'sin fichas no gasta');console.log('observation spend ok ('+spent+' en '+tot+')')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[0,0],[['B','B','B'],['B','B','B']],seeded(9),'shifting');Object.values(g.units).forEach(x=>{x.net=false;x.cov=false});
+ const at=S.alive(g,0).find(u=>S.weaponsOf(D,g,u).some(w=>w.range!=='melee'&&w.range>=6)),df=S.alive(g,1).find(u=>!u.vehicle);const wi=S.weaponsOf(D,g,at).findIndex(w=>w.range!=='melee'&&w.range>=6);
+ const mate=S.alive(g,0).find(u=>u!==at&&!u.vehicle);at.x=10;at.y=10;df.x=14;df.y=10;mate.x=12;mate.y=11;
+ const run=ta=>{let n=0;const rnd=()=>{n++;return 0.99};at.done=[];at.aim=0;at.sup=0;df.sup=0;df.dodge=0;df.obs=2;df.w=df.max=99;mate.ckw=Object.assign({},mate.ckw);delete mate.ckw['Threat Assessment'];if(ta)mate.ckw['Threat Assessment']=1;const r=S.attack(D,g,at.id,df.id,wi,rnd);return{n,sp:r.obsSpent}};
+ const r0=run(false),r1=run(true);a.ok(r0.sp===2&&r1.sp===2,'gasta 2 fichas');a.strictEqual(r1.n-r0.n,2,'Threat Assessment: 1 dado extra por ficha gastada');
+ mate.x=30;mate.y=30;const r2=run(true);a.strictEqual(r2.n,r0.n,'Threat Assessment solo a ≤8"');console.log('threat assessment ok')}

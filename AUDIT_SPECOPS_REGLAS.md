@@ -343,3 +343,11 @@ Pendientes: Arsenal, Bound, Threat Assessment, Incapacitate/Observe y standby (L
 
 ## Decisión Shields (6-dic, petición «hazlo todo»)
 Se aplica el texto literal de la p.5: Console/Transmitter Action sin requisito de contacto (`R.SH_CONTACT_REQ=false`). Las demás misiones nombran «base contact» cuando lo exigen; esta no. Resultado en autojuego: atacante gana ~94 % (aprendido y base), 0 violaciones del árbitro. El interruptor sigue disponible. Pruebas unitarias ajustadas (contacto solo con interruptor).
+
+## Observación, Observe, Incapacitate, Threat Assessment, Arsenal, Bound (7-dic)
+- **Fichas de observación (reglamento core, «Observe»)**: estaban dadas por varias cartas (Pulse Scan, Priority Target, Silent Approach…) pero NUNCA se gastaban. Ahora el atacante gasta fichas del defensor de 1 en 1 en el paso de repetir dados (cada una repite 1 dado en blanco), tras las fichas de apuntar. `R.attack` devuelve `obsSpent`. Test «observation spend ok»; oráculo `OBSPEND` + mutación detectada (49 violaciones).
+- **Threat Assessment (c-138)**: cada unidad amiga con la palabra clave a ≤8" del atacante (≠ atacante) añade 1 dado repetido por ficha gastada. Test «threat assessment ok» (cuenta de tiradas +2 con 2 fichas; sin efecto a >8").
+- **Observe X (c-000, Scout Trooper, ID10)**: acción de carta, 1 enemigo, gana X fichas. HIPÓTESIS: sin límite de alcance (la carta dice solo «in LOS» y el motor asume LOS libre; el reglamento core dice «within 3»). Oráculo CARDACT.
+- **Incapacitate (c-145)**: ACCIÓN DOBLE (solo si la unidad no ha hecho otra acción), enemigo sin ficha boca abajo en contacto: ficha boca arriba → boca abajo; sin ficha → se le asigna una boca abajo. UI con popup (consume las 2 acciones).
+- **Arsenal (c-166/167/171)**: las unidades Arsenal solo tienen el arma «Hand Blaster» (modo cuerpo a cuerpo o a distancia): Arsenal solo cambia algo con ≥2 armas, que ninguna de esas unidades tiene → sin efecto verificable (documentado).
+- **Bound (c-057/059/166-171)**: el motor no tiene colisión de peanas ni terreno que bloquee el movimiento (`R.move` solo comprueba distancia y tablero) → el efecto de Bound ya se cumple siempre.
