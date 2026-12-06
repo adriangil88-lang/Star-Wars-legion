@@ -350,3 +350,11 @@ console.log('specops ok');
  const x0=dr.x;a.ok(S.gdAct(D,g,td.id,dr.id,'move',dr.x+1,dr.y).ok&&dr.x>x0,'Guidance: movimiento');a.ok(dr.done.length===0,'sin registrar acción');
  dr.x=23;td.done=[];a.ok(S.gdAct(D,g,td.id,dr.id,'aim').error,'>12": no');if(inf){inf.x=12;td.done=[];a.ok(S.gdAct(D,g,td.id,inf.id,'aim').error,'solo droid trooper')}
  console.log('guidance ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[7,0],[['B','B','B'],['B','B','B']],seeded(4),'shifting');g.ld=[[],[]];Object.values(g.units).forEach(u=>{u.net=false;u.cov=false});
+ const dt=S.alive(g,0).find(u=>u.ckw&&u.ckw['Unrelenting Advance']!==undefined),e=S.alive(g,1).find(u=>typeof S.unit(D,u.key).courage==='number');a.ok(dt&&e,'DT/enemigo');
+ const wi=S.weaponsOf(D,g,dt).findIndex(w=>w.range!=='melee');dt.x=10;dt.y=10;e.x=16;e.y=10;let pan=0,mv=0;
+ for(let i=0;i<80;i++){dt.done=[];dt.freeMove=false;e.w=e.max=99;e.sup=S.unit(D,e.key).courage;const p0=e.panics||0;S.attack(D,g,dt.id,e.id,wi,seeded(10+i));if((e.panics||0)>p0){pan++;if(dt.freeMove)mv++}else a.ok(!dt.freeMove,'sin pánico: no hay movimiento')}
+ a.ok(pan>0&&mv===pan,'Unrelenting Advance: movimiento gratis siempre que cause pánico ('+mv+'/'+pan+')');
+ dt.x=10;dt.y=10;const r=S.freeMove(g,dt.id,10+S.moveLen(1)*0.9,10);a.ok(r.ok,'movimiento speed 1');a.ok(S.freeMove(g,dt.id,dt.x,dt.y).error,'una vez');
+ console.log('unrelenting advance ok')}
