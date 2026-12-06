@@ -197,3 +197,9 @@ Resumen: N/A (sin crédito/lore/cumplido por diseño): 11, IMPLEMENTADO (con pru
 | 188 | N/A (sin crédito/lore/cumplido por diseño) | créditos | Atomic Mass Games, 1995 West County Road B2, Roseville, MN 55113, USA, 1-651-639-1905. |
 | 189 | N/A (sin crédito/lore/cumplido por diseño) | créditos | Actual components may vary from those shown. © & ™ Lucasfilm Ltd. |
 | 190 | N/A (sin crédito/lore/cumplido por diseño) | créditos | Permission granted to print or photocopy for personal use. |
+
+## Hallazgos del autojuego (6 dic)
+- Generador aleatorio del autojuego defectuoso (LCG con multiplicación fuera de precisión de doble) → sesgaba el reparto de victorias por lado del tablero (65/35 en partidas espejo). Sustituido por mulberry32; ventaja de asiento actual con pesos idénticos: 1011 / 925 / 64 empates en 2000 partidas.
+- Desempate de pips (regla núcleo): un jugador tira dado rojo de defensa; Block ⇒ prioridad para él. El motor daba siempre prioridad al jugador 0. Corregido (`R.firstPlayer`).
+- Despliegue provisional simétrico (fila centrada); la zona real del mapa de misión sigue pendiente.
+- Aprendizaje por estrategias evolutivas (300 partidas por evaluación, umbral 0.56): IA aprendida 2283 – 1663 base (asientos alternados), 0 violaciones del árbitro.

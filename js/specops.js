@@ -32,6 +32,8 @@ R.newGame=(D,sq,lo,rnd)=>{ // sq:[idx,idx], lo:[['A'|'B' x3],[...]]; D = specops
   for(let p=0;p<2;p++){const q=D.squads[sq[p]];q.units.forEach((nm,i)=>{const m=/^(\d+)x\s*(.+)$/.exec(nm),cnt=m?+m[1]:1,base=(m?m[2]:nm).trim();
     const keys=Object.keys(D.units).filter(k=>{const u=R.unit(D,k);return u&&u.name&&(base.toLowerCase().includes(u.name.toLowerCase())||u.name.toLowerCase().includes(base.toLowerCase()))&&u.faction===q.faction});
     const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,face:p?Math.PI/2:-Math.PI/2,key:k,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?3:33,done:[],acted:false,dead:false}}})}
+  // Despliegue simétrico provisional (la zona real del mapa de la misión está pendiente): fila centrada en el borde de cada jugador
+  for(let p=0;p<2;p++){const us=Object.values(S.units).filter(u=>u.owner===p),k=us.length;us.forEach((u,j)=>{u.x=Math.min(34,Math.max(2,18+(j-(k-1)/2)*3));u.y=p?3:33})}
   R.setupMission(S);S.terrain=R.terrain(rnd);return S};
 R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
 R.dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -40,7 +42,9 @@ R.FMAP={REBEL:'REBEL',REPUBLIC:'REPUBLIC',SEPARATIST:'SEPARATIST',EMPIRE:'EMPIRE
 R.handOf=(D,sq)=>{const f=R.FMAP[D.squads[sq].faction];return D.commandCards.map((c,i)=>(c.squad===sq||c.faction===f)?i:-1).filter(i=>i>=0)};
 R.isSO=c=>c.title==='Standing Orders';
 R.cards=(D,S,p)=>S.hand[p].map(i=>({i,c:D.commandCards[i]}));
-R.firstPlayer=(D,S)=>{const a=D.commandCards[S.played[0].idx].pips,b=D.commandCards[S.played[1].idx].pips;return a<b?0:b<a?1:S.first};
+R.firstPlayer=(D,S,rnd)=>{const a=D.commandCards[S.played[0].idx].pips,b=D.commandCards[S.played[1].idx].pips;if(a!==b)return a<b?0:1;
+  // Empate de pips (reglas núcleo): un jugador tira 1 dado rojo de defensa; con Block tiene prioridad él, si no el otro
+  const f=Dice.rollDie(rnd||Math.random,'def','red').face;S.tieRoll=f;const roller=S.first||0;return f==='block'?roller:1-roller};
 R.maxOrders=(D,S,p)=>{const c=D.commandCards[S.played[p].idx];let n=c.n<0?R.alive(S,p).length:c.n;if(R.condActive(S,'comms'))n=Math.max(0,n-1);return n};
 const grant=(us,k,n=1)=>us.forEach(u=>u[k]=(u[k]||0)+n);
 R.FX={ // efectos implementados por título (el resto se registra como pendiente)

@@ -1,6 +1,6 @@
 // Autojuego + árbitro de reglas Spec-Ops. Uso: node specops_selfplay.js [partidas] [generaciones]
 const R=require('../app/js/specops.js'),D=require('../app/data/specops.json'),Dice=require('../app/js/dice.js'),fs=require('fs');
-let seed=12345;const rng=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
+let seed=12345;const rng=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}; // mulberry32 (el LCG anterior perdía precisión en doubles y sesgaba el autojuego)
 const V={}; // violaciones: id -> {n,ej}
 const RULE={ // frase del reglamento → id
  REPEAT:'Actions: a unit cannot perform the same action twice in an activation (incl. move/dash)',
@@ -45,8 +45,8 @@ function play(sq,lo,Ws,rnd,audit=true){const S=R.newGame(D,sq,lo,rnd);let guard=
  while(!S.over&&guard++<12){
   // fase de mando
   for(let p=0;p<2;p++){const i=cardPick(p);R.playCard(D,S,p,i,[]);const m=R.maxOrders(D,S,p);const al=R.alive(S,p).sort(()=>rnd()-.5).slice(0,m).map(u=>u.id);S.played[p].units=al}
-  const out=R.resolveAll(D,S,rnd);S.turn=R.firstPlayer(D,S);
-  if(audit){const mp=S.played.map((pl,p)=>R.maxOrders(D,S,p));if(S.played.some((pl,p)=>pl.units.length>mp[p]))viol('ORDERS','órdenes>n')}
+  const mp=S.played.map((pl,p)=>R.maxOrders(D,S,p));const out=R.resolveAll(D,S,rnd);S.turn=R.firstPlayer(D,S,rnd);
+  if(audit){if(S.played.some((pl,p)=>pl.units.length>mp[p]))viol('ORDERS','órdenes>n')}
   Object.values(S.units).forEach(u=>u.act=false);let acts=[0,0];
   for(let step=0;step<200;step++){
    const left=[0,1].map(p=>R.alive(S,p).filter(u=>!u.act));if(!left[0].length&&!left[1].length)break;
@@ -105,15 +105,19 @@ if(require.main===module){
  const evalW=(A,B,n)=>{let wa=0,g=0;for(let i=0;i<n;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];const swap=i%2;const Ws=swap?[B,A]:[A,B];const S=play(sa,lo,Ws,rnd,false);const w=S.win;if(w===null||w===undefined)continue;g++;if((swap?1-w:w)===0)wa++}return g?wa/g:.5};
  // aprendizaje por estrategias evolutivas (autojuego)
  for(let gen=0;gen<G;gen++){const cand=Object.assign({},best);for(const k of Object.keys(cand)){if(k==='eps')continue;cand[k]=+(cand[k]+(rnd()-.5)*.6).toFixed(3)}
-  const wr=evalW(cand,best,60);if(wr>.55){best=cand;log.push({gen,wr});} }
+  const wr=evalW(cand,best,300);if(wr>.56){best=cand;log.push({gen,wr});} }
  console.log('pesos aprendidos',JSON.stringify(best),'mejoras',log.length);
  fs.writeFileSync(__dirname+'/../app/data/specops_ai.json',JSON.stringify({weights:best,gens:G,improvements:log},null,0));
  // auditoría
- let wins=[0,0],ties=0,tot=0,t0=Date.now(),rounds=0;
+ let wins=[0,0],ties=0,tot=0,t0=Date.now(),rounds=0,seat0=0,seatT=0;
  for(let i=0;i<N;i++){const sq=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];
-  const S=play(sq,lo,[best,Object.assign({},W0)],rnd,true);tot++;rounds+=S.round-1;if(S.win===0)wins[0]++;else if(S.win===1)wins[1]++;else ties++;}
- console.log('partidas',tot,'victorias IA aprendida/base',wins,'tablas',ties,'rondas medias',(rounds/tot).toFixed(2),'ms',Date.now()-t0);
+  const sw=i%2;const S=play(sq,lo,sw?[Object.assign({},W0),best]:[best,Object.assign({},W0)],rnd,true);tot++;rounds+=S.round-1;
+  const L=sw?1:0;if(S.win===L)wins[0]++;else if(S.win===1-L)wins[1]++;else ties++;if(S.win===0)seat0++;if(S.win===1)seatT++}
+ // ventaja de asiento medida con pesos idénticos
+ let s0=0,s1=0,st=0;const M=Math.min(N,2000);for(let i=0;i<M;i++){const sq=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];const S=play(sq,lo,[W0,W0],rnd,false);if(S.win===0)s0++;else if(S.win===1)s1++;else st++}
+ console.log('ventaja de asiento (pesos idénticos, '+M+' partidas): asiento0',s0,'asiento1',s1,'tablas',st);
+ console.log('partidas',tot,'victorias IA aprendida/base (asientos alternados)',wins,'tablas',ties,'rondas medias',(rounds/tot).toFixed(2),'ms',Date.now()-t0);
  console.log('VIOLACIONES por regla:');for(const [k,v] of Object.entries(V))console.log(' ',k,v.n,'|',RULE[k.split(':')[0]]||'',v.ej||'');
  if(!Object.keys(V).length)console.log('  ninguna');
- fs.writeFileSync(__dirname+'/specops_audit_report.json',JSON.stringify({V,RULE,wins,ties,tot},null,1));
+ fs.writeFileSync(__dirname+'/specops_audit_report.json',JSON.stringify({V,RULE,wins,ties,tot,seat:{s0,s1,st}},null,1));
 }

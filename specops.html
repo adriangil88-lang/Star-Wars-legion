@@ -17,7 +17,7 @@ function chooseCard(i){const c=D.commandCards[i];pick={idx:i,max:0};const ai=aiC
 function aiCard(){const hs=S.hand[1];const idx=hs[Math.floor(rnd()*hs.length)];const c=D.commandCards[idx];const al=R().alive(S,1).sort(()=>rnd()-.5);S.played[1]={idx,units:[]};const m=R().maxOrders(D,S,1);const us=al.slice(0,m).map(u=>u.id);R().playCard(D,S,1,idx,us);return {idx,units:us}}
 function confirmCmd(){const r=R().playCard(D,S,0,pick.idx,sel2);if(r.error)return log(r.error);S.played[1]={idx:S.played[1].idx,units:S.played[1].units};
  {const out=R().resolveAll(D,S,rnd);[0,1].forEach(p=>{const c=D.commandCards[S.played[p].idx];log((p?'Rival juega':'Juegas')+': <b>'+c.title+'</b> ('+c.pips+' pips) — '+out[p])});out.slice(2).forEach(log)}
- pick=null;S.turn=R().firstPlayer(D,S);log(S.turn?'El rival activa primero (menos pips).':'Activas primero (menos pips).');bar();draw();if(S.turn)setTimeout(ai,500)}
+ pick=null;S.turn=R().firstPlayer(D,S,rnd);log((R().firstPlayer.tie?'':'')+(S.turn?'El rival activa primero.':'Activas primero.')+(S.tieRoll?' (empate de pips: dado rojo de defensa → '+S.tieRoll+')':' (menos pips)'));bar();draw();if(S.turn)setTimeout(ai,500)}
 function bar(){if(!S)return;if(S.cmd0===undefined){}
  if(!S.over&&pick){if(!pick.idx&&pick.idx!==0){$('bar').innerHTML=`Ronda ${S.round}/${S.max} · Fase de mando — elige carta:<br>`+R().cards(D,S,0).map(x=>`<button onclick=chooseCard(${x.i}) title="${x.c.effect.replace(/"/g,"'")}">${x.c.title} (${x.c.pips}p · ${x.c.orders})</button>`).join('')+'<div style=font-size:12px;padding:4px>Toca un botón para elegir; mantén para ver el efecto.</div>';return}
   $('bar').innerHTML=`Elige hasta ${pick.max} unidad(es) para ordenar (${sel2.length}) <button onclick=confirmCmd()>Confirmar</button>`;return}

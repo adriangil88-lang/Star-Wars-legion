@@ -18,12 +18,19 @@
   "TOKENS": "Fichas no negativas",
   "RANGE": "Arma: no se puede atacar fuera de alcance",
   "ATK2": "Una acción de ataque por activación (salvo que el arma lo diga)",
+  "ARC": "Fixed X: el defensor debe estar parcialmente en el arco indicado",
+  "ENGAGED": "Trabada: sin ataques a distancia salvo Versatile",
   "SUPPCAP": "Supresión no acumula tras pánico por encima del Valor al final de ronda"
  },
  "wins": [
-  247,
-  149
+  2283,
+  1663
  ],
- "ties": 4,
- "tot": 400
+ "ties": 54,
+ "tot": 4000,
+ "seat": {
+  "s0": 1011,
+  "s1": 925,
+  "st": 64
+ }
 }
