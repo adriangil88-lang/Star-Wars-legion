@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spec-Ops</title>
+<style>body{margin:0;background:#111;color:#eee;font:14px system-ui}#top{padding:8px}select,button{font-size:15px;padding:6px;margin:2px}canvas{width:100%;max-width:520px;touch-action:none;background:#1c2a1c;display:block;margin:auto}#log{padding:8px;max-height:30vh;overflow:auto;font-size:13px}</style>
+<div id=top></div><canvas id=c width=720 height=720></canvas><div id=bar style="text-align:center"></div><div id=log></div>
+<script src="js/dice.js"></script><script src="js/specops.js"></script>
+<script>
+let D,S,sel=null,mode='move',cur=null,left=0,rnd=Math.random;const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),K=cv.width/36;
+const log=t=>{$('log').insertAdjacentHTML('afterbegin',t+'<br>')};
+fetch('data/specops.json').then(r=>r.json()).then(d=>{D=d;setup()});
+function setup(){const o=D.squads.map((s,i)=>`<option value=${i}>${s.name} (${s.faction})</option>`).join('');
+ $('top').innerHTML=`<b>Operaciones Especiales</b><br>Tú: <select id=s0>${o}</select> Rival: <select id=s1>${o}</select><br>Cartas de carga (secretas A/B): `+[0,1,2].map(i=>`<select id=l${i}><option>A</option><option>B</option></select>`).join('')+` <button onclick=start()>Empezar</button>`}
+function start(){const sq=[+$('s0').value,+$('s1').value];S=R().newGame(D,sq,[[0,1,2].map(i=>$('l'+i).value),[0,1,2].map(()=>rnd()<.5?'A':'B')],rnd);
+ Object.values(S.units).forEach(u=>{u.act=false});S.turn=0;$('top').innerHTML='';log('Ronda 1. Empiezas tú.');bar();draw()}
+const R=()=>SpecOps,U=u=>R().unit(D,u.key);
+function bar(){if(!S)return;if(S.over){$('bar').innerHTML='<b>Fin de la partida</b>';return}
+ $('bar').innerHTML=`Ronda ${S.round}/${S.max} · `+(S.turn?'Rival…':cur?`${S.units[cur].name}: ${left} acción(es) `+['move','dash','attack'].map(m=>`<button ${m===mode?'style="background:#7a7"':''} onclick="mode='${m}';bar()">${{move:'Mover',dash:'Dash',attack:'Atacar'}[m]}</button>`).join('')+'<button onclick=endAct()>Terminar</button>':'toca una unidad tuya')}
+function draw(){g.clearRect(0,0,720,720);g.strokeStyle='#2c3f2c';for(let i=0;i<=36;i+=6){g.beginPath();g.moveTo(i*K,0);g.lineTo(i*K,720);g.moveTo(0,i*K);g.lineTo(720,i*K);g.stroke()}
+ for(const u of Object.values(S.units)){if(u.dead)continue;g.fillStyle=u.owner?'#c44':'#48c';g.globalAlpha=u.act?.5:1;g.beginPath();g.arc(u.x*K,u.y*K,K*.8,0,7);g.fill();g.globalAlpha=1;if(u.id===cur){g.strokeStyle='#ff0';g.lineWidth=3;g.stroke();g.lineWidth=1}g.fillStyle='#fff';g.font='11px sans-serif';g.textAlign='center';g.fillText(u.w+(u.sup?'/s'+u.sup:''),u.x*K,u.y*K+4)}}
+cv.onclick=e=>{if(!S||S.over||S.turn)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*36,y=(e.clientY-r.top)/r.height*36;
+ const hit=Object.values(S.units).filter(u=>!u.dead&&Math.hypot(u.x-x,u.y-y)<1.3).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
+ if(!cur){if(hit&&hit.owner===0&&!hit.act){cur=hit.id;left=2;mode='move';hit.act=true;bar();draw()}return}
+ const u=S.units[cur];
+ if(mode==='attack'){if(!hit||hit.owner===0)return;if(!R().canAct(u.done,'attack'))return log('Ya atacó (no se repite).');const un=U(u);let wi=un.weapons.length-1;let best=null;
+  un.weapons.forEach((w,i)=>{const ok=w.range==='melee'?R().dist(u,hit)<=1.5:R().dist(u,hit)<=w.range;if(ok&&(best===null||i>best))best=i});if(best===null)return log('Fuera de alcance.');
+  const r=R().attack(D,S,u.id,hit.id,best,rnd);log(`${u.name} → ${hit.name} (${un.weapons[best].name}): ${r.hits} imp., ${r.crits} crít., ${r.blocks} bloq. → ${r.dmg} daño${r.dead?' ¡baja!':''}`);use()}
+ else{const un=U(u),dash=mode==='dash',r=R().move(S,u.id,x,y,un.move*1,dash);if(r.error)return log(r.error);use()}};
+function use(){left--;if(left<=0)endAct();else{bar();draw()}checkEnd()}
+function endAct(){cur=null;left=0;S.turn=1;bar();draw();setTimeout(ai,500)}
+function ai(){if(S.over)return;const mine=Object.values(S.units).filter(u=>u.owner===1&&!u.dead&&!u.act);
+ if(mine.length){const u=mine[0];u.act=true;const un=U(u),foes=R().alive(S,0);if(foes.length){let f=foes.sort((a,b)=>R().dist(u,a)-R().dist(u,b))[0];
+  const rng=un.weapons.reduce((m,w)=>Math.max(m,w.range==='melee'?1.5:w.range),0);if(R().dist(u,f)>rng){const d=R().dist(u,f),s=Math.min(un.move*6,d-rng*.8);if(s>0)R().move(S,u.id,u.x+(f.x-u.x)/d*s,u.y+(f.y-u.y)/d*s,un.move,false)}
+  let bi=null;un.weapons.forEach((w,i)=>{if(w.range==='melee'?R().dist(u,f)<=1.5:R().dist(u,f)<=w.range)bi=i});if(bi!==null){const r=R().attack(D,S,u.id,f.id,bi,rnd);log(`Rival: ${u.name} → ${f.name}: ${r.dmg} daño${r.dead?' ¡baja!':''}`)}}}
+ S.turn=0;const left0=Object.values(S.units).some(u=>u.owner===0&&!u.dead&&!u.act),leftR=Object.values(S.units).some(u=>u.owner===1&&!u.dead&&!u.act);
+ if(!left0&&!leftR)endRound();else if(!left0&&leftR){S.turn=1;setTimeout(ai,400)}
+ bar();draw();checkEnd()}
+function endRound(){R().endRound(D,S,rnd);Object.values(S.units).forEach(u=>u.act=false);log('— Fin de ronda: pánico resuelto —')}
+function checkEnd(){if(S.over){const a=R().alive(S,0).length,b=R().alive(S,1).length;log(a>b?'¡Victoria!':a<b?'Derrota':'Empate');bar()}}
+</script></html>
