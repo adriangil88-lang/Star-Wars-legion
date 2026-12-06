@@ -32,3 +32,11 @@ Es un juego aparte: 11 Squads prefabricados (Rebel Troopers/Commandos/Bright Tre
 - Posibles duplicados cruzados de facción a verificar visualmente (aparecen en el PDF de otra facción y no en data.json con esa facción): Saber-Class Tank (Separatist), Shoretroopers (Republic), ARF Troopers / BARC Speeder / Anakin Skywalker / Arc Troopers (Rebel), Sabine Wren (Empire). Pueden ser OCR confundido o versiones de "Fuerzas Armadas" de otra facción.
 - MandalorianClans y ToD (BrightTree, DevUpdate, Battle, Upgrade packs) no se pudieron auditar por OCR (hojas CMYK/diseño no legible): pendiente de lectura visual.
 - Mejoras: 404/510 re-renderizadas en español con luz uniforme; 106 conservan imagen original (doble cara, cartas con ilustración, texto largo); su texto en español se muestra en la ficha.
+
+## Spec-Ops (Special Operations v1.1) — alcance fase 1
+- Tablero 36"x36", 4 rondas, sin range tools (1 rango = 6"), sin construcción de ejército: escuadras prefabricadas (11) con 3 cartas Loadout de doble cara (A/B, elección secreta y simultánea).
+- Mano de mando fija: 3 cartas de facción + 2 de escuadra + Órdenes fijas; las cartas emiten órdenes a cualquier unidad elegible (sin comandante).
+- Reglas propias: acción Dash (speed-1, sin escalar), no repetir la misma acción (incluido mover), sin Courage prestado ni Backup; supresión = quitar dados de ataque (rojo→negro→blanco) al atacar, sin perder acciones, no se retira en End Phase; Pánico = 1 dado negro por ficha sobre Courage (Crit/Hit = herida), droides no se suprimen; sin terreno difícil; cobertura = convertir Surge de defensa en Block (ligera 1, pesada 2); keywords de arma redefinidos (Critical X, Impact X, Fixed X, Pierce X, Suppressive X, Versatile); Covert Deploy con ficha de orden boca abajo (despliegue a 10" en End Step).
+- 5 misiones (Bring Down the Shields, Transmit the Codes, Disabled Vehicle, …) con reglas de escenario, refuerzos y fichas de ventaja.
+- Cartas en el PDF (páginas 13-32): imágenes 1048x738 (unidad) y 488x740 (loadout/mando); extraídas a /tmp/so (no copiadas al repo todavía).
+- Plan por fases: (1) datos+imágenes de escuadras/loadouts/mando, (2) motor de reglas propias (módulo specops.js con hooks como calamity.js), (3) misiones, (4) UI + IA + tests.
