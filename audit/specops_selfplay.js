@@ -30,6 +30,7 @@ const RULE={ // frase del reglamento → id
  LDSTART:'Cargas: Dug In (ronda 1: +1 esquiva a cada unidad), Desperation (última ronda: se recuperan), Priority Target (2 enemigos distintos ganan observación)',
  LDCOND:'Cargas que ignoran Cover of Darkness / Inclement Weather / Comms Disruption',
  TOKENS:'Fichas de apuntar/esquiva/surge/observación: enteros ≥0; todas se retiran en la Fase Final (Remove Tokens); apuntar se gasta solo con dados en blanco y esquiva cancela 1 impacto por ficha',
+ SHIELD:'Bring Down the Shields: acciones de consola/transmisor solo en contacto; Transmitter Action solo con ≥6 ranuras y da 1 PV; 3 PV = victoria inmediata del atacante; ronda 4 = victoria del defensor; Refuerzos despliegan ≥1 unidad por Fase Final',
  VEHSTAT:'Stationary: el vehículo no mueve',
  NETTGT:'La unidad en la Red de Emboscada no se puede medir ni atacar',
  DET:'Detonator: requiere ficha, máx. 1, excluyente con atacar, 10 dados blancos −1 por pulgada',
@@ -89,6 +90,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
      // trabada: arma a distancia sin Versatile con un enemigo a 1"
      {const wi=un.weapons.findIndex(w=>w.range!=='melee'&&!(w.kw&&w.kw.Versatile!==undefined)&&!(w.kw&&w.kw.Fixed));const f0=foes[0];
       if(wi>=0&&f0){const sv={x:f0.x,y:f0.y};f0.x=u.x+1;f0.y=u.y;const r=R.attack(D,S,u.id,f0.id,wi,rnd);if(!r.error)viol('ENGAGED','ataque a distancia aceptado estando trabada');f0.x=sv.x;f0.y=sv.y;u.done=JSON.parse(snap)[2]}}
+     if(audit&&S.mission==='shields'&&!u.net){const far=!S.cons.some(c=>Math.hypot(u.x-c.x,u.y-c.y)<3)&&Math.hypot(u.x-S.stx.x,u.y-S.stx.y)>3;if(far){const snap2=JSON.stringify(u.done);const r1=u.owner===0?R.shConsole(D,S,u.id,rnd):R.shDefConsole(D,S,u.id,'backup',rnd);if(!r1.error)viol('SHIELD','acción de consola aceptada lejos de toda consola');const r2=R.shTransmit(S,u.id);if(!r2.error)viol('SHIELD','Transmitter Action aceptada lejos del transmisor');u.done=JSON.parse(snap2)}}
      if(S.mission==='vehicle'){const v=S.units[S.vehicleId];
       // Stationary
       if(v&&!v.dead){const sv=[v.x,v.y];const r=R.move(S,v.id,v.x+1,v.y,1,false);if(!r.error){viol('VEHSTAT','el vehículo se movió');v.x=sv[0];v.y=sv[1];v.done=[]}}
@@ -114,6 +116,9 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
        const dist=distTo(u,act.f);if(audit&&w.range!=='melee'&&dist>effI(S,u,w.range)+1e-6)viol('RANGE','intento fuera de alcance');
        const supBefore=act.f.sup;r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);
        if(!r.error&&audit){if(r.hits+r.crits>dice0)viol('SUPPDICE','más dados que el pool');if(suppressed&&r.hits+r.crits>dice0-1)viol('SUPPDICE','pool no reducido');const dun=R.unit(D,act.f.key);if(act.f.sup>supBefore+3)viol('SUPPCAP','salto de supresión >3')}
+     } else if(act.t==='shcon'){const pre=S.card.map(c=>c.tok);r=R.shConsole(D,S,u.id,rnd);if(audit){if(r.error)viol('ACTERR:'+r.error,'shcon');else{const nw=S.card.filter((c,i)=>c.tok&&!pre[i]).map(c=>c.face),d=r.dice.slice();for(const f of nw){const j=d.indexOf(f);if(j<0)viol('SHIELD','ranura llenada sin dado coincidente');else d.splice(j,1)}}}
+     } else if(act.t==='shtx'){const f0=S.card.filter(c=>c.tok).length,vp0=S.score[0];r=R.shTransmit(S,u.id);if(audit){if(r.error)viol('ACTERR:'+r.error,'shtx');else{if(f0<6)viol('SHIELD','Transmitter Action con <6 ranuras');if(S.score[0]!==vp0+1||S.card.some(c=>c.tok))viol('SHIELD','Transmitter Action no dio 1 PV o no retiró fichas')}}
+     } else if(act.t==='shdef'){r=R.shDefConsole(D,S,u.id,act.mode,rnd,{target:act.f&&act.f.id});if(audit&&r.error)viol('ACTERR:'+r.error,'shdef')
      } else if(act.t==='secure'){r=R.securePackage(S,u.id);if(audit&&r.error)viol('ACTERR:'+r.error,'secure')
      } else if(act.t==='detonate'){const v0=S.units[S.vehicleId],full=Math.floor(distTo(u,v0)+1e-9),hadTok=u.det>0;r=R.detonate(D,S,u.id,rnd);if(audit&&!r.error){if(!hadTok)viol('DET','Detonator sin ficha');if(r.dice!==Math.max(0,10-full))viol('DET','dados != 10 − pulgadas completas');if(u.det!==0)viol('DET','ficha no retirada')}}else if(act.t==='ambushpt'){r=R.ambushPoint(S,u.id);if(audit&&!r.error&&!u.net)viol('NETTGT','Ambush Point no coloca en la Red')}else if(act.t==='aim')r=R.aim(S,u.id);else if(act.t==='dodge')r=R.dodge(S,u.id);
      else{const before={x:u.x,y:u.y};r=R.move(S,u.id,act.x,act.y,un.move,act.t==='dash');if(audit&&!r.error){const dd=distTo(before,u);const lim=R.moveLen(act.t==='dash'?1:(u.spd3?3:un.move))+1e-6;if(act.t==='dash'&&dd>R.moveLen(1)+1e-6)viol('DASH','dash excede 1');if(dd>lim+1e-6)viol('MOVE','mov excede')}}
@@ -137,6 +142,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
   if(audit){for(const x of Object.values(S.units)){if(x.dead)continue;const un=R.unit(D,x.key);if(typeof un.courage==='number'&&x.sup>un.courage)viol('PANIC','sup>valor tras fin de ronda');}
    if(S.round-1>5)viol('ROUNDS','>5 rondas');const wn=R.winner(S);if(wn!==undefined&&wn!==null&&!S.over)viol('VP','≥7 PV y partida sigue');if(S.score.some(v=>v>=7)&&!S.over)viol('VP','7PV sin terminar')}
  }
+ if(audit&&S.mission==='shields'){if(S.over&&S.win===0&&S.score[0]<3)viol('SHIELD','atacante gana sin 3 PV');if(S.over&&S.win===1&&S.score[0]>=3)viol('SHIELD','defensor gana con 3 PV del atacante');if(S.over&&S.win===1&&S.round-1<S.max)viol('SHIELD','defensor gana antes de la ronda 4')}
  if(audit&&S.mission==='vehicle'){const v=S.units[S.vehicleId];if(S.over&&v.dead&&S.win!==1)viol('VEHWIN','vehículo destruido y no gana el emboscador');if(S.over&&!v.dead&&S.win!==0)viol('VEHWIN','vehículo vivo al final y no gana el defensor');if(S.over&&!v.dead&&S.round-1>S.max)viol('ROUNDS','más de 4 rondas en Disabled Vehicle');if(S.played.some(pl=>pl&&pl.units.includes(S.vehicleId)))viol('VEHORD','orden al vehículo')}
  if(audit&&S.mission!=='vehicle'&&(S.round-1>5))viol('ROUNDS','rondas jugadas '+(S.round-1));
  return S}

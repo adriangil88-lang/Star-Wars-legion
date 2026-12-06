@@ -34,7 +34,7 @@ R.newGame=(D,sq,lo,rnd,mission,W)=>{ // sq:[idx,idx], lo:[['A'|'B' x3],[...]]; D
     const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,face:p?Math.PI/2:-Math.PI/2,key:k,ic:u.ic,ut:u.type,label:base,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?3:33,done:[],acted:false,dead:false}}})}
   // Despliegue simétrico provisional (la zona real del mapa de la misión está pendiente): fila centrada en el borde de cada jugador
   for(let p=0;p<2;p++){const us=Object.values(S.units).filter(u=>u.owner===p),k=us.length;us.forEach((u,j)=>{u.x=Math.min(34,Math.max(2,18+(j-(k-1)/2)*3));u.y=p?3:33})}
-  S.ld=[0,1].map(p=>[1,2,3].map(sl=>{const c=D.loadoutCards.find(c=>c.squad===sq[p]&&c.slot===sl&&c.side===lo[p][sl-1]);return c?c.title:null}).filter(Boolean));R.setupMission(S);S.terrain=R.terrain(rnd);if(mission==='codes')R.setupCodes(D,S,rnd,W);if(mission!=='vehicle'&&mission!=='codes')R.setupCovert(D,S);if(mission==='vehicle')R.setupVehicle(D,S,rnd,{netProb:W&&typeof W.net==='number'?Math.min(1,Math.max(0,W.net)):0.5});return S};
+  S.ld=[0,1].map(p=>[1,2,3].map(sl=>{const c=D.loadoutCards.find(c=>c.squad===sq[p]&&c.slot===sl&&c.side===lo[p][sl-1]);return c?c.title:null}).filter(Boolean));R.setupMission(S);S.terrain=R.terrain(rnd);if(mission==='codes')R.setupCodes(D,S,rnd,W);if(mission==='shields')R.setupShields(D,S,rnd);if(mission!=='vehicle'&&mission!=='codes'&&mission!=='shields')R.setupCovert(D,S);if(mission==='vehicle')R.setupVehicle(D,S,rnd,{netProb:W&&typeof W.net==='number'?Math.min(1,Math.max(0,W.net)):0.5});return S};
 R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
 // Distancias: Legion mide de borde de peana a borde de peana. Peana pequeña (25 mm) radio 0.49"; el Immobilized Vehicle usa R.VEH_R (HIPÓTESIS: el PDF no da su peana)
 R.VEH_R=2.0;R.MELEE=0.5; // melee/trabada: contacto de peanas con 0.5" de tolerancia de colocación
@@ -92,12 +92,12 @@ R.fitsSlots=(alt,gs)=>{const caps=alt.map(x=>x.n);const go=(i)=>{if(i===gs.lengt
 R.validOrders=(D,S,idx,ids)=>{const c=D.commandCards[idx];if(!c.og)return true;const gs=ids.map(i=>S.units[i].ic);return c.og.some(alt=>R.fitsSlots(alt,gs))};
 // Elige el mayor conjunto válido de unidades (orden de preferencia = orden recibido)
 R.pickOrders=(D,S,p,idx,cand,max)=>{const c=D.commandCards[idx];const out=[];for(const u of cand){if(out.length>=max)break;if(!c.og||R.validOrders(D,S,idx,out.concat(u.id)))out.push(u.id)}return out};
-R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].includes(idx))return{error:'carta no disponible'};if(unitIds.some(i=>S.units[i]&&S.units[i].cov))return{error:'una unidad con Despliegue Encubierto no puede recibir órdenes hasta estar en el campo'};if(!R.validOrders(D,S,idx,unitIds))return{error:'las unidades elegidas no cumplen la restricción de rango de la carta'};
+R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].includes(idx))return{error:'carta no disponible'};if(unitIds.some(i=>S.units[i]&&(S.units[i].cov||S.units[i].res)))return{error:'una unidad con Despliegue Encubierto no puede recibir órdenes hasta estar en el campo'};if(!R.validOrders(D,S,idx,unitIds))return{error:'las unidades elegidas no cumplen la restricción de rango de la carta'};
   S.played[p]={idx,units:unitIds.slice()};if(!R.isSO(c))S.hand[p]=S.hand[p].filter(i=>i!==idx);return{ok:true}};
 R.resolveCard=(D,S,p,rnd)=>{const pl=S.played[p],c=D.commandCards[pl.idx],us=pl.units.map(i=>S.units[i]).filter(u=>u&&!u.dead&&!u.vehicle&&u.owner===p);us.forEach(u=>u.ord=true);
   if(R.has(S,p,'Inspiring Oration')){us.filter(o=>/Imperial Officer/i.test(o.name)).forEach(o=>R.alive(S,p).filter(x=>x!==o&&!x.vehicle&&R.dist(o,x)<=6&&x.sup>0).forEach(x=>x.sup--))}
   const f=R.FX[c.title];return f?c.title+': '+f(S,p,us,D,rnd):c.title+': efecto aún sin implementar ('+c.effect+')'};
-R.resolveAll=(D,S,rnd)=>{const out=[R.resolveCard(D,S,0,rnd),R.resolveCard(D,S,1,rnd)];R.roundStartLD(D,S,rnd).forEach(x=>out.push(x));for(let p=0;p<2;p++)if(S.fx[p].intel){let n=0;R.alive(S,1-p).forEach(u=>{if(!u.ord){grant([u],'obs');n++}});out.push('Good Intel: '+n+' enemigo(s) sin orden ganan Observación')}return out};
+R.resolveAll=(D,S,rnd)=>{const out=[R.resolveCard(D,S,0,rnd),R.resolveCard(D,S,1,rnd)];R.roundStartLD(D,S,rnd).forEach(x=>out.push(x));R.shRound4(D,S).forEach(x=>out.push(x));for(let p=0;p<2;p++)if(S.fx[p].intel){let n=0;R.alive(S,1-p).forEach(u=>{if(!u.ord){grant([u],'obs');n++}});out.push('Good Intel: '+n+' enemigo(s) sin orden ganan Observación')}return out};
 R.endActivation=(S,id,D,rnd)=>{{const u0=S.units[id];if(u0){u0.noMove=false;u0.entered=false}}const u=S.units[id];if(!u)return;const fx=S.fx&&S.fx[u.owner]||{};if(fx.vod&&!u.dead){const engaged=Object.values(S.units).some(e=>!e.dead&&e.owner!==u.owner&&R.dist(e,u)<=R.MELEE);if(!u.killedAct&&!engaged){if(D&&rnd)R.gainSupp(D,S,u,2,rnd);else u.sup+=2}}u.killedAct=false};
 R.rally=(S,id,rnd)=>{const u=S.units[id];if(u&&!u._ldr)R.activationStartLD(S,id).forEach(m=>S.note&&S.note(u.name+' — '+m));if(u.net&&S.mission==='vehicle')R.ambushEnter(S,u);let rem=0;for(let i=0;i<u.sup;i++){const f=Dice.rollDie(rnd,'def','white').face;if(f!=='blank')rem++}
   if(S.fx&&S.fx[1-u.owner]&&S.fx[1-u.owner].oppression)rem=Math.max(0,rem-1);u.sup-=rem;return rem};
@@ -162,6 +162,7 @@ R.scoreEnd=S=>{if(!S.obj)return;S.obj.forEach((o,i)=>{const c=R.control(S,o);if(
 R.winner=S=>{const[a,b]=S.score;if(a>=7||b>=7)return a>b?0:b>a?1:null;return undefined}; // undefined = sigue
 R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;u.done=[];u.acted=false;u.aim=0;u.dodge=0;u.obs=0;u.surge=0;u.aimedNow=false;u.ord=false;u.spd3=false;u.obsOnMove=false}
   S.fx=[{},{}];
+  if(S.mission==='shields'){R.shReinforce(D,S,rnd);if(!S.over&&S.round>=S.max){S.over=true;S.win=1}S.round++;S.first=1-S.first;if(!S.over)R.shRound4(D,S);return S}
   if(S.mission==='codes'){R.sweep(D,S);const c=R.codesWin(S);if(c){S.over=true;S.win=0}else if(S.round>=S.max){S.over=true;S.win=1}S.round++;S.first=1-S.first;return S}
   if(S.mission==='vehicle'){const v=S.units[S.vehicleId];if(v&&v.dead){S.over=true;S.win=1}else if(S.round>=S.max){S.over=true;S.win=0}S.round++;S.first=1-S.first;return S}
   R.scoreEnd(S);const w=R.winner(S);const [a,b]=S.score;
@@ -282,6 +283,48 @@ R.halt=(S,id,tid)=>{const u=S.units[id],t=S.units[tid];if(S.mission!=='codes'||u
 // Objetivos de movimiento de la IA en Transmit the Codes!: el portador de los Códigos va al transmisor reclamado más cercano; el resto escolta; el defensor cierra sobre transmisores (hexágonos) y portadores
 R.codesTargets=(S,u,p)=>{const tx=S.tx.filter(t=>t.claimed);if(p===0)return u.adv===1?tx:S.advTokens.length&&!u.adv?S.advTokens.slice():Object.values(S.units).filter(o=>!o.dead&&o.owner===0&&o.adv===1&&o!==u).concat(tx.slice(0,0));
   return u.ic===2?tx:Object.values(S.units).filter(o=>!o.dead&&o.owner===0&&o.adv)};
+
+// ===== Misión «Bring Down the Shields» (Spec-Ops p.5) =====
+// MEDIDO sobre el mapa renderizado a 200 dpi (17,2 px/pulgada; cotas 12", 8", 16"): consolas C1 (18,12), C2 (8,20), C3 (28,20); transmisor (18,18) sin reclamar; zona azul 12"×6" centrada en x=18 arriba (x 12–24, y 0–6); zona roja 36"×6" abajo (y 30–36).
+R.SH={cons:[{x:18,y:12},{x:8,y:20},{x:28,y:20}],tx:{x:18,y:18},defZ:{x0:12,y0:0,x1:24,y1:6},atkZ:{x0:0,y0:30,x1:36,y1:36},defIc:[1,0,4]};
+// Ranuras de la Transmitter Card (c-120): 2 Crítico, 2 Surge, 4 Impacto (formas de los glifos del PDF comparadas con la carta)
+R.SH.slots=['crit','crit','surge','surge','hit','hit','hit','hit'];
+// HIPÓTESIS: las acciones de consola/transmisor exigen contacto de peana (el texto no lo dice); tamaño de ficha R.TX_R
+R.shContact=(u,o)=>Math.max(0,Math.hypot(u.x-o.x,u.y-o.y)-R.rad(u)-R.TX_R)<=R.TX_CONTACT;
+R.setupShields=(D,S,rnd)=>{S.mission='shields';S.obj=null;S.prio=null;S.cons=R.SH.cons.map(c=>({x:c.x,y:c.y,claimed:true}));S.stx={x:R.SH.tx.x,y:R.SH.tx.y,claimed:false};S.card=R.SH.slots.map(f=>({face:f,tok:false}));S.pool=0;S.rein=[];
+  const at=Object.values(S.units).filter(u=>u.owner===0),df=Object.values(S.units).filter(u=>u.owner===1);
+  at.forEach((u,i)=>{const per=Math.max(1,Math.ceil(at.length/2));u.x=2+((i%per)+.5)*(32/per);u.y=R.SH.atkZ.y0+1.5+Math.floor(i/per)*2.5;u.face=-Math.PI/2});
+  let k=0;df.forEach(u=>{if(R.SH.defIc.includes(u.ic)){u.x=R.SH.defZ.x0+1+(k%6)*2;u.y=R.SH.defZ.y0+1.2+Math.floor(k/6)*2.2;k++;u.face=Math.PI/2}else{u.res=true;u.net=true;u.x=-100;u.y=-100}});
+  S.terrain=(S.terrain||[]).filter(t=>[R.SH.cons[0],R.SH.cons[1],R.SH.cons[2],R.SH.tx].every(p=>Math.hypot(t.x-p.x,t.y-p.y)>t.r+1));return S};
+R.filled=S=>S.card.filter(x=>x.tok).length;
+// Acción de consola del atacante: 3 dados negros (unidad hexágono puede repetir 1); cada resultado que coincide con una ranura libre puede llenarla
+R.shConsole=(D,S,id,rnd,opt)=>{const u=S.units[id];opt=opt||{};if(S.mission!=='shields'||u.owner!==0||u.dead||u.net)return{error:'no aplicable'};if(!R.canAct(u.done,'shcon'))return{error:'acción repetida'};
+  if(!S.cons.some(c=>R.shContact(u,c)))return{error:'sin contacto con una consola'};
+  let f=[0,1,2].map(()=>Dice.rollDie(rnd,'atk','black').face);
+  if(u.ic===2){const free=x=>S.card.some(c=>!c.tok&&c.face===x);const bad=f.findIndex(x=>!free(x));const i=typeof opt.reroll==='number'?opt.reroll:bad;if(i>=0&&i<3)f[i]=Dice.rollDie(rnd,'atk','black').face}
+  const filled=[];for(const x of f){const sl=S.card.find(c=>!c.tok&&c.face===x);if(sl){sl.tok=true;filled.push(x)}}
+  u.done.push('shcon');u.acted=true;return{ok:true,dice:f,filled}};
+// Acción de transmisor: con ≥6 ranuras llenas, se retiran las fichas y el atacante anota 1 PV (3 PV = victoria inmediata)
+R.shTransmit=(S,id)=>{const u=S.units[id];if(S.mission!=='shields'||u.owner!==0||u.dead||u.net)return{error:'no aplicable'};if(!R.canAct(u.done,'shtx'))return{error:'acción repetida'};
+  if(!R.shContact(u,S.stx))return{error:'sin contacto con el transmisor'};if(R.filled(S)<6)return{error:'menos de 6 ranuras llenas'};
+  S.card.forEach(c=>c.tok=false);S.score[0]++;u.done.push('shtx');u.acted=true;if(S.score[0]>=3){S.over=true;S.win=0}return{ok:true,vp:S.score[0]}};
+// Acción de consola del defensor: Call for Backup / Suppression Webs / Encrypt
+R.shDefConsole=(D,S,id,mode,rnd,opt)=>{const u=S.units[id];opt=opt||{};if(S.mission!=='shields'||u.owner!==1||u.dead||u.net)return{error:'no aplicable'};if(!R.canAct(u.done,'shdef'))return{error:'acción repetida'};
+  if(!S.cons.some(c=>R.shContact(u,c)))return{error:'sin contacto con una consola'};let out={ok:true,mode};
+  if(mode==='backup'){S.pool++}
+  else if(mode==='webs'){const t=S.units[opt.target];if(!t||t.owner!==0||t.dead||t.net)return{error:'objetivo no válido'};const f=[0,1,2].map(()=>Dice.rollDie(rnd,'atk','black').face);const n=f.filter(x=>x==='crit'||x==='hit').length;if(n)R.gainSupp(D,S,t,n,rnd);out.dice=f;out.sup=n}
+  else if(mode==='encrypt'){const nd=1+(u.ic===2&&opt.extra!==false?1:0);const f=[];for(let i=0;i<nd;i++)f.push(Dice.rollDie(rnd,'atk','black').face);const rem=[];for(const x of f){const sl=S.card.find(c=>c.tok&&c.face===x);if(sl){sl.tok=false;rem.push(x)}}out.dice=f;out.removed=rem}
+  else return{error:'modo desconocido'};
+  u.done.push('shdef');u.acted=true;return out};
+// Refuerzos (inicio de cada Fase Final): se tiran los dados de la reserva; se despliega 1 unidad no desplegada, y por cada Crítico/Surge otra o se retira 1 supresión de una unidad amiga
+R.shReinforce=(D,S,rnd,choose)=>{if(S.mission!=='shields')return[];const out=[];const dice=[];for(let i=0;i<S.pool;i++)dice.push(Dice.rollDie(rnd,'atk','black').face);
+  const rest=()=>Object.values(S.units).filter(u=>u.owner===1&&u.res&&!u.dead);const place=u=>{const z=R.SH.defZ,n=Object.values(S.units).filter(x=>x.owner===1&&!x.dead&&!x.res&&x.y<=z.y1+3).length;u.res=false;u.net=false;u.x=z.x0+1+(n%6)*2;u.y=z.y0+1.2+Math.floor(n/6)*2.2;u.face=Math.PI/2;out.push('Refuerzo: '+u.name+' se despliega')};
+  if(rest().length)place(R.pick(S,1,'Refuerzos: elige la unidad a desplegar',rest(),u=>u.w));
+  for(const f of dice)if(f==='crit'||f==='surge'){const opts=[];if(rest().length)opts.push('desplegar otra unidad');if(R.alive(S,1).some(x=>x.sup>0&&!x.res))opts.push('retirar 1 supresión');if(!opts.length)break;const c=R.pick(S,1,'Refuerzos ('+f+'): ¿qué haces?',opts,o=>o==='desplegar otra unidad'?2:1);if(c==='desplegar otra unidad')place(R.pick(S,1,'Refuerzos: elige la unidad a desplegar',rest(),u=>u.w));else{const t=R.pick(S,1,'Refuerzos: unidad que pierde 1 supresión',R.alive(S,1).filter(x=>x.sup>0&&!x.res),x=>x.sup);if(t){t.sup--;out.push('Refuerzo: '+t.name+' pierde 1 supresión')}}}
+  S.lastDice=dice;return out};
+// Inicio de la ronda 4: las unidades aún sin desplegar entran en el «territorio» del defensor (HIPÓTESIS: su mitad del campo, y<18)
+R.shRound4=(D,S)=>{if(S.mission!=='shields'||S.round!==4)return[];const out=[];let k=0;for(const u of Object.values(S.units))if(u.owner===1&&u.res&&!u.dead){u.res=false;u.net=false;u.x=4+(k%8)*3.5;u.y=9+Math.floor(k/8)*2.5;k++;u.face=Math.PI/2;out.push('Ronda 4: '+u.name+' se despliega en el territorio del defensor')}return out};
+R.shTargets=(S,u,p)=>{if(S.mission!=='shields')return[];if(p===0)return R.filled(S)>=6?[S.stx]:S.cons.slice();return S.cons.slice()};
 // ---- IA con pesos aprendibles (compartida por la pantalla y el autojuego) ----
 const distTo=(a,b)=>R.dist(a,b);
 const cands=(D,S,u,p,W)=>{const un=R.unit(D,u.key),foes=R.alive(S,1-p).filter(f=>!f.net),res=[];if(u.net)return res;
@@ -292,16 +335,20 @@ const cands=(D,S,u,p,W)=>{const un=R.unit(D,u.key),foes=R.alive(S,1-p).filter(f=
  if(S.mission==='vehicle'&&p===1&&u.det>0&&!u.done.includes('attack')&&!u.done.includes('detonator')){const v=S.units[S.vehicleId];res.push({t:'detonate',score:(W.det===undefined?2:W.det)*(10-Math.floor(distTo(u,v)))*.5})}
  if(S.mission==='vehicle'&&p===1&&!u.det&&!u.entered&&!u.net&&S.pts.some(q=>Math.hypot(u.x-q.x,u.y-q.y)<=1.5))res.push({t:'ambushpt',score:(W.det===undefined?2:W.det)*2});
  for(const dash of(u.vehicle?[]:u.noMove?[true]:[false,true])){const len=R.moveLen(dash?1:un.move);for(let a=0;a<8;a++){const ang=a*Math.PI/4;const x=Math.min(36,Math.max(0,u.x+Math.cos(ang)*len)),y=Math.min(36,Math.max(0,u.y+Math.sin(ang)*len));
-   let sc=0;if(tgt&&!(S.mission==='codes'&&p===0&&u.adv===1))sc+=W.aggr*(distTo(u,tgt)-Math.hypot(x-tgt.x,y-tgt.y));((S.mission==='vehicle')?((p===1&&u.det>0)?[S.units[S.vehicleId]]:[]):(S.mission==='codes'?R.codesTargets(S,u,p):(S.obj||[]))).forEach(o=>{sc+=W.obj*(S.mission==='codes'&&p===0&&u.adv===1?2:.5)*(distTo(u,o)-Math.hypot(x-o.x,y-o.y))});
+   let sc=0;if(tgt&&!(S.mission==='codes'&&p===0&&u.adv===1))sc+=W.aggr*(distTo(u,tgt)-Math.hypot(x-tgt.x,y-tgt.y));((S.mission==='vehicle')?((p===1&&u.det>0)?[S.units[S.vehicleId]]:[]):(S.mission==='codes'?R.codesTargets(S,u,p):S.mission==='shields'?R.shTargets(S,u,p):(S.obj||[]))).forEach(o=>{sc+=W.obj*(S.mission==='codes'&&p===0&&u.adv===1?2:.5)*(distTo(u,o)-Math.hypot(x-o.x,y-o.y))});
    const cv=R.coverOf(S,{x,y});sc+=W.cover*(cv==='heavy'?1.5:cv==='light'?.8:0);res.push({t:dash?'dash':'move',x,y,score:sc-0.2})}}
+ if(S.mission==='shields'){if(p===0){if(S.cons.some(c=>R.shContact(u,c))&&S.card.some(c=>!c.tok))res.push({t:'shcon',score:8});if(R.shContact(u,S.stx)&&R.filled(S)>=6)res.push({t:'shtx',score:20})}else if(S.cons.some(c=>R.shContact(u,c))){const tg=R.alive(S,0).filter(x=>!x.net);if(R.filled(S)>0)res.push({t:'shdef',mode:'encrypt',score:7});if(tg.length)res.push({t:'shdef',mode:'webs',f:tg.reduce((a,b)=>R.dist(u,a)<R.dist(u,b)?a:b),score:3});res.push({t:'shdef',mode:'backup',score:2})}}
  if(S.mission==='codes'&&p===0&&!u.adv&&/Trooper/.test(u.ut||'')&&S.advTokens.some(t=>Math.hypot(t.x-u.x,t.y-u.y)-R.rad(u)-R.TOK_R<=R.TX_CONTACT))res.push({t:'secure',score:6});
  if(S.mission==='codes'&&p===0&&u.adv===1&&(W.carry===undefined||W.carry>0))res.forEach(a=>{if(a.t!=='move'&&a.t!=='dash')a.score-=100*(W.carry===undefined?1:W.carry)}); // el portador de los Códigos prioriza avanzar
+ if((S.mission==='shields'&&!u.vehicle)||(S.mission==='codes'&&p===0&&u.adv===1)){ // acercarse hasta el contacto de peana con la ficha/consola/transmisor objetivo
+   const tg=S.mission==='shields'?R.shTargets(S,u,p):R.codesTargets(S,u,p);const best=tg.map(o=>[Math.hypot(o.x-u.x,o.y-u.y),o]).sort((a,b)=>a[0]-b[0])[0];
+   if(best){const [d,o]=best,stop=R.rad(u)+R.TX_R+0.05;if(d>stop)for(const dash of(u.noMove?[true]:[false,true])){const len=R.moveLen(dash?1:un.move);const step=Math.min(len,d-stop);const x=u.x+(o.x-u.x)/d*step,y=u.y+(o.y-u.y)/d*step;res.push({t:dash?'dash':'move',x,y,score:(step>=d-stop-1e-9?15:3)+step*.1})}}}
  return res}
 const choose=(D,S,u,p,W,rnd)=>{const c=cands(D,S,u,p,W).filter(a=>R.canAct(u.done,a.t==='dash'?'dash':a.t));if(!c.length)return null;if(rnd()<W.eps)return c[Math.floor(rnd()*c.length)];return c.reduce((a,b)=>b.score>a.score?b:a)}
 
 R.AI={W0:{aggr:1,shoot:1,aim:.3,dodge:.2,obj:1,cover:.4,pipPref:0,orderSpread:0,net:.5,det:2,eps:.05},cands,choose,
   // activación completa de la IA: 2 acciones, devuelve descripciones
-  activate(D,S,u,W,rnd){const p=u.owner,out=[];for(let k=0;k<2&&!u.dead;k++){const act=choose(D,S,u,p,W,rnd);if(!act)break;let r;if(act.t==='attack'){r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);if(!r.error)out.push({t:'attack',to:act.f.name,r})}else if(act.t==='detonate'){r=R.detonate(D,S,u.id,rnd);if(!r.error)out.push({t:'detonate',r})}else if(act.t==='ambushpt'){r=R.ambushPoint(S,u.id)}else if(act.t==='secure'){r=R.securePackage(S,u.id)}else if(act.t==='aim')r=R.aim(S,u.id);else if(act.t==='dodge')r=R.dodge(S,u.id);else{const un=R.unit(D,u.key);r=R.move(S,u.id,act.x,act.y,un.move,act.t==='dash');if(!r.error)out.push({t:act.t})}}return out}};
+  activate(D,S,u,W,rnd){const p=u.owner,out=[];for(let k=0;k<2&&!u.dead;k++){const act=choose(D,S,u,p,W,rnd);if(!act)break;let r;if(act.t==='attack'){r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);if(!r.error)out.push({t:'attack',to:act.f.name,r})}else if(act.t==='detonate'){r=R.detonate(D,S,u.id,rnd);if(!r.error)out.push({t:'detonate',r})}else if(act.t==='ambushpt'){r=R.ambushPoint(S,u.id)}else if(act.t==='secure'){r=R.securePackage(S,u.id)}else if(act.t==='shcon'){r=R.shConsole(D,S,u.id,rnd);if(!r.error)out.push({t:'shcon',r})}else if(act.t==='shtx'){r=R.shTransmit(S,u.id);if(!r.error)out.push({t:'shtx',r})}else if(act.t==='shdef'){r=R.shDefConsole(D,S,u.id,act.mode,rnd,{target:act.f&&act.f.id});if(!r.error)out.push({t:'shdef',r})}else if(act.t==='aim')r=R.aim(S,u.id);else if(act.t==='dodge')r=R.dodge(S,u.id);else{const un=R.unit(D,u.key);r=R.move(S,u.id,act.x,act.y,un.move,act.t==='dash');if(!r.error)out.push({t:act.t})}}return out}};
 {const _a=R.attack;R.attack=function(D,S){const r=_a.apply(R,arguments);R.sweep(D,S);R.ldAfterAttack(D,S);return r};const _m=R.move;R.move=function(S){const r=_m.apply(R,arguments);if(S.mission==='codes')R.sweep(null,S);return r}}
 if(typeof module!=='undefined')module.exports=R;else root.SpecOps=R;
 })(typeof self!=='undefined'?self:this);

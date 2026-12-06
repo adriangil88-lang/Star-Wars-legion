@@ -169,3 +169,27 @@ console.log('specops ok');
  // Surgical Strike (escuadra 8, 1B): +1 supresión por ficha gastada
  {const G=mk([8,0],[['B','A','A'],['A','A','A']]);a.ok(S.has(G,0,'Surgical Strike'));const x=S.alive(G,0).filter(u=>!u.cov)[0],y=S.alive(G,1)[0];x.aim=2;y.x=x.x+3;y.y=x.y;y.sup=0;const wi=S.weaponsOf(D,G,x).findIndex(w=>w.range!=='melee');const r=S.attack(D,G,x.id,y.id,wi,rnd,{surgical:2,aimMax:0});a.ok(!r.error);a.strictEqual(x.aim,0);a.ok(y.sup>=3||y.dead||y.panics>0,'gana 1 + 2 supresiones')}
  console.log('tokens ok')}
+// ---- Bring Down the Shields ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=9;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const G=S.newGame(D,[0,2],[['A','A','A'],['A','A','A']],rnd,'shields');
+ a.strictEqual(G.mission,'shields');a.deepStrictEqual(G.cons.map(c=>[c.x,c.y]),[[18,12],[8,20],[28,20]]);a.ok(!G.stx.claimed&&G.cons.every(c=>c.claimed));a.strictEqual(G.card.length,8);
+ a.deepStrictEqual(['crit','surge','hit'].map(f=>G.card.filter(c=>c.face===f).length),[2,2,4]);
+ const at=S.alive(G,0),df=S.alive(G,1);a.ok(at.every(u=>u.y>=30),'atacante en su zona');
+ const res=df.filter(u=>u.res),dep=df.filter(u=>!u.res);a.ok(dep.every(u=>[1,0,4].includes(u.ic)&&u.y<=6&&u.x>=12&&u.x<=24),'defensor: rangos 1,0,4 en su zona');a.ok(res.every(u=>![1,0,4].includes(u.ic)&&u.net));
+ if(res.length)a.ok(S.playCard(D,G,1,G.hand[1][0],[res[0].id]).error,'la reserva no recibe órdenes');
+ // contacto requerido
+ const u=at[0];u.x=0;u.y=35;a.ok(S.shConsole(D,G,u.id,rnd).error,'lejos de consola');a.ok(S.shTransmit(G,u.id).error);
+ u.x=G.cons[0].x;u.y=G.cons[0].y+S.rad(u)+S.TX_R+0.05;const r=S.shConsole(D,G,u.id,rnd);a.ok(r.ok&&r.dice.length===3&&S.filled(G)<=3);
+ // transmisor: <6 no; ≥6 sí y 1 PV
+ const v=at[1];v.x=G.stx.x;v.y=G.stx.y+S.rad(v)+S.TX_R+0.05;G.card.forEach((c,i)=>c.tok=i<5);a.ok(S.shTransmit(G,v.id).error,'5 ranuras no basta');G.card[5].tok=true;a.ok(S.shTransmit(G,v.id).ok);a.strictEqual(G.score[0],1);a.ok(G.card.every(c=>!c.tok));
+ // 3 PV = victoria inmediata
+ G.score[0]=2;G.card.forEach(c=>c.tok=true);const w=at[2]||at[1];w.x=G.stx.x;w.y=G.stx.y+S.rad(w)+S.TX_R+0.05;w.done=[];a.ok(S.shTransmit(G,w.id).ok);a.ok(G.over&&G.win===0);
+ // defensor: backup, webs, encrypt
+ const G2=S.newGame(D,[0,2],[['A','A','A'],['A','A','A']],rnd,'shields');const d=S.alive(G2,1).find(x=>!x.res);d.x=G2.cons[1].x;d.y=G2.cons[1].y+S.rad(d)+S.TX_R+0.05;
+ a.ok(S.shDefConsole(D,G2,d.id,'backup',rnd).ok);a.strictEqual(G2.pool,1);d.done=[];const tgt=S.alive(G2,0)[0];a.ok(S.shDefConsole(D,G2,d.id,'webs',rnd,{target:tgt.id}).ok);d.done=[];
+ G2.card.forEach(c=>c.tok=true);const er=S.shDefConsole(D,G2,d.id,'encrypt',rnd);a.ok(er.ok&&S.filled(G2)===8-er.removed.length);
+ // refuerzos: despliega ≥1 unidad por Fase Final
+ const n0=S.alive(G2,1).filter(x=>x.res).length;S.shReinforce(D,G2,rnd);a.ok(S.alive(G2,1).filter(x=>x.res).length<=Math.max(0,n0-1)||n0===0);
+ // ronda 4: se despliega el resto y gana el defensor al final
+ G2.round=4;S.shRound4(D,G2);a.ok(S.alive(G2,1).every(x=>!x.res));G2.round=G2.max;S.endRound(D,G2,rnd);a.ok(G2.over&&G2.win===1);
+ console.log('shields ok')}
