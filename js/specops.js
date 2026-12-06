@@ -169,6 +169,7 @@ R.setupVehicle=(D,S,rnd,opt)=>{opt=opt||{};S.mission='vehicle';S.obj=null;S.prio
   // emboscador: cada unidad se despliega en su zona o empieza en la Red de Emboscada
   const pn=typeof opt.netProb==='number'?opt.netProb:0.5;let k=0;
   Object.values(S.units).filter(u=>u.owner===1).forEach(u=>{if(rnd()<pn){u.net=true;u.x=-100;u.y=-100}else{const c=R.CORNERS[k%4];{const j=(k/4|0)%9;u.x=c.x+((j%3)-1)*0.9;u.y=c.y+((j/3|0)-1)*0.9;u.face=Math.atan2(18-u.y,18-u.x)}k++}});
+  S.terrain=(S.terrain||[]).filter(t=>Math.hypot(t.x-18,t.y-18)>R.VEH_R+t.r+1&&S.pts.every(p=>Math.hypot(t.x-p.x,t.y-p.y)>t.r+1.2));
   return S};
 // Al inicio de la activación: la unidad en la Red se coloca en contacto con un Punto de Emboscada y gana 1 Detonador; no puede mover (sí correr)
 R.ambushEnter=(S,u,ptIdx)=>{let best=0;if(typeof ptIdx==='number')best=ptIdx;else{const v=S.units[S.vehicleId];best=S.pts.map((p,i)=>[Math.hypot(p.x-v.x,p.y-v.y),i]).sort((a,b)=>a[0]-b[0])[0][1]}
