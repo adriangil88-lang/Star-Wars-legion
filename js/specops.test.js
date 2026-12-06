@@ -299,3 +299,13 @@ console.log('specops ok');
  if(ast){ast.net=false;ast.done=[];tr.x=ast.x+3;tr.y=ast.y;tr.sup=2;a.ok(S.cardAct(g,ast.id,'Resupply',[tr.id],'sup').ok&&tr.sup===1,'Resupply supresión');a.ok(S.cardAct(g,ast.id,'Resupply',[tr.id]).error,'una vez')}
  if(cmd){cmd.done=[];cmd.x=20;cmd.y=20;const o=S.alive(g,0).filter(u=>u!==cmd&&u!==med).slice(0,3);o.forEach((x,i)=>{x.x=22+i;x.y=20;x.net=false});a.ok(o.length>=2,'2 amigos a 6"');o.forEach(x=>{x.aim=0;x.dodge=0});a.ok(S.cardAct(g,cmd.id,'Spotter',[o[0].id,o[1].id]).ok,'Spotter 2');a.strictEqual(o[0].aim,1);a.ok(S.cardAct(g,cmd.id,'Take Cover',[o[0].id,o[1].id]).ok,'Take Cover 2');a.strictEqual(o[1].dodge,1);a.ok(S.cardAct(g,cmd.id,'Spotter',[o[0].id,o[1].id,o[2].id]).error,'Spotter máx 2 / repetida')}
  console.log('cardacts ok',!!ast,!!cmd)}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const clear=g=>{g.ld=[[],[]];Object.values(g.units).forEach(u=>{u.net=false;u.cov=false})};
+ // Directive
+ {const g=S.newGame(D,[5,0],[['B','B','B'],['B','B','B']],seeded(9),'shifting');clear(g);const td=S.alive(g,0).find(u=>u.ckw&&u.ckw.Directive!==undefined),b1=S.alive(g,0).find(u=>u.name==='B1 Battle Droid');a.ok(td&&b1,'Tactical Droid / B1');td.x=10;td.y=10;b1.x=20;b1.y=10;td.ord=true;td.act=false;a.ok(S.directive(g,b1),'Directive 12" con orden boca arriba');td.act=true;a.ok(!S.directive(g,b1),'ficha boca abajo: no');td.act=false;b1.x=23;a.ok(!S.directive(g,b1),'>12": no');td.ord=false;b1.x=20;a.ok(!S.directive(g,b1),'sin orden: no')}
+ // Bodyguard
+ {const g=S.newGame(D,[7,0],[['B','B','B'],['B','B','B']],seeded(9),'shifting');clear(g);const off=S.alive(g,0).find(u=>u.ic===0),dt=S.alive(g,0).find(u=>u.ckw&&u.ckw.Bodyguard!==undefined),e=S.alive(g,1).find(u=>S.weaponsOf(D,g,u).some(w=>w.range!=='melee'));a.ok(off&&dt&&e,'Officer/DeathTrooper');
+  off.x=10;off.y=10;dt.x=13;dt.y=10;e.x=16;e.y=10;g.ask=[(l,o)=>o[1],null];const wi=S.weaponsOf(D,g,e).findIndex(w=>w.range!=='melee');let moved=0;
+  for(let i=0;i<60;i++){e.done=[];off.w=off.max=9;dt.w=dt.max=9;off.dodge=0;const r=S.attack(D,g,e.id,off.id,wi,seeded(50+i));a.ok(9-dt.w<=2,'Bodyguard 2: máx 2');if(9-dt.w>0)moved++}
+  a.ok(moved>0,'Bodyguard: Death Trooper sufre heridas en lugar del líder')}
+ console.log('directive/bodyguard ok')}
