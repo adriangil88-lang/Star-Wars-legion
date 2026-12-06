@@ -10,7 +10,7 @@ function setup(){const o=D.squads.map((s,i)=>`<option value=${i}>${s.name} (${s.
  $('top').innerHTML=`<b>Operaciones Especiales</b><br>Tú: <select id=s0>${o}</select> Rival: <select id=s1>${o}</select><br>Cartas de carga (secretas A/B): `+[0,1,2].map(i=>`<select id=l${i}><option>A</option><option>B</option></select>`).join('')+` <label><input type=checkbox id=cnd> Condición de clima</label> <button onclick=start()>Empezar</button>`}
 function start(){const sq=[+$('s0').value,+$('s1').value];S=R().newGame(D,sq,[[0,1,2].map(i=>$('l'+i).value),[0,1,2].map(()=>rnd()<.5?'A':'B')],rnd);
  Object.values(S.units).forEach(u=>{u.act=false});S.turn=0;if($('cnd').checked){const c=R().rollCondition(S,rnd);log('Condición: '+{inclement:'Inclement Weather: +1 cobertura al objetivo (sin acción Apuntar aún) en rondas '+c.rounds.join('-')+'',dark:'Cover of Darkness: alcance −4" (mín. 6") en rondas '+c.rounds.join('-'),comms:'Comms Disruption: 1 orden menos en rondas '+c.rounds.join('-')+' (falta robar orden del pool)',clear:'Despejado'}[c.type])}if(!S.over)log('Misión: Shifting Priorities. Controla objetivos a 3" (más unidades). 7 PV gana. Tú abajo.');$('top').innerHTML='';log('Ronda 1. Empiezas tú.');cmdPhase()}
-const R=()=>SpecOps,U=u=>R().unit(D,u.key);
+const R=()=>SpecOps,U=u=>R().unitW(D,S,u);
 let pick=null,sel2=[];
 function cmdPhase(){if(S.over){bar();draw();return}pick={};sel2=[];S.played=[null,null];S.turn=0;cur=null;bar();draw()}
 function chooseCard(i){const c=D.commandCards[i];pick={idx:i,max:0};const ai=aiCard();S.played[1]=ai;pick.max=(()=>{S.played[0]={idx:i,units:[]};return R().maxOrders(D,S,0)})();sel2=[];if(pick.max===0)confirmCmd();else{bar();draw()}}

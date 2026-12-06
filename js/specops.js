@@ -75,6 +75,7 @@ R.FX={ // efectos implementados por título (el resto se registra como pendiente
  'Analyze and Annihilate':(S,p)=>{const es=R.alive(S,1-p).sort((a,b)=>b.w-a.w).slice(0,3);es.forEach(e=>grant([e],'obs'));S.fx[p].analyze=true;return es.length+' enemigos ganan Observación; tus ataques contra enemigos con Observación ganan Apuntar antes de tirar'},
  'Fire Support':(S,p,us,D,rnd)=>{const es=R.alive(S,1-p);if(!es.length)return'sin objetivos';const t=es.sort((a,b)=>es.filter(e=>R.dist(e,b)<=6).length-es.filter(e=>R.dist(e,a)<=6).length)[0];let c=0,h=0;for(let i=0;i<3;i++){const f=Dice.rollDie(rnd,'atk','black').face;if(f==='crit')c++;else if(f==='hit'||f==='surge')h++}
    [t,...es.filter(e=>e!==t&&R.dist(e,t)<=6)].forEach(e=>{e.w-=c;if(e.w<=0)e.dead=true;else if(h)R.gainSupp(D,S,e,h,rnd)});return'Apoyo de fuego sobre '+t.name+': '+c+' herida(s), '+h+' supresión(es) a él y a las unidades a 6"'},
+ 'Set Charges':(S,p)=>{S.fx[p].charges=true;return'Rebel Commando y Saboteur ganan el arma Set Charges (alcance 6, 6 dados rojos, Critical 3, Impact 3) esta ronda'},
  'Hold at Any Cost':(S,p)=>{S.fx[p].hold=true;return'al ser defensor, la unidad puede ganar 1 supresión para ganar 1 esquiva (se aplica si no entra en pánico)'}};
 R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].includes(idx))return{error:'carta no disponible'};
   S.played[p]={idx,units:unitIds.slice()};if(!R.isSO(c))S.hand[p]=S.hand[p].filter(i=>i!==idx);return{ok:true}};
@@ -95,7 +96,11 @@ R.rollCondition=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','white').face,b=Dice.ro
   S.cond={type:{crit:'inclement',hit:'dark',surge:'comms',blank:'clear'}[f],rounds:b==='block'?[1,2]:[3,4]};return S.cond};
 R.condActive=(S,t)=>!!(S.cond&&S.cond.type===t&&S.cond.rounds.includes(S.round));
 R.effRange=(S,r)=>(typeof r==='number'&&R.condActive(S,'dark'))?Math.min(r,Math.max(6,r-4)):r;
-R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,a.key),du=R.unit(D,d.key),w=au.weapons[wi];if(a.dead||d.dead)return{error:'unidad retirada'};const nAtk=a.done.filter(x=>x==='attack').length,rapid=au.kw&&au.kw['Rapid Fire']!==undefined;if(nAtk>=(rapid?2:1))return{error:'acción repetida (ataque)'};if(!w||w.range==='melee'&&R.dist(a,d)>1.5)return{error:'fuera de alcance'};
+// Armas disponibles: las de la carta más las concedidas por cartas de mando (Set Charges)
+R.weaponsOf=(D,S,u)=>{const un=R.unit(D,u.key),ws=un.weapons.slice();const fx=S.fx&&S.fx[u.owner];
+  if(fx&&fx.charges&&/Commando|Saboteur/.test(u.name))ws.push({name:'Set Charges',range:6,dice:['red','red','red','red','red','red'],kw:{Critical:3,Impact:3}});return ws};
+R.unitW=(D,S,u)=>Object.assign({},R.unit(D,u.key),{weapons:R.weaponsOf(D,S,u)});
+R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,a.key),du=R.unit(D,d.key),w=R.weaponsOf(D,S,a)[wi];if(a.dead||d.dead)return{error:'unidad retirada'};const nAtk=a.done.filter(x=>x==='attack').length,rapid=au.kw&&au.kw['Rapid Fire']!==undefined;if(nAtk>=(rapid?2:1))return{error:'acción repetida (ataque)'};if(!w||w.range==='melee'&&R.dist(a,d)>1.5)return{error:'fuera de alcance'};
   {const eng=R.alive(S,d.owner).some(e=>R.dist(a,e)<=1.5),vers=w.kw&&w.kw.Versatile!==undefined;
    if(w.range!=='melee'&&eng&&!vers)return{error:'trabada: ataque a distancia no permitido'};
    if(w.range!=='melee'&&eng&&vers&&R.dist(a,d)>1.5&&R.alive(S,d.owner).some(e=>R.dist(a,e)<=1.5)&&false)return{error:'x'};

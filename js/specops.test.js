@@ -53,3 +53,7 @@ console.log('specops ok');
  const S2={units:{a:{id:'a',owner:1,w:5,max:5,sup:0,x:5,y:5,name:'A',key:'k'},c:{id:'c',owner:0,w:5,max:5,sup:0,x:1,y:1,name:'C',key:'k'}},fx:[{},{}]};
  R.FX['Analyze and Annihilate'](S2,0,[],D,rnd);assert(S2.units.a.obs===1&&S2.fx[0].analyze);
  R.FX['Silent Approach'](S2,0,[],D,rnd);assert(S2.units.a.obs===2);console.log('fx2 ok')}
+{const R=require('./specops.js'),fs=require('fs'),assert=require('assert');const D=JSON.parse(fs.readFileSync(__dirname+'/../data/specops.json'));
+ const S={units:{},fx:[{},{}]};const u={owner:0,key:'c-001',name:'Rebel Commando'};
+ const n0=R.weaponsOf(D,S,u).length;S.fx[0].charges=true;assert.strictEqual(R.weaponsOf(D,S,u).length,n0+1);
+ assert.strictEqual(R.weaponsOf(D,S,{owner:0,key:'c-001',name:'Rebel Trooper'}).length,n0);console.log('charges ok')}

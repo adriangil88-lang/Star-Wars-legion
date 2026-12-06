@@ -31,7 +31,7 @@ const W0={aggr:1,shoot:1,aim:.3,dodge:.2,obj:1,cover:.4,pipPref:0,orderSpread:0,
 function distTo(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function cands(S,u,p,W){const un=R.unit(D,u.key),foes=R.alive(S,1-p),res=[];
  for(const w of un.weapons.keys?un.weapons.keys():[]){}
- un.weapons.forEach((w,wi)=>{for(const f of foes){const r=w.range==='melee'?1.5:R.effRange(S,w.range);if(distTo(u,f)<=r)res.push({t:'attack',wi,f,score:W.shoot*(w.dice.length)+ (f.w<=3?2:0)+ (R.coverLevel(S,f,u)?-0.5*W.cover:0)})}});
+ R.weaponsOf(D,S,u).forEach((w,wi)=>{for(const f of foes){const r=w.range==='melee'?1.5:R.effRange(S,w.range);if(distTo(u,f)<=r)res.push({t:'attack',wi,f,score:W.shoot*(w.dice.length)+ (f.w<=3?2:0)+ (R.coverLevel(S,f,u)?-0.5*W.cover:0)})}});
  res.push({t:'aim',score:W.aim*(u.aim?0:1)*(u.done.includes('attack')?0.2:1)});res.push({t:'dodge',score:W.dodge*(u.sup>0?1.2:1)});
  const tgt=foes.length?foes.reduce((a,b)=>distTo(u,a)<distTo(u,b)?a:b):null;
  for(const dash of[false,true]){const len=R.moveLen(dash?1:un.move);for(let a=0;a<8;a++){const ang=a*Math.PI/4;const x=Math.min(36,Math.max(0,u.x+Math.cos(ang)*len)),y=Math.min(36,Math.max(0,u.y+Math.sin(ang)*len));
@@ -79,7 +79,7 @@ function play(sq,lo,Ws,rnd,audit=true){const S=R.newGame(D,sq,lo,rnd);let guard=
      const act=chooseAct(S,u,p,Ws[p],rnd);if(!act)break;let r;
      if(act.t==='attack'){
        if(audit&&u.done.includes('attack'))viol('ATK2','segundo ataque permitido por el motor');
-       const w=un.weapons[act.wi],suppressed=R.suppressed(u.sup,un.courage)&&un.type!=='Droid Trooper';const dice0=w.dice.length;
+       const w=R.weaponsOf(D,S,u)[act.wi],suppressed=R.suppressed(u.sup,un.courage)&&un.type!=='Droid Trooper';const dice0=w.dice.length;
        const dist=distTo(u,act.f);if(audit&&w.range!=='melee'&&dist>R.effRange(S,w.range)+1e-6)viol('RANGE','intento fuera de alcance');
        const supBefore=act.f.sup;r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);
        if(!r.error&&audit){if(r.hits+r.crits>dice0)viol('SUPPDICE','más dados que el pool');if(suppressed&&r.hits+r.crits>dice0-1)viol('SUPPDICE','pool no reducido');const dun=R.unit(D,act.f.key);if(act.f.sup>supBefore+3)viol('SUPPCAP','salto de supresión >3')}
