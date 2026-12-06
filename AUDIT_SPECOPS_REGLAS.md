@@ -203,3 +203,7 @@ Resumen: N/A (sin crédito/lore/cumplido por diseño): 11, IMPLEMENTADO (con pru
 - Desempate de pips (regla núcleo): un jugador tira dado rojo de defensa; Block ⇒ prioridad para él. El motor daba siempre prioridad al jugador 0. Corregido (`R.firstPlayer`).
 - Despliegue provisional simétrico (fila centrada); la zona real del mapa de misión sigue pendiente.
 - Aprendizaje por estrategias evolutivas (300 partidas por evaluación, umbral 0.56): IA aprendida 2283 – 1663 base (asientos alternados), 0 violaciones del árbitro.
+
+## Iconos de rango en cartas de mando (intento medido, NO resuelto)
+- Las cartas de unidad muestran su icono de rango arriba a la derecha y las de mando lo repiten en la banda de órdenes («1 [icono] Unit OR 1 [icono] Unit»). Se intentó agrupar los iconos de las 54 cartas de unidad por forma (umbral IoU 0,80 sobre máscaras binarias): salen 8 grupos, pero el recorte es inconsistente (algunos pierden el triángulo central o incluyen restos del recuadro) y el campo `rank` de `specops.json` (derivado de OCR) NO coincide con las formas (p. ej. «None» y «trooper» comparten icono, IoU 0,97).
+- Consecuencia: no se aplican restricciones por rango en las órdenes de las cartas de mando (Hero of the Rebellion, Built on Hope…) ni los efectos Gauntlet Support Run, Special Forces, Endless Legions e Imperial Training. Pendiente: recortar los iconos con una caja fija medida por carta o leer la lista de rangos de la sección «Squad Info» del PDF.
