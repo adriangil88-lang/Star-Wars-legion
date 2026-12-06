@@ -25,6 +25,7 @@ const RULE={ // frase del reglamento → id
  CODWIN:'Transmit the Codes!: Códigos (ficha 1) en contacto con un Transmisor reclamado al inicio de la Fase Final ⇒ gana la Crack Squad; fin de la ronda 4 ⇒ gana el defensor',
  CODTOK:'Cada unidad ≤1 ficha de ventaja; las fichas 1,2,3 son únicas (en unidades vivas o en el campo)',
  CODACT:'Halt!/Secure the Package/Objective Action solo en las condiciones del texto (3", bando correcto, sin repetir)',
+ CARDRANK:'Órdenes de cartas con restricción de icono de rango: solo a unidades del grupo indicado en el encabezado de la carta',
  VEHSTAT:'Stationary: el vehículo no mueve',
  NETTGT:'La unidad en la Red de Emboscada no se puede medir ni atacar',
  DET:'Detonator: requiere ficha, máx. 1, excluyente con atacar, 10 dados blancos −1 por pulgada',
@@ -46,7 +47,8 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
  const cardPick=(p)=>{const h=R.cards(D,S,p);const W=Ws[p];h.sort((a,b)=>(a.c.pips-b.c.pips)*(W.pipPref>=0?1:-1)+(rnd()-.5)*.5);const non=h.filter(x=>!R.isSO(x.c));return (non.length?non[0]:h[0]).i};
  while(!S.over&&guard++<12){
   // fase de mando
-  for(let p=0;p<2;p++){const i=cardPick(p);R.playCard(D,S,p,i,[]);const m=R.maxOrders(D,S,p);const al=R.alive(S,p).filter(u=>!u.vehicle).sort(()=>rnd()-.5).slice(0,m).map(u=>u.id);S.played[p].units=al}
+  for(let p=0;p<2;p++){const i=cardPick(p);R.playCard(D,S,p,i,[]);const m=R.maxOrders(D,S,p);const al=R.pickOrders(D,S,p,S.played[p].idx,R.alive(S,p).filter(u=>!u.vehicle).sort(()=>rnd()-.5),m);S.played[p].units=al}
+  if(audit)for(let p=0;p<2;p++){const c=D.commandCards[S.played[p].idx];if(c.og){const gs=S.played[p].units.map(i=>S.units[i].ic);const ok=c.og.some(alt=>{const cnt=alt.map(()=>0);let bad=false;const tot=alt.reduce((t,x)=>t+x.n,0);if(gs.length>tot)return false;const spec=gs.filter(g=>alt.some(x=>x.g&&x.g.includes(g)));const anyCap=alt.filter(x=>!x.g).reduce((t,x)=>t+x.n,0);const byGrp={};gs.forEach(g=>byGrp[g]=(byGrp[g]||0)+1);let used=0;for(const x of alt.filter(x=>x.g)){let k=x.n;for(const g of x.g){const t=Math.min(k,byGrp[g]||0);if(byGrp[g])byGrp[g]-=t;k-=t}}const rest=Object.values(byGrp).reduce((t,v)=>t+v,0);return rest<=anyCap});if(!ok)viol('CARDRANK',c.title+' grupos '+gs.join(','))}}
   const mp=S.played.map((pl,p)=>R.maxOrders(D,S,p));const out=R.resolveAll(D,S,rnd);S.turn=R.firstPlayer(D,S,rnd);
   if(audit){if(S.played.some((pl,p)=>pl.units.length>mp[p]))viol('ORDERS','órdenes>n')}
   Object.values(S.units).forEach(u=>u.act=false);let acts=[0,0];

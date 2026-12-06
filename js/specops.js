@@ -49,7 +49,7 @@ R.cards=(D,S,p)=>S.hand[p].map(i=>({i,c:D.commandCards[i]}));
 R.firstPlayer=(D,S,rnd)=>{S.tieRoll=undefined;const a=D.commandCards[S.played[0].idx].pips,b=D.commandCards[S.played[1].idx].pips;if(a!==b)return a<b?0:1;
   // Empate de pips (reglas núcleo): un jugador tira 1 dado rojo de defensa; con Block tiene prioridad él, si no el otro
   const f=Dice.rollDie(rnd||Math.random,'def','red').face;S.tieRoll=f;const roller=S.first||0;return f==='block'?roller:1-roller};
-R.maxOrders=(D,S,p)=>{const c=D.commandCards[S.played[p].idx];let n=c.n<0?R.alive(S,p).filter(u=>!u.vehicle).length:c.n;if(R.condActive(S,'comms'))n=Math.max(0,n-1);return n};
+R.maxOrders=(D,S,p)=>{const c=D.commandCards[S.played[p].idx];let n=c.og?Math.max.apply(null,c.og.map(a=>a.reduce((t,x)=>t+x.n,0))):c.n<0?R.alive(S,p).filter(u=>!u.vehicle).length:c.n;if(R.condActive(S,'comms'))n=Math.max(0,n-1);return n};
 const grant=(us,k,n=1)=>us.forEach(u=>u[k]=(u[k]||0)+n);
 R.FX={ // efectos implementados por título (el resto se registra como pendiente)
  'Born for This':(S,p,us)=>{grant(us,'surge');return'cada unidad ordenada gana 1 ficha de Surge'},
@@ -85,7 +85,13 @@ R.FX={ // efectos implementados por título (el resto se registra como pendiente
    [t,...es.filter(e=>e!==t&&R.dist(e,t)<=6)].forEach(e=>{e.w-=c;if(e.w<=0)e.dead=true;else if(h)R.gainSupp(D,S,e,h,rnd)});return'Apoyo de fuego sobre '+t.name+': '+c+' herida(s), '+h+' supresión(es) a él y a las unidades a 6"'},
  'Set Charges':(S,p)=>{S.fx[p].charges=true;return'Rebel Commando y Saboteur ganan el arma Set Charges (alcance 6, 6 dados rojos, Critical 3, Impact 3) esta ronda'},
  'Hold at Any Cost':(S,p)=>{S.fx[p].hold=true;return'al ser defensor, la unidad puede ganar 1 supresión para ganar 1 esquiva (se aplica si no entra en pánico)'}};
-R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].includes(idx))return{error:'carta no disponible'};
+
+// Restricción de órdenes por icono de rango (c.og = alternativas «OR»; cada una = lista de {n,g} con g = grupos de icono admitidos o null = cualquiera)
+R.fitsSlots=(alt,gs)=>{const caps=alt.map(x=>x.n);const go=(i)=>{if(i===gs.length)return true;for(let k=0;k<alt.length;k++){if(caps[k]>0&&(!alt[k].g||alt[k].g.includes(gs[i]))){caps[k]--;if(go(i+1))return true;caps[k]++}}return false};return go(0)};
+R.validOrders=(D,S,idx,ids)=>{const c=D.commandCards[idx];if(!c.og)return true;const gs=ids.map(i=>S.units[i].ic);return c.og.some(alt=>R.fitsSlots(alt,gs))};
+// Elige el mayor conjunto válido de unidades (orden de preferencia = orden recibido)
+R.pickOrders=(D,S,p,idx,cand,max)=>{const c=D.commandCards[idx];const out=[];for(const u of cand){if(out.length>=max)break;if(!c.og||R.validOrders(D,S,idx,out.concat(u.id)))out.push(u.id)}return out};
+R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].includes(idx))return{error:'carta no disponible'};if(!R.validOrders(D,S,idx,unitIds))return{error:'las unidades elegidas no cumplen la restricción de rango de la carta'};
   S.played[p]={idx,units:unitIds.slice()};if(!R.isSO(c))S.hand[p]=S.hand[p].filter(i=>i!==idx);return{ok:true}};
 R.resolveCard=(D,S,p,rnd)=>{const pl=S.played[p],c=D.commandCards[pl.idx],us=pl.units.map(i=>S.units[i]).filter(u=>u&&!u.dead&&!u.vehicle&&u.owner===p);us.forEach(u=>u.ord=true);
   const f=R.FX[c.title];return f?c.title+': '+f(S,p,us,D,rnd):c.title+': efecto aún sin implementar ('+c.effect+')'};

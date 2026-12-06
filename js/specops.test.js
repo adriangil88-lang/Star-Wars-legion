@@ -103,3 +103,12 @@ console.log('specops ok');
  // fin de ronda 4: gana el defensor
  const G2=S.newGame(D,[0,1],[['A','A','A'],['A','A','A']],rnd,'codes');G2.round=G2.max;S.endRound(D,G2,rnd);a.ok(G2.over&&G2.win===1,'defensor gana en ronda 4');
  console.log('codes ok')}
+// ---- restricción de órdenes por icono de rango ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const ix=t=>D.commandCards.findIndex(c=>c.title===t);
+ const S0={units:{a:{ic:0},b:{ic:1},c:{ic:1},d:{ic:3},e:{ic:3},f:{ic:4}}};
+ a.ok(S.validOrders(D,S0,ix('Hero of the Rebellion'),['a']));a.ok(S.validOrders(D,S0,ix('Hero of the Rebellion'),['b']));a.ok(!S.validOrders(D,S0,ix('Hero of the Rebellion'),['a','b']),'OR: solo una alternativa');
+ a.ok(S.validOrders(D,S0,ix('Built on Hope'),['a','b','c']));a.ok(!S.validOrders(D,S0,ix('Built on Hope'),['d']));
+ a.ok(S.validOrders(D,S0,ix('Onward to Victory'),['d','e']));a.ok(!S.validOrders(D,S0,ix('Onward to Victory'),['d','f']));
+ a.ok(S.validOrders(D,S0,ix('You Have Your Orders'),['a','d','e','f']));a.ok(!S.validOrders(D,S0,ix('You Have Your Orders'),['a','b','c','d','e']));
+ a.deepStrictEqual(S.pickOrders(D,S0,0,ix('Quick Response Team'),[S0.units.a,S0.units.d,S0.units.e,S0.units.f].map((u,i)=>Object.assign({id:['a','d','e','f'][i]},u)),2),['d','e']);
+ console.log('rank orders ok')}
