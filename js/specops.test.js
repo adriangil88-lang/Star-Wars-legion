@@ -253,3 +253,16 @@ console.log('specops ok');
  const trial=(ld,dod)=>{let tot=0;for(let i=0;i<300;i++){g.ld[0]=ld;A.done=[];df.w=df.max=999;df.dodge=dod;df.sup=0;S.attack(D,g,A.id,df.id,wi,(()=>{let z=i*7+3;return()=>(z=(z*16807)%2147483647)/2147483647})());tot+=df.max-df.w}return tot};
  const base=trial([],3),agi=trial(['Agility Training'],3);a.ok(agi<base,'con Agility Training las esquivas anulan también Críticos (menos daño): '+agi+' vs '+base);
  console.log('agility ok')}
+// ---- Palabras clave de unidad: Agile, Tactical, Reliable, ARC Training, Ambush, Precise, Sharpshooter, Danger Sense, Nimble ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=61;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const mk=(sq,lo)=>{const g=S.newGame(D,[sq,0],[['B','B','B'],['B','B','B']],rnd,'shifting');g.ld=[[],[]];S.alive(g,0).forEach(u=>{u.cov=false});return g};
+ {const g=mk(0);const p=S.alive(g,0).find(u=>u.name==='Rebel Pathfinder');a.ok(p,'Pathfinder');p.x=10;p.y=10;p.dodge=0;S.move(g,p.id,10,12,2,true);a.strictEqual(p.dodge,0,'dash no es acción de movimiento');p.done=[];S.move(g,p.id,10,13,2,false);a.strictEqual(p.dodge,1,'Agile 1')}
+ {const g=mk(8);const t=S.alive(g,0).find(u=>u.sub==='Trooper');t.aim=0;t.x=10;t.y=10;S.move(g,t.id,10,12,2,false);a.strictEqual(t.aim,1,'Tactical 1')}
+ {const g=mk(3);const c=S.alive(g,0).find(u=>(u.ckw||{})['ARC Training']!==undefined||true);const arc=S.alive(g,0).find(u=>S.unit(D,u.key).kw&&S.unit(D,u.key).kw['ARC Training']!==undefined);a.ok(arc,'ARC');const e=S.alive(g,1)[0];arc.x=18;arc.y=18;e.x=24;e.y=18;arc.dodge=0;const wi=S.weaponsOf(D,g,arc).findIndex(w=>w.range!=='melee');S.attack(D,g,arc.id,e.id,wi,rnd);a.strictEqual(arc.dodge,1,'ARC Training')}
+ {const g=mk(8);const t=S.alive(g,0).find(u=>u.sub==='Trooper'),e=S.alive(g,1)[0];t.x=18;t.y=18;e.x=22;e.y=18;const wi=S.weaponsOf(D,g,t).findIndex(w=>w.range!=='melee');const run=act=>{t.done=[];e.act=act;e.sup=0;e.w=e.max=99;S.attack(D,g,t.id,e.id,wi,rnd);return e.sup};a.strictEqual(run(true),run(false)+1,'Ambush: Suppressive 1 contra unidad con ficha boca abajo')}
+ {const g=mk(2);const sn=S.alive(g,0).find(u=>(u.ckw||{}).Sharpshooter===2);a.ok(sn,'Sharpshooter 2');const e=S.alive(g,1)[0];e.x=30;e.y=30;g.terrain=[{x:30,y:30,r:3,cover:'heavy'}];a.strictEqual(S.coverLevel(g,e,sn),0,'heavy(2) − 2 = 0');sn.ckw.Sharpshooter=1;a.strictEqual(S.coverLevel(g,e,sn),1,'heavy(2) − 1 = 1');delete sn.ckw.Sharpshooter;a.strictEqual(S.coverLevel(g,e,sn),2)}
+ {const g=mk(0);const p=S.alive(g,0).find(u=>u.name==='Rebel Pathfinder'),e=S.alive(g,1).find(u=>S.weaponsOf(D,g,u).some(w=>w.range!=='melee'));p.x=22;p.y=18;e.x=18;e.y=18;const wi=S.weaponsOf(D,g,e).findIndex(w=>w.range!=='melee');
+  const tot=sup=>{let t=0,nim=0;for(let i=0;i<400;i++){e.done=[];p.w=p.max=999;p.sup=sup;p.dodge=0;const rr=S.attack(D,g,e.id,p.id,wi,rnd);t+=rr.dmg;if(p.dodge<2)nim++;}return t};
+  const t0=tot(0),t3=tot(3);a.ok(t3<t0,'Danger Sense: más dados de defensa con supresión ('+t3+' < '+t0+')');
+  {e.done=[];p.dodge=3;p.sup=0;p.w=p.max=999;const r=S.attack(D,g,e.id,p.id,wi,rnd);if(r.hits>0)a.ok(p.dodge>=3-Math.min(3,r.hits)+1,'Nimble: +1 esquiva tras gastar alguna')}}
+ console.log('keywords1 ok')}
