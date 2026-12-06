@@ -301,3 +301,9 @@ El vehículo es de la facción de la escuadra defensora: Rebel c-007 **Field Tri
 - **Field Triage** (Rebel) y **Rally Point** (Republic) dicen «al inicio de la activación DE ESTA UNIDAD», pero Last Stand impide que el vehículo reciba órdenes y por tanto nunca se activa. HIPÓTESIS (a confirmar con una FAQ): estas dos habilidades no se disparan nunca, tal como están escritas; NO se implementan de otra forma para no inventar reglas. **Pregunta abierta para el usuario si quiere otra lectura** (p. ej. que el vehículo se active automáticamente al inicio de cada Fase de Activación).
 - **Combined Arms** (Empire, standby, necesita LOS) y **Command Node** (Separatist, órdenes a unidades de rango «glifo»; hay que leer el glifo en la imagen) siguen sin implementar.
 - Reglas del vehículo con armas (Crew Small Arms / Weapon Battery, Fixed): no se usan porque el vehículo no se activa.
+
+## Lecturas de cartas (c-088 Tactical Droid, c-098 vehículo Separatist) — glifos confirmados en imagen
+- **Command Node**: «Durante la Fase de Mando, esta unidad puede dar una orden a una unidad amiga ▲ a 6"». El glifo ▲ (triángulo liso) = rango trooper = grupo `ic` 1. Aplicable también al vehículo separatista (aunque tenga Last Stand: «no puede RECIBIR órdenes», pero sí darlas). Pendiente de implementar en la Fase de Mando (orden extra además de la carta de mando).
+- **Guidance** (➡ = acción): «Elige una unidad droid trooper amiga a 12". Realiza una acción gratuita que no sea de ataque.» Pendiente.
+- **Directive**: texto confirmado tal cual lo implementado.
+- Se relanza el autoaprendizaje (4000×60 principal; 600×40 vehicle/codes/shields) con las reglas nuevas; se espera a que acabe antes de seguir tocando el motor para que las 4 ejecuciones usen el mismo.
