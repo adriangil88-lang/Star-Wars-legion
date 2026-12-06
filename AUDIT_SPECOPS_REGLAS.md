@@ -336,3 +336,7 @@ Motor: `R.cthBegin/cthMove` (cada Ewok Hunter amigo a 6" mueve ≤ velocidad 1, 
 Hallazgo del árbitro (regla CTH, 287 casos en 4000 partidas): con la carta «They're in the TREES» (velocidad 3) los Ewok Hunters de Call the Hunt movían hasta 4,92". HIPÓTESIS corregida: «speed-1 move» es una velocidad fija; las cartas que suben la velocidad no la modifican (`spd3` se ignora en `cthMove`, igual que en `freeMove`). Test «cth speed fijo ok».
 
 Árbitro: nuevas reglas DIRECT (Directive) y MANDT (Mandalorian Training, acotada: «puede» → solo se comprueba ≤1 aim y a ≤6"). Mutación MANDT (alcance 6→60) detectada (96 violaciones). Bodyguard y Concentrated Fire siguen cubiertos solo por tests unitarios (decisión opcional de jugador / orden de conversión de surges).
+
+## Resumen final del reaprendizaje (6-dic)
+Principal: 4000 partidas, IA aprendida 2036 vs base 1907 (57 tablas), 0 violaciones. Vehicle: sin mejoras (defensor 94 %). Codes: 4 mejoras, atacante 22 % vs 24 % base. Shields: atacante 0,0 % (aprendido) / 0,2 % (base) con la regla de contacto actual — pendiente de decisión del usuario (`R.SH_CONTACT_REQ`; sin contacto el atacante gana ~93 %).
+Pendientes: Arsenal, Bound, Threat Assessment, Incapacitate/Observe y standby (LOS), pesos IA de acciones de carta no aprendidos, otras cargas (Calm and Collected, Unorthodox Tactics, Linked Learned, Pack Hunters, Gauntlet Support Run, Special Forces, Endless Legions), despliegue interactivo de las otras 3 misiones, cartas de mejora aún en inglés.
