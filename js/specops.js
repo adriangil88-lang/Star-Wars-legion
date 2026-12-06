@@ -28,13 +28,33 @@ R.board={w:36,h:36,rounds:4,rangeInch:6};
 const Dice=(typeof require!=='undefined')?require('./dice.js'):root.Dice;
 const sum=a=>a.reduce((x,y)=>x+y,0);
 R.newGame=(D,sq,lo,rnd)=>{ // sq:[idx,idx], lo:[['A'|'B' x3],[...]]; D = specops.json
-  const S={round:1,max:R.board.rounds,first:0,cur:0,units:{},log:[],score:[0,0],over:false,lo,sq,pass:[false,false]};let n=0;
+  const S={round:1,max:R.board.rounds,first:0,cur:0,units:{},log:[],score:[0,0],over:false,lo,sq,pass:[false,false],hand:[R.handOf(D,sq[0]),R.handOf(D,sq[1])],played:[null,null]};let n=0;
   for(let p=0;p<2;p++){const q=D.squads[sq[p]];q.units.forEach((nm,i)=>{const m=/^(\d+)x\s*(.+)$/.exec(nm),cnt=m?+m[1]:1,base=(m?m[2]:nm).trim();
     const keys=Object.keys(D.units).filter(k=>{const u=R.unit(D,k);return u&&u.name&&(base.toLowerCase().includes(u.name.toLowerCase())||u.name.toLowerCase().includes(base.toLowerCase()))&&u.faction===q.faction});
     const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,key:k,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?3:33,done:[],acted:false,dead:false}}})}
   R.setupMission(S);S.terrain=R.terrain(rnd);return S};
 R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
 R.dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+// ---- Fase de mando ----
+R.FMAP={REBEL:'REBEL',REPUBLIC:'REPUBLIC',SEPARATIST:'SEPARATIST',EMPIRE:'EMPIRE',MERCENARY:'MANDALORIAN'};
+R.handOf=(D,sq)=>{const f=R.FMAP[D.squads[sq].faction];return D.commandCards.map((c,i)=>(c.squad===sq||c.faction===f)?i:-1).filter(i=>i>=0)};
+R.isSO=c=>c.title==='Standing Orders';
+R.cards=(D,S,p)=>S.hand[p].map(i=>({i,c:D.commandCards[i]}));
+R.firstPlayer=(D,S)=>{const a=D.commandCards[S.played[0].idx].pips,b=D.commandCards[S.played[1].idx].pips;return a<b?0:b<a?1:S.first};
+R.maxOrders=(D,S,p)=>{const c=D.commandCards[S.played[p].idx];let n=c.n<0?R.alive(S,p).length:c.n;if(R.condActive(S,'comms'))n=Math.max(0,n-1);return n};
+const grant=(us,k,n=1)=>us.forEach(u=>u[k]=(u[k]||0)+n);
+R.FX={ // efectos implementados por título (el resto se registra como pendiente)
+ 'Born for This':(S,p,us)=>{grant(us,'surge');return'cada unidad ordenada gana 1 ficha de Surge'},
+ 'Orbital Command Ship':(S,p,us)=>{grant(us,'surge');return'cada unidad ordenada gana 1 ficha de Surge'},
+ 'Brothers in Arms':(S,p,us)=>{us.forEach(u=>u.sup=Math.max(0,u.sup-1));return'cada unidad ordenada retira 1 Supresión'},
+ 'Diversionary Tactics':(S,p,us)=>{grant(us,'obs');grant(us,'dodge');R.alive(S,p).filter(u=>!us.includes(u)).forEach(u=>grant([u],'aim'));return'ordenadas: 1 observación y 1 esquiva; las demás: 1 apuntar'},
+ 'Hero of the Rebellion':(S,p,us)=>{us.forEach(u=>{u.sup=0});grant(us,'aim');grant(us,'dodge');return'la unidad se recupera y gana apuntar y esquiva'},
+ 'Quick Response Team':(S,p,us)=>{grant(us,'dodge');return'esquiva (el movimiento de velocidad 1 queda a elección)'},
+ 'Standing Orders':()=>'sin efecto'};
+R.playCard=(D,S,p,idx,unitIds)=>{const c=D.commandCards[idx];if(!S.hand[p].includes(idx))return{error:'carta no disponible'};
+  S.played[p]={idx,units:unitIds.slice()};if(!R.isSO(c))S.hand[p]=S.hand[p].filter(i=>i!==idx);return{ok:true}};
+R.resolveCard=(D,S,p)=>{const pl=S.played[p],c=D.commandCards[pl.idx],us=pl.units.map(i=>S.units[i]).filter(u=>u&&!u.dead&&u.owner===p);us.forEach(u=>u.ord=true);
+  const f=R.FX[c.title];return f?c.title+': '+f(S,p,us):c.title+': efecto aún sin implementar ('+c.effect+')'};
 R.alive=(S,p)=>Object.values(S.units).filter(u=>u.owner===p&&!u.dead);
 R.rollCondition=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','white').face,b=Dice.rollDie(rnd,'def','red').face;
   S.cond={type:{crit:'inclement',hit:'dark',surge:'comms',blank:'clear'}[f],rounds:b==='block'?[1,2]:[3,4]};return S.cond};
@@ -43,9 +63,9 @@ R.effRange=(S,r)=>(typeof r==='number'&&R.condActive(S,'dark'))?Math.min(r,Math.
 R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,a.key),du=R.unit(D,d.key),w=au.weapons[wi];if(!w||w.range==='melee'&&R.dist(a,d)>1.5)return{error:'fuera de alcance'};
   if(w.range!=='melee'&&R.dist(a,d)>R.effRange(S,w.range)+0.001)return{error:'fuera de alcance'};
   let cols=R.suppDice(w.dice,R.suppressed(a.sup,au.courage)&&!(R.droidCanBeSuppressed===false&&au.type==='Droid Trooper'));
-  let f=Dice.rollPool(rnd,'atk',cols).map((x,i)=>x);let rr=a.aim?2:0;if(a.aim){f=f.map(x=>{if(rr>0&&x.face==='blank'){rr--;return Dice.rollDie(rnd,'atk',x.color)}return x});a.aim=false}f=f.map(x=>x.face);const kw=w.kw||{};if(kw.Critical)f=R.critical(f,kw.Critical);
+  let f=Dice.rollPool(rnd,'atk',cols).map((x,i)=>x);let rr=a.aim?2:0;if(a.aim){f=f.map(x=>{if(rr>0&&x.face==='blank'){rr--;return Dice.rollDie(rnd,'atk',x.color)}return x});a.aim=false}f=f.map(x=>x.face);const kw=w.kw||{};if(kw.Critical)f=R.critical(f,kw.Critical);if(a.surge>0){const i=f.indexOf('surge');if(i>=0){f[i]='hit';a.surge--}}
   const hits=f.filter(x=>x==='hit').length,crits=f.filter(x=>x==='crit').length;
-  const df=Dice.rollPool(rnd,'def',Array(hits+crits).fill(du.def||'white')).map(x=>x.face);const dfc=R.coverConvert(df,R.coverLevel(S,d,a)===2?'heavy':R.coverLevel(S,d,a)===1?'light':'none');let bl=dfc.filter(x=>x==='block').length;let dodged=0;if(d.dodge>0&&hits>0){d.dodge--;dodged=1}
+  const df=Dice.rollPool(rnd,'def',Array(hits+crits).fill(du.def||'white')).map(x=>x.face);if(d.surge>0){const i=df.indexOf('surge');if(i>=0){df[i]='block';d.surge--}}const dfc=R.coverConvert(df,R.coverLevel(S,d,a)===2?'heavy':R.coverLevel(S,d,a)===1?'light':'none');let bl=dfc.filter(x=>x==='block').length;let dodged=0;if(d.dodge>0&&hits>0){d.dodge--;dodged=1}
   bl=R.pierce(bl,kw.Pierce||0);const dmg=Math.max(0,hits-dodged+crits-bl);d.w-=dmg;if(d.w<=0)d.dead=true;
   if(!(du.type==='Droid Trooper')||true)d.sup+=1; a.acted=true;a.done.push('attack');return{hits,crits,blocks:bl,dmg,dead:d.dead}};
 R.aim=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'aim'))return{error:'acción repetida'};u.aim=true;u.aimedNow=true;u.done.push('aim');return{ok:true}};
@@ -64,7 +84,7 @@ R.rollPriority=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','black').face;S.prio=f==
 R.control=(S,o)=>{const c=[0,0];for(const u of Object.values(S.units))if(!u.dead&&Math.hypot(u.x-o.x,u.y-o.y)<=3)c[u.owner]++;return c[0]>c[1]?0:c[1]>c[0]?1:null};
 R.scoreEnd=S=>{if(!S.obj)return;S.obj.forEach((o,i)=>{const c=R.control(S,o);if(c!==null)S.score[c]+=1+(S.prio===i?1:0)})};
 R.winner=S=>{const[a,b]=S.score;if(a>=7||b>=7)return a>b?0:b>a?1:null;return undefined}; // undefined = sigue
-R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;const un=R.unit(D,u.key);const p=R.panic(u.sup,un.courage,()=>Dice.rollDie(rnd,'atk','black').face);if(p.panic){u.w-=p.wounds;u.sup=p.sup;if(u.w<=0)u.dead=true}u.done=[];u.acted=false;u.aim=false;u.dodge=0;u.aimedNow=false}
+R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;const un=R.unit(D,u.key);const p=R.panic(u.sup,un.courage,()=>Dice.rollDie(rnd,'atk','black').face);if(p.panic){u.w-=p.wounds;u.sup=p.sup;if(u.w<=0)u.dead=true}u.done=[];u.acted=false;u.aim=false;u.dodge=0;u.aimedNow=false;u.ord=false}
   R.scoreEnd(S);const w=R.winner(S);const [a,b]=S.score;
   if(w!==undefined&&w!==null){S.over=true;S.win=w}
   else if(S.round>=S.max&&a!==b){S.over=true;S.win=a>b?0:1}
