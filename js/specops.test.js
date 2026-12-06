@@ -266,3 +266,8 @@ console.log('specops ok');
   const t0=tot(0),t3=tot(3);a.ok(t3<t0,'Danger Sense: más dados de defensa con supresión ('+t3+' < '+t0+')');
   {e.done=[];p.dodge=3;p.sup=0;p.w=p.max=999;const r=S.attack(D,g,e.id,p.id,wi,rnd);if(r.hits>0)a.ok(p.dodge>=3-Math.min(3,r.hits)+1,'Nimble: +1 esquiva tras gastar alguna')}}
  console.log('keywords1 ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=7;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[0,0],[['B','B','B'],['B','B','B']],rnd,'shifting');g.ld=[[],[]];
+ const ins=S.alive(g,0).find(u=>(u.ckw||{}).Inspire!==undefined),oth=S.alive(g,0).find(u=>u!==ins);
+ if(ins&&oth){ins.x=10;ins.y=10;oth.x=14;oth.y=10;oth.sup=2;const m=S.activationStartLD(g,ins.id);a.ok(m.some(x=>/Inspire/.test(x)),'Inspire msg');a.strictEqual(oth.sup,1,'Inspire 1 quita 1');oth.x=20;oth.sup=2;S.activationStartLD(g,ins.id);a.strictEqual(oth.sup,2,'Inspire: >6" no')}
+ const e=S.alive(g,1).find(u=>(S.unit(D,u.key).kw||{}).Immune!==undefined);console.log('keywords2 ok',!!ins,!!e)}
