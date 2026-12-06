@@ -30,7 +30,7 @@ const RULE={ // frase del reglamento → id
  LDSTART:'Cargas: Dug In (ronda 1: +1 esquiva a cada unidad), Desperation (última ronda: se recuperan), Priority Target (2 enemigos distintos ganan observación)',
  LDCOND:'Cargas que ignoran Cover of Darkness / Inclement Weather / Comms Disruption',
  TOKENS:'Fichas de apuntar/esquiva/surge/observación: enteros ≥0; todas se retiran en la Fase Final (Remove Tokens); apuntar se gasta solo con dados en blanco y esquiva cancela 1 impacto por ficha',
- CARDACT:'acciones de carta (Heal, Medical Aid, Resupply, Spotter, Take Cover, Pulse Scan)',KWMOVE:'Agile X / Tactical X: tras una acción de movimiento (no Dash) +X fichas',KWATK:'ARC Training: tras atacar +1 esquiva',KWSTART:'Reliable X: +X surge al inicio de la Fase de Activación',DODGE:'Esquiva: cada ficha anula 1 impacto (1 Crítico si Agility Training)',WFIRE:'Withering Fire: ataque a distancia de unidad ⬡alas contra unidad sin ficha boca abajo gana Suppressive 1',INDEP:'INDEPENDENT: solo sin ficha de orden al inicio de la activación',REARM:'Rearm: solo ⬡ a ≤3" de otra ⬡ amiga, máx. 1 Detonador',REPAIR:'Repair Vehicle: solo ⬡ defensor en contacto, retira 1 herida',
+ FDASH:'Fire and Displace: dash gratis tras ataque a distancia (una vez, speed 1)',CARDACT:'acciones de carta (Heal, Medical Aid, Resupply, Spotter, Take Cover, Pulse Scan)',KWMOVE:'Agile X / Tactical X: tras una acción de movimiento (no Dash) +X fichas',KWATK:'ARC Training: tras atacar +1 esquiva',KWSTART:'Reliable X: +X surge al inicio de la Fase de Activación',DODGE:'Esquiva: cada ficha anula 1 impacto (1 Crítico si Agility Training)',WFIRE:'Withering Fire: ataque a distancia de unidad ⬡alas contra unidad sin ficha boca abajo gana Suppressive 1',INDEP:'INDEPENDENT: solo sin ficha de orden al inicio de la activación',REARM:'Rearm: solo ⬡ a ≤3" de otra ⬡ amiga, máx. 1 Detonador',REPAIR:'Repair Vehicle: solo ⬡ defensor en contacto, retira 1 herida',
  SHIELD:'Bring Down the Shields: acciones de consola/transmisor solo en contacto; Transmitter Action solo con ≥6 ranuras y da 1 PV; 3 PV = victoria inmediata del atacante; ronda 4 = victoria del defensor; Refuerzos despliegan ≥1 unidad por Fase Final',
  VEHSTAT:'Stationary: el vehículo no mueve',
  NETTGT:'La unidad en la Red de Emboscada no se puede medir ni atacar',
@@ -113,6 +113,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
    }
    const startPos={x:u.x,y:u.y};
    for(let a=0;a<2&&!u.dead;a++){
+     if(u.fdPending){const pre={x:u.x,y:u.y},hadDash=u.done.includes('dash');const out=[];R.aiFd(D,S,u,p,Ws[p],out);if(out.length&&audit){if(hadDash)viol('FDASH','Fire and Displace: dash repetido');if(distTo(pre,u)>R.moveLen(1)+1e-6)viol('FDASH','Fire and Displace: más de speed 1 ('+distTo(pre,u).toFixed(2)+')');if(!u.done.includes('dash'))viol('FDASH','Fire and Displace: no registrado como dash');if(u.fdPending)viol('FDASH','Fire and Displace: sigue pendiente tras usarlo')}u.fdPending=false}
      const act=chooseAct(S,u,p,Ws[p],rnd);if(!act)break;let r;
      if(act.t==='attack'){
        if(audit&&u.done.filter(x=>x==='attack').length>=((((function(k){let x=D.units[k],g=0;while(x&&x.dup&&g++<5)x=D.units[x.dup];return x||{}})(u.key).kw||{})['Rapid Fire']!==undefined)?2:1))viol('ATK2','ataque por encima del máximo permitido');

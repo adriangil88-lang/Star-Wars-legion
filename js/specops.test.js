@@ -318,3 +318,11 @@ console.log('specops ok');
  // Stealth Armor
  const dt=S.alive(g,1).find(u=>u.ckw&&u.ckw['Stealth Armor']!==undefined);a.ok(dt,'Death Trooper');const cv0=S.coverLevel(g,dt,null);dt.ckw['Stealth Armor']=undefined;const cv1=S.coverLevel(g,dt,null);dt.ckw['Stealth Armor']=0;a.ok(cv0===Math.min(2,cv1+1),'Stealth Armor: +1 cobertura (tope 2)');
  console.log('mandtraining/stealth ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[3,7],[['B','B','B'],['B','B','B']],seeded(4),'shifting');g.ld=[[],[]];Object.values(g.units).forEach(u=>{u.net=false;u.cov=false});
+ const arc=S.alive(g,0).find(u=>u.ckw&&u.ckw['Fire and Displace']!==undefined),e=S.alive(g,1)[0];a.ok(arc&&e,'F&D');arc.x=10;arc.y=10;e.x=18;e.y=10;
+ const wi=S.weaponsOf(D,g,arc).findIndex(w=>w.range!=='melee');a.ok(S.fdDash(g,arc.id,10,11,1).error,'sin ataque: no');
+ const r=S.attack(D,g,arc.id,e.id,wi,seeded(3));a.ok(!r.error&&arc.fdPending,'tras ataque a distancia: pendiente');
+ a.ok(S.fdDash(g,arc.id,arc.x+S.moveLen(1)+3,arc.y,1).error,'más de speed 1: no');
+ const ok=S.fdDash(g,arc.id,arc.x-S.moveLen(1)*0.9,arc.y,1);a.ok(!ok.error,'Dash válido');a.ok(!arc.fdPending&&arc.done.includes('dash'),'consumido y registrado como dash');a.ok(S.fdDash(g,arc.id,arc.x,arc.y+0.5,1).error,'una vez');
+ console.log('fire and displace ok')}
