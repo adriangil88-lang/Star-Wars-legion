@@ -342,3 +342,11 @@ console.log('specops ok');
  td.x=10;td.y=10;tr[0].x=14;tr[0].y=10;tr[1].x=25;tr[1].y=10;g.ask=[(l,o)=>o[1],null];S.commandNode(g,0);a.ok(tr[0].ord&&!tr[1].ord,'orden solo a la unidad ▲ a 6"');
  tr[0].ord=false;g.ask=[(l,o)=>o[0],null];S.commandNode(g,0);a.ok(!tr[0].ord,'«Ninguna»');
  console.log('command node ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[5,0],[['B','B','B'],['B','B','B']],seeded(4),'shifting');g.ld=[[],[]];Object.values(g.units).forEach(u=>{u.net=false;u.cov=false});
+ const td=S.alive(g,0).find(u=>u.ckw&&u.ckw.Guidance!==undefined),dr=S.alive(g,0).find(u=>u!==td&&u.ut==='Droid Trooper'),inf=S.alive(g,0).find(u=>u.ut!=='Droid Trooper'&&!u.vehicle);a.ok(td&&dr,'TD + droid');
+ td.x=10;td.y=10;dr.x=20;dr.y=10;td.done=[];dr.done=[];dr.aim=0;a.ok(S.gdAct(D,g,td.id,dr.id,'aim').ok&&dr.aim===1,'Guidance: aim');a.ok(!dr.done.includes('aim'),'gratuita: no consume «aim» del droid');a.ok(S.gdAct(D,g,td.id,dr.id,'dodge').error,'Guidance una vez por activación');
+ td.done=[];a.ok(S.gdAct(D,g,td.id,dr.id,'attack').error,'no de ataque');
+ const x0=dr.x;a.ok(S.gdAct(D,g,td.id,dr.id,'move',dr.x+1,dr.y).ok&&dr.x>x0,'Guidance: movimiento');a.ok(dr.done.length===0,'sin registrar acción');
+ dr.x=23;td.done=[];a.ok(S.gdAct(D,g,td.id,dr.id,'aim').error,'>12": no');if(inf){inf.x=12;td.done=[];a.ok(S.gdAct(D,g,td.id,inf.id,'aim').error,'solo droid trooper')}
+ console.log('guidance ok')}
