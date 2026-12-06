@@ -35,6 +35,11 @@ R.newGame=(D,sq,lo,rnd,mission,W)=>{ // sq:[idx,idx], lo:[['A'|'B' x3],[...]]; D
   // Despliegue simétrico provisional (la zona real del mapa de la misión está pendiente): fila centrada en el borde de cada jugador
   for(let p=0;p<2;p++){const us=Object.values(S.units).filter(u=>u.owner===p),k=us.length;us.forEach((u,j)=>{u.x=Math.min(34,Math.max(2,18+(j-(k-1)/2)*3));u.y=p?3:33})}
   S.ld=[0,1].map(p=>[1,2,3].map(sl=>{const c=D.loadoutCards.find(c=>c.squad===sq[p]&&c.slot===sl&&c.side===lo[p][sl-1]);return c?c.title:null}).filter(Boolean));R.setupMission(S);S.terrain=R.terrain(rnd);if(mission==='codes')R.setupCodes(D,S,rnd,W);if(mission==='shields')R.setupShields(D,S,rnd);if(mission!=='vehicle'&&mission!=='codes'&&mission!=='shields')R.setupCovert(D,S);if(mission==='vehicle')R.setupVehicle(D,S,rnd,{netProb:W&&typeof W.net==='number'?Math.min(1,Math.max(0,W.net)):0.5});return S};
+// Frases 20–23 (despliegue): una unidad no puede colocarse en contacto de peana con una enemiga. HIPÓTESIS: contacto = distancia entre bordes <= R.MELEE (misma tolerancia que las trabadas).
+R.deployOk=(S,u,x,y,zone)=>{if(zone&&(x<zone.x0||x>zone.x1||y<zone.y0||y>zone.y1))return{error:'fuera de la zona de despliegue'};
+  for(const e of Object.values(S.units)){if(e.dead||e.owner===u.owner||e.res||e.net||e.id===u.id)continue;if(Math.max(0,Math.hypot(x-e.x,y-e.y)-R.rad(u)-R.rad(e))<=R.MELEE)return{error:'en contacto de peana con una unidad enemiga'}}
+  return{ok:true}};
+R.deployCheck=S=>Object.values(S.units).filter(u=>!u.dead&&!u.res&&!u.net&&R.deployOk(S,u,u.x,u.y).error).map(u=>u.id);
 R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
 // Distancias: Legion mide de borde de peana a borde de peana. Peana pequeña (25 mm) radio 0.49"; el Immobilized Vehicle usa R.VEH_R (HIPÓTESIS: el PDF no da su peana)
 R.VEH_R=2.0;R.MELEE=0.5; // melee/trabada: contacto de peanas con 0.5" de tolerancia de colocación

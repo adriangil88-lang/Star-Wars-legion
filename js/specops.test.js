@@ -202,3 +202,10 @@ console.log('specops ok');
  if(w.kw&&w.kw.Versatile!==undefined)a.ok(!(eng.error&&/trabada/.test(eng.error)),'Versatile permite disparar trabada');else a.ok(eng.error&&/trabada/.test(eng.error),'sin Versatile no se dispara trabada');
  const old=w.kw;w.kw=Object.assign({},old,{Versatile:1});at.done=[];const r2=S.attack(D,G,at.id,df.id,wi,rnd);a.ok(!(r2.error&&/trabada/.test(r2.error)),'con Versatile sí');
  w.kw=old;console.log('versatile ok')}
+
+// ---- Despliegue sin contacto (frase 23) ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=3;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ for(const m of ['shifting','vehicle','codes','shields']){const G=S.newGame(D,[0,2],[['A','A','A'],['A','A','A']],rnd,m);a.deepStrictEqual(S.deployCheck(G),[],'despliegue inicial sin contacto: '+m)}
+ const G=S.newGame(D,[0,2],[['A','A','A'],['A','A','A']],rnd,'shifting');const u=S.alive(G,0)[0],e=S.alive(G,1)[0];
+ a.ok(S.deployOk(G,u,e.x+S.rad(u)+S.rad(e)+0.1,e.y).error,'contacto rechazado');a.ok(S.deployOk(G,u,e.x,e.y+10).ok);a.ok(S.deployOk(G,u,1,1,{x0:5,y0:5,x1:9,y1:9}).error,'fuera de zona');
+ console.log('deploy ok')}
