@@ -51,6 +51,8 @@ R.FX={ // efectos implementados por título (el resto se registra como pendiente
  'Hero of the Rebellion':(S,p,us)=>{us.forEach(u=>{u.sup=0});grant(us,'aim');grant(us,'dodge');return'la unidad se recupera y gana apuntar y esquiva'},
  'Quick Response Team':(S,p,us)=>{grant(us,'dodge');return'esquiva (el movimiento de velocidad 1 queda a elección)'},
  'Standing Orders':()=>'sin efecto',
+ 'Oppression':(S,p)=>{S.fx[p].oppression=true;return'cuando una unidad enemiga se recupera (Rally), retira 1 Supresión menos'},
+ 'Elite Troopers':(S,p,us)=>{us.forEach(u=>u.steady=true);return'las unidades ordenadas ganan Steady (tras mover pueden atacar gratis) — ataque gratis a tu elección'},
  'Built on Hope':(S,p)=>{S.fx[p].hope=true;return'cuando una unidad amiga entra en pánico, retira 1 Supresión'},
  'They\'re in the TREES':(S,p)=>{R.alive(S,p).forEach(u=>u.spd3=true);return'todas tus unidades: velocidad 3 (y Disengage)'},
  'Brash Tactics':(S,p,us)=>{us.forEach(u=>{u.spd3=true;u.obsOnMove=true});return'las unidades ordenadas pueden mover a velocidad 3; si lo hacen ganan Observación'},
@@ -70,6 +72,8 @@ R.resolveCard=(D,S,p,rnd)=>{const pl=S.played[p],c=D.commandCards[pl.idx],us=pl.
   const f=R.FX[c.title];return f?c.title+': '+f(S,p,us,D,rnd):c.title+': efecto aún sin implementar ('+c.effect+')'};
 R.resolveAll=(D,S,rnd)=>{const out=[R.resolveCard(D,S,0,rnd),R.resolveCard(D,S,1,rnd)];for(let p=0;p<2;p++)if(S.fx[p].intel){let n=0;R.alive(S,1-p).forEach(u=>{if(!u.ord){grant([u],'obs');n++}});out.push('Good Intel: '+n+' enemigo(s) sin orden ganan Observación')}return out};
 R.endActivation=(S,id)=>{const u=S.units[id];if(!u)return;const fx=S.fx&&S.fx[u.owner]||{};if(fx.vod&&!u.dead){const engaged=Object.values(S.units).some(e=>!e.dead&&e.owner!==u.owner&&R.dist(e,u)<=1.5);if(!u.killedAct&&!engaged)u.sup+=2}u.killedAct=false};
+R.rally=(S,id,rnd)=>{const u=S.units[id];let rem=0;for(let i=0;i<u.sup;i++){const f=Dice.rollDie(rnd,'def','white').face;if(f!=='blank')rem++}
+  if(S.fx&&S.fx[1-u.owner]&&S.fx[1-u.owner].oppression)rem=Math.max(0,rem-1);u.sup-=rem;return rem};
 R.alive=(S,p)=>Object.values(S.units).filter(u=>u.owner===p&&!u.dead);
 R.rollCondition=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','white').face,b=Dice.rollDie(rnd,'def','red').face;
   S.cond={type:{crit:'inclement',hit:'dark',surge:'comms',blank:'clear'}[f],rounds:b==='block'?[1,2]:[3,4]};return S.cond};
