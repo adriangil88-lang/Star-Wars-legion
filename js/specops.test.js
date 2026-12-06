@@ -217,3 +217,12 @@ console.log('specops ok');
  a.ok(S.deployPlace(G,mine[0].id,5,20).error,'fuera de zona');a.ok(S.deployPlace(G,mine[0].id,5,34).ok);a.strictEqual(G.depTurn,1);
  let guard=0;while(G.depTurn!==null&&guard++<100){if(G.depTurn===1)a.ok(S.deployAI(G,1,rnd));else{const u=S.deployQueue(G,0)[0];let ok=false;for(let i=0;i<200&&!ok;i++)ok=!!S.deployPlace(G,u.id,1+rnd()*34,33.5+rnd()*2).ok;a.ok(ok)}}
  a.strictEqual(G.depTurn,null);a.deepStrictEqual(S.deployCheck(G),[]);a.ok(Object.values(G.units).filter(u=>!u.cov).every(u=>u.dep!==true));console.log('deploy alt ok')}
+
+// ---- Rearm / Repair Vehicle (p.7) ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=21;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ let G,hx,hy;for(let sq=0;sq<10&&!G;sq++)for(let sq2=0;sq2<10&&!G;sq2++){const g=S.newGame(D,[sq,sq2],[['A','A','A'],['A','A','A']],rnd,'vehicle',S.AI.W0);if(S.alive(g,0).some(u=>u.ic===2)&&S.alive(g,1).filter(u=>u.ic===2).length>=2)G=g}
+ a.ok(G,'escuadras con unidades ⬡');const am=S.alive(G,1).filter(u=>u.ic===2&&!u.net),all=S.alive(G,1);
+ if(am.length>=2){const [u1,u2]=am;u1.det=0;u1.x=10;u1.y=10;u2.x=10+3+S.rad(u1)+S.rad(u2)+1;u2.y=10;a.ok(S.rearm(G,u1.id).error,'a >3" no');u2.x=10+S.rad(u1)+S.rad(u2)+2;a.ok(S.rearm(G,u1.id).ok);a.strictEqual(u1.det,1);u1.done=[];a.ok(S.rearm(G,u1.id).error,'máx. 1 Detonador')}
+ const nh=all.find(u=>u.ic!==2);if(nh){nh.det=0;a.ok(S.rearm(G,nh.id).error,'solo ⬡')}
+ const d=S.alive(G,0).find(u=>u.ic===2),v=G.units[G.vehicleId];if(d){d.x=v.x+S.VEH_R+S.rad(d)+0.1;d.y=v.y;v.w=v.max;a.ok(S.repairVehicle(G,d.id).error,'sin daño');v.w=v.max-3;a.ok(S.repairVehicle(G,d.id).ok);a.strictEqual(v.w,v.max-2);d.done=[];d.x=v.x+8;a.ok(S.repairVehicle(G,d.id).error,'sin contacto')}
+ console.log('rearm/repair ok')}
