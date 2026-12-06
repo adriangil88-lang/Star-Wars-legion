@@ -31,8 +31,8 @@ R.newGame=(D,sq,lo,rnd)=>{ // sq:[idx,idx], lo:[['A'|'B' x3],[...]]; D = specops
   const S={round:1,max:R.board.rounds,first:0,cur:0,units:{},log:[],score:[0,0],over:false,lo,sq,pass:[false,false]};let n=0;
   for(let p=0;p<2;p++){const q=D.squads[sq[p]];q.units.forEach((nm,i)=>{const m=/^(\d+)x\s*(.+)$/.exec(nm),cnt=m?+m[1]:1,base=(m?m[2]:nm).trim();
     const keys=Object.keys(D.units).filter(k=>{const u=R.unit(D,k);return u&&u.name&&(base.toLowerCase().includes(u.name.toLowerCase())||u.name.toLowerCase().includes(base.toLowerCase()))&&u.faction===q.faction});
-    const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,key:k,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?33:3,done:[],acted:false,dead:false}}})}
-  return S};
+    const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,key:k,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?3:33,done:[],acted:false,dead:false}}})}
+  R.setupMission(S);return S};
 R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
 R.dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 R.alive=(S,p)=>Object.values(S.units).filter(u=>u.owner===p&&!u.dead);
@@ -47,9 +47,19 @@ R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,
 R.move=(S,id,x,y,speed,dash)=>{const u=S.units[id],act=dash?'dash':'move';if(!R.canAct(u.done,act))return{error:'acción repetida'};
   const max=(dash?R.dash.speed:speed)*R.board.rangeInch/6*6; // 1 velocidad = 6" (un rango = 6")
   if(Math.hypot(u.x-x,u.y-y)>max+0.001||x<0||y<0||x>R.board.w||y>R.board.h)return{error:'movimiento inválido'};u.x=x;u.y=y;u.done.push(act);return{ok:true}};
+// Misión «Shifting Priorities»: 3 objetivos; jugador 0 = azul (abajo), jugador 1 = rojo (arriba).
+R.OBJ=[{x:7,y:21},{x:18,y:18},{x:29,y:15}];
+R.setupMission=S=>{S.mission='shifting';S.obj=R.OBJ.map(o=>Object.assign({},o));S.prio=null;S.extra=false;return S};
+R.rollPriority=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','black').face;S.prio=f==='crit'?2:f==='surge'?0:f==='hit'?1:null;return f};
+R.control=(S,o)=>{const c=[0,0];for(const u of Object.values(S.units))if(!u.dead&&Math.hypot(u.x-o.x,u.y-o.y)<=3)c[u.owner]++;return c[0]>c[1]?0:c[1]>c[0]?1:null};
+R.scoreEnd=S=>{if(!S.obj)return;S.obj.forEach((o,i)=>{const c=R.control(S,o);if(c!==null)S.score[c]+=1+(S.prio===i?1:0)})};
+R.winner=S=>{const[a,b]=S.score;if(a>=7||b>=7)return a>b?0:b>a?1:null;return undefined}; // undefined = sigue
 R.endRound=(D,S,rnd)=>{for(const u of Object.values(S.units)){if(u.dead)continue;const un=R.unit(D,u.key);const p=R.panic(u.sup,un.courage,()=>Dice.rollDie(rnd,'atk','black').face);if(p.panic){u.w-=p.wounds;u.sup=p.sup;if(u.w<=0)u.dead=true}u.done=[];u.acted=false}
-  for(let p=0;p<2;p++)S.score[p]=sum(R.alive(S,1-p).length?[0]:[1]);
-  S.round++;if(S.round>S.max||!R.alive(S,0).length||!R.alive(S,1).length)S.over=true;S.first=1-S.first;return S};
-
+  R.scoreEnd(S);const w=R.winner(S);const [a,b]=S.score;
+  if(w!==undefined&&w!==null){S.over=true;S.win=w}
+  else if(S.round>=S.max&&a!==b){S.over=true;S.win=a>b?0:1}
+  else if(S.round>=S.max+1){S.over=true;S.win=null} // tras la ronda extra
+  else if(!R.alive(S,0).length||!R.alive(S,1).length){S.over=true;S.win=R.alive(S,0).length?0:R.alive(S,1).length?1:null}
+  S.round++;S.first=1-S.first;if(!S.over&&S.obj&&S.round>=2)R.rollPriority(S,rnd);return S};
 if(typeof module!=='undefined')module.exports=R;else root.SpecOps=R;
 })(typeof self!=='undefined'?self:this);
