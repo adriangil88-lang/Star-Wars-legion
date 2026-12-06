@@ -30,7 +30,7 @@ const RULE={ // frase del reglamento → id
  LDSTART:'Cargas: Dug In (ronda 1: +1 esquiva a cada unidad), Desperation (última ronda: se recuperan), Priority Target (2 enemigos distintos ganan observación)',
  LDCOND:'Cargas que ignoran Cover of Darkness / Inclement Weather / Comms Disruption',
  TOKENS:'Fichas de apuntar/esquiva/surge/observación: enteros ≥0; todas se retiran en la Fase Final (Remove Tokens); apuntar se gasta solo con dados en blanco y esquiva cancela 1 impacto por ficha',
- INDEP:'INDEPENDENT: solo sin ficha de orden al inicio de la activación',REARM:'Rearm: solo ⬡ a ≤3" de otra ⬡ amiga, máx. 1 Detonador',REPAIR:'Repair Vehicle: solo ⬡ defensor en contacto, retira 1 herida',
+ WFIRE:'Withering Fire: ataque a distancia de unidad ⬡alas contra unidad sin ficha boca abajo gana Suppressive 1',INDEP:'INDEPENDENT: solo sin ficha de orden al inicio de la activación',REARM:'Rearm: solo ⬡ a ≤3" de otra ⬡ amiga, máx. 1 Detonador',REPAIR:'Repair Vehicle: solo ⬡ defensor en contacto, retira 1 herida',
  SHIELD:'Bring Down the Shields: acciones de consola/transmisor solo en contacto; Transmitter Action solo con ≥6 ranuras y da 1 PV; 3 PV = victoria inmediata del atacante; ronda 4 = victoria del defensor; Refuerzos despliegan ≥1 unidad por Fase Final',
  VEHSTAT:'Stationary: el vehículo no mueve',
  NETTGT:'La unidad en la Red de Emboscada no se puede medir ni atacar',
@@ -85,7 +85,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
      const d1=R.move(S,u.id,u.x,u.y,un.move,true);const d2=R.move(S,u.id,u.x,u.y,un.move,true);if(!d1.error&&!d2.error)viol('REPEAT','dash repetido aceptado');u.done=JSON.parse(snap)[2];
      // atacar dos veces (si hay objetivo en alcance)
      const w0=un.weapons.findIndex(w=>foes.some(f=>distTo(u,f)<=(w.range==='melee'?R.MELEE:effI(S,u,w.range))));
-     if(w0>=0){const f=foes.find(f=>distTo(u,f)<=(un.weapons[w0].range==='melee'?R.MELEE:effI(S,u,un.weapons[w0].range)));const a1=R.attack(D,S,u.id,f.id,w0,rnd);const a2=R.attack(D,S,u.id,f.id,w0,rnd);if(!a1.error&&!a2.error)viol('ATK2','segundo ataque en la misma activación aceptado por el motor');u.done=[]}
+     if(w0>=0){const f=foes.find(f=>distTo(u,f)<=(un.weapons[w0].range==='melee'?R.MELEE:effI(S,u,un.weapons[w0].range)));const rapidI=((function(k){let x=D.units[k],g=0;while(x&&x.dup&&g++<5)x=D.units[x.dup];return x||{}})(u.key).kw||{})['Rapid Fire']!==undefined;const a1=R.attack(D,S,u.id,f.id,w0,rnd);const a2=R.attack(D,S,u.id,f.id,w0,rnd);const a3=R.attack(D,S,u.id,f.id,w0,rnd);if(!a1.error&&!a2.error&&!rapidI)viol('ATK2','segundo ataque en la misma activación aceptado por el motor');if(!a1.error&&a2.error&&/repetida/.test(a2.error)&&rapidI)viol('ATK2','Rapid Fire: segundo ataque rechazado');if(!a1.error&&!a2.error&&!a3.error)viol('ATK2','tercer ataque aceptado');u.done=[]}
      // Fixed: objetivo en el arco contrario debe rechazarse
      {const wi=un.weapons.findIndex(w=>w.kw&&w.kw.Fixed&&String(w.kw.Fixed).toLowerCase().includes('front')&&!String(w.kw.Fixed).toLowerCase().includes('rear'));const f0=foes[0];
       if(wi>=0&&f0){const sv={x:f0.x,y:f0.y,face:u.face};f0.x=u.x-Math.cos(u.face)*4;f0.y=u.y-Math.sin(u.face)*4;const r=R.attack(D,S,u.id,f0.id,wi,rnd);if(!r.error)viol('ARC','arma Fixed Front acepta objetivo en el arco trasero');f0.x=sv.x;f0.y=sv.y;u.done=JSON.parse(snap)[2]}}
@@ -113,10 +113,10 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
    for(let a=0;a<2&&!u.dead;a++){
      const act=chooseAct(S,u,p,Ws[p],rnd);if(!act)break;let r;
      if(act.t==='attack'){
-       if(audit&&u.done.includes('attack'))viol('ATK2','segundo ataque permitido por el motor');
+       if(audit&&u.done.filter(x=>x==='attack').length>=((((function(k){let x=D.units[k],g=0;while(x&&x.dup&&g++<5)x=D.units[x.dup];return x||{}})(u.key).kw||{})['Rapid Fire']!==undefined)?2:1))viol('ATK2','ataque por encima del máximo permitido');
        const w=R.weaponsOf(D,S,u)[act.wi],suppressed=R.suppressed(u.sup,un.courage)&&un.type!=='Droid Trooper';const dice0=w.dice.length;
        const dist=distTo(u,act.f);if(audit&&w.range!=='melee'&&dist>effI(S,u,w.range)+1e-6)viol('RANGE','intento fuera de alcance');
-       const supBefore=act.f.sup;r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);
+       const supBefore=act.f.sup,panBefore=act.f.panics||0,wfExp=audit&&LDI(S,p).includes('Withering Fire')&&((function(k){let x=D.units[k],g=0;while(x&&x.dup&&g++<5)x=D.units[x.dup];return x||{}})(u.key).ic===4)&&w.range!=='melee'&&!act.f.act;r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);const cardF=(function(k){let x=D.units[k],g=0;while(x&&x.dup&&g++<5)x=D.units[x.dup];return x||{}})(act.f.key);if(wfExp&&!r.error&&!act.f.dead&&!act.f.net&&act.f.sup<supBefore+2&&(act.f.panics||0)===panBefore&&!(typeof cardF.courage==='number'&&act.f.sup>=cardF.courage))viol('WFIRE','Withering Fire sin Suppressive 1 (sup '+supBefore+'→'+act.f.sup+', '+act.f.name+' courage '+cardF.courage+' '+JSON.stringify(cardF.kw||{})+')');
        if(!r.error&&audit){if(r.hits+r.crits>dice0)viol('SUPPDICE','más dados que el pool');if(suppressed&&r.hits+r.crits>dice0-1)viol('SUPPDICE','pool no reducido');const dun=R.unit(D,act.f.key);if(act.f.sup>supBefore+3)viol('SUPPCAP','salto de supresión >3')}
      } else if(act.t==='shcon'){const pre=S.card.map(c=>c.tok);r=R.shConsole(D,S,u.id,rnd);if(audit){if(r.error)viol('ACTERR:'+r.error,'shcon');else{const nw=S.card.filter((c,i)=>c.tok&&!pre[i]).map(c=>c.face),d=r.dice.slice();for(const f of nw){const j=d.indexOf(f);if(j<0)viol('SHIELD','ranura llenada sin dado coincidente');else d.splice(j,1)}}}
      } else if(act.t==='shtx'){const f0=S.card.filter(c=>c.tok).length,vp0=S.score[0];r=R.shTransmit(S,u.id);if(audit){if(r.error)viol('ACTERR:'+r.error,'shtx');else{if(f0<6)viol('SHIELD','Transmitter Action con <6 ranuras');if(S.score[0]!==vp0+1||S.card.some(c=>c.tok))viol('SHIELD','Transmitter Action no dio 1 PV o no retiró fichas')}}

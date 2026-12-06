@@ -232,6 +232,16 @@ console.log('specops ok');
  const mk=(sq)=>{const g=S.newGame(D,[sq,0],[['A','A','A'],['A','A','A']],rnd,'shifting');return g};
  for(const [sq,slot,side,t,aim,dod] of [[6,3,'B','Offensive Calibration',1,0],[6,3,'A','Mobility Calibration',0,1]]){const g=mk(sq);g.ld[0]=[t];const us=S.alive(g,0);us.forEach(u=>{u.ord=false;u.aim=0;u.dodge=0});us[0].ord=true;S.roundStartLD(D,g,rnd);a.strictEqual(us[0].aim+us[0].dodge,0,'con ficha de orden no gana');us.slice(1).forEach(u=>{a.strictEqual(u.aim,aim);a.strictEqual(u.dodge,dod)})}
  {const g=mk(5);g.ld[0]=['Advanced AI'];const us=S.alive(g,0);us.forEach(u=>{u.ord=false;u.aim=0});S.roundStartLD(D,g,rnd);us.forEach(u=>a.strictEqual(u.aim,u.name==='B2 Super Battle Droid'?1:0,u.name))}
- {const g=mk(8);g.ld[0]=['Fan Out'];const us=S.alive(g,0);us.forEach(u=>{u.ord=false;u.aim=0;u.dodge=0});const cap=us.find(u=>u.name==='Imperial Special Forces Captain'),tr=us.filter(u=>u.name==='Imperial Special Forces Trooper');
-  if(cap&&tr.length){cap.x=0;cap.y=0;tr[0].x=5;tr[0].y=0;tr.slice(1).forEach(t=>{t.x=30;t.y=30});S.roundStartLD(D,g,rnd);a.strictEqual(tr[0].aim+tr[0].dodge,0,'a ≤8" del capitán: no');tr.slice(1).forEach(t=>a.strictEqual(t.aim+t.dodge,1))}}
+ {const g=mk(8);g.ld[0]=['Fan Out'];const us=S.alive(g,0);us.forEach(u=>{u.ord=false;u.aim=0;u.dodge=0});const cap=us.find(u=>u.name==='Imperial Special Forces'&&u.sub==='Captain'),tr=us.filter(u=>u.name==='Imperial Special Forces'&&u.sub==='Trooper');
+  a.ok(cap&&tr.length>=2,'Special Forces: capitán y tropas');{cap.x=0;cap.y=0;tr[0].x=5;tr[0].y=0;tr.slice(1).forEach(t=>{t.x=30;t.y=30});S.roundStartLD(D,g,rnd);a.strictEqual(tr[0].aim+tr[0].dodge,0,'a ≤8" del capitán: no');tr.slice(1).forEach(t=>a.strictEqual(t.aim+t.dodge,1))}}
  console.log('independent ok')}
+
+// ---- Withering Fire / Follow my Lead / Just Like the Simulations ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=41;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ {const g=S.newGame(D,[2,0],[['A','A','A'],['A','A','A']],rnd,'shifting');g.ld[0]=['Withering Fire'];const a0=S.alive(g,0).find(u=>u.ic===4),d0=S.alive(g,1)[0];a.ok(a0,'unidad ic 4');a0.x=18;a0.y=18;d0.x=20;d0.y=18;
+  const wi=S.weaponsOf(D,g,a0).findIndex(w=>w.range!=='melee');const run=(act,ld)=>{g.ld[0]=ld;a0.done=[];d0.act=act;d0.sup=0;d0.w=d0.max=99;S.attack(D,g,a0.id,d0.id,wi,rnd);return d0.sup};
+  const base=run(false,[]);a.strictEqual(run(false,['Withering Fire']),base+1,'sin ficha facedown: Suppressive 1');a.strictEqual(run(true,['Withering Fire']),base,'defensor ya activado (facedown): sin efecto')}
+ {const g=S.newGame(D,[8,0],[['A','A','A'],['A','A','A']],rnd,'shifting');g.ld[0]=['Follow my Lead'];const us=S.alive(g,0),cap=us.find(u=>u.name==='Imperial Special Forces Captain'),sc=us.filter(u=>u.name==='Scout Trooper');
+  a.ok(cap&&sc.length>=2,'Scout Troopers');{cap.x=10;cap.y=10;sc.forEach((s,i)=>{s.x=10+(i?20:3);s.y=10;s.aim=0;s.dodge=0});S.aim(g,cap.id);a.strictEqual(sc[0].aim,1);if(sc[1])a.strictEqual(sc[1].aim,0);cap.done=[];S.dodge(g,cap.id);a.strictEqual(sc[0].dodge,1)}}
+ {const g=S.newGame(D,[3,0],[['A','A','A'],['A','A','A']],rnd,'shifting');g.ld[0]=['Just Like the Simulations'];const us=S.alive(g,0).slice(0,2);us.forEach(u=>u.sup=2);g.played[0]={idx:g.hand[0][0],units:us.map(u=>u.id)};g.played[1]={idx:g.hand[1][0],units:[]};S.resolveCard(D,g,0,rnd);a.strictEqual(us.filter(u=>u.sup===0).length,1,'solo 1 unidad por ronda')}
+ console.log('wf/fml/jls ok')}
