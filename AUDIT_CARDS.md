@@ -40,3 +40,4 @@ Es un juego aparte: 11 Squads prefabricados (Rebel Troopers/Commandos/Bright Tre
 - 5 misiones (Bring Down the Shields, Transmit the Codes, Disabled Vehicle, …) con reglas de escenario, refuerzos y fichas de ventaja.
 - Cartas en el PDF (páginas 13-32): imágenes 1048x738 (unidad) y 488x740 (loadout/mando); extraídas a /tmp/so (no copiadas al repo todavía).
 - Plan por fases: (1) datos+imágenes de escuadras/loadouts/mando, (2) motor de reglas propias (módulo specops.js con hooks como calamity.js), (3) misiones, (4) UI + IA + tests.
+- Fase 1b hecha: app/data/specops.json (10 escuadras con unidades y 3 cargas A/B cada una, clima, 3 misiones + Condition 'Shifting Priorities', índice de 185 imágenes). Corrección: son 10 escuadras y 3 misiones + tabla de Condición (no 11/5).
