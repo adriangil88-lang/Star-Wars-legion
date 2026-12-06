@@ -26,4 +26,7 @@ for(let sq=0;sq<10;sq++){const h=R.handOf(D,sq);assert(h.length===6,'mano '+sq+'
 const G=R.newGame(D,[0,5],[[],[]],q);const h0=R.cards(D,G,0).find(x=>x.c.title==='Hero of the Rebellion').i,h1=R.cards(D,G,1).find(x=>x.c.title==='Orbital Command Ship').i;
 const us=R.alive(G,0).slice(0,1).map(u=>u.id);assert(R.playCard(D,G,0,h0,us).ok&&R.playCard(D,G,1,h1,R.alive(G,1).map(u=>u.id)).ok);
 assert(R.firstPlayer(D,G)===0,'menos pips primero');R.resolveCard(D,G,0);R.resolveCard(D,G,1);assert(G.units[us[0]].aim===1&&G.units[us[0]].ord);assert(!G.hand[0].includes(h0));assert(R.alive(G,1)[0].surge===1)}
+{const R=S,assert=a,D=require('../data/specops.json'),q=(()=>{let z=11;return()=>(z=(z*1103515245+12345)%2147483648)/2147483648})();const G=R.newGame(D,[0,3],[[],[]],q);
+const ct=R.cards(D,G,0).find(x=>x.c.title==='Feel Like a Hundred').i;R.playCard(D,G,0,ct,[]);R.playCard(D,G,1,R.cards(D,G,1)[0].i,[]);R.resolveCard(D,G,0);assert(G.fx[0].suppressive===1);
+const u=R.alive(G,0)[0],e=R.alive(G,1)[0];e.x=u.x;e.y=u.y-4;const s0=e.sup;R.attack(D,G,u.id,e.id,1,q);assert(e.sup===s0+2,'suppressive +1: '+(e.sup-s0));R.endRound(D,G,q);assert(!G.fx[0].suppressive)}
 console.log('specops ok');
