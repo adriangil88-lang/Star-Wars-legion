@@ -32,7 +32,7 @@ R.newGame=(D,sq,lo,rnd)=>{ // sq:[idx,idx], lo:[['A'|'B' x3],[...]]; D = specops
   for(let p=0;p<2;p++){const q=D.squads[sq[p]];q.units.forEach((nm,i)=>{const m=/^(\d+)x\s*(.+)$/.exec(nm),cnt=m?+m[1]:1,base=(m?m[2]:nm).trim();
     const keys=Object.keys(D.units).filter(k=>{const u=R.unit(D,k);return u&&u.name&&(base.toLowerCase().includes(u.name.toLowerCase())||u.name.toLowerCase().includes(base.toLowerCase()))&&u.faction===q.faction});
     const k=keys[0];if(!k)return;const u=R.unit(D,k);for(let c=0;c<cnt;c++){const id='u'+(n++);S.units[id]={id,owner:p,key:k,name:u.name,w:u.wounds,max:u.wounds,sup:0,x:3+(n%10)*3,y:p?3:33,done:[],acted:false,dead:false}}})}
-  R.setupMission(S);return S};
+  R.setupMission(S);S.terrain=R.terrain(rnd);return S};
 R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
 R.dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 R.alive=(S,p)=>Object.values(S.units).filter(u=>u.owner===p&&!u.dead);
@@ -45,7 +45,7 @@ R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,
   let cols=R.suppDice(w.dice,R.suppressed(a.sup,au.courage)&&!(R.droidCanBeSuppressed===false&&au.type==='Droid Trooper'));
   let f=Dice.rollPool(rnd,'atk',cols).map(x=>x.face);const kw=w.kw||{};if(kw.Critical)f=R.critical(f,kw.Critical);
   const hits=f.filter(x=>x==='hit').length,crits=f.filter(x=>x==='crit').length;
-  const df=Dice.rollPool(rnd,'def',Array(hits+crits).fill(du.def||'white')).map(x=>x.face);let bl=df.filter(x=>x==='block').length+df.filter(x=>x==='surge').length*0;
+  const df=Dice.rollPool(rnd,'def',Array(hits+crits).fill(du.def||'white')).map(x=>x.face);const dfc=R.coverConvert(df,R.coverLevel(S,d)===2?'heavy':R.coverLevel(S,d)===1?'light':'none');let bl=dfc.filter(x=>x==='block').length;
   bl=R.pierce(bl,kw.Pierce||0);const dmg=Math.max(0,hits+crits-bl);d.w-=dmg;if(d.w<=0)d.dead=true;
   if(!(du.type==='Droid Trooper')||true)d.sup+=1; a.acted=true;a.done.push('attack');return{hits,crits,blocks:bl,dmg,dead:d.dead}};
 R.move=(S,id,x,y,speed,dash)=>{const u=S.units[id],act=dash?'dash':'move';if(!R.canAct(u.done,act))return{error:'acción repetida'};
@@ -53,6 +53,10 @@ R.move=(S,id,x,y,speed,dash)=>{const u=S.units[id],act=dash?'dash':'move';if(!R.
   if(Math.hypot(u.x-x,u.y-y)>max+0.001||x<0||y<0||x>R.board.w||y>R.board.h)return{error:'movimiento inválido'};u.x=x;u.y=y;u.done.push(act);return{ok:true}};
 // Misión «Shifting Priorities»: 3 objetivos; jugador 0 = azul (abajo), jugador 1 = rojo (arriba).
 R.OBJ=[{x:7,y:21},{x:18,y:18},{x:29,y:15}];
+// Terreno simplificado: piezas circulares con cobertura ligera/pesada (sin bloqueo de LOS todavía).
+R.terrain=rnd=>{const t=[],kinds=['light','heavy','light','heavy','light','light'];for(let i=0;i<6;i++){let x,y,ok,n=0;do{x=4+rnd()*28;y=8+rnd()*20;ok=t.every(o=>Math.hypot(o.x-x,o.y-y)>7)&&R.OBJ.every(o=>Math.hypot(o.x-x,o.y-y)>5);n++}while(!ok&&n<50);if(ok)t.push({x,y,r:2.5,cover:kinds[i]})}return t};
+R.coverOf=(S,u)=>{let c='none';for(const t of S.terrain||[])if(Math.hypot(t.x-u.x,t.y-u.y)<=t.r){if(t.cover==='heavy')return'heavy';c='light'}return c};
+R.coverLevel=(S,u)=>{let n={none:0,light:1,heavy:2}[R.coverOf(S,u)];if(R.condActive(S,'inclement'))n=Math.min(2,n+1);return n};
 R.setupMission=S=>{S.mission='shifting';S.obj=R.OBJ.map(o=>Object.assign({},o));S.prio=null;S.extra=false;return S};
 R.rollPriority=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','black').face;S.prio=f==='crit'?2:f==='surge'?0:f==='hit'?1:null;return f};
 R.control=(S,o)=>{const c=[0,0];for(const u of Object.values(S.units))if(!u.dead&&Math.hypot(u.x-o.x,u.y-o.y)<=3)c[u.owner]++;return c[0]>c[1]?0:c[1]>c[0]?1:null};
