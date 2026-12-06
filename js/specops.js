@@ -232,6 +232,11 @@ R.spendHook=(S,u,kind)=>{if(!S.ld||u.vehicle)return;const p=u.owner;
 R.roundStartLD=(D,S,rnd)=>{const out=[];for(let p=0;p<2;p++){const us=R.alive(S,p).filter(u=>!u.vehicle&&!u.cov);
   if(S.round===1&&R.has(S,p,'Dug In')){us.forEach(u=>u.dodge=(u.dodge||0)+1);out.push('Dug In: cada unidad de '+(p?'rival':'tu')+' escuadra gana 1 ficha de esquiva')}
   if(S.round===S.max&&R.has(S,p,'Desperation')){us.forEach(u=>{u.sup=0});out.push('Desperation: cada unidad se recupera')}
+  // INDEPENDENT: Aim/Dodge X — al inicio de la Fase de Activación, si la unidad no tiene ficha de orden, gana X fichas (Mobility/Offensive Calibration, Advanced AI, Fan Out)
+  {const ind=(u,k)=>{if(u.ord)return;if(k==='aim')u.aim=(u.aim||0)+1;else u.dodge=(u.dodge||0)+1;out.push('Independent: '+u.name+' ('+u.id+') gana 1 ficha de '+(k==='aim'?'apuntar':'esquivar'))};
+   if(R.has(S,p,'Mobility Calibration'))us.forEach(u=>ind(u,'dodge'));if(R.has(S,p,'Offensive Calibration'))us.forEach(u=>ind(u,'aim'));
+   if(R.has(S,p,'Advanced AI'))us.filter(u=>u.name==='B2 Super Battle Droid').forEach(u=>ind(u,'aim'));
+   if(R.has(S,p,'Fan Out'))us.filter(u=>u.name==='Imperial Special Forces Trooper'&&!u.ord&&!us.some(c=>c.name==='Imperial Special Forces Captain'&&R.dist(u,c)<=8+1e-9)).forEach(u=>{ind(u,R.pick(S,p,'Fan Out: ¿ficha de apuntar o de esquivar?',['aim','dodge'],o=>o==='aim'?2:1))})}
   if(R.has(S,p,'Priority Target')){const foes=R.alive(S,1-p).filter(f=>!f.vehicle&&!f.net);const ch=[];for(let k=0;k<2;k++){const o=foes.filter(f=>!ch.includes(f));const t=R.pick(S,p,'Priority Target: elige un enemigo (observación)',o,f=>f.w);if(t){ch.push(t);t.obs=(t.obs||0)+1}}out.push('Priority Target: '+ch.map(f=>f.name).join(' y ')+' ganan 1 observación')}}return out};
 // Inicio de la activación de una unidad: Complete the Mission / Mission Tactics / Aggressive Strategy (a ≤3" de una ficha de objetivo)
 R.activationStartLD=(S,id)=>{const u=S.units[id],out=[];if(!u||u.dead||!S.obj)return out;if(!S.obj.some(o=>R.dist(u,{x:o.x,y:o.y,rad:0})<=3))return out;

@@ -226,3 +226,12 @@ console.log('specops ok');
  const nh=all.find(u=>u.ic!==2);if(nh){nh.det=0;a.ok(S.rearm(G,nh.id).error,'solo ⬡')}
  const d=S.alive(G,0).find(u=>u.ic===2),v=G.units[G.vehicleId];if(d){d.x=v.x+S.VEH_R+S.rad(d)+0.1;d.y=v.y;v.w=v.max;a.ok(S.repairVehicle(G,d.id).error,'sin daño');v.w=v.max-3;a.ok(S.repairVehicle(G,d.id).ok);a.strictEqual(v.w,v.max-2);d.done=[];d.x=v.x+8;a.ok(S.repairVehicle(G,d.id).error,'sin contacto')}
  console.log('rearm/repair ok')}
+
+// ---- INDEPENDENT (Mobility/Offensive Calibration, Advanced AI, Fan Out) ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=33;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const mk=(sq)=>{const g=S.newGame(D,[sq,0],[['A','A','A'],['A','A','A']],rnd,'shifting');return g};
+ for(const [sq,slot,side,t,aim,dod] of [[6,3,'B','Offensive Calibration',1,0],[6,3,'A','Mobility Calibration',0,1]]){const g=mk(sq);g.ld[0]=[t];const us=S.alive(g,0);us.forEach(u=>{u.ord=false;u.aim=0;u.dodge=0});us[0].ord=true;S.roundStartLD(D,g,rnd);a.strictEqual(us[0].aim+us[0].dodge,0,'con ficha de orden no gana');us.slice(1).forEach(u=>{a.strictEqual(u.aim,aim);a.strictEqual(u.dodge,dod)})}
+ {const g=mk(5);g.ld[0]=['Advanced AI'];const us=S.alive(g,0);us.forEach(u=>{u.ord=false;u.aim=0});S.roundStartLD(D,g,rnd);us.forEach(u=>a.strictEqual(u.aim,u.name==='B2 Super Battle Droid'?1:0,u.name))}
+ {const g=mk(8);g.ld[0]=['Fan Out'];const us=S.alive(g,0);us.forEach(u=>{u.ord=false;u.aim=0;u.dodge=0});const cap=us.find(u=>u.name==='Imperial Special Forces Captain'),tr=us.filter(u=>u.name==='Imperial Special Forces Trooper');
+  if(cap&&tr.length){cap.x=0;cap.y=0;tr[0].x=5;tr[0].y=0;tr.slice(1).forEach(t=>{t.x=30;t.y=30});S.roundStartLD(D,g,rnd);a.strictEqual(tr[0].aim+tr[0].dodge,0,'a ≤8" del capitán: no');tr.slice(1).forEach(t=>a.strictEqual(t.aim+t.dodge,1))}}
+ console.log('independent ok')}

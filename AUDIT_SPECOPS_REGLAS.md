@@ -251,3 +251,6 @@ Verificación: tests de nodo, regla SHIELD del árbitro (contacto, ≥6 ranuras,
 
 ## Despliegue (frases 20–23)
 `R.deployOk` y `R.deployCheck` validan que ninguna unidad se coloque en contacto de peana con una enemiga (y, si se da zona, dentro de ella); prueba «deploy ok» en las 4 misiones. Colocación alternada IMPLEMENTADA en Shifting Priorities (`R.ZONE` medida del mapa p.8: azul = 3" inferiores, rojo = 3" superiores; empieza el azul; popup/botones por unidad; prueba «deploy alt ok» y prueba de UI). La colocación de la IA es una heurística de reparto aleatorio en su zona (NO aprendida). PENDIENTE: zonas de despliegue de las otras 3 misiones en modo interactivo (hoy automático).
+
+## INDEPENDENT: Aim/Dodge (Mobility Calibration, Offensive Calibration, Advanced AI, Fan Out)
+Implementado en `R.roundStartLD` (tras emitir órdenes, = inicio de la Fase de Activación): la unidad SIN ficha de orden gana la ficha (el modelo de orden es `u.ord`). Fan Out: tropas Special Forces a más de 8" de un Capitán Special Forces amigo; la elección aim/dodge es del jugador (popup) o de la IA (R.pick). Advanced AI: solo B2 Super Battle Droid. «Dooce» del OCR = Dodge. Prueba «independent ok»; regla INDEP del árbitro con mutación detectada (64 violaciones). HIPÓTESIS: «ficha de orden» = la unidad ha recibido orden esta ronda.

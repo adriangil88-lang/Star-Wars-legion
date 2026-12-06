@@ -30,7 +30,7 @@ const RULE={ // frase del reglamento → id
  LDSTART:'Cargas: Dug In (ronda 1: +1 esquiva a cada unidad), Desperation (última ronda: se recuperan), Priority Target (2 enemigos distintos ganan observación)',
  LDCOND:'Cargas que ignoran Cover of Darkness / Inclement Weather / Comms Disruption',
  TOKENS:'Fichas de apuntar/esquiva/surge/observación: enteros ≥0; todas se retiran en la Fase Final (Remove Tokens); apuntar se gasta solo con dados en blanco y esquiva cancela 1 impacto por ficha',
- REARM:'Rearm: solo ⬡ a ≤3" de otra ⬡ amiga, máx. 1 Detonador',REPAIR:'Repair Vehicle: solo ⬡ defensor en contacto, retira 1 herida',
+ INDEP:'INDEPENDENT: solo sin ficha de orden al inicio de la activación',REARM:'Rearm: solo ⬡ a ≤3" de otra ⬡ amiga, máx. 1 Detonador',REPAIR:'Repair Vehicle: solo ⬡ defensor en contacto, retira 1 herida',
  SHIELD:'Bring Down the Shields: acciones de consola/transmisor solo en contacto; Transmitter Action solo con ≥6 ranuras y da 1 PV; 3 PV = victoria inmediata del atacante; ronda 4 = victoria del defensor; Refuerzos despliegan ≥1 unidad por Fase Final',
  VEHSTAT:'Stationary: el vehículo no mueve',
  NETTGT:'La unidad en la Red de Emboscada no se puede medir ni atacar',
@@ -63,6 +63,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
   const mp=S.played.map((pl,p)=>R.maxOrders(D,S,p));const preSup=Object.values(S.units).map(u=>[u.id,u.dodge||0,u.sup,u.obs||0]);const out=R.resolveAll(D,S,rnd);S.turn=R.firstPlayer(D,S,rnd);
   if(audit)for(let p=0;p<2;p++){const L=LDI(S,p);const mine=Object.values(S.units).filter(u=>u.owner===p&&!u.dead&&!u.vehicle&&!u.cov);
    if(S.round===1&&L.includes('Dug In')&&mine.some(u=>(u.dodge||0)<1))viol('LDSTART','Dug In no dio esquiva');
+   {const ind=(t,k,f)=>{if(!L.includes(t))return;for(const u of mine.filter(f||(()=>true))){if(!u.ord&&(u[k]||0)<1)viol('INDEP',t+': unidad sin ficha de orden no ganó '+k);if(u.ord&&k==='aim'&&(u.aim||0)>0&&t!=='Fan Out')viol('INDEP',t+': unidad CON ficha de orden ganó aim')}};ind('Offensive Calibration','aim');ind('Mobility Calibration','dodge');ind('Advanced AI','aim',u=>u.name==='B2 Super Battle Droid')}
    if(S.round===S.max&&L.includes('Desperation')&&mine.some(u=>u.sup>0))viol('LDSTART','Desperation no recuperó');
    if(L.includes('Priority Target')){const gained=Object.values(S.units).filter(u=>u.owner!==p&&!u.dead&&(u.obs||0)>(preSup.find(x=>x[0]===u.id)||[0,0,0,0])[3]).length;if(gained<Math.min(2,Object.values(S.units).filter(u=>u.owner!==p&&!u.dead&&!u.vehicle&&!u.net).length))viol('LDSTART','Priority Target eligió '+gained)}}
   if(audit){if(S.played.some((pl,p)=>pl.units.length>mp[p]))viol('ORDERS','órdenes>n')}
