@@ -182,7 +182,7 @@ if(require.main===module){
    const wr=rate(Ws,role,300,true),b0=rate(base,role,300,true);if(wr>b0+(MIS==='shields'?.03:.05)&&(wr>.5||MIS==='shields')){W[role]=cand;log.push({gen,role,wr,b0})}}
   const fin=rate(W,0,N),fin0=rate([W0,W0],0,N);
   console.log((MIS==='shields'?'Bring Down the Shields (seat0=atacante, seat1=defensor)':MIS==='codes'?'Transmit the Codes! (seat0=Crack Squad, seat1=defensor)':'Disabled Vehicle')+': pesos seat0',JSON.stringify(W[0]),'\n pesos emboscador',JSON.stringify(W[1]),'mejoras',log.length);
-  console.log('victorias del defensor: aprendido vs aprendido',fin.toFixed(3),'| base vs base',fin0.toFixed(3));
+  console.log((MIS==='vehicle'?'victorias del DEFENSOR (seat0)':MIS==='codes'?'victorias de Crack Squad (atacante, seat0)':'victorias del ATACANTE (seat0)')+': aprendido vs aprendido',fin.toFixed(3),'| base vs base',fin0.toFixed(3));
   if(G>0)fs.writeFileSync(__dirname+'/../app/data/specops_ai_'+MIS+'.json',JSON.stringify({seat0:W[0],seat1:W[1],defender:W[MIS==='codes'?1:0],ambusher:W[1],gens:G,improvements:log}));
   let viol0=0;for(let i=0;i<N;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];play(sa,lo,W,rnd,true,MIS)}
   console.log('VIOLACIONES por regla:');for(const [k,v] of Object.entries(V))console.log(' ',k,v.n,'|',RULE[k.split(':')[0]]||'',v.ej||'');if(!Object.keys(V).length)console.log('  ninguna');return}
