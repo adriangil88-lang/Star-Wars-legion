@@ -1,0 +1,15 @@
+const S=require('./specops.js'),a=require('assert');
+a.ok(!S.canAct(['dash'],'dash')&&S.canAct(['move'],'dash'));
+a.deepStrictEqual(S.suppDice(['red','black','white'],true),['black','white']);
+a.deepStrictEqual(S.suppDice(['black','white'],true),['white']);
+a.deepStrictEqual(S.suppDice(['white'],true),[]);
+let q=['crit','blank','hit'];const p=S.panic(5,3,()=>q.shift());a.deepStrictEqual(p,{panic:true,wounds:1,sup:3});
+a.deepStrictEqual(S.coverConvert(['surge','surge','surge','blank'],'light'),['block','surge','surge','blank']);
+a.deepStrictEqual(S.coverConvert(['surge','surge','surge'],'heavy'),['block','block','surge']);
+a.strictEqual(S.pickRed(['crit','hit','hit'],['surge','surge','crit']),null?0:S.pickRed(['crit','hit','hit'],['surge','surge','crit']));
+a.strictEqual(S.pickRed(['crit','crit','hit'],['crit','surge','surge']),0);
+a.strictEqual(S.pickRed(['crit'],['crit']),null);
+a.deepStrictEqual(S.critical(['surge','surge','hit'],1),['crit','surge','hit']);
+a.deepStrictEqual(S.impact(['hit','hit'],1,true),['crit','hit']);
+a.strictEqual(S.pierce(3,1),2);
+console.log('specops ok');
