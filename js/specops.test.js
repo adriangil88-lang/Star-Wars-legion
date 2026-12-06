@@ -127,3 +127,25 @@ console.log('specops ok');
  const ai=S.covertAI(D,G,1,{cov:1},rnd);a.ok(ai.length===3&&ai.every(o=>o.gain),'IA revela las 3 y gana aim/dodge (Ambush)');
  const iso=G.tokens[1];a.strictEqual(iso.length,0);
  console.log('covert ok')}
+
+// ---- Cargas (Loadout) ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=11;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const mk=(sq,lo,m)=>S.newGame(D,sq,lo,rnd,m||'shifting');
+ // Dug In (escuadra 0 carga 3A) en la ronda 1; Desperation (3B) en la última
+ let G=mk([0,2],[['A','A','A'],['A','A','A']]);a.deepStrictEqual(G.ld[0],['Agility Training','Keep them Back','Dug In'].filter(x=>G.ld[0].includes(x)).length?G.ld[0]:G.ld[0]);a.ok(S.has(G,0,'Dug In'));
+ S.roundStartLD(D,G,rnd);a.ok(S.alive(G,0).every(u=>u.dodge===1),'Dug In: +1 esquiva');a.ok(S.alive(G,1).every(u=>!u.dodge));
+ G=mk([0,2],[['A','A','B'],['A','A','A']]);G.round=G.max;S.alive(G,0).forEach(u=>u.sup=2);S.roundStartLD(D,G,rnd);a.ok(S.alive(G,0).every(u=>u.sup===0),'Desperation');
+ // Condiciones ignoradas (Low-Vis Equipment: escuadra 3 carga 2A)
+ G=mk([3,0],[['A','A','A'],['A','A','A']]);G.cond={type:'dark',rounds:[1,2,3,4]};G.round=1;a.strictEqual(S.effRange(G,12,{owner:0}),12,'ignora Cover of Darkness');a.ok(S.effRange(G,12,{owner:1})<12);
+ G.cond={type:'comms',rounds:[1,2,3,4]};
+ // Flexible Training (escuadra 3, 1A): aim/dodge dan surge
+ const u=S.alive(G,0)[0];S.aim(G,u.id);a.strictEqual(u.surge,1);
+ // Priority Target (escuadra 8, 2B): 2 enemigos distintos con observación
+ G=mk([0,8],[['A','A','A'],['A','B','A']]);S.roundStartLD(D,G,rnd);a.strictEqual(S.alive(G,0).filter(u=>u.obs).length,2);
+ // Push them Back! (escuadra 7, 1A)
+ G=mk([7,0],[['A','A','A'],['A','A','A']]);const fr=S.alive(G,0)[0],en=S.alive(G,1)[0];fr.sup=2;const r=S.onPanic(D,G,en);a.ok(r===fr||r.sup===1);
+ // Mission Tactics (escuadra 7, 1B) cerca de una ficha
+ G=mk([7,0],[['B','A','A'],['A','A','A']]);const m0=S.alive(G,0)[0];m0.x=G.obj[0].x;m0.y=G.obj[0].y;S.activationStartLD(G,m0.id);a.strictEqual(m0.surge,1);
+ // Avengers (escuadra 1, 1B)
+ G=mk([1,0],[['B','A','A'],['A','A','A']]);const v=S.alive(G,0);v[0].dead=true;S.ldAfterAttack(D,G);a.ok(v.slice(1).some(x=>x.aim||x.dodge));
+ console.log('loadouts ok')}

@@ -27,6 +27,8 @@ const RULE={ // frase del reglamento → id
  CODACT:'Halt!/Secure the Package/Objective Action solo en las condiciones del texto (3", bando correcto, sin repetir)',
  CARDRANK:'Órdenes de cartas con restricción de icono de rango: solo a unidades del grupo indicado en el encabezado de la carta',
  COVERT:'Despliegue Encubierto: ficha boca abajo en vez de la unidad; sin órdenes hasta estar en el campo; se revela en la Fase Final y se despliega a ≤10" de la ficha',
+ LDSTART:'Cargas: Dug In (ronda 1: +1 esquiva a cada unidad), Desperation (última ronda: se recuperan), Priority Target (2 enemigos distintos ganan observación)',
+ LDCOND:'Cargas que ignoran Cover of Darkness / Inclement Weather / Comms Disruption',
  VEHSTAT:'Stationary: el vehículo no mueve',
  NETTGT:'La unidad en la Red de Emboscada no se puede medir ni atacar',
  DET:'Detonator: requiere ficha, máx. 1, excluyente con atacar, 10 dados blancos −1 por pulgada',
@@ -43,15 +45,23 @@ const W0=Object.assign({},R.AI.W0);
 function distTo(a,b){return R.dist(a,b)}
 function cands(S,u,p,W){return R.AI.cands(D,S,u,p,W)}
 function chooseAct(S,u,p,W,rnd){return R.AI.choose(D,S,u,p,W,rnd)}
+// Oráculo independiente de cargas (lee el texto de las cartas por título; no usa R.has)
+const LDI=(S,p)=>[1,2,3].map(sl=>{const c=D.loadoutCards.find(c=>c.squad===S.sq[p]&&c.slot===sl&&c.side===S.lo[p][sl-1]);return c&&c.title}).filter(Boolean);
+const effI=(S,u,r)=>{if(typeof r!=='number')return r;const dark=S.cond&&S.cond.type==='dark'&&S.cond.rounds.includes(S.round);const ign=LDI(S,u.owner).some(t=>t==='Low-Vis Equipment'||t==='Home Territory');return dark&&!ign?Math.min(r,Math.max(6,r-4)):r};
 // -------- partida con árbitro --------
 function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mission,Ws&&Ws[1]);let guard=0;
  const cardPick=(p)=>{const h=R.cards(D,S,p);const W=Ws[p];h.sort((a,b)=>(a.c.pips-b.c.pips)*(W.pipPref>=0?1:-1)+(rnd()-.5)*.5);const non=h.filter(x=>!R.isSO(x.c));return (non.length?non[0]:h[0]).i};
+ if(audit&&rnd()<.6)R.rollCondition(S,rnd); // condición de clima en parte de las partidas (para auditar las cargas que la ignoran)
  while(!S.over&&guard++<12){
   // fase de mando
   for(let p=0;p<2;p++){const i=cardPick(p);R.playCard(D,S,p,i,[]);const m=R.maxOrders(D,S,p);const al=R.pickOrders(D,S,p,S.played[p].idx,R.alive(S,p).filter(u=>!u.vehicle&&!u.cov).sort(()=>rnd()-.5),m);S.played[p].units=al}
   if(audit)for(let p=0;p<2;p++)if(S.played[p].units.some(i=>S.units[i].cov))viol('COVERT','orden a unidad con Despliegue Encubierto');
   if(audit)for(let p=0;p<2;p++){const c=D.commandCards[S.played[p].idx];if(c.og){const gs=S.played[p].units.map(i=>S.units[i].ic);const ok=c.og.some(alt=>{const cnt=alt.map(()=>0);let bad=false;const tot=alt.reduce((t,x)=>t+x.n,0);if(gs.length>tot)return false;const spec=gs.filter(g=>alt.some(x=>x.g&&x.g.includes(g)));const anyCap=alt.filter(x=>!x.g).reduce((t,x)=>t+x.n,0);const byGrp={};gs.forEach(g=>byGrp[g]=(byGrp[g]||0)+1);let used=0;for(const x of alt.filter(x=>x.g)){let k=x.n;for(const g of x.g){const t=Math.min(k,byGrp[g]||0);if(byGrp[g])byGrp[g]-=t;k-=t}}const rest=Object.values(byGrp).reduce((t,v)=>t+v,0);return rest<=anyCap});if(!ok)viol('CARDRANK',c.title+' grupos '+gs.join(','))}}
-  const mp=S.played.map((pl,p)=>R.maxOrders(D,S,p));const out=R.resolveAll(D,S,rnd);S.turn=R.firstPlayer(D,S,rnd);
+  const mp=S.played.map((pl,p)=>R.maxOrders(D,S,p));const preSup=Object.values(S.units).map(u=>[u.id,u.dodge||0,u.sup,u.obs||0]);const out=R.resolveAll(D,S,rnd);S.turn=R.firstPlayer(D,S,rnd);
+  if(audit)for(let p=0;p<2;p++){const L=LDI(S,p);const mine=Object.values(S.units).filter(u=>u.owner===p&&!u.dead&&!u.vehicle&&!u.cov);
+   if(S.round===1&&L.includes('Dug In')&&mine.some(u=>(u.dodge||0)<1))viol('LDSTART','Dug In no dio esquiva');
+   if(S.round===S.max&&L.includes('Desperation')&&mine.some(u=>u.sup>0))viol('LDSTART','Desperation no recuperó');
+   if(L.includes('Priority Target')){const gained=Object.values(S.units).filter(u=>u.owner!==p&&!u.dead&&(u.obs||0)>(preSup.find(x=>x[0]===u.id)||[0,0,0,0])[3]).length;if(gained!==Math.min(2,Object.values(S.units).filter(u=>u.owner!==p&&!u.dead&&!u.vehicle&&!u.net).length))viol('LDSTART','Priority Target eligió '+gained)}}
   if(audit){if(S.played.some((pl,p)=>pl.units.length>mp[p]))viol('ORDERS','órdenes>n')}
   Object.values(S.units).forEach(u=>u.act=false);let acts=[0,0];
   for(let step=0;step<200;step++){
@@ -70,8 +80,8 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
      // dash dos veces
      const d1=R.move(S,u.id,u.x,u.y,un.move,true);const d2=R.move(S,u.id,u.x,u.y,un.move,true);if(!d1.error&&!d2.error)viol('REPEAT','dash repetido aceptado');u.done=JSON.parse(snap)[2];
      // atacar dos veces (si hay objetivo en alcance)
-     const w0=un.weapons.findIndex(w=>foes.some(f=>distTo(u,f)<=(w.range==='melee'?R.MELEE:R.effRange(S,w.range))));
-     if(w0>=0){const f=foes.find(f=>distTo(u,f)<=(un.weapons[w0].range==='melee'?R.MELEE:R.effRange(S,un.weapons[w0].range)));const a1=R.attack(D,S,u.id,f.id,w0,rnd);const a2=R.attack(D,S,u.id,f.id,w0,rnd);if(!a1.error&&!a2.error)viol('ATK2','segundo ataque en la misma activación aceptado por el motor');u.done=[]}
+     const w0=un.weapons.findIndex(w=>foes.some(f=>distTo(u,f)<=(w.range==='melee'?R.MELEE:effI(S,u,w.range))));
+     if(w0>=0){const f=foes.find(f=>distTo(u,f)<=(un.weapons[w0].range==='melee'?R.MELEE:effI(S,u,un.weapons[w0].range)));const a1=R.attack(D,S,u.id,f.id,w0,rnd);const a2=R.attack(D,S,u.id,f.id,w0,rnd);if(!a1.error&&!a2.error)viol('ATK2','segundo ataque en la misma activación aceptado por el motor');u.done=[]}
      // Fixed: objetivo en el arco contrario debe rechazarse
      {const wi=un.weapons.findIndex(w=>w.kw&&w.kw.Fixed&&String(w.kw.Fixed).toLowerCase().includes('front')&&!String(w.kw.Fixed).toLowerCase().includes('rear'));const f0=foes[0];
       if(wi>=0&&f0){const sv={x:f0.x,y:f0.y,face:u.face};f0.x=u.x-Math.cos(u.face)*4;f0.y=u.y-Math.sin(u.face)*4;const r=R.attack(D,S,u.id,f0.id,wi,rnd);if(!r.error)viol('ARC','arma Fixed Front acepta objetivo en el arco trasero');f0.x=sv.x;f0.y=sv.y;u.done=JSON.parse(snap)[2]}}
@@ -92,7 +102,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
       if(u.owner===1&&v&&!v.dead){const wi=un.weapons.findIndex(w=>w.range!=='melee'&&!(w.kw&&w.kw.Impact!==undefined)&&!(w.kw&&w.kw.Fixed));
        if(wi>=0){const sv={x:u.x,y:u.y};u.x=v.x+Math.cos(v.face)*5;u.y=v.y+Math.sin(v.face)*5;const r=R.attack(D,S,u.id,v.id,wi,rnd);if(!r.error)viol('HEAVY','Heavy Armor no impidió el ataque desde el arco frontal');u.x=sv.x;u.y=sv.y;u.done=JSON.parse(snap)[2]}}}
      // atacar fuera de alcance
-     const far=foes.find(f=>distTo(u,f)>40-0);const fr=foes.sort((a,b)=>distTo(u,b)-distTo(u,a))[0];if(fr){const maxr=Math.max(...un.weapons.map(w=>w.range==='melee'?R.MELEE:R.effRange(S,w.range)));if(distTo(u,fr)>maxr+.01){const rr=R.attack(D,S,u.id,fr.id,un.weapons.length-1,rnd);if(!rr.error)viol('RANGE','ataque fuera de alcance aceptado');u.done=[]}}
+     const far=foes.find(f=>distTo(u,f)>40-0);const fr=foes.sort((a,b)=>distTo(u,b)-distTo(u,a))[0];if(fr){const maxr=Math.max(...un.weapons.map(w=>w.range==='melee'?R.MELEE:effI(S,u,w.range)));if(distTo(u,fr)>maxr+.01){const rr=R.attack(D,S,u.id,fr.id,un.weapons.length-1,rnd);if(!rr.error)viol('RANGE','ataque fuera de alcance aceptado');u.done=[]}}
    }
    const startPos={x:u.x,y:u.y};
    for(let a=0;a<2&&!u.dead;a++){
@@ -100,7 +110,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){const S=R.newGame(D,sq,lo,rnd,mis
      if(act.t==='attack'){
        if(audit&&u.done.includes('attack'))viol('ATK2','segundo ataque permitido por el motor');
        const w=R.weaponsOf(D,S,u)[act.wi],suppressed=R.suppressed(u.sup,un.courage)&&un.type!=='Droid Trooper';const dice0=w.dice.length;
-       const dist=distTo(u,act.f);if(audit&&w.range!=='melee'&&dist>R.effRange(S,w.range)+1e-6)viol('RANGE','intento fuera de alcance');
+       const dist=distTo(u,act.f);if(audit&&w.range!=='melee'&&dist>effI(S,u,w.range)+1e-6)viol('RANGE','intento fuera de alcance');
        const supBefore=act.f.sup;r=R.attack(D,S,u.id,act.f.id,act.wi,rnd);
        if(!r.error&&audit){if(r.hits+r.crits>dice0)viol('SUPPDICE','más dados que el pool');if(suppressed&&r.hits+r.crits>dice0-1)viol('SUPPDICE','pool no reducido');const dun=R.unit(D,act.f.key);if(act.f.sup>supBefore+3)viol('SUPPCAP','salto de supresión >3')}
      } else if(act.t==='secure'){r=R.securePackage(S,u.id);if(audit&&r.error)viol('ACTERR:'+r.error,'secure')
