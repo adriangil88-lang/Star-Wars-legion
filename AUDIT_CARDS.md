@@ -44,3 +44,4 @@ Es un juego aparte: 11 Squads prefabricados (Rebel Troopers/Commandos/Bright Tre
 - Fase 2 (parcial): js/specops.js con reglas puras (dash/no repetir acción, supresión por dados, pánico, cobertura por Surge→Block, color rojo, Covert Deploy, Critical/Impact/Pierce) + test. Falta: transcribir stats de las 85 cartas de unidad, integrar en el motor (modo propio de partida), misiones, UI e IA.
 - specops.json units: c-000..c-007 transcritas (verde=Heridas, pips rosa=Velocidad, amarillo=Valor, cubo=dado de defensa; Immobilized Vehicle 15 heridas).
 - Spec-Ops: unidades (54 únicas+30 dups), 60 cartas Loadout (OCR de texto + imagen, 6 por escuadra A/B sin duplicados) en specops.json loadoutCards. Pendiente: 40 cartas de mando, motor, misiones, UI, IA.
+- Spec-Ops: 40 cartas de mando catalogadas (imagen + OCR aproximado; verificar título/coste visualmente al implementar).
