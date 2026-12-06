@@ -248,7 +248,7 @@ R.DZ=[{x0:9,y0:0,x1:15,y1:3},{x0:33,y0:21,x1:36,y1:27}];
 R.CZ={x0:0,y0:27,x1:9,y1:36}; // Crack Squad (rojo): 9"×9" esquina inferior izquierda (medido: 8,9")
 R.TX_R=0.5;R.TX_CONTACT=0.15; // HIPÓTESIS: tamaño de la ficha Transmitter no dado en el PDF
 R.ADV_R=3;  // «at 3”» del texto
-R.CLAIM_R=3; // HIPÓTESIS: distancia de Contesting no legible en el PDF (glifo); se usa 3"
+R.TOK_R=0.5; // HIPÓTESIS: tamaño de las fichas (no dado). Reclamar una ficha exige contacto de peana (Spec-Ops p.2: «A trooper unit must be in base contact with an unclaimed objective token»)
 R.setupCodes=(D,S,rnd,opt)=>{S.mission='codes';S.obj=null;S.prio=null;S.tx=R.TX.map(t=>({x:t.x,y:t.y,claimed:true}));S.advTokens=[];S.looked=[];
   // owner 0 = Crack Squad (rojo), owner 1 = defensor (azul)
   const cs=Object.values(S.units).filter(u=>u.owner===0),df=Object.values(S.units).filter(u=>u.owner===1);
@@ -267,7 +267,7 @@ R.sweep=(D,S)=>{if(S.mission!=='codes')return;
   for(const t of S.tx)if(t.claimed&&Object.values(S.units).some(u=>!u.dead&&u.owner===1&&u.ic===2&&Math.max(0,Math.hypot(u.x-t.x,u.y-t.y)-R.rad(u)-R.TX_R)<=R.TX_CONTACT))t.claimed=false};
 // Acción «Secure the Package»: reclama una ficha de ventaja sin reclamar como si fuera una ficha de objetivo
 R.securePackage=(S,id)=>{const u=S.units[id];if(S.mission!=='codes'||u.owner!==0||u.dead||u.adv)return{error:'no aplicable'};if(!R.canAct(u.done,'secure'))return{error:'acción repetida'};
-  const i=S.advTokens.findIndex(t=>Math.hypot(t.x-u.x,t.y-u.y)-R.rad(u)<=R.CLAIM_R);if(i<0)return{error:'sin ficha al alcance'};u.adv=S.advTokens.splice(i,1)[0].n;u.done.push('secure');u.acted=true;return{ok:true,n:u.adv}};
+  if(!/Trooper/.test(u.ut||''))return{error:'solo unidades Trooper pueden reclamar fichas'};const i=S.advTokens.findIndex(t=>Math.hypot(t.x-u.x,t.y-u.y)-R.rad(u)-R.TOK_R<=R.TX_CONTACT);if(i<0)return{error:'sin ficha al alcance'};u.adv=S.advTokens.splice(i,1)[0].n;u.done.push('secure');u.acted=true;return{ok:true,n:u.adv}};
 // Acción «Objective Action»: el líder con ficha elige otros líderes a 3"; se retiran todas las fichas y se reasignan una a cada uno (perm = nueva asignación)
 R.objAction=(S,id,targets,rnd,assign)=>{const u=S.units[id];if(S.mission!=='codes'||u.owner!==0||u.dead||!u.adv)return{error:'no aplicable'};if(!R.canAct(u.done,'objact'))return{error:'acción repetida'};
   if(!targets.length)return{error:'elige al menos una unidad'};const ts=targets.map(t=>S.units[t]);if(ts.some(t=>t.dead||t.owner!==0||R.dist(u,t)>R.ADV_R))return{error:'objetivo no válido'};
@@ -280,7 +280,7 @@ R.objAction=(S,id,targets,rnd,assign)=>{const u=S.units[id];if(S.mission!=='code
 R.halt=(S,id,tid)=>{const u=S.units[id],t=S.units[tid];if(S.mission!=='codes'||u.owner!==1||u.dead||!t||t.owner!==0||t.dead||!t.adv)return{error:'no aplicable'};if(!R.canAct(u.done,'halt'))return{error:'acción repetida'};
   if(R.dist(u,t)>R.ADV_R)return{error:'fuera de 3"'};u.done.push('halt');u.acted=true;S.looked.push({id:tid,adv:t.adv,by:'halt'});return{ok:true,adv:t.adv}};
 // Objetivos de movimiento de la IA en Transmit the Codes!: el portador de los Códigos va al transmisor reclamado más cercano; el resto escolta; el defensor cierra sobre transmisores (hexágonos) y portadores
-R.codesTargets=(S,u,p)=>{const tx=S.tx.filter(t=>t.claimed);if(p===0)return u.adv===1?tx:Object.values(S.units).filter(o=>!o.dead&&o.owner===0&&o.adv===1&&o!==u).concat(tx.slice(0,0));
+R.codesTargets=(S,u,p)=>{const tx=S.tx.filter(t=>t.claimed);if(p===0)return u.adv===1?tx:S.advTokens.length&&!u.adv?S.advTokens.slice():Object.values(S.units).filter(o=>!o.dead&&o.owner===0&&o.adv===1&&o!==u).concat(tx.slice(0,0));
   return u.ic===2?tx:Object.values(S.units).filter(o=>!o.dead&&o.owner===0&&o.adv)};
 // ---- IA con pesos aprendibles (compartida por la pantalla y el autojuego) ----
 const distTo=(a,b)=>R.dist(a,b);
@@ -294,7 +294,7 @@ const cands=(D,S,u,p,W)=>{const un=R.unit(D,u.key),foes=R.alive(S,1-p).filter(f=
  for(const dash of(u.vehicle?[]:u.noMove?[true]:[false,true])){const len=R.moveLen(dash?1:un.move);for(let a=0;a<8;a++){const ang=a*Math.PI/4;const x=Math.min(36,Math.max(0,u.x+Math.cos(ang)*len)),y=Math.min(36,Math.max(0,u.y+Math.sin(ang)*len));
    let sc=0;if(tgt&&!(S.mission==='codes'&&p===0&&u.adv===1))sc+=W.aggr*(distTo(u,tgt)-Math.hypot(x-tgt.x,y-tgt.y));((S.mission==='vehicle')?((p===1&&u.det>0)?[S.units[S.vehicleId]]:[]):(S.mission==='codes'?R.codesTargets(S,u,p):(S.obj||[]))).forEach(o=>{sc+=W.obj*(S.mission==='codes'&&p===0&&u.adv===1?2:.5)*(distTo(u,o)-Math.hypot(x-o.x,y-o.y))});
    const cv=R.coverOf(S,{x,y});sc+=W.cover*(cv==='heavy'?1.5:cv==='light'?.8:0);res.push({t:dash?'dash':'move',x,y,score:sc-0.2})}}
- if(S.mission==='codes'&&p===0&&!u.adv&&S.advTokens.some(t=>Math.hypot(t.x-u.x,t.y-u.y)-R.rad(u)<=R.CLAIM_R))res.push({t:'secure',score:6});
+ if(S.mission==='codes'&&p===0&&!u.adv&&/Trooper/.test(u.ut||'')&&S.advTokens.some(t=>Math.hypot(t.x-u.x,t.y-u.y)-R.rad(u)-R.TOK_R<=R.TX_CONTACT))res.push({t:'secure',score:6});
  if(S.mission==='codes'&&p===0&&u.adv===1&&(W.carry===undefined||W.carry>0))res.forEach(a=>{if(a.t!=='move'&&a.t!=='dash')a.score-=100*(W.carry===undefined?1:W.carry)}); // el portador de los Códigos prioriza avanzar
  return res}
 const choose=(D,S,u,p,W,rnd)=>{const c=cands(D,S,u,p,W).filter(a=>R.canAct(u.done,a.t==='dash'?'dash':a.t));if(!c.length)return null;if(rnd()<W.eps)return c[Math.floor(rnd()*c.length)];return c.reduce((a,b)=>b.score>a.score?b:a)}
