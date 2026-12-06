@@ -179,7 +179,7 @@ R.OBJ=[{x:7,y:21},{x:18,y:18},{x:29,y:15}];
 // Terreno simplificado: piezas circulares con cobertura ligera/pesada (sin bloqueo de LOS todavía).
 R.terrain=rnd=>{const t=[],kinds=['light','heavy','light','heavy','light','light'];for(let i=0;i<6;i++){let x,y,ok,n=0;do{x=4+rnd()*28;y=8+rnd()*20;ok=t.every(o=>Math.hypot(o.x-x,o.y-y)>7)&&R.OBJ.every(o=>Math.hypot(o.x-x,o.y-y)>5);n++}while(!ok&&n<50);if(ok)t.push({x,y,r:2.5,cover:kinds[i]})}return t};
 R.coverOf=(S,u)=>{let c='none';if(S.mission==='vehicle'&&S.vehicleId&&u.owner===0&&!u.vehicle){const v=S.units[S.vehicleId];if(v&&!v.dead&&R.dist(v,u)<=R.VEH_CONTACT)return'heavy'}for(const t of S.terrain||[])if(Math.hypot(t.x-u.x,t.y-u.y)<=t.r){if(t.cover==='heavy')return'heavy';c='light'}return c};
-R.coverLevel=(S,u,atk)=>{let n={none:0,light:1,heavy:2}[R.coverOf(S,u)];const ss=atk&&atk.ckw&&atk.ckw.Sharpshooter;if(R.condActive(S,'inclement')&&!(atk&&(atk.aimedNow||R.ign(S,atk.owner,'inclement'))))n=Math.min(2,n+1);if(ss)n=Math.max(0,n-ss);return n};
+R.coverLevel=(S,u,atk)=>{let n={none:0,light:1,heavy:2}[R.coverOf(S,u)];const ss=atk&&atk.ckw&&atk.ckw.Sharpshooter;if(R.condActive(S,'inclement')&&!(atk&&(atk.aimedNow||R.ign(S,atk.owner,'inclement'))))n=Math.min(2,n+1);if(u&&u.ckw&&u.ckw['Stealth Armor']!==undefined)n=Math.min(2,n+1);if(ss)n=Math.max(0,n-ss);return n};
 R.setupMission=S=>{S.mission='shifting';S.obj=R.OBJ.map(o=>Object.assign({},o));S.prio=null;S.extra=false;return S};
 R.rollPriority=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','black').face;S.prio=f==='crit'?2:f==='surge'?0:f==='hit'?1:null;return f};
 R.control=(S,o)=>{const c=[0,0];for(const u of Object.values(S.units))if(!u.dead&&R.dist(u,{x:o.x,y:o.y,rad:0})<=3)c[u.owner]++;return c[0]>c[1]?0:c[1]>c[0]?1:null};

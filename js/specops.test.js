@@ -309,3 +309,12 @@ console.log('specops ok');
   for(let i=0;i<60;i++){e.done=[];off.w=off.max=9;dt.w=dt.max=9;off.dodge=0;const r=S.attack(D,g,e.id,off.id,wi,seeded(50+i));a.ok(9-dt.w<=2,'Bodyguard 2: máx 2');if(9-dt.w>0)moved++}
   a.ok(moved>0,'Bodyguard: Death Trooper sufre heridas en lugar del líder')}
  console.log('directive/bodyguard ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[9,7],[['B','B','B'],['B','B','B']],seeded(4),'shifting');g.ld=[[],[]];Object.values(g.units).forEach(u=>{u.net=false;u.cov=false});
+ // Mandalorian Training
+ const mc=S.alive(g,0).find(u=>u.ckw&&u.ckw['Mandalorian Training']!==undefined),ally=S.alive(g,0).find(u=>u!==mc),e=S.alive(g,1).find(u=>S.weaponsOf(D,g,u).length),wi=S.weaponsOf(D,g,mc).findIndex(w=>w.range!=='melee');a.ok(mc&&ally&&e,'MandTraining');
+ mc.x=10;mc.y=10;ally.x=14;ally.y=10;e.x=16;e.y=10;ally.aim=0;g.ask=[(l,o)=>o.find(x=>x.id===ally.id),null];mc.done=[];S.attack(D,g,mc.id,e.id,wi,seeded(2));a.strictEqual(ally.aim,1,'MandTraining: aliado a 6" gana aim');
+ ally.x=20;ally.y=20;ally.aim=0;mc.done=[];S.attack(D,g,mc.id,e.id,wi,seeded(2));a.strictEqual(ally.aim,0,'>6": no');
+ // Stealth Armor
+ const dt=S.alive(g,1).find(u=>u.ckw&&u.ckw['Stealth Armor']!==undefined);a.ok(dt,'Death Trooper');const cv0=S.coverLevel(g,dt,null);dt.ckw['Stealth Armor']=undefined;const cv1=S.coverLevel(g,dt,null);dt.ckw['Stealth Armor']=0;a.ok(cv0===Math.min(2,cv1+1),'Stealth Armor: +1 cobertura (tope 2)');
+ console.log('mandtraining/stealth ok')}
