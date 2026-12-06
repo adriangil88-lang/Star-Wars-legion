@@ -318,3 +318,7 @@ Texto leído en la imagen: «➡ Guidance: elige una unidad droid trooper amiga 
 
 ## Shields: contacto en Console/Transmitter Action (p.5)
 El texto p.5 NO exige contacto con consola/transmisor (las demás misiones sí dicen "base contact"). Medido en autojuego (400 partidas): sin contacto el atacante gana 92,8 %; con contacto 0 %; con alcance 6" 8 %. Interruptor `R.SH_CONTACT_REQ` (por defecto true = hipótesis conservadora, pendiente de decisión del usuario). Unrelenting Advance implementado (movimiento de velocidad 1 gratis al causar pánico; test "unrelenting advance ok").
+
+## Pendientes documentados (no implementados aún)
+- Call the Hunt (c-038), For the Republic! (c-061), Get Them! (c-129): conceden movimientos/dash/ataque a OTRAS unidades fuera de su activación; requieren UI de elección y movimiento de unidad ajena (patrón de Guidance `gdAct`). Pendiente.
+- Standby (Combined Arms, Chain of Command): requieren línea de visión en reacción; no implementado deliberadamente.
