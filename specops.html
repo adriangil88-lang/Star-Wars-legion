@@ -12,7 +12,7 @@ function start(){const sq=[+$('s0').value,+$('s1').value];S=R().newGame(D,sq,[[0
  Object.values(S.units).forEach(u=>{u.act=false});S.turn=0;if($('cnd').checked){const c=R().rollCondition(S,rnd);log('Condición: '+{inclement:'Inclement Weather: +1 cobertura al objetivo (sin acción Apuntar aún) en rondas '+c.rounds.join('-')+'',dark:'Cover of Darkness: alcance −4" (mín. 6") en rondas '+c.rounds.join('-'),comms:'Comms Disruption (pendiente: mando)',clear:'Despejado'}[c.type])}if(!S.over)log('Misión: Shifting Priorities. Controla objetivos a 3" (más unidades). 7 PV gana. Tú abajo.');$('top').innerHTML='';log('Ronda 1. Empiezas tú.');bar();draw()}
 const R=()=>SpecOps,U=u=>R().unit(D,u.key);
 function bar(){if(!S)return;if(S.over){$('bar').innerHTML='<b>Fin de la partida</b>';return}
- $('bar').innerHTML=`Ronda ${S.round}/${S.max} · PV tú ${S.score[0]} – rival ${S.score[1]} · `+(S.turn?'Rival…':cur?`${S.units[cur].name}: ${left} acción(es) `+['move','dash','attack'].map(m=>`<button ${m===mode?'style="background:#7a7"':''} onclick="mode='${m}';bar()">${{move:'Mover',dash:'Dash',attack:'Atacar'}[m]}</button>`).join('')+'<button onclick=endAct()>Terminar</button>':'toca una unidad tuya')}
+ $('bar').innerHTML=`Ronda ${S.round}/${S.max} · PV tú ${S.score[0]} – rival ${S.score[1]} · `+(S.turn?'Rival…':cur?`${S.units[cur].name}: ${left} acción(es) `+['move','dash','attack','aim','dodge'].map(m=>`<button ${m===mode?'style="background:#7a7"':''} onclick="mode='${m}';bar()">${{move:'Mover',dash:'Dash',attack:'Atacar',aim:'Apuntar',dodge:'Esquivar'}[m]}</button>`).join('')+'<button onclick=endAct()>Terminar</button>':'toca una unidad tuya')}
 function draw(){g.clearRect(0,0,720,720);g.strokeStyle='#2c3f2c';for(let i=0;i<=36;i+=6){g.beginPath();g.moveTo(i*K,0);g.lineTo(i*K,720);g.moveTo(0,i*K);g.lineTo(720,i*K);g.stroke()}
  (S.terrain||[]).forEach(t=>{g.fillStyle=t.cover==='heavy'?'#5a4a3a':'#3a4f3a';g.beginPath();g.arc(t.x*K,t.y*K,t.r*K,0,7);g.fill();g.fillStyle='#9a9';g.font='10px sans-serif';g.textAlign='center';g.fillText(t.cover==='heavy'?'pesada':'ligera',t.x*K,t.y*K+3)});
  (S.obj||[]).forEach((o,i)=>{g.strokeStyle=S.prio===i?'#fc0':'#aaa';g.lineWidth=S.prio===i?4:2;g.beginPath();g.arc(o.x*K,o.y*K,3*K,0,7);g.stroke();g.lineWidth=1;g.fillStyle=g.strokeStyle;g.font='12px sans-serif';g.textAlign='center';g.fillText(S.prio===i?'★ prioritario':'objetivo',o.x*K,o.y*K+4)});
@@ -21,12 +21,13 @@ cv.onclick=e=>{if(!S||S.over||S.turn)return;const r=cv.getBoundingClientRect(),x
  const hit=Object.values(S.units).filter(u=>!u.dead&&Math.hypot(u.x-x,u.y-y)<1.3).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
  if(!cur){if(hit&&hit.owner===0&&!hit.act){cur=hit.id;left=2;mode='move';hit.act=true;bar();draw()}return}
  const u=S.units[cur];
+ if(mode==='aim'||mode==='dodge'){const r=R()[mode](S,u.id);if(r.error)return log(r.error);log(`${u.name}: ${mode==='aim'?'apunta (repite hasta 2 dados en blanco)':'esquiva (anula 1 impacto)'}`);return use()}
  if(mode==='attack'){if(!hit||hit.owner===0)return;if(!R().canAct(u.done,'attack'))return log('Ya atacó (no se repite).');const un=U(u);let wi=un.weapons.length-1;let best=null;
   un.weapons.forEach((w,i)=>{const ok=w.range==='melee'?R().dist(u,hit)<=1.5:R().dist(u,hit)<=w.range;if(ok&&(best===null||i>best))best=i});if(best===null)return log('Fuera de alcance.');
   const r=R().attack(D,S,u.id,hit.id,best,rnd);log(`${u.name} → ${hit.name} (${un.weapons[best].name}): ${r.hits} imp., ${r.crits} crít., ${r.blocks} bloq. → ${r.dmg} daño${r.dead?' ¡baja!':''}`);use()}
  else{const un=U(u),dash=mode==='dash',r=R().move(S,u.id,x,y,un.move*1,dash);if(r.error)return log(r.error);use()}};
 function use(){left--;if(left<=0)endAct();else{bar();draw()}checkEnd()}
-function endAct(){cur=null;left=0;S.turn=1;bar();draw();setTimeout(ai,500)}
+function endAct(){if(cur)S.units[cur].aimedNow=false;cur=null;left=0;S.turn=1;bar();draw();setTimeout(ai,500)}
 function ai(){if(S.over)return;const mine=Object.values(S.units).filter(u=>u.owner===1&&!u.dead&&!u.act);
  if(mine.length){const u=mine[0];u.act=true;const un=U(u),foes=R().alive(S,0);if(foes.length){let f=foes.sort((a,b)=>R().dist(u,a)-R().dist(u,b))[0];
   const rng=un.weapons.reduce((m,w)=>Math.max(m,w.range==='melee'?1.5:w.range),0);if(R().dist(u,f)>rng){const d=R().dist(u,f),s=Math.min(un.move*6,d-rng*.8);if(s>0)R().move(S,u.id,u.x+(f.x-u.x)/d*s,u.y+(f.y-u.y)/d*s,un.move,false)}
