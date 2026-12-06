@@ -51,6 +51,10 @@ R.FX={ // efectos implementados por título (el resto se registra como pendiente
  'Hero of the Rebellion':(S,p,us)=>{us.forEach(u=>{u.sup=0});grant(us,'aim');grant(us,'dodge');return'la unidad se recupera y gana apuntar y esquiva'},
  'Quick Response Team':(S,p,us)=>{grant(us,'dodge');return'esquiva (el movimiento de velocidad 1 queda a elección)'},
  'Standing Orders':()=>'sin efecto',
+ 'Shock and Awe':(S,p)=>{S.fx[p].shock=true;return'cuando una de tus unidades derrota a un enemigo, los demás enemigos a 6" ganan 1 Supresión'},
+ 'Target Designation':(S,p)=>{S.fx[p].target=true;return'tras un ataque a distancia de una unidad amiga, el defensor gana Observación'},
+ 'Onward to Victory':(S,p)=>{S.fx[p].onward=true;return'una unidad con orden que derrota a un enemigo o lo hace entrar en pánico puede hacer un movimiento de velocidad 1 gratis'},
+ 'You Have Your Orders':(S,p,us,D)=>{const offs=R.alive(S,p).filter(u=>/Imperial Officer/i.test(u.name));let n=0;R.alive(S,p).forEach(u=>{if(offs.some(o=>R.dist(o,u)<=6)){grant([u],'surge');n++}});return n+' unidad(es) a 6" de un Imperial Officer ganan Surge'},
  'Oppression':(S,p)=>{S.fx[p].oppression=true;return'cuando una unidad enemiga se recupera (Rally), retira 1 Supresión menos'},
  'Elite Troopers':(S,p,us)=>{us.forEach(u=>u.steady=true);return'las unidades ordenadas ganan Steady (tras mover pueden atacar gratis) — ataque gratis a tu elección'},
  'Built on Hope':(S,p)=>{S.fx[p].hope=true;return'cuando una unidad amiga entra en pánico, retira 1 Supresión'},
@@ -86,11 +90,13 @@ R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,
   if(a.surge>0){const i=f.indexOf('surge');if(i>=0){f[i]='hit';a.surge--}}
   const hits=f.filter(x=>x==='hit').length,crits=f.filter(x=>x==='crit').length;
   const df=Dice.rollPool(rnd,'def',Array(hits+crits).fill(du.def||'white')).map(x=>x.face);if(d.surge>0){const i=df.indexOf('surge');if(i>=0){df[i]='block';d.surge--}}const dfc=R.coverConvert(df,R.coverLevel(S,d,a)===2?'heavy':R.coverLevel(S,d,a)===1?'light':'none');let bl=dfc.filter(x=>x==='block').length;let dodged=0;if(d.dodge>0&&hits>0){d.dodge--;dodged=1}
-  bl=R.pierce(bl,kw.Pierce||0);const dmg=Math.max(0,hits-dodged+crits-bl);d.w-=dmg;if(d.w<=0){d.dead=true;a.killedAct=true};
+  bl=R.pierce(bl,kw.Pierce||0);const dmg=Math.max(0,hits-dodged+crits-bl);d.w-=dmg;if(d.w<=0){d.dead=true;a.killedAct=true;const fx=S.fx&&S.fx[a.owner]||{};if(fx.shock)R.alive(S,d.owner).forEach(e=>{if(R.dist(e,d)<=6)e.sup+=1});if(fx.onward&&a.ord)a.freeMove=true}
+  {const fx=S.fx&&S.fx[a.owner]||{};if(fx.target&&w.range!=='melee')d.obs=(d.obs||0)+1};
   if(!(du.type==='Droid Trooper')||true)d.sup+=1+(a._sx||0);a._sx=0; a.acted=true;a.done.push('attack');return{hits,crits,blocks:bl,dmg,dead:d.dead}};
 R.aim=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'aim'))return{error:'acción repetida'};u.aim=true;u.aimedNow=true;u.done.push('aim');return{ok:true}};
 R.dodge=(S,id)=>{const u=S.units[id];if(!R.canAct(u.done,'dodge'))return{error:'acción repetida'};u.dodge=(u.dodge||0)+1;u.done.push('dodge');return{ok:true}};
 R.moveLen=sp=>[75,125,175][Math.max(1,Math.min(3,Math.round(sp)))-1]/25.4; // herramientas de velocidad estándar (mm→")
+R.freeMove=(S,id,x,y)=>{const u=S.units[id];if(!u.freeMove)return{error:'sin movimiento gratis'};if(Math.hypot(u.x-x,u.y-y)>R.moveLen(1)+0.001)return{error:'movimiento inválido'};u.x=x;u.y=y;u.freeMove=false;return{ok:true}};
 R.move=(S,id,x,y,speed,dash)=>{const u=S.units[id],act=dash?'dash':'move';if(!R.canAct(u.done,act))return{error:'acción repetida'};
   const max=R.moveLen(dash?R.dash.speed:(u.spd3?Math.max(speed,3):speed));
   if(Math.hypot(u.x-x,u.y-y)>max+0.001||x<0||y<0||x>R.board.w||y>R.board.h)return{error:'movimiento inválido'};u.x=x;u.y=y;u.done.push(act);return{ok:true}};
