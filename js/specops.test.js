@@ -209,3 +209,11 @@ console.log('specops ok');
  const G=S.newGame(D,[0,2],[['A','A','A'],['A','A','A']],rnd,'shifting');const u=S.alive(G,0)[0],e=S.alive(G,1)[0];
  a.ok(S.deployOk(G,u,e.x+S.rad(u)+S.rad(e)+0.1,e.y).error,'contacto rechazado');a.ok(S.deployOk(G,u,e.x,e.y+10).ok);a.ok(S.deployOk(G,u,1,1,{x0:5,y0:5,x1:9,y1:9}).error,'fuera de zona');
  console.log('deploy ok')}
+
+// ---- Despliegue alternado ----
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));let q=11;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+ const G=S.newGame(D,[0,2],[['A','A','A'],['A','A','A']],rnd,'shifting');S.deployStart(G);a.strictEqual(G.depTurn,0);
+ const mine=S.deployQueue(G,0);a.ok(S.deployPlace(G,S.deployQueue(G,1)[0].id,5,1).error,'turno del azul primero');
+ a.ok(S.deployPlace(G,mine[0].id,5,20).error,'fuera de zona');a.ok(S.deployPlace(G,mine[0].id,5,34).ok);a.strictEqual(G.depTurn,1);
+ let guard=0;while(G.depTurn!==null&&guard++<100){if(G.depTurn===1)a.ok(S.deployAI(G,1,rnd));else{const u=S.deployQueue(G,0)[0];let ok=false;for(let i=0;i<200&&!ok;i++)ok=!!S.deployPlace(G,u.id,1+rnd()*34,33.5+rnd()*2).ok;a.ok(ok)}}
+ a.strictEqual(G.depTurn,null);a.deepStrictEqual(S.deployCheck(G),[]);a.ok(Object.values(G.units).filter(u=>!u.cov).every(u=>u.dep!==true));console.log('deploy alt ok')}

@@ -40,6 +40,14 @@ R.deployOk=(S,u,x,y,zone)=>{if(zone&&(x<zone.x0||x>zone.x1||y<zone.y0||y>zone.y1
   for(const e of Object.values(S.units)){if(e.dead||e.owner===u.owner||e.res||e.net||e.id===u.id)continue;if(Math.max(0,Math.hypot(x-e.x,y-e.y)-R.rad(u)-R.rad(e))<=R.MELEE)return{error:'en contacto de peana con una unidad enemiga'}}
   return{ok:true}};
 R.deployCheck=S=>Object.values(S.units).filter(u=>!u.dead&&!u.res&&!u.net&&R.deployOk(S,u,u.x,u.y).error).map(u=>u.id);
+// Despliegue alternado (frases 21–22). Zonas medidas del mapa de Shifting Priorities (p.8): azul (jugador 0) 3" inferiores, rojo 3" superiores. Empieza el azul.
+R.ZONE={shifting:[{x0:0,y0:33,x1:36,y1:36},{x0:0,y0:0,x1:36,y1:3}]};
+R.deployQueue=(S,p)=>Object.values(S.units).filter(u=>u.owner===p&&!u.dead&&!u.cov&&!u.res&&!u.net&&!u.vehicle&&u.dep===true);
+R.deployStart=S=>{Object.values(S.units).forEach(u=>{if(!u.cov&&!u.res&&!u.net&&!u.vehicle){u.dep=true;u.x=-100;u.y=-100}});S.depTurn=0;return S};
+R.deployPlace=(S,id,x,y)=>{const u=S.units[id];if(!u||u.dep!==true)return{error:'unidad ya desplegada'};if(u.owner!==S.depTurn)return{error:'no es tu turno de desplegar'};const z=R.ZONE[S.mission]&&R.ZONE[S.mission][u.owner];const r=R.deployOk(S,u,x,y,z);if(r.error)return r;
+  u.x=x;u.y=y;u.dep=false;const n=[0,1].map(p=>R.deployQueue(S,p).length);S.depTurn=n[1-u.owner]?1-u.owner:(n[u.owner]?u.owner:null);return{ok:true,next:S.depTurn}};
+// IA: una unidad cada vez en un punto válido de su zona (HIPÓTESIS: heurística de reparto; no aprendida)
+R.deployAI=(S,p,rnd)=>{const q=R.deployQueue(S,p);if(!q.length)return null;const u=q[0],z=R.ZONE[S.mission][p];for(let i=0;i<200;i++){const x=z.x0+1+rnd()*(z.x1-z.x0-2),y=z.y0+1+rnd()*(z.y1-z.y0-2);const r=R.deployPlace(S,u.id,x,y);if(r.ok)return{id:u.id,x,y}}return null};
 R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
 // Distancias: Legion mide de borde de peana a borde de peana. Peana pequeña (25 mm) radio 0.49"; el Immobilized Vehicle usa R.VEH_R (HIPÓTESIS: el PDF no da su peana)
 R.VEH_R=2.0;R.MELEE=0.5; // melee/trabada: contacto de peanas con 0.5" de tolerancia de colocación
