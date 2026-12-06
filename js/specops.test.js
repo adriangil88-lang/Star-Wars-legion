@@ -18,4 +18,5 @@ const ids=Object.keys(G.units),u0=ids.find(i=>G.units[i].owner===0),d=ids.find(i
 G.units[d].x=G.units[u0].x;G.units[d].y=G.units[u0].y+5;const r=R.attack(D,G,u0,d,1,seed);assert(r.hits>=0||r.error);
 assert(R.move(G,u0,G.units[u0].x+1,G.units[u0].y,2,false).ok);assert(R.move(G,u0,G.units[u0].x,G.units[u0].y,2,false).error);
 R.endRound(D,G,seed);assert(G.round===2&&G.units[u0].done.length===0);const G2=R.newGame(D,[0,3],[[],[]],seed);const u=Object.values(G2.units).filter(x=>x.owner===0);u.slice(0,2).forEach(x=>{x.x=18;x.y=18});G2.round=1;R.endRound(D,G2,seed);assert(G2.score[0]>=1,'puntúa objetivo central');assert(G2.prio===null||G2.prio>=0)}
+{const R=S,assert=a,D=require('../data/specops.json'),q=()=>.5;const G=R.newGame(D,[0,3],[[],[]],q);G.cond={type:'dark',rounds:[1,2]};G.round=1;assert(R.effRange(G,14)===10&&R.effRange(G,8)===6&&R.effRange(G,4)===4);G.round=3;assert(R.effRange(G,14)===14);assert(R.rollCondition(G,q).type)}
 console.log('specops ok');

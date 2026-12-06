@@ -36,8 +36,12 @@ R.newGame=(D,sq,lo,rnd)=>{ // sq:[idx,idx], lo:[['A'|'B' x3],[...]]; D = specops
 R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
 R.dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 R.alive=(S,p)=>Object.values(S.units).filter(u=>u.owner===p&&!u.dead);
+R.rollCondition=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','white').face,b=Dice.rollDie(rnd,'def','red').face;
+  S.cond={type:{crit:'inclement',hit:'dark',surge:'comms',blank:'clear'}[f],rounds:b==='block'?[1,2]:[3,4]};return S.cond};
+R.condActive=(S,t)=>!!(S.cond&&S.cond.type===t&&S.cond.rounds.includes(S.round));
+R.effRange=(S,r)=>(typeof r==='number'&&R.condActive(S,'dark'))?Math.min(r,Math.max(6,r-4)):r;
 R.attack=(D,S,aid,did,wi,rnd)=>{const a=S.units[aid],d=S.units[did],au=R.unit(D,a.key),du=R.unit(D,d.key),w=au.weapons[wi];if(!w||w.range==='melee'&&R.dist(a,d)>1.5)return{error:'fuera de alcance'};
-  if(w.range!=='melee'&&R.dist(a,d)>w.range+0.001)return{error:'fuera de alcance'};
+  if(w.range!=='melee'&&R.dist(a,d)>R.effRange(S,w.range)+0.001)return{error:'fuera de alcance'};
   let cols=R.suppDice(w.dice,R.suppressed(a.sup,au.courage)&&!(R.droidCanBeSuppressed===false&&au.type==='Droid Trooper'));
   let f=Dice.rollPool(rnd,'atk',cols).map(x=>x.face);const kw=w.kw||{};if(kw.Critical)f=R.critical(f,kw.Critical);
   const hits=f.filter(x=>x==='hit').length,crits=f.filter(x=>x==='crit').length;
