@@ -178,7 +178,7 @@ console.log('specops ok');
  const res=df.filter(u=>u.res),dep=df.filter(u=>!u.res);a.ok(dep.every(u=>[1,0,4].includes(u.ic)&&u.y<=6&&u.x>=12&&u.x<=24),'defensor: rangos 1,0,4 en su zona');a.ok(res.every(u=>![1,0,4].includes(u.ic)&&u.net));
  if(res.length)a.ok(S.playCard(D,G,1,G.hand[1][0],[res[0].id]).error,'la reserva no recibe órdenes');
  // contacto requerido
- const u=at[0];u.x=0;u.y=35;a.ok(S.shConsole(D,G,u.id,rnd).error,'lejos de consola');a.ok(S.shTransmit(G,u.id).error);
+ const u=at[0];u.x=0;u.y=35;S.SH_CONTACT_REQ=true;a.ok(S.shConsole(D,G,u.id,rnd).error,'lejos de consola (con interruptor de contacto)');a.ok(S.shTransmit(G,u.id).error);S.SH_CONTACT_REQ=false;
  u.x=G.cons[0].x;u.y=G.cons[0].y+S.rad(u)+S.TX_R+0.05;const r=S.shConsole(D,G,u.id,rnd);a.ok(r.ok&&r.dice.length===3&&S.filled(G)<=3);
  // transmisor: <6 no; ≥6 sí y 1 PV
  const v=at[1];v.x=G.stx.x;v.y=G.stx.y+S.rad(v)+S.TX_R+0.05;G.card.forEach((c,i)=>c.tok=i<5);a.ok(S.shTransmit(G,v.id).error,'5 ranuras no basta');G.card[5].tok=true;a.ok(S.shTransmit(G,v.id).ok);a.strictEqual(G.score[0],1);a.ok(G.card.every(c=>!c.tok));

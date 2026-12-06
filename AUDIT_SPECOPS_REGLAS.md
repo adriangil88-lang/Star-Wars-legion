@@ -340,3 +340,6 @@ Hallazgo del árbitro (regla CTH, 287 casos en 4000 partidas): con la carta «Th
 ## Resumen final del reaprendizaje (6-dic)
 Principal: 4000 partidas, IA aprendida 2036 vs base 1907 (57 tablas), 0 violaciones. Vehicle: sin mejoras (defensor 94 %). Codes: 4 mejoras, atacante 22 % vs 24 % base. Shields: atacante 0,0 % (aprendido) / 0,2 % (base) con la regla de contacto actual — pendiente de decisión del usuario (`R.SH_CONTACT_REQ`; sin contacto el atacante gana ~93 %).
 Pendientes: Arsenal, Bound, Threat Assessment, Incapacitate/Observe y standby (LOS), pesos IA de acciones de carta no aprendidos, otras cargas (Calm and Collected, Unorthodox Tactics, Linked Learned, Pack Hunters, Gauntlet Support Run, Special Forces, Endless Legions), despliegue interactivo de las otras 3 misiones, cartas de mejora aún en inglés.
+
+## Decisión Shields (6-dic, petición «hazlo todo»)
+Se aplica el texto literal de la p.5: Console/Transmitter Action sin requisito de contacto (`R.SH_CONTACT_REQ=false`). Las demás misiones nombran «base contact» cuando lo exigen; esta no. Resultado en autojuego: atacante gana ~94 % (aprendido y base), 0 violaciones del árbitro. El interruptor sigue disponible. Pruebas unitarias ajustadas (contacto solo con interruptor).

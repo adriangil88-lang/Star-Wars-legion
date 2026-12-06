@@ -331,7 +331,7 @@ R.SH={cons:[{x:18,y:12},{x:8,y:20},{x:28,y:20}],tx:{x:18,y:18},defZ:{x0:12,y0:0,
 // Ranuras de la Transmitter Card (c-120): 2 Crítico, 2 Surge, 4 Impacto (formas de los glifos del PDF comparadas con la carta)
 R.SH.slots=['crit','crit','surge','surge','hit','hit','hit','hit'];
 // HIPÓTESIS: las acciones de consola/transmisor exigen contacto de peana (el texto no lo dice); tamaño de ficha R.TX_R
-R.SH_CONTACT_REQ=true; // HIPÓTESIS: el PDF (p.5) no exige contacto en Console/Transmitter Action; con false el atacante gana ~93%, con true ~0%
+R.SH_CONTACT_REQ=false; // El PDF (p.5) NO exige contacto en Console/Transmitter Action (otras misiones sí dicen 'base contact'): se aplica el texto literal. Con true el atacante gana ~0 %
 R.shContact=(u,o)=>!R.SH_CONTACT_REQ||Math.max(0,Math.hypot(u.x-o.x,u.y-o.y)-R.rad(u)-R.TX_R)<=R.TX_CONTACT;
 R.setupShields=(D,S,rnd)=>{S.mission='shields';S.obj=null;S.prio=null;S.cons=R.SH.cons.map(c=>({x:c.x,y:c.y,claimed:true}));S.stx={x:R.SH.tx.x,y:R.SH.tx.y,claimed:false};S.card=R.SH.slots.map(f=>({face:f,tok:false}));S.pool=0;S.rein=[];
   const at=Object.values(S.units).filter(u=>u.owner===0),df=Object.values(S.units).filter(u=>u.owner===1);
