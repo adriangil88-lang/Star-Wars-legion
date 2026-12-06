@@ -326,3 +326,7 @@ console.log('specops ok');
  a.ok(S.fdDash(g,arc.id,arc.x+S.moveLen(1)+3,arc.y,1).error,'más de speed 1: no');
  const ok=S.fdDash(g,arc.id,arc.x-S.moveLen(1)*0.9,arc.y,1);a.ok(!ok.error,'Dash válido');a.ok(!arc.fdPending&&arc.done.includes('dash'),'consumido y registrado como dash');a.ok(S.fdDash(g,arc.id,arc.x,arc.y+0.5,1).error,'una vez');
  console.log('fire and displace ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const mk=sd=>{const g=S.newGame(D,[4,5],[['B','B','B'],['B','B','B']],seeded(sd),'shields');g.ld=[[],[]];Object.values(g.units).forEach(u=>{u.net=false;u.cov=false});return g};
+ let withIP=0,without=0;for(let i=0;i<150;i++){for(const ip of [true,false]){const g=mk(1);const am=S.alive(g,0).find(u=>u.ckw&&u.ckw['Interface Protocols']!==undefined);a.ok(am,'Astromech Droid');if(!ip)am.ckw={};const c=g.cons[0];am.x=c.x;am.y=c.y;am.done=[];am.net=false;g.card.forEach(x=>x.tok=false);const r=S.shConsole(D,g,am.id,seeded(100+i));if(r.error)continue;if(ip)withIP+=r.filled.length;else without+=r.filled.length}}
+ a.ok(withIP>without,'Interface Protocols: más ranuras llenas ('+withIP+' > '+without+')');console.log('interface protocols ok')}

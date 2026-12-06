@@ -228,7 +228,7 @@ R.repairVehicle=(S,id)=>{const u=S.units[id],v=S.units[S.vehicleId];if(S.mission
 // Acción «Detonator»: 10 dados blancos de ataque, −1 por pulgada completa de distancia; 1 herida por Crit/Hit/Surge
 R.detonate=(D,S,id,rnd)=>{const u=S.units[id],v=S.units[S.vehicleId];if(S.mission!=='vehicle'||u.owner!==1||u.net)return{error:'no aplicable'};
   if(!(u.det>0))return{error:'sin Detonador'};if(u.done.includes('attack'))return{error:'ya atacó esta activación'};if(!R.canAct(u.done,'detonator'))return{error:'acción repetida'};
-  const full=Math.floor(R.dist(u,v)+1e-9),n=Math.max(0,10-full);let dmg=0;for(let i=0;i<n;i++){const f=Dice.rollDie(rnd,'atk','white').face;if(f==='crit'||f==='hit'||f==='surge')dmg++}
+  const full=Math.floor(R.dist(u,v)+1e-9),n=Math.max(0,10-full);let dmg=0;for(let i=0;i<n;i++){let f=Dice.rollDie(rnd,'atk','white').face;if(!(f==='crit'||f==='hit'||f==='surge')&&u.ckw&&u.ckw['Interface Protocols']!==undefined)f=Dice.rollDie(rnd,'atk','white').face;if(f==='crit'||f==='hit'||f==='surge')dmg++}
   v.w-=dmg;if(v.w<=0){v.dead=true;S.over=true;S.win=1}u.det=0;u.acted=true;u.done.push('detonator');return{dice:n,dmg,dead:v.dead}};
 
 
@@ -338,10 +338,11 @@ R.filled=S=>S.card.filter(x=>x.tok).length;
 // Acción de consola del atacante: 3 dados negros (unidad hexágono puede repetir 1); cada resultado que coincide con una ranura libre puede llenarla
 R.shConsole=(D,S,id,rnd,opt)=>{const u=S.units[id];opt=opt||{};if(S.mission!=='shields'||u.owner!==0||u.dead||u.net)return{error:'no aplicable'};if(!R.canAct(u.done,'shcon'))return{error:'acción repetida'};
   if(!S.cons.some(c=>R.shContact(u,c)))return{error:'sin contacto con una consola'};
-  let f=[0,1,2].map(()=>Dice.rollDie(rnd,'atk','black').face);
-  if(u.ic===2){const free=x=>S.card.some(c=>!c.tok&&c.face===x);const bad=f.findIndex(x=>!free(x));const i=typeof opt.reroll==='number'?opt.reroll:bad;if(i>=0&&i<3)f[i]=Dice.rollDie(rnd,'atk','black').face}
+  let hexI=-1;let f=[0,1,2].map(()=>Dice.rollDie(rnd,'atk','black').face);
+  if(u.ic===2){const free=x=>S.card.some(c=>!c.tok&&c.face===x);const bad=f.findIndex(x=>!free(x));const i=typeof opt.reroll==='number'?opt.reroll:bad;if(i>=0&&i<3){f[i]=Dice.rollDie(rnd,'atk','black').face;hexI=i}}
+  let ipN=0;if(u.ckw&&u.ckw['Interface Protocols']!==undefined){const taken=[];f=f.map((x,ix)=>{if(ix===hexI)return x;const fr=S.card.filter(c=>!c.tok&&c.face===x).length-taken.filter(t=>t===x).length;if(fr>0){taken.push(x);return x}ipN++;return Dice.rollDie(rnd,'atk','black').face})}
   const filled=[];for(const x of f){const sl=S.card.find(c=>!c.tok&&c.face===x);if(sl){sl.tok=true;filled.push(x)}}
-  u.done.push('shcon');u.acted=true;return{ok:true,dice:f,filled}};
+  u.done.push('shcon');u.acted=true;return{ok:true,dice:f,filled,rerolled:ipN}};
 // Acción de transmisor: con ≥6 ranuras llenas, se retiran las fichas y el atacante anota 1 PV (3 PV = victoria inmediata)
 R.shTransmit=(S,id)=>{const u=S.units[id];if(S.mission!=='shields'||u.owner!==0||u.dead||u.net)return{error:'no aplicable'};if(!R.canAct(u.done,'shtx'))return{error:'acción repetida'};
   if(!R.shContact(u,S.stx))return{error:'sin contacto con el transmisor'};if(R.filled(S)<6)return{error:'menos de 6 ranuras llenas'};
