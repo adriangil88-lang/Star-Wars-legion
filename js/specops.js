@@ -205,7 +205,7 @@ R.CORNERS=[{x:1.5,y:1.5},{x:34.5,y:1.5},{x:1.5,y:34.5},{x:34.5,y:34.5}]; // cuad
 R.setupVehicle=(D,S,rnd,opt)=>{opt=opt||{};S.mission='vehicle';S.obj=null;S.prio=null;S.pts=R.AMBUSH_PTS.map(p=>Object.assign({},p));
   const fac=D.squads[S.sq[0]].faction,vk=Object.keys(D.units).find(k=>{const u=R.unit(D,k);return u&&u.name==='Immobilized Vehicle'&&u.faction===fac});
   const vu=R.unit(D,vk);const vid='v0';S.vehicleId=vid;
-  S.units[vid]={id:vid,owner:0,vehicle:true,key:vk,name:vu.name,w:vu.wounds,max:vu.wounds,sup:0,x:18,y:18,face:typeof opt.face==='number'?opt.face:Math.PI/2,done:[],acted:false,dead:false};
+  S.units[vid]={id:vid,owner:0,vehicle:true,ckw:vu.kw||{},key:vk,name:vu.name,w:vu.wounds,max:vu.wounds,sup:0,x:18,y:18,face:typeof opt.face==='number'?opt.face:Math.PI/2,done:[],acted:false,dead:false};
   // defensor: todas sus unidades en contacto de peana con el vehículo (anillo)
   const defs=Object.values(S.units).filter(u=>u.owner===0&&!u.vehicle);defs.forEach((u,i)=>{const a=-Math.PI/2+i*2*Math.PI/defs.length;u.x=18+Math.cos(a)*(R.VEH_R+0.49+0.02);u.y=18+Math.sin(a)*(R.VEH_R+0.49+0.02);u.face=a});
   // emboscador: cada unidad se despliega en su zona o empieza en la Red de Emboscada
@@ -250,6 +250,7 @@ R.roundStartLD=(D,S,rnd)=>{const out=[];for(let p=0;p<2;p++){const us=R.alive(S,
    if(R.has(S,p,'Mobility Calibration'))us.forEach(u=>ind(u,'dodge'));if(R.has(S,p,'Offensive Calibration'))us.forEach(u=>ind(u,'aim'));
    if(R.has(S,p,'Advanced AI'))us.filter(u=>u.name==='B2 Super Battle Droid').forEach(u=>ind(u,'aim'));
    if(R.has(S,p,'Fan Out'))us.filter(u=>u.name==='Imperial Special Forces'&&u.sub==='Trooper'&&!u.ord&&!us.some(c=>c.name==='Imperial Special Forces'&&c.sub==='Captain'&&R.dist(u,c)<=8+1e-9)).forEach(u=>{ind(u,R.pick(S,p,'Fan Out: ¿ficha de apuntar o de esquivar?',['aim','dodge'],o=>o==='aim'?2:1))})}
+  R.alive(S,p).filter(v=>v.vehicle&&v.ckw&&v.ckw['Supply Cache']!==undefined).forEach(v=>{const al=R.alive(S,v.owner).filter(x=>x!==v&&!x.vehicle&&!x.net&&R.dist(v,x)<=6+1e-6);if(!al.length)return;const ch=R.pick(S,v.owner,'Supply Cache: ¿qué unidad gana 1 aim y 1 dodge?',['Ninguna'].concat(al),o=>typeof o==='string'?0:1/(1+(o.aim||0)+(o.dodge||0)));if(ch&&typeof ch!=='string'){ch.aim=(ch.aim||0)+1;ch.dodge=(ch.dodge||0)+1;out.push('Supply Cache: '+ch.name+' ('+ch.id+') gana 1 aim y 1 dodge')}});
   us.forEach(u=>{const k=u.ckw&&u.ckw.Reliable;if(k!==undefined){u.surge=(u.surge||0)+(k||1);out.push('Reliable: '+u.name+' ('+u.id+') gana '+(k||1)+' ficha de surge')}});
   if(R.has(S,p,'Priority Target')){const foes=R.alive(S,1-p).filter(f=>!f.vehicle&&!f.net);const ch=[];for(let k=0;k<2;k++){const o=foes.filter(f=>!ch.includes(f));const t=R.pick(S,p,'Priority Target: elige un enemigo (observación)',o,f=>f.w);if(t){ch.push(t);t.obs=(t.obs||0)+1}}out.push('Priority Target: '+ch.map(f=>f.name).join(' y ')+' ganan 1 observación')}}return out};
 // Inicio de la activación de una unidad: Complete the Mission / Mission Tactics / Aggressive Strategy (a ≤3" de una ficha de objetivo)

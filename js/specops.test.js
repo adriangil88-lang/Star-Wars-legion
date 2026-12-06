@@ -330,3 +330,9 @@ console.log('specops ok');
  const mk=sd=>{const g=S.newGame(D,[4,5],[['B','B','B'],['B','B','B']],seeded(sd),'shields');g.ld=[[],[]];Object.values(g.units).forEach(u=>{u.net=false;u.cov=false});return g};
  let withIP=0,without=0;for(let i=0;i<150;i++){for(const ip of [true,false]){const g=mk(1);const am=S.alive(g,0).find(u=>u.ckw&&u.ckw['Interface Protocols']!==undefined);a.ok(am,'Astromech Droid');if(!ip)am.ckw={};const c=g.cons[0];am.x=c.x;am.y=c.y;am.done=[];am.net=false;g.card.forEach(x=>x.tok=false);const r=S.shConsole(D,g,am.id,seeded(100+i));if(r.error)continue;if(ip)withIP+=r.filled.length;else without+=r.filled.length}}
  a.ok(withIP>without,'Interface Protocols: más ranuras llenas ('+withIP+' > '+without+')');console.log('interface protocols ok')}
+{const D=JSON.parse(require('fs').readFileSync(__dirname+'/../data/specops.json','utf8'));const seeded=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+ const g=S.newGame(D,[9,7],[['B','B','B'],['B','B','B']],seeded(4),'vehicle');g.ld=[[],[]];const v=g.units[g.vehicleId];console.log('vehículo',v.key,Object.keys(v.ckw).join('/'));
+ v.ckw={'Supply Cache':'x'};S.alive(g,0).forEach(u=>{u.aim=0;u.dodge=0});g.ask=[(l,o)=>o[1],null];const out=S.roundStartLD(D,g,seeded(1));a.ok(out.some(m=>/Supply Cache/.test(m)),'Supply Cache msg');
+ const got=S.alive(g,0).filter(u=>!u.vehicle&&u.aim===1&&u.dodge===1);a.strictEqual(got.length,1,'exactamente 1 unidad gana aim+dodge');a.ok(S.dist(v,got[0])<=6+1e-6,'a 6"');
+ g.ask=[(l,o)=>o[0],null];S.alive(g,0).forEach(u=>{u.aim=0;u.dodge=0});S.roundStartLD(D,g,seeded(1));a.strictEqual(S.alive(g,0).filter(u=>!u.vehicle&&(u.aim||u.dodge)).length,0,'«Ninguna»: no se concede');
+ console.log('supply cache ok')}
