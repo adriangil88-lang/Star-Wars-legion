@@ -42,3 +42,4 @@ Es un juego aparte: 11 Squads prefabricados (Rebel Troopers/Commandos/Bright Tre
 - Plan por fases: (1) datos+imágenes de escuadras/loadouts/mando, (2) motor de reglas propias (módulo specops.js con hooks como calamity.js), (3) misiones, (4) UI + IA + tests.
 - Fase 1b hecha: app/data/specops.json (10 escuadras con unidades y 3 cargas A/B cada una, clima, 3 misiones + Condition 'Shifting Priorities', índice de 185 imágenes). Corrección: son 10 escuadras y 3 misiones + tabla de Condición (no 11/5).
 - Fase 2 (parcial): js/specops.js con reglas puras (dash/no repetir acción, supresión por dados, pánico, cobertura por Surge→Block, color rojo, Covert Deploy, Critical/Impact/Pierce) + test. Falta: transcribir stats de las 85 cartas de unidad, integrar en el motor (modo propio de partida), misiones, UI e IA.
+- specops.json units: c-000..c-007 transcritas (verde=Heridas, pips rosa=Velocidad, amarillo=Valor, cubo=dado de defensa; Immobilized Vehicle 15 heridas).
