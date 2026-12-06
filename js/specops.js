@@ -57,11 +57,23 @@ R.deployCheck=S=>Object.values(S.units).filter(u=>!u.dead&&!u.res&&!u.net&&R.dep
 // Despliegue alternado (frases 21–22). Zonas medidas del mapa de Shifting Priorities (p.8): azul (jugador 0) 3" inferiores, rojo 3" superiores. Empieza el azul.
 R.ZONE={shifting:[{x0:0,y0:33,x1:36,y1:36},{x0:0,y0:0,x1:36,y1:3}]};
 R.deployQueue=(S,p)=>Object.values(S.units).filter(u=>u.owner===p&&!u.dead&&!u.cov&&!u.res&&!u.net&&!u.vehicle&&u.dep===true);
-R.deployStart=S=>{Object.values(S.units).forEach(u=>{if(!u.cov&&!u.res&&!u.net&&!u.vehicle){u.dep=true;u.x=-100;u.y=-100}});S.depTurn=0;return S};
-R.deployPlace=(S,id,x,y)=>{const u=S.units[id];if(!u||u.dep!==true)return{error:'unidad ya desplegada'};if(u.owner!==S.depTurn)return{error:'no es tu turno de desplegar'};const z=R.ZONE[S.mission]&&R.ZONE[S.mission][u.owner];const r=R.deployOk(S,u,x,y,z);if(r.error)return r;
-  u.x=x;u.y=y;u.dep=false;const n=[0,1].map(p=>R.deployQueue(S,p).length);S.depTurn=n[1-u.owner]?1-u.owner:(n[u.owner]?u.owner:null);return{ok:true,next:S.depTurn}};
-// IA: una unidad cada vez en un punto válido de su zona (HIPÓTESIS: heurística de reparto; no aprendida)
-R.deployAI=(S,p,rnd)=>{const q=R.deployQueue(S,p);if(!q.length)return null;const u=q[0],z=R.ZONE[S.mission][p];for(let i=0;i<200;i++){const x=z.x0+1+rnd()*(z.x1-z.x0-2),y=z.y0+1+rnd()*(z.y1-z.y0-2);const r=R.deployPlace(S,u.id,x,y);if(r.ok)return{id:u.id,x,y}}return null};
+// Despliegue interactivo de TODAS las misiones (Deploying Units, p.4: empieza el azul = defensor; se alterna una unidad cada vez; nunca en contacto de peana con un enemigo).
+// Zonas medidas de los mapas de cada misión; Codes: el defensor, tras su primera unidad, ALTERNA entre sus dos zonas; Disabled Vehicle: el defensor en contacto de peana con el Immobilized Vehicle y el emboscador en las esquinas (o empieza en la Red).
+R.depCfg=S=>{const m=S.mission;if(m==='shields')return{first:1,zones:[[R.SH.atkZ],[R.SH.defZ]],hint:['tu zona (franja inferior)','la zona del defensor (arriba, centro)']};
+  if(m==='codes')return{first:1,zones:[[R.CZ],R.DZ],alt:1,hint:['tu zona (esquina inferior izquierda, 9\"×9\")','las dos zonas del defensor (alternando)']};
+  if(m==='vehicle')return{first:0,contact:0,zones:[null,R.CORNERS.map(c=>({x0:c.x-1.5,y0:c.y-1.5,x1:c.x+1.5,y1:c.y+1.5}))],hint:['en contacto de peana con tu Immobilized Vehicle (centro)','los cuadrados de 3\" de las esquinas']};
+  return{first:0,zones:[[R.ZONE.shifting[0]],[R.ZONE.shifting[1]]],hint:['tu zona (3\" inferiores)','la zona del rival (3\" superiores)']}};
+R.deployStart=S=>{Object.values(S.units).forEach(u=>{if(!u.cov&&!u.res&&!u.net&&!u.vehicle){u.dep=true;u.x=-100;u.y=-100}});const c=R.depCfg(S);S.depTurn=c.first;S.depN=[0,0];S.depZ=[null,null];if(!R.deployQueue(S,S.depTurn).length)S.depTurn=R.deployQueue(S,1-S.depTurn).length?1-S.depTurn:null;return S};
+R.deployPlace=(S,id,x,y)=>{const u=S.units[id];if(!u||u.dep!==true)return{error:'unidad ya desplegada'};if(u.owner!==S.depTurn)return{error:'no es tu turno de desplegar'};const c=R.depCfg(S),z=c.zones[u.owner];let zi=-1,r;
+  if(c.contact===u.owner){const v=S.units[S.vehicleId];const gap=Math.hypot(x-v.x,y-v.y)-R.rad(v)-R.rad(u);if(gap>R.MELEE||gap<-0.05)return{error:'debe quedar en contacto de peana con el Immobilized Vehicle'}}
+  else{zi=z.findIndex(zz=>x>=zz.x0&&x<=zz.x1&&y>=zz.y0&&y<=zz.y1);if(zi<0)return{error:'fuera de la zona de despliegue'};if(c.alt===u.owner&&S.depN[u.owner]>0&&zi!==(S.depZ[u.owner]+1)%z.length)return{error:'el defensor debe alternar entre sus dos zonas de despliegue'}}
+  r=R.deployOk(S,u,x,y,null);if(r.error)return r;
+  u.x=x;u.y=y;u.dep=false;u.face=Math.atan2(18-y,18-x);S.depN[u.owner]++;if(zi>=0)S.depZ[u.owner]=zi;const n=[0,1].map(p=>R.deployQueue(S,p).length);S.depTurn=n[1-u.owner]?1-u.owner:(n[u.owner]?u.owner:null);return{ok:true,next:S.depTurn}};
+// IA: una unidad cada vez en un punto válido (HIPÓTESIS: heurística de reparto aleatorio dentro de la zona; no aprendida)
+R.deployAI=(S,p,rnd)=>{const q=R.deployQueue(S,p);if(!q.length)return null;const u=q[0],c=R.depCfg(S),z=c.zones[p];for(let i=0;i<300;i++){let x,y;
+  if(c.contact===p){const v=S.units[S.vehicleId],a=rnd()*2*Math.PI,d=R.VEH_R+R.rad(u)+0.02;x=v.x+Math.cos(a)*d;y=v.y+Math.sin(a)*d}
+  else{let zi=Math.floor(rnd()*z.length);if(c.alt===p&&S.depN[p]>0)zi=(S.depZ[p]+1)%z.length;const zz=z[zi];x=zz.x0+0.5+rnd()*Math.max(0.01,zz.x1-zz.x0-1);y=zz.y0+0.5+rnd()*Math.max(0.01,zz.y1-zz.y0-1)}
+  const r=R.deployPlace(S,u.id,x,y);if(r.ok)return{id:u.id,x,y}}return null};
 R.unit=(D,k)=>{let u=D.units[k];const g=new Set();while(u&&u.dup&&!g.has(u.dup)){g.add(u.dup);u=D.units[u.dup]}return u&&!u.dup&&!u.card?u:null};
 // Distancias: Legion mide de borde de peana a borde de peana. Peana pequeña (25 mm) radio 0.49"; el Immobilized Vehicle usa R.VEH_R (HIPÓTESIS: el PDF no da su peana)
 R.VEH_R=2.0;R.MELEE=0.5; // melee/trabada: contacto de peanas con 0.5" de tolerancia de colocación

@@ -505,3 +505,17 @@ console.log('specops ok');
  // Ignore Cover (Wrist Flamers)
  {const run=ld=>{let h=0;for(let i=0;i<300;i++){const g=base([9,0],[ld,[]]);const A=R.alive(g,0)[0],B=R.alive(g,1)[0];A.x=18;A.y=14;B.x=18;B.y=17;g.terrain=[{x:18,y:17,w:4,h:4,cover:'heavy',type:'heavy'}];const wi=R.weaponsOf(D,g,A).findIndex(w=>w.name==='Wrist Flamers');const r=R.attack(D,g,A.id,B.id,wi>=0?wi:1,q);h+=r.dmg||0}return h};run(['Wrist Flamers']);}
  console.log('lote 3 ok')}
+{const R=S,assert=a,D=require('../data/specops.json'),q=(()=>{let z=202;return()=>(z=(z*1103515245+12345)%2147483648)/2147483648})();
+ const run=(mission,sq,lo)=>{const G=R.newGame(D,sq,lo||[['A','A','A'],['A','A','A']],q,mission);R.deployStart(G);const first=G.depTurn,order=[];let g=0;while(G.depTurn!==null&&g++<200){const p=G.depTurn;const r=R.deployAI(G,p,q);assert(r,mission+': la IA no pudo desplegar');order.push(p)}return{G,first,order}};
+ // Shields: empieza el defensor (1); atacante (0) en 6" inferiores... defensor solo sus ic [1,0,4] en su zona
+ {const{G,first,order}=run('shields',[0,5]);assert.strictEqual(first,1,'shields: empieza el azul (defensor)');assert(order.length>=2&&order[0]===1);const Z=R.SH;Object.values(G.units).filter(u=>!u.dead&&!u.res&&!u.net&&u.owner===1).forEach(u=>assert(u.x>=Z.defZ.x0&&u.x<=Z.defZ.x1&&u.y>=Z.defZ.y0&&u.y<=Z.defZ.y1,'defensor en su zona'));Object.values(G.units).filter(u=>u.owner===0).forEach(u=>assert(u.y>=Z.atkZ.y0,'atacante en su zona'));assert.strictEqual(R.deployCheck(G).length,0,'sin contacto con enemigos');
+  for(let i=1;i<order.length;i++)if(R.deployQueue(G,0).length===0){}}
+ // Codes: el defensor alterna zonas tras su primera unidad
+ {const{G,first,order}=run('codes',[3,0]);assert.strictEqual(first,1);const dz=R.DZ,inZ=(u,z)=>u.x>=z.x0&&u.x<=z.x1&&u.y>=z.y0&&u.y<=z.y1;const df=Object.values(G.units).filter(u=>u.owner===1&&!u.dead).sort((a,b)=>a.id.slice(1)-b.id.slice(1));const zs=df.map(u=>inZ(u,dz[0])?0:inZ(u,dz[1])?1:-1);assert(zs.every(z=>z>=0),'defensor en alguna de sus zonas');for(let i=1;i<zs.length;i++)assert.notStrictEqual(zs[i],zs[i-1],'alterna zonas');Object.values(G.units).filter(u=>u.owner===0).forEach(u=>assert(u.x<=R.CZ.x1&&u.y>=R.CZ.y0,'Crack Squad en su esquina'));
+  const G2=R.newGame(D,[3,0],[['A','A','A'],['A','A','A']],q,'codes');R.deployStart(G2);const u1=R.deployQueue(G2,1)[0];assert(R.deployPlace(G2,u1.id,10,1).ok);const u2=R.deployQueue(G2,0)[0];assert(R.deployPlace(G2,u2.id,2,30).ok);const u3=R.deployQueue(G2,1)[0];assert(R.deployPlace(G2,u3.id,12,1).error,'misma zona seguida rechazada');assert(R.deployPlace(G2,u3.id,34,24).ok,'zona alternada aceptada')}
+ // Vehicle: defensor (0) en contacto con el vehículo, empieza él; emboscador en esquinas o en la Red
+ {const{G,first}=run('vehicle',[0,5]);assert.strictEqual(first,0);const v=G.units[G.vehicleId];Object.values(G.units).filter(u=>u.owner===0&&!u.vehicle&&!u.dead).forEach(u=>assert(Math.hypot(u.x-v.x,u.y-v.y)-R.rad(v)-R.rad(u)<=R.MELEE+1e-6,'defensor en contacto con el vehículo'));Object.values(G.units).filter(u=>u.owner===1&&!u.net&&!u.dead).forEach(u=>assert(R.CORNERS.some(c=>Math.abs(u.x-c.x)<=1.5&&Math.abs(u.y-c.y)<=1.5),'emboscador en una esquina'));
+  const G2=R.newGame(D,[0,5],[[],[]],q,'vehicle');R.deployStart(G2);const u1=R.deployQueue(G2,0)[0];assert(R.deployPlace(G2,u1.id,5,5).error,'lejos del vehículo rechazado')}
+ // Shifting sigue igual
+ {const{G,first}=run('shifting',[0,2]);assert.strictEqual(first,0)}
+ console.log('despliegue interactivo (4 misiones) ok')}
