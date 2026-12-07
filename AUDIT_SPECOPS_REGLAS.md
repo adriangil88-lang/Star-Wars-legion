@@ -370,3 +370,25 @@ El reglamento core define la acción **Standby** (Spec-Ops usa las acciones core
 - **Fleet Trooper (id 140)**: texto EN/ES e imagen añadidos desde la carta AMG.
 - **HIPÓTESIS**: Fire on my Target! excluye la variante DLT-20A; Vigilant «trooper units» = tipo de carta Trooper; Wrist Flamers = alcance «melee–6» utilizable trabado; el despliegue de la IA es aleatorio en zona; el dash de Sentry Mode retira la ficha de Standby; Cross Training trata ic1 como ic2 para reglas de misión; Aid ignora LOS.
 - **Reaprendizaje final** (principal 4000 partidas/60 gen. y vehicle/codes/shields 600/40): 0 violaciones de reglas en todos.
+
+## Lote 8-dic: todas las decisiones de la IA salen del autoaprendizaje
+
+Antes, varias decisiones opcionales de la IA no se aprendían (carta de mando al azar en la pantalla, órdenes al azar, la primera unidad de la lista activaba primero, despliegue aleatorio, cargas A/B al azar, aim/dodge del Despliegue Encubierto a cara o cruz). Ahora todas dependen de pesos del mismo vector `W` que mutan las partidas de autoaprendizaje:
+
+| Decisión | Pesos aprendidos |
+|---|---|
+| Carta de mando | `pipPref`, `cOrd`, `cAtk`, `cDef`, `cMov`, `cAid2` |
+| A qué unidades da orden | `ordAct`, `ordObj`, `ordHp`, `ordRank` |
+| Qué unidad activa a continuación (incluye guardar unidades para después) | `actBest`, `actOrd`, `actHp`, `actSup` |
+| Movimiento | `aggr`, `obj`, `objD` (defender/ocupar), `cover`, `fut` (colocarse para la próxima activación), `ret` (retirada), `risk` (aversión al peligro; negativo = sacrificio) |
+| Ataque | `shoot`, `force` (forzar decisiones del rival: suprimir, quitar órdenes), `sac` (todo o nada con la unidad herida) |
+| Despliegue (unidad y punto) | `depFront`, `depFlank`, `depObj`, `depCov`, `depSpread`, `depRng`, `depHp` |
+| Cargas A/B de la escuadra | `ld<escuadra>_<ranura>` (30 pesos) |
+| Despliegue Encubierto | `cov`, `covAggr`, `covCov`, `covAim` |
+| Exploración | `eps` (todas las elecciones exploran con esa probabilidad) |
+
+El autoaprendizaje muta ahora 6 pesos por generación (antes todos a la vez, con demasiado ruido para ~85 pesos). Las partidas de aprendizaje despliegan con la IA y eligen cargas con los pesos; la auditoría de reglas mantiene cargas aleatorias para cubrir todas las cartas.
+
+Árbitro: 4 falsos positivos corregidos (GUIDE y AID cuando una reacción Standby gasta la ficha; TRICKY cuando «I'm with you Brother» mueve tras una reacción; WFIRE con «Push them Back!» del defensor) y el arnés ya no hace actuar a una unidad muerta. Nuevas comprobaciones: DEPLOY (la IA siempre despliega todas sus unidades).
+
+Interfaz: deshacer (se corta en la primera acción que usa el azar), repetición del turno rival a ½ o velocidad normal, cámara guiada en el turno de la IA, visor de PDFs con buscador.
