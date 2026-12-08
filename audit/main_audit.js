@@ -5,7 +5,7 @@ const D=require('../data/data.json'),E=require('../js/state.js'),AI=require('../
 const N=+process.argv[2]||50,SEED=+process.argv[3]||1,LEARN=process.argv.includes('--learn');
 const BRAINF=path.join(__dirname,'../data/ai_brain.json');
 try{A2.importBrain(JSON.parse(fs.readFileSync(BRAINF,'utf8')))}catch(e){}
-let AB=null,ATKR=0,ATKSKIP=0,ATKCHK=0;const DSTAT={};const PERF={n:0,sum:0,max:{ms:0},over2s:0};const V={};let CURG=-1;const viol=(id,msg)=>{const v=V[id]||(V[id]={n:0,ej:null,gs:[]});v.n++;if(v.gs.length<6&&!v.gs.includes(CURG))v.gs.push(CURG);if(!v.ej)v.ej=msg};
+const NOISE={};let AB=null,ATKR=0,ATKSKIP=0,ATKCHK=0;const DSTAT={};const PERF={n:0,sum:0,max:{ms:0},over2s:0};const V={};let CURG=-1;const viol=(id,msg)=>{const v=V[id]||(V[id]={n:0,ej:null,gs:[]});v.n++;if(v.gs.length<6&&!v.gs.includes(CURG))v.gs.push(CURG);if(!v.ej)v.ej=msg};
 const RULE={
  ERRAI:'Contrato IA↔motor: toda acción elegida por la IA es legal para el motor (sin error ni excepción)',
  STUCK:'La partida avanza hasta el final (no se atasca)',
@@ -68,8 +68,8 @@ function game(g){
   if(['move','endActivation','attack'].includes(a.t)&&a.uid!==undefined)for(const id in S.units){const u=S.units[id];if(u.defeated||!u.deployed)continue;const L=u.minis.find(m=>!m.dead&&m.x!=null);if(!L)continue;const dd=D.units[u.def],bs=(dd.size==='small'?1.2:dd.size==='medium'?2:4)+2;
    for(const m of u.minis)if(m!==L&&!m.dead&&m.x!=null&&Math.hypot(m.x-L.x,m.y-L.y)>6+bs+2.5&&!(S.pend&&S.pend.length)){viol('COHES',dd.name+' mini a '+Math.hypot(m.x-L.x,m.y-L.y).toFixed(1)+' del líder tras '+a.t+' ev='+JSON.stringify((res.events||[]).map(e=>e&&e.t).slice(0,8)));break}}
   for(const e of res.events||[]){if(!e)continue;if(e.t==='roll'){AB=[];ATKR++;if(e.col)e.col.forEach((c,i)=>{const t=(DSTAT[c]=DSTAT[c]||{n:0,f:{}});t.n++;t.f[e.dice[i]]=(t.f[e.dice[i]]||0)+1})}
-   if(AB){AB.push(e);if(e.t==='atkSum'){const ok=new Set(['roll','afterSurge','cover','coverCancel','dodge','armor','defense','atkSum']);const buf=AB;AB=null;
-    if(!buf.every(x=>ok.has(x.t))){ATKSKIP++;continue}ATKCHK++;
+   if(AB){AB.push(e);if(e.t==='atkSum'){const ok=new Set(['atkAsk','observation','standby','defeated','cloneTok','roll','afterSurge','cover','coverCancel','dodge','armor','defense','atkSum']);const buf=AB;AB=null;
+    if(!buf.every(x=>ok.has(x.t))){ATKSKIP++;for(const x of buf)if(!ok.has(x.t))NOISE[x.t]=(NOISE[x.t]||0)+1;continue}ATKCHK++;
     const af=buf.find(x=>x.t==='afterSurge'),df=buf.filter(x=>x.t==='defense').pop(),sum=e;
     if(sum.wounds!==Math.max(0,sum.hits+sum.crits-sum.blocks))viol('ATK','Heridas '+sum.wounds+' != max(0,'+sum.hits+'+'+sum.crits+'-'+sum.blocks+')');
     if(df){const raw=df.dice.filter(f=>f==='block').length;if(sum.blocks!==Math.max(0,raw-sum.pierce))viol('ATK','Bloqueos '+sum.blocks+' != '+raw+' bloqueos tirados − Pierce '+sum.pierce)}
@@ -102,7 +102,7 @@ for(let g=0;g<N;g++){CURG=g;if(process.env.ONLY&&!process.env.ONLY.split(',').in
  if(!R)continue;steps+=R.n;done++;const w=R.S.phase==='over'?R.S.winner:-1;if(w===0||w===1)wins[w]++;else wins[2]++;
  if(LEARN&&R.S.phase==='over')A2.learnAll(R.S.winner,0.015);else{try{A2.pick.rec=[];A2.resetDec();A2.endGameOpp()}catch(e){}}}
 if(LEARN)fs.writeFileSync(BRAINF,JSON.stringify(A2.exportBrain()));
-{const EX={red:{hit:5,crit:1,surge:1,blank:1},black:{hit:3,crit:1,surge:1,blank:3},white:{hit:1,crit:1,surge:1,blank:5}};for(const c in DSTAT){const t=DSTAT[c];if(!EX[c])continue;for(const f in EX[c]){const p=EX[c][f]/8,mu=t.n*p,sd=Math.sqrt(t.n*p*(1-p)),z=((t.f[f]||0)-mu)/(sd||1);if(t.n>400&&Math.abs(z)>4.5)viol('ATK','dado '+c+' cara '+f+': '+(t.f[f]||0)+'/'+t.n+' (esperado '+mu.toFixed(0)+', z='+z.toFixed(1)+')')}}console.log('ataques: tiradas',ATKR,'verificados',ATKCHK,'omitidos por modificadores',ATKSKIP,'; dados atk',JSON.stringify(Object.fromEntries(Object.entries(DSTAT).map(([k,v])=>[k,v.n]))))}
+{const EX={red:{hit:5,crit:1,surge:1,blank:1},black:{hit:3,crit:1,surge:1,blank:3},white:{hit:1,crit:1,surge:1,blank:5}};for(const c in DSTAT){const t=DSTAT[c];if(!EX[c])continue;for(const f in EX[c]){const p=EX[c][f]/8,mu=t.n*p,sd=Math.sqrt(t.n*p*(1-p)),z=((t.f[f]||0)-mu)/(sd||1);if(t.n>400&&Math.abs(z)>4.5)viol('ATK','dado '+c+' cara '+f+': '+(t.f[f]||0)+'/'+t.n+' (esperado '+mu.toFixed(0)+', z='+z.toFixed(1)+')')}}console.log('ruido',JSON.stringify(Object.entries(NOISE).sort((a,b)=>b[1]-a[1]).slice(0,25)));console.log('ataques: tiradas',ATKR,'verificados',ATKCHK,'omitidos por modificadores',ATKSKIP,'; dados atk',JSON.stringify(Object.fromEntries(Object.entries(DSTAT).map(([k,v])=>[k,v.n]))))}
 const rep={perf:PERF,partidas:N,completas:done,pasos:steps,victorias:wins,seg:Math.round((Date.now()-t0)/1000),V,RULE};
 fs.writeFileSync(path.join(__dirname,'main_audit_report.json'),JSON.stringify(rep,null,1));
 console.log('partidas',N,'completas',done,'pasos',steps,'victorias J0/J1/tablas',wins.join('/'),'seg',rep.seg);
