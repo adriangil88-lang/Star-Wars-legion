@@ -19,6 +19,7 @@ const RULE={
  WOUND:'Heridas: nº de miniaturas ≤ plantilla; unidad derrotada sin miniaturas activas; heridas ≥0',
  COHES:'Cohesión (p.24): al acabar una acción cada miniatura está a ≤ Range 1 (6") del líder (aprox. por distancia entre centros + peanas)',
  PANIC:'Pánico (p.24): una unidad con Supresión ≥ doble de su Coraje no hace acciones',
+ DICE:'Dados (p.6, componentes físicos): distribución de caras de los 3 dados de ataque (8 caras) y 2 de defensa (6 caras)',
  DEAD:'Una unidad derrotada no actúa',
  DEPLOY:'Tras el despliegue todas las unidades no derrotadas están desplegadas con posición finita',
  NAN:'Posiciones y fichas finitas',
@@ -82,6 +83,10 @@ function game(g){
  for(const id in S.units){const u=S.units[id];if(!u.deployed&&!u.defeated)viol('DEPLOY',id+' sin desplegar: '+D.units[u.def].name+' kw='+(D.units[u.def].kw||[]).join('|')+' misión '+(R_mission(S)))}
  return {S,n,lv,fa,fb}}
 let wins=[0,0,0],steps=0,done=0;const t0=Date.now();
+(function(){const Dc=require('../js/dice.js');const cnt=a=>a.reduce((o,x)=>(o[x]=(o[x]||0)+1,o),{});const eq=(a,b)=>JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());
+ const EXP={atk:{red:{hit:5,crit:1,surge:1,blank:1},black:{hit:3,crit:1,surge:1,blank:3},white:{hit:1,crit:1,surge:1,blank:5}},def:{red:{block:3,surge:1,blank:2},white:{block:1,surge:1,blank:4}}};
+ for(const k of['atk','def'])for(const c in EXP[k]){const got=cnt((k==='atk'?Dc.ATK:Dc.DEF)[c]);if(!eq(got,EXP[k][c]))global.__diceBad=(global.__diceBad||[]).concat(k+' '+c+' '+JSON.stringify(got))}})();
+if(global.__diceBad)viol('DICE',global.__diceBad.join('; '));
 for(let g=0;g<N;g++){CURG=g;if(process.env.ONLY&&!process.env.ONLY.split(',').includes(String(g)))continue;let R;try{R=game(g)}catch(e){viol('ERRAI','EXC partida '+g+' '+e.message+' '+(e.stack||'').split('\n')[1]);continue}
  if(!R)continue;steps+=R.n;done++;const w=R.S.phase==='over'?R.S.winner:-1;if(w===0||w===1)wins[w]++;else wins[2]++;
  if(LEARN&&R.S.phase==='over')A2.learnAll(R.S.winner,0.015);else{try{A2.pick.rec=[];A2.resetDec();A2.endGameOpp()}catch(e){}}}
