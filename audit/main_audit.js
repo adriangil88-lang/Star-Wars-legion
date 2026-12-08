@@ -21,6 +21,8 @@ const RULE={
  PANIC:'Pánico (p.24): una unidad con Supresión ≥ doble de su Coraje no hace acciones',
  DICE:'Dados (p.6, componentes físicos): distribución de caras de los 3 dados de ataque (8 caras) y 2 de defensa (6 caras)',
  ATK:'Resolución de ataque (p.33-35): Heridas = max(0, Impactos+Críticos − Bloqueos), Bloqueos − Pierce, Cobertura/Esquiva/Armor sólo restan, Armor X ≤ X; las caras tiradas siguen la distribución del dado',
+ END:'Fin de partida (p.39-40): termina al final de una ronda si un jugador tiene 12 o más PV y más que el rival, o tras la ronda 5; gana quien tenga más PV, y en empate quien haya perdido menos puntos de unidades; si no, empate',
+ PRIO:'Prioridad (p.22): el jugador con menos pips elige quién tiene prioridad; si uno no pudo jugar carta, el otro tiene prioridad automática',
  DEAD:'Una unidad derrotada no actúa',
  DEPLOY:'Tras el despliegue todas las unidades no derrotadas están desplegadas con posición finita',
  NAN:'Posiciones y fichas finitas',
@@ -77,6 +79,14 @@ function game(g){
      if(sum.hits+sum.crits!==af.hits+af.crits-cc-dg-ar)viol('ATK','['+buf.map(x=>x.t+(x.txt?':'+x.txt:'')+(x.up?'('+x.up+')':'')).join('>')+'] Impactos+Críticos finales '+(sum.hits+sum.crits)+' != tras Surge '+(af.hits+af.crits)+' − Cobertura '+cc+' − Esquiva '+dg+' − Armor '+ar);
      if(cc>af.hits)viol('ATK','Cobertura cancela '+cc+' > impactos '+af.hits);
      const dk=(D.units[S.units[sum.def].def].kw||[]).map(k=>/^Armor( (\d+))?$/.exec(k)).find(Boolean);const ax=dk?(dk[2]?+dk[2]:99):0;const arm=buf.filter(x=>x.t==='armor').reduce((t,x)=>t+x.cut,0);const ae=buf.find(x=>x.t==='armor');if(ae&&dk&&!buf.some(x=>x.t==='upfx'||x.t==='guardian')){const dgh=buf.filter(x=>x.t==='dodge'&&!x.outmaneuver).reduce((t,x)=>t+x.n,0);const hr=af.hits-bk-cc-dgh;const exp=Math.min(ax,Math.max(0,hr-(ae.impact||0)));if(ae.cut!==exp)viol('ATK','Armor '+ax+': cancela '+ae.cut+' pero tocaba '+exp+' (impactos '+hr+', Impact '+(ae.impact||0)+')')}{const dgh2=buf.filter(x=>x.t==='dodge'&&!x.outmaneuver).reduce((t,x)=>t+x.n,0);if(dgh2>Math.max(0,af.hits-bk-cc))viol('ATK','Esquiva cancela '+dgh2+' impactos > restantes '+(af.hits-bk-cc))}if(arm>ax)viol('ATK','Armor cancela '+arm+' > Armor '+ax+' de '+D.units[S.units[sum.def].def].name)}}}}
+  for(const e of res.events||[])if(e&&e.t==='endRound'){const [v0,v1]=S.vp,r=e.round,twelve=(v0>=12&&v0>v1)||(v1>=12&&v1>v0),should=twelve||r>=5;
+   if(should!==(S.phase==='over'))viol('END','tras la ronda '+r+' con PV '+v0+'-'+v1+' la partida '+(S.phase==='over'?'termina':'continúa')+' y debería '+(should?'terminar':'continuar'));
+   if(should&&S.phase==='over'){const lost=[0,1].map(p=>S.players[p].units.filter(id=>S.units[id].defeated).reduce((t,id)=>t+(D.units[S.units[id].def].points||0),0));
+    const exp=v0!==v1?(v0>v1?0:1):(lost[0]!==lost[1]?(lost[0]<lost[1]?0:1):null);const got=S.winner===undefined?null:S.winner;
+    if(r>=5||twelve){if(exp!==got&&!(exp===null&&S.draw))viol('END','ganador '+got+' pero PV '+v0+'-'+v1+' y puntos perdidos '+lost.join('/')+' dan '+exp)}}}
+  for(const e of res.events||[])if(e&&e.t==='reveal'&&!(res.events||[]).some(x=>x&&(x.t==='cmdfx'||x.t==='upfx'))){const pl=S.players,pp=pl.map(q=>q.played);
+   if(pp[0]!==null&&pp[1]!==null){const pips=pp.map(c=>D.commands[c].pip);if(pips[0]!==pips[1]){const low=pips[0]<pips[1]?0:1,pc=(S.pend||[]).find(x=>x.eff==='prioChoice');if(pc&&pc.p!==low)viol('PRIO','pips '+pips.join('/')+' pero elige prioridad el jugador '+pc.p+' (debía '+low+')');if(!pc&&S.prioPend!==null&&S.prioPend!==undefined&&S.prioPend!==low)viol('PRIO','elige prioridad '+S.prioPend+' con pips '+pips.join('/')+' (debía '+low+')')}}
+   else if(S.prioPend==null&&(pp[0]===null)!==(pp[1]===null)&&!S.players.some(q=>q.played!==null&&false)&&e.priority!==(pp[0]===null?1:0))viol('PRIO','un jugador sin carta pero prioridad '+e.priority)}
   // oráculos posteriores
   if(a.t==='move'&&a.pos&&a.pos.length){const b=pre.units[a.uid].minis[0],m=a.pos[0];
    if(b&&b.x!==null&&b.x!==undefined&&fin(m.x)){const d=Math.hypot(m.x-b.x,m.y-b.y),sp=S.units[a.uid].wheel?3:Math.max(1,Math.min(3,a.speed||1)),base=(D.units[pre.units[a.uid].def].size==='small'?1.2:D.units[pre.units[a.uid].def].size==='medium'?2:4)+2;
