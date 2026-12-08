@@ -490,10 +490,14 @@ function compelMatch(D,S,srcId,uid){const sv=S.units[srcId],u=S.units[uid],du=D.
   if(need&&need!==rk)continue;if(!sp||sp===fc||t.split(' ').includes(sp)||t.startsWith(sp+' '))return true}
  return false}
 function isPanicked(D,S,id){const U=S.units[id];const c=Attack.enraged(D,U)?null:(U.courDash?'-':cbase(D,U));if(c===null||c===undefined||c===''||c==='-')return false;const pc=Mission.panicCourage(D,U,S);return U.tokens.suppression>=2*pc}
-function aiFeasible(D,S){const u=S.units[S.cur.uid],L=S.cur.aiList||[];
+let AIF_K=null,AIF_R=false;
+function aiFeasible(D,S){const k=JSON.stringify([S.units,S.cur,S.round,S.pend&&S.pend.length,S.mission&&S.mission.name]); // misma posición -> mismo resultado (la IA prueba muchos candidatos desde el mismo estado)
+ if(k===AIF_K)return AIF_R;const r=aiFeasible0(D,S);AIF_K=k;AIF_R=r;return r}
+function aiFeasible0(D,S){const u=S.units[S.cur.uid],L=S.cur.aiList||[];
  if(L.includes('dodge'))return true;
  if(L.includes('move')&&!(u.tokens.immobilize>0)&&!Attack.hasK(D,u,/^Stationary$/i))return true;
  if(L.includes('attack')){for(const id of Object.keys(S.units)){const V=S.units[id];if(V.owner===u.owner||V.defeated||!V.deployed)continue;
+   if(!unitWithin(D,S,S.cur.uid,id,40))continue; // más lejos que Range 6 (36") ningún arma alcanza (máx. Range 5 + Long Shot/Range+): ahorra el cálculo exacto de LOS
    let ch;try{ch=Attack.autoChoices(D,S,S.cur.uid,id)}catch(e){continue}
    const S2=JSON.parse(JSON.stringify(S));S2.cur.needRally=false;S2.cur.aiList=null;S2.pend=[];const R=apply0(D,S2,{t:'attack',p:u.owner,uid:S.cur.uid,target:id,choices:ch});if(!R.error)return true}}
  return false}

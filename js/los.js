@@ -39,13 +39,16 @@ function fineFree(A,B,W){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>near
  return false}
 function bbox(P){let b=P._bb;if(!b){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of P){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}b=[x0,y0,x1,y1];try{Object.defineProperty(P,'_bb',{value:b,enumerable:false})}catch(e){}}return b}
 function segOut(a,b,P){const B=bbox(P);return (a[0]<B[0]&&b[0]<B[0])||(a[0]>B[2]&&b[0]>B[2])||(a[1]<B[1]&&b[1]<B[1])||(a[1]>B[3]&&b[1]>B[3])}
-function blockedBy(a,b,tr){if(segOut(a,b,tr.poly))return false; // ¿el rayo a->b atraviesa el prisma de tr (poly, altura h)? Exacto: recorta el segmento 2D con el polígono (sin muestreo, no se cuela por muros finos)
- const P=tr.poly,dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],ts=[0,1];
+function insideIv(a,b,P){ // intervalos [t0,t1] del segmento 2D a->b que quedan dentro del polígono (exacto, sin muestreo)
+ const dx=b[0]-a[0],dy=b[1]-a[1],ts=[0,1],out=[];
  for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[j],q=P[i],ex=q[0]-p[0],ey=q[1]-p[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;
   const t=((p[0]-a[0])*ey-(p[1]-a[1])*ex)/den,u=((p[0]-a[0])*dy-(p[1]-a[1])*dx)/den;if(t>0&&t<1&&u>=-1e-9&&u<=1+1e-9)ts.push(t)}
  ts.sort((x,y)=>x-y);
- for(let k=0;k+1<ts.length;k++){const t0=ts[k],t1=ts[k+1];if(t1-t0<1e-12)continue;const tm=(t0+t1)/2;
-  if(inPoly([a[0]+dx*tm,a[1]+dy*tm],P)&&Math.min(a[2]+dz*t0,a[2]+dz*t1)<tr.h)return true}
+ for(let k=0;k+1<ts.length;k++){const t0=ts[k],t1=ts[k+1];if(t1-t0<1e-12)continue;const tm=(t0+t1)/2;if(inPoly([a[0]+dx*tm,a[1]+dy*tm],P))out.push(t0,t1)}
+ return out}
+function blockedBy(a,b,tr,memo){if(a[2]>=tr.h&&b[2]>=tr.h)return false;if(segOut(a,b,tr.poly))return false; // ¿el rayo a->b atraviesa el prisma de tr (poly, altura h)? Exacto
+ let iv;if(memo){let m=memo.get(tr);if(!m){m=new Map();memo.set(tr,m)}const k=a[0]+','+a[1]+'|'+b[0]+','+b[1];iv=m.get(k);if(iv===undefined){iv=insideIv(a,b,tr.poly);m.set(k,iv)}}else iv=insideIv(a,b,tr.poly);
+ const dz=b[2]-a[2];for(let k=0;k<iv.length;k+=2)if(Math.min(a[2]+dz*iv[k],a[2]+dz*iv[k+1])<tr.h)return true;
  return false}
 function overlapsTerrain(m,tr){const s=m.shape;const pts=s.t==='c'?[[s.x,s.y]]:s.pts.concat([[s.x,s.y]]);return pts.some(p=>inPoly(p,tr.poly))}
 function touches(m,tr){const s=m.shape;if(overlapsTerrain(m,tr))return true;
@@ -74,7 +77,7 @@ function rays(A,B,W,dense){const tr=W&&W.terrain;if(!RC||!tr||typeof tr!=='objec
  let r=c.m.get(k);if(r===undefined){r=rays0(A,B,W,dense);if(c.m.size>20000)c.m.clear();c.m.set(k,r)}return r}
 function rays0(A,B,W,dense){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>nearSeg(t,A,B));const Tn=TER();const zA=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},A.shape):0,zB=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},B.shape):0;const SA=samples(A,zA,dense),SB=samples(B,zB,dense);const res=[];
  if(!bl.length){res.length=SA.length*SB.length;res.fill(null);return res}
- for(const a of SA)for(const b of SB){const hit=bl.find(t=>blockedBy(a,b,t));res.push(hit||null)}
+ const memo=new Map();for(const a of SA)for(const b of SB){const hit=bl.find(t=>blockedBy(a,b,t,memo));res.push(hit||null)}
  return res}
 // Bloqueo total EXACTO en la práctica: muestreo normal, denso y fino (64 puntos de borde x 8 alturas); un rayo libre en cualquiera de ellos = hay LOS (rendijas incluidas)
 function convex(P){let sg=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],c=P[(i+2)%P.length],z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(Math.abs(z)<1e-12)continue;if(sg&&Math.sign(z)!==sg)return false;sg=Math.sign(z)}return true}
