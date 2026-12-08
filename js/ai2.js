@@ -70,7 +70,8 @@ let SIL=false;function recDec(p,level,...keys){if(SIL)return;for(const k of keys
 function priorOf(level,ctx,k,tot){use(level);return optScore('cls',k,ctx,tot)-0.5}
 function pick(D,S,p,level,r,easy,enumFn){
  if(!pickOk(S,p))return null;use(level);
- const acting=S.sub==='acting';const K=level==='hard'?14:7,N=level==='hard'?5:3;const seen=new Map();
+ const acting=S.sub==='acting';{const cu=acting&&S.cur&&S.units[S.cur.uid];if(cu&&!cu.deployed&&!cu.defeated){SIL=true;let dp=null;try{dp=easy(D,S,p,r)}finally{SIL=false}if(dp&&dp.t==='move')return dp}} // el despliegue de una unidad no es una decisión opcional: la IA aprendida no puede elegir terminar la activación sin desplegar
+ const K=level==='hard'?14:7,N=level==='hard'?5:3;const seen=new Map();
  SIL=true;try{for(let i=0;i<K;i++){const a=easy(D,S,p,mulberry((S.rng^(i*2654435761))>>>0));if(a)seen.set(JSON.stringify(a),a)}}finally{SIL=false}
  // candidatas sistemáticas (todas las clases de acción: ataque a cada objetivo, mover, cargar, retirarse, fichas, acciones de carta…); la elección la hace el valor aprendido
  if(enumFn){try{for(const a of enumFn(D,S,p,mulberry((S.rng^0x9e3779b9)>>>0)))seen.set(JSON.stringify(a),a)}catch(e){}}

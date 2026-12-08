@@ -3,6 +3,7 @@ const Geo=(typeof require!=='undefined')?require('./geometry.js'):root.Geo;
 const Engine=(typeof require!=='undefined')?require('./state.js'):root.Engine;
 const Attack=(typeof require!=='undefined')?require('./attack.js'):root.Attack;
 const CardFx=(typeof require!=='undefined')?require('./cardfx.js'):root.CardFx;
+const CardCmd=(typeof require!=='undefined')?require('./cardcmd.js'):root.CardCmd;
 // RNG propio de la IA (no toca el RNG del estado: las partidas siguen siendo reproducibles)
 function mk(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -51,6 +52,8 @@ function moveToward(D,S,p,uid,target,r,opt){opt=opt||{};const u=S.units[uid],def
   // respaldo determinista: peanas grandes (p. ej. Droidekas, base mediana) solo caben a mayor distancia del borde que la muestra aleatoria; se barre el borde y la profundidad hasta Velocidad+radio
   for(let d=0.9;d<=L+2.6;d+=0.5)for(const e of E){const dx=W/2-e.x,dy=H/2-e.y,dd=Math.hypot(dx,dy)||1;const x=Math.min(W-1.5,Math.max(1.5,e.x+dx/dd*d)),y=Math.min(H-1.5,Math.max(1.5,e.y+dy/dd*d));
    const a={t:'move',p,uid,speed:def.speed,pos:formation(D,u,x,y,p===0?Math.PI/2:-Math.PI/2)};if(tryApply(D,S,a))return a}
+  // último recurso: barrido de rejilla (vehículos largos con peana con muesca, p. ej. Persuader: solo caben en posiciones muy concretas del borde)
+  {const F=p===0?Math.PI/2:-Math.PI/2;const sp0=Engine.speedOf(D,u)||def.speed;for(const ang of[F,0,Math.PI,-F])for(let x=0.5;x<W;x+=1){for(let y=0.5;y<H;y+=1){const a={t:'move',p,uid,speed:sp0,pos:formation(D,u,x,y,ang)};if(tryApply(D,S,a))return a}}}
   return null}
  if(!u.deployed){const edgeY=p===0?3.5:H-3.5;const slots=S.players[p].units.indexOf(uid);
   for(let t=0;t<40;t++){const x=4+((slots*9+t*2.3)%(W-8)),y=edgeY+(p===0?1:-1)*(t%3);const pos=formation(D,u,x,y,p===0?Math.PI/2:-Math.PI/2);
@@ -66,7 +69,7 @@ function moveToward(D,S,p,uid,target,r,opt){opt=opt||{};const u=S.units[uid],def
  return null}
 // Movimiento del humano: destino tocado (x,y); se recorta a la plantilla y se valida con el motor. Despliegue: cerca del borde propio.
 function moveTo(D,S,p,uid,x,y,extra){extra=extra||{};const u=S.units[uid],def=D.units[u.def],[W,H]=Geo.FIELD[S.format];
- if(!u.deployed&&S.mission){for(const [dx,dy] of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0]]){const a={t:'move',p,uid,speed:def.speed,pos:formation(D,u,Math.min(W-1.5,Math.max(1.5,x+dx)),Math.min(H-1.5,Math.max(1.5,y+dy)),p===0?Math.PI/2:-Math.PI/2)};if(tryApply(D,S,a))return a}return null}
+ if(!u.deployed&&S.mission){for(const [dx,dy] of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0]]){const a={t:'move',p,uid,speed:def.speed,pos:formation(D,u,Math.min(W-1.5,Math.max(1.5,x+dx)),Math.min(H-1.5,Math.max(1.5,y+dy)),p===0?Math.PI/2:-Math.PI/2)};if(tryApply(D,S,a))return a}return moveToward(D,S,p,uid,null,r)}
  if(!u.deployed){const edgeY=p===0?3.5:H-3.5;for(const dy of[0,1,2,-1]){const yy=Math.min(H-1.5,Math.max(1.5,edgeY+(p===0?dy:-dy)));
   const a={t:'move',p,uid,speed:def.speed,pos:formation(D,u,Math.min(W-1.5,Math.max(1.5,x)),yy,p===0?Math.PI/2:-Math.PI/2)};if(tryApply(D,S,a))return a}return null}
  const i=liveMini(S,u),m=u.minis[i],d=Math.hypot(x-m.x,y-m.y),base=Math.atan2(y-m.y,x-m.x),L=Geo.templateLen(extra.turbo?Math.max(3,Engine.speedOf(D,u)):extra.ryder?Math.max(1,Engine.speedOf(D,u)+extra.ryder):extra.spur?Math.min(3,Engine.speedOf(D,u)+1):Engine.speedOf(D,u),Geo.baseKey(def)!=='small');
@@ -98,7 +101,8 @@ function easy(D,S,p,r){
  const P=S.players[p];
  if(S.pend&&S.pend.length){const pd=S.pend[0];if(pd.p!==p)return null;let ans=CardFx.autoAnswer(D,S,{rnd:r,testFree:Engine.testFree},pd);{const A2=(typeof require!=='undefined')?require('./ai2.js'):root.AI2;if(A2&&A2.decide){ans=A2.decide(S,pd,ans,LV,r,p);if(A2.refine)ans=A2.refine(D,S,pd,ans,LV,r,p,i=>CardFx.autoAnswer(D,S,{rnd:mk((S.rng^((i+1)*2654435761))>>>0),testFree:Engine.testFree},pd))}}return {t:'decide',p,...ans}}
  if(S.phase==='command'){
-  if(S.sub==='select'){if(P.played!==null||!Engine.hasCommander(S,D,p))return null;const okC=P.hand.filter(c=>{if(S.round===1&&D.commands[c].name==='You Have Something I Want')return false;if(P.noLando===S.round&&/LANDO CALRISSIAN/i.test(D.commands[c].units||''))return false;{const nd=Engine.cardNeed(D,D.commands[c]);if(nd&&!Engine.alive(S,p).some(id=>nd(D,S.units[id])))return false}const o=Engine.parseOrders(D.commands[c].units);if(!o.named.length)return true;const ks=Engine.alive(S,p).map(id=>Engine.cardKey(D.units[S.units[id].def].name));return o.any?o.named.some(k=>ks.includes(k)):o.named.every(k=>ks.includes(k))});{const A2=A2g(),pool=okC.length?okC:P.hand;const card=A2?A2.itemPick(S,p,LV,r,'card',pool,c=>'pip'+(D.commands[c].pip||0)):pick(r,pool);return {t:'selectCard',p,card,force:!okC.length||undefined}}}
+  if(S.sub==='select'){if(P.played!==null||!Engine.hasCommander(S,D,p))return null;const okC=P.hand.filter(c=>{if(S.round===1&&D.commands[c].name==='You Have Something I Want')return false;if(P.noLando===S.round&&/LANDO CALRISSIAN/i.test(D.commands[c].units||''))return false;{const nd=Engine.cardNeed(D,D.commands[c]);if(nd&&!Engine.alive(S,p).some(id=>nd(D,S.units[id])))return false}const o=Engine.parseOrders(D.commands[c].units);if(!o.named.length)return true;const ks=Engine.alive(S,p).map(id=>Engine.cardKey(D.units[S.units[id].def].name));return o.any?o.named.some(k=>ks.includes(k)):o.named.every(k=>ks.includes(k))});{const A2=A2g();let pool=okC.length?okC:P.hand;if(S.round===1&&okC.length){const mu=okC.filter(c=>{const w=CardCmd.MUST1&&CardCmd.MUST1[D.commands[c].name];return w&&CardCmd.byName(D,S,p,w).length>0});if(mu.length)pool=mu} // obligatoria en la Ronda 1 si el personaje está en el ejército
+  const card=A2?A2.itemPick(S,p,LV,r,'card',pool,c=>'pip'+(D.commands[c].pip||0)):pick(r,pool);return {t:'selectCard',p,card,force:!okC.length||undefined}}}
   if(S.sub==='nominate'){if(P.commander)return null;const c=Engine.nominees(D,S,p);return c.length?{t:'nominate',p,uid:A2g().itemPick(S,p,LV,r,'nom',c,id=>lblU(D,S,id))}:null}
   if(S.sub==='issue'){if(S.turn!==p)return null;const o=Engine.ordersFor(D,S,p);
    let nm=Engine.namedUnits(D,S,p,o).filter(id=>!S.units[id].order&&CardFx.canBeIssued(D,S,id));if(o.any)nm=nm.slice(0,1);

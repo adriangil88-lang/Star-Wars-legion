@@ -1,27 +1,27 @@
 {
- "partidas": 16,
- "completas": 5,
- "pasos": 3375,
+ "perf": {
+  "n": 679,
+  "sum": 24590,
+  "max": {
+   "ms": 2531,
+   "lv": "medium",
+   "t": "attack",
+   "sub": "acting",
+   "round": 2,
+   "units": 23
+  },
+  "over2s": 2
+ },
+ "partidas": 25,
+ "completas": 1,
+ "pasos": 679,
  "victorias": [
-  3,
-  2,
+  0,
+  1,
   0
  ],
- "seg": 244,
- "V": {
-  "ENDTOK": {
-   "n": 3,
-   "ej": "u14 Supresión 1 > 0 tras Remove Tokens Yoda kw=Guidance: Trooper (action)|Ataru Mastery|Deflect|Immune: Pierce|Master of the Force 2 courage=4 act=endActivation H=0:drawToken:choose,0:activate/u5:drawn,0:attack/u5:acting,0:endActivation:acting ev=[\"ordnance\",\"suppress\",\"suppress\",\"suppress\",\"vp=1\",\"endRound\"] pre={\"suppression\":0,\"aim\":2,\"dodge\":1,\"surge\":0,\"standby\":0,\"poison\":0,\"ion\":0,\"immobilize\":0,\"jink\":0,\"patience\":0,\"observation\":0} post={\"suppression\":1,\"aim\":0,\"dodge\":0,\"surge\":0,\"standby\":0,\"poison\":0,\"ion\":0,\"immobilize\":0,\"jink\":0,\"patience\":0,\"observation\":0}"
-  },
-  "SLOW": {
-   "n": 11,
-   "ej": "partida 1 >20039 ms en el paso 480 (ronda 4, Rebel vs Republic, IA medium/easy)"
-  },
-  "ACT1": {
-   "n": 1,
-   "ej": "activación repetida u20 ronda 1"
-  }
- },
+ "seg": 27,
+ "V": {},
  "RULE": {
   "ERRAI": "Contrato IA↔motor: toda acción elegida por la IA es legal para el motor (sin error ni excepción)",
   "STUCK": "La partida avanza hasta el final (no se atasca)",

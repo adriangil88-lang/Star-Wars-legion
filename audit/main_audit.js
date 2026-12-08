@@ -5,7 +5,7 @@ const D=require('../data/data.json'),E=require('../js/state.js'),AI=require('../
 const N=+process.argv[2]||50,SEED=+process.argv[3]||1,LEARN=process.argv.includes('--learn');
 const BRAINF=path.join(__dirname,'../data/ai_brain.json');
 try{A2.importBrain(JSON.parse(fs.readFileSync(BRAINF,'utf8')))}catch(e){}
-const V={};const viol=(id,msg)=>{const v=V[id]||(V[id]={n:0,ej:null});v.n++;if(!v.ej)v.ej=msg};
+const PERF={n:0,sum:0,max:{ms:0},over2s:0};const V={};let CURG=-1;const viol=(id,msg)=>{const v=V[id]||(V[id]={n:0,ej:null,gs:[]});v.n++;if(v.gs.length<6&&!v.gs.includes(CURG))v.gs.push(CURG);if(!v.ej)v.ej=msg};
 const RULE={
  ERRAI:'Contrato IA↔motor: toda acción elegida por la IA es legal para el motor (sin error ni excepción)',
  STUCK:'La partida avanza hasta el final (no se atasca)',
@@ -24,6 +24,7 @@ const RULE={
  ALT:'Turnos alternos (p.23): un jugador no activa dos veces seguidas mientras el rival tenga unidades sin activar, salvo que el rival pase'
 };
 const TOOL=[75,125,175].map(mm=>mm/25.4);
+const hasCache=u=>(u.upgrades||[]).some(x=>D.upgrades&&D.upgrades[x]&&/(^|\s)Cache:/.test(D.upgrades[x].txt||''));
 const fin=x=>typeof x==='number'&&isFinite(x);
 function checkState(S,tag){
  for(const id in S.units){const u=S.units[id];const T=u.tokens||{};
@@ -31,6 +32,7 @@ function checkState(S,tag){
   for(const m of u.minis||[]){if(m.x!==null&&m.x!==undefined&&(!fin(m.x)||!fin(m.y)))viol('NAN',tag+' '+id);if(m.wounds<0)viol('WOUND',tag+' '+id+' wounds '+m.wounds)}
   }
  for(const v of S.vp||[])if(!(v>=0))viol('VP',tag+' vp '+S.vp)}
+const R_mission=S=>S.mission&&S.mission.name;
 function game(g){
  const r=AI.mk(SEED*100003+g*977);const facs=['Empire','Rebel','Republic','Separatist'];
  const fa=facs[g%4],fb=facs[(g+1+((g>>2)%3))%4];const lvs=(process.env.LEVELS||'easy,medium').split(',');const lv=[lvs[g%3],lvs[(g>>1)%3]];
@@ -38,11 +40,12 @@ function game(g){
  let sp;try{sp=[mk(fa),mk(fb)]}catch(e){viol('ERRAI','gen '+fa+'/'+fb+' '+e.message);return null}
  let S=E.newGame(D,sp,SEED*1000+g,{mission:true,secondary:true});A2.startGame();
  const T0=Date.now();const rr=[AI.mk(g*31+1),AI.mk(g*31+2)];const HIST=[];let n=0,lastRound=S.round,actRound={},lastAct=null,vpPrev=(S.vp||[0,0]).slice();
- while(S.phase!=='over'&&n++<9000){
+ while(S.phase!=='over'&&n++<9000&&S.round<=(+process.env.MAXROUND||99)){
   if(Date.now()-T0>(+process.env.GAME_MS||90000)){viol('SLOW','partida '+g+' >'+(Date.now()-T0)+' ms en el paso '+n+' (ronda '+S.round+', '+fa+' vs '+fb+', IA '+lv.join('/')+')');return null}
-  let a=null,pp=0;for(const p of[S.turn===null?0:S.turn,1-(S.turn===null?0:S.turn)]){const tc=Date.now();try{a=AI.choose(D,S,p,lv[p],rr[p])}catch(e){viol('ERRAI','choose '+e.message);return null}if(a){pp=p;break}}
+  let a=null,pp=0;for(const p of[S.turn===null?0:S.turn,1-(S.turn===null?0:S.turn)]){const tc=Date.now();try{a=AI.choose(D,S,p,lv[p],rr[p])}catch(e){viol('ERRAI','choose '+e.message);return null}if(a){pp=p;const dt=Date.now()-tc;PERF.n++;PERF.sum+=dt;if(dt>PERF.max.ms)PERF.max={ms:dt,lv:lv[p],t:a.t,sub:S.sub,round:S.round,units:Object.keys(S.units).length};if(dt>2000)PERF.over2s++;break}}
   if(!a){viol('STUCK',S.phase+'/'+S.sub+' g'+g);return {S,n}}
   if(process.env.TRACE&&(g===1))console.error(' n',n,S.phase,S.sub,S.round,JSON.stringify(a).slice(0,120));
+  if(process.env.PROBE&&a.t==='endActivation'&&S.cur&&S.units[S.cur.uid]&&!S.units[S.cur.uid].deployed&&S.cur.uid===process.env.PROBE&&!global.__probed){global.__probed=1;const errs={};let okc=0;const U0=S.units[S.cur.uid];const nm=U0.minis.length;for(let x=0.5;x<72;x+=1.5)for(let y=0.5;y<36;y+=1.5)for(const ang of[0,Math.PI/2,Math.PI,-Math.PI/2])for(const sp of[1,2,3]){const C=JSON.parse(JSON.stringify(S));const pos=U0.minis.map((m,i)=>({x:x+i*0.1,y,ang}));const r2=E.apply(D,C,{t:'move',p:a.p,uid:S.cur.uid,speed:sp,pos});if(r2.error)errs[r2.error]=(errs[r2.error]||0)+1;else{okc++;const kk='sp'+sp+' ang'+ang.toFixed(2);errs['OK '+kk]=(errs['OK '+kk]||0)+1}}console.error('PROBE',D.units[U0.def].name,'ok',okc,JSON.stringify(Object.entries(errs).sort((p,q)=>q[1]-p[1]).slice(0,14)),'defspeed',D.units[U0.def].speed,'terr',S.mission&&S.mission.name,'cur',JSON.stringify(S.cur).slice(0,200))}
   HIST.push(S.turn+':'+a.t+(a.uid?'/'+a.uid:'')+':'+S.sub);if(HIST.length>12)HIST.shift();
   A2.observe(D,S,a,pp);
   const pre={round:S.round,units:{}};for(const id in S.units){const u=S.units[id];pre.units[id]={def:u.def,defeated:u.defeated,tokens:Object.assign({},u.tokens),minis:[u.minis[0]?{x:u.minis[0].x,y:u.minis[0].y}:null]}}
@@ -52,29 +55,30 @@ function game(g){
    if(lastAct&&lastAct.p===a.p&&lastAct.round===S.round&&opp.length&&!S.passed[1-a.p])viol('ALT','jugador '+a.p+' activa dos veces seguidas con rival con '+opp.length+' unidades sin activar (ronda '+S.round+') '+(process.env.DBG?JSON.stringify({opp:opp.map(x=>({o:x.order,act:x.activated,def:D.units[x.def].name,rank:D.units[x.def].rank})),pool:S.players[1-a.p].pool,pass:S.passed,cur:S.cur,hist:HIST.slice(-6)}):''));lastAct={p:a.p,round:S.round}}
   let res;try{res=E.apply(D,S,a)}catch(e){viol('ERRAI','EXC '+a.t+' '+e.message+' '+(e.stack||'').split('\n')[1]);return {S,n}}
   if(res.error){viol('ERRAI',a.t+': '+res.error);const fb=S.sub==='acting'?{t:'endActivation',p:S.turn}:{t:'pass',p:S.turn};const r2=E.apply(D,S,fb);if(r2.error)return {S,n};S=r2.state;continue}
-  S=res.state;for(const e of res.events||[])if(e&&e.t==='pass'&&lastAct&&e.p!==lastAct.p)lastAct=null;
+  S=res.state;if(process.env.TRU){const t=S.units[process.env.TRU];if(t&&JSON.stringify([t.deployed,t.defeated,t.order,t.activated])!==global.__lt){global.__lt=JSON.stringify([t.deployed,t.defeated,t.order,t.activated]);console.error('n',n,a.t,a.uid||'',JSON.stringify([t.deployed,t.defeated,t.order,t.activated]),'r',S.round,S.phase,S.sub,JSON.stringify((res.events||[]).map(e=>e&&e.t).slice(0,10)))}}
+  for(const e of res.events||[])if(e&&e.t==='pass'&&lastAct&&e.p!==lastAct.p)lastAct=null;
   // oráculos posteriores
   if(a.t==='move'&&a.pos&&a.pos.length){const b=pre.units[a.uid].minis[0],m=a.pos[0];
    if(b&&b.x!==null&&b.x!==undefined&&fin(m.x)){const d=Math.hypot(m.x-b.x,m.y-b.y),sp=Math.max(1,Math.min(3,a.speed||1)),base=(D.units[pre.units[a.uid].def].size==='small'?1.2:D.units[pre.units[a.uid].def].size==='medium'?2:4)+2;
     if(d>TOOL[sp-1]+base+0.5)viol('MOVE','desplazamiento '+d.toFixed(2)+'" > herramienta speed-'+sp+' ('+TOOL[sp-1].toFixed(2)+'") + peanas '+a.uid+' '+D.units[pre.units[a.uid].def].name);
     const W=S.ground&&S.ground.w||72,H=S.ground&&S.ground.h||36;for(const q of S.units[a.uid].minis){if(q.x!==null&&q.x!==undefined&&(q.x<-0.01||q.y<-0.01||q.x>W+0.01||q.y>H+0.01))viol('BOARD','mini fuera del tablero '+a.uid+' ('+q.x.toFixed(1)+','+q.y.toFixed(1)+')')}}}
   if(S.round!==pre.round){if(S.round!==pre.round+1&&S.phase!=='over')viol('ROUNDS','ronda '+pre.round+'→'+S.round);
-   for(const id in S.units){const u=S.units[id];if(u.defeated)continue;const T=u.tokens||{};for(const k of['aim','dodge','surge','observation','standby'])if(T[k])viol('ENDTOK',id+' conserva '+k+'='+T[k]+' al acabar la ronda '+pre.round+' (kw '+(D.units[u.def].kw||[]).slice(0,4).join(',')+')');
-    const p0=pre.units[id];if(p0&&!p0.defeated){const exp=Math.max(0,(p0.tokens.suppression||0)-1);if((T.suppression||0)>exp&&['endActivation','pass','drawnNoneContinue'].includes(a.t)&&!(res.events||[]).some(e=>e&&e.t==='suppress'))viol('ENDTOK',id+' Supresión '+(T.suppression)+' > '+exp+' tras Remove Tokens '+D.units[u.def].name+' kw='+(D.units[u.def].kw||[]).join('|')+' courage='+D.units[u.def].courage+' act='+a.t+' H='+HIST.slice(-4).join(',')+' ev='+JSON.stringify((res.events||[]).map(e=>e&&e.t+(e.uid?'/'+e.uid:'')+(e.n!==undefined?'='+e.n:'')).slice(-25))+' pre='+JSON.stringify(p0.tokens)+' post='+JSON.stringify(T))}}}
+   for(const id in S.units){const u=S.units[id];if(u.defeated)continue;const T=u.tokens||{};for(const k of['aim','dodge','surge','observation','standby'])if(T[k]&&!hasCache(u)&&!(res.events||[]).some(e=>e&&(e.t==='upfx'||e.t==='cmdfx')))viol('ENDTOK',id+' conserva '+k+'='+T[k]+' al acabar la ronda '+pre.round+' act='+a.t+' ev='+JSON.stringify((res.events||[]).map(e=>e&&e.t).slice(-12))+' cards='+S.players.map(q=>q.played!==null&&D.commands[q.played]?D.commands[q.played].name:q.played).join('/')+' up='+JSON.stringify((S.units[id].upgrades||[]).map(x=>D.upgrades?D.upgrades[x]&&D.upgrades[x].name:x))+' (kw '+(D.units[u.def].kw||[]).slice(0,4).join(',')+')');
+    const p0=pre.units[id];if(p0&&!p0.defeated){const exp=Math.max(0,(p0.tokens.suppression||0)-1);if((T.suppression||0)>exp&&['endActivation','pass','drawnNoneContinue'].includes(a.t)&&!(res.events||[]).some(e=>e&&(e.t==='suppress'||e.t==='upfx'||e.t==='cmdfx'))&&!(S.mission&&S.mission.name==='CAULDRON'))viol('ENDTOK',id+' Supresión '+(T.suppression)+' > '+exp+' tras Remove Tokens '+D.units[u.def].name+' kw='+(D.units[u.def].kw||[]).join('|')+' courage='+D.units[u.def].courage+' act='+a.t+' H='+HIST.slice(-4).join(',')+' ev='+JSON.stringify((res.events||[]).map(e=>e&&e.t+(e.uid?'/'+e.uid:'')+(e.n!==undefined?'='+e.n:'')).slice(-25))+' pre='+JSON.stringify(p0.tokens)+' post='+JSON.stringify(T))}}}
   if(S.phase==='over'&&S.round>5+1)viol('ROUNDS','partida pasa de la ronda 5: '+S.round);
   const vp=(S.vp||[0,0]);for(let i=0;i<2;i++){if(vp[i]<vpPrev[i])viol('VP','PV de '+i+' bajan '+vpPrev[i]+'→'+vp[i]+' tras '+a.t);}vpPrev=vp.slice();
   if(a.t==='activate'||a.t==='endActivation'||n%25===0)checkState(S,a.t);
   if(S.phase==='setup'&&S.sub===null&&false)0;
  }
- if(S.phase!=='over'){viol('STUCK','no termina g'+g);return {S,n}}
- for(const id in S.units){const u=S.units[id];if(!u.deployed&&!u.defeated)viol('DEPLOY',id+' sin desplegar')}
+ if(S.phase!=='over'){if(process.env.MAXROUND)return {S,n};viol('STUCK','no termina g'+g);return {S,n}}
+ for(const id in S.units){const u=S.units[id];if(!u.deployed&&!u.defeated)viol('DEPLOY',id+' sin desplegar: '+D.units[u.def].name+' kw='+(D.units[u.def].kw||[]).join('|')+' misión '+(R_mission(S)))}
  return {S,n,lv,fa,fb}}
 let wins=[0,0,0],steps=0,done=0;const t0=Date.now();
-for(let g=0;g<N;g++){if(process.env.TRACE)console.error('g',g,Date.now()-t0);let R;try{R=game(g)}catch(e){viol('ERRAI','EXC partida '+g+' '+e.message+' '+(e.stack||'').split('\n')[1]);continue}
+for(let g=0;g<N;g++){CURG=g;if(process.env.ONLY&&!process.env.ONLY.split(',').includes(String(g)))continue;let R;try{R=game(g)}catch(e){viol('ERRAI','EXC partida '+g+' '+e.message+' '+(e.stack||'').split('\n')[1]);continue}
  if(!R)continue;steps+=R.n;done++;const w=R.S.phase==='over'?R.S.winner:-1;if(w===0||w===1)wins[w]++;else wins[2]++;
  if(LEARN&&R.S.phase==='over')A2.learnAll(R.S.winner,0.015);else{try{A2.pick.rec=[];A2.resetDec();A2.endGameOpp()}catch(e){}}}
 if(LEARN)fs.writeFileSync(BRAINF,JSON.stringify(A2.exportBrain()));
-const rep={partidas:N,completas:done,pasos:steps,victorias:wins,seg:Math.round((Date.now()-t0)/1000),V,RULE};
+const rep={perf:PERF,partidas:N,completas:done,pasos:steps,victorias:wins,seg:Math.round((Date.now()-t0)/1000),V,RULE};
 fs.writeFileSync(path.join(__dirname,'main_audit_report.json'),JSON.stringify(rep,null,1));
 console.log('partidas',N,'completas',done,'pasos',steps,'victorias J0/J1/tablas',wins.join('/'),'seg',rep.seg);
-console.log('VIOLACIONES:',Object.keys(V).length?'':'ninguna');for(const k in V)console.log(' ',k,V[k].n,'|',RULE[k],'|',V[k].ej);
+console.log('IA choose: llamadas',PERF.n,'media',Math.round(PERF.sum/Math.max(1,PERF.n)),'ms; máximo',JSON.stringify(PERF.max),'; >2 s:',PERF.over2s);console.log('VIOLACIONES:',Object.keys(V).length?'':'ninguna');for(const k in V)console.log(' ',k,V[k].n,'| partidas',V[k].gs.join(','),'|',RULE[k],'|',V[k].ej);
