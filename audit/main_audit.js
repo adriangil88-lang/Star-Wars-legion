@@ -55,6 +55,7 @@ function game(g){
    if(lastAct&&lastAct.p===a.p&&lastAct.round===S.round&&opp.length&&!S.passed[1-a.p])viol('ALT','jugador '+a.p+' activa dos veces seguidas con rival con '+opp.length+' unidades sin activar (ronda '+S.round+') '+(process.env.DBG?JSON.stringify({opp:opp.map(x=>({o:x.order,act:x.activated,def:D.units[x.def].name,rank:D.units[x.def].rank})),pool:S.players[1-a.p].pool,pass:S.passed,cur:S.cur,hist:HIST.slice(-6)}):''));lastAct={p:a.p,round:S.round}}
   let res;try{res=E.apply(D,S,a)}catch(e){viol('ERRAI','EXC '+a.t+' '+e.message+' '+(e.stack||'').split('\n')[1]);return {S,n}}
   if(res.error){viol('ERRAI',a.t+': '+res.error);const fb=S.sub==='acting'?{t:'endActivation',p:S.turn}:{t:'pass',p:S.turn};const r2=E.apply(D,S,fb);if(r2.error)return {S,n};S=r2.state;continue}
+  if(process.env.TRA&&g===+process.env.TRG&&a.uid===process.env.TRA)console.error('A',n,a.t,S.sub,S.round,JSON.stringify((res.events||[]).map(e=>e&&e.t).slice(0,8)));
   S=res.state;if(process.env.TRU){const t=S.units[process.env.TRU];if(t&&JSON.stringify([t.deployed,t.defeated,t.order,t.activated])!==global.__lt){global.__lt=JSON.stringify([t.deployed,t.defeated,t.order,t.activated]);console.error('n',n,a.t,a.uid||'',JSON.stringify([t.deployed,t.defeated,t.order,t.activated]),'r',S.round,S.phase,S.sub,JSON.stringify((res.events||[]).map(e=>e&&e.t).slice(0,10)))}}
   for(const e of res.events||[])if(e&&e.t==='pass'&&lastAct&&e.p!==lastAct.p)lastAct=null;
   // oráculos posteriores

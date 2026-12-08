@@ -311,7 +311,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
  case 'activate':{S.freePass=null;
   if(S.phase!=='activation'||S.turn!==a.p)return err('turno');
   if(S.forced&&(S.forced.p!==a.p||S.forced.uid!==a.uid))return err('debe activarse la unidad indicada por la carta');
-  const u=S.units[a.uid];if(!u||u.owner!==a.p||u.defeated||(u.activated&&!(S.sub==='drawn'&&isUnst(D,u))))return err('no activable');
+  const u=S.units[a.uid];if(!u||u.owner!==a.p||u.defeated||(u.activated&&!(S.sub==='drawn'&&isUnst(D,u)))||(isUnst(D,u)&&(u.actN||0)>=2))return err('no activable');
   S.tseq=(S.tseq||0)+1; for(const k_ in S.units)S.units[k_].waxUsed=false; // contador de Turnos (para efectos "una vez por Turno")
   if(S.sub==='drawn'){if(!drawOk(D,S,a.uid,S.drawn))return err('rango del token');}
   else if(S.sub==='choose'){if(!(u.order&&u.order.faceup)&&!(S.forced&&S.forced.free&&S.forced.uid===a.uid))return err('sin orden boca arriba')}
@@ -377,7 +377,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   {const px=u.tokens.poison||0;u.tokens.poison=0;u.tokens.ion=0;u.tokens.immobilize=0;u.tokens.jink=0;if(px>0&&!u.defeated){CardFx.wound(D,S,S.cur.uid,px,ev,null);ev.push({t:'poison',unit:S.cur.uid,n:px})}}
   TFX.actEnd(D,S,S.cur.uid,ev);CardFx.upEndAct(D,S,mkX(S),S.cur.uid,ev);
  if(S.sec||S.mission)CardFx.endActivation(D,S,mkX(S),S.cur.uid,ev);
-  u.rngPlus=false;if(u.order){if(!(isUnst(D,u)&&S.cur.fromPool&&u.order.faceup))u.order.faceup=false;else u.activated=false}else{u.order={rank:rankOf(D,u),faceup:false};if(S.cur.sith&&!S.cur.sith.had){const PP=S.players[u.owner],ix=PP.pool.indexOf(u.order.rank);if(ix>=0)PP.pool.splice(ix,1);for(let i=PP.pool.length-1;i>0;i--){const j=Math.floor(rnd(S)*(i+1));[PP.pool[i],PP.pool[j]]=[PP.pool[j],PP.pool[i]]}ev.push({t:'cmdfx',card:'The Sith Will Rule',unit:S.cur.uid,txt:'recibe una Orden boca abajo de la reserva y se baraja la reserva'})}}
+  u.rngPlus=false;if(u.order){if(!(isUnst(D,u)&&S.cur.fromPool&&u.order.faceup&&(u.actN||0)<2))u.order.faceup=false;else u.activated=false}else{u.order={rank:rankOf(D,u),faceup:false};if(S.cur.sith&&!S.cur.sith.had){const PP=S.players[u.owner],ix=PP.pool.indexOf(u.order.rank);if(ix>=0)PP.pool.splice(ix,1);for(let i=PP.pool.length-1;i>0;i--){const j=Math.floor(rnd(S)*(i+1));[PP.pool[i],PP.pool[j]]=[PP.pool[j],PP.pool[i]]}ev.push({t:'cmdfx',card:'The Sith Will Rule',unit:S.cur.uid,txt:'recibe una Orden boca abajo de la reserva y se baraja la reserva'})}}
   if(S.cur.panicked){u.tokens.suppression=Math.max(0,u.tokens.suppression-((u.courDash?'-':cbase(D,u))==='-'?0:((u.courDash?'-':cbase(D,u))||0)))}
   S.cur=null;S.sub='choose';S.turn=1-a.p;
   if(!hasPlay(S,D,S.turn)&&hasPlay(S,D,a.p))S.turn=a.p; // el rival no tiene nada: sigue el mismo jugador
@@ -553,7 +553,7 @@ function startCommand(S,D,ev){S.players.forEach(q=>{q.noSel=[]});for(const p of 
 // Ascenso (Fase Final, paso 5): si un jugador no tiene Commander y tiene Troopers, debe ascender uno (elige el jugador)
 function promotionNeeds(S,D){const order=S.priority===null?[0,1]:[S.priority,1-S.priority];
  return order.filter(p=>!hasCommander(S,D,p)&&!alive(S,p).some(id=>(D.units[S.units[id].def].kw||[]).some(k=>/^Field Commander/i.test(k))&&S.units[id].commander)&&alive(S,p).some(id=>/Trooper/.test(D.units[S.units[id].def].type)&&!['Commander','Operative'].includes(rankOf(D,S.units[id]))))}
-function hasPlay(S,D,p){const P=S.players[p];return P.pool.length>0||alive(S,p).some(id=>{const u=S.units[id];return !u.activated&&u.order&&u.order.faceup})}
+function hasPlay(S,D,p){const P=S.players[p];return P.pool.length>0||alive(S,p).some(id=>{const u=S.units[id];return !u.activated&&u.order&&u.order.faceup&&!(isUnst(D,u)&&(u.actN||0)>=2)})}
 function checkEndActivation(S,D,ev){
  const done=[0,1].every(p=>!hasPlay(S,D,p)||S.passed[p]&&false);
  if([0,1].every(p=>!hasPlay(S,D,p))){endPhase(S,D,ev)}}
