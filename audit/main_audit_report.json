@@ -1,0 +1,42 @@
+{
+ "partidas": 16,
+ "completas": 5,
+ "pasos": 3375,
+ "victorias": [
+  3,
+  2,
+  0
+ ],
+ "seg": 244,
+ "V": {
+  "ENDTOK": {
+   "n": 3,
+   "ej": "u14 Supresión 1 > 0 tras Remove Tokens Yoda kw=Guidance: Trooper (action)|Ataru Mastery|Deflect|Immune: Pierce|Master of the Force 2 courage=4 act=endActivation H=0:drawToken:choose,0:activate/u5:drawn,0:attack/u5:acting,0:endActivation:acting ev=[\"ordnance\",\"suppress\",\"suppress\",\"suppress\",\"vp=1\",\"endRound\"] pre={\"suppression\":0,\"aim\":2,\"dodge\":1,\"surge\":0,\"standby\":0,\"poison\":0,\"ion\":0,\"immobilize\":0,\"jink\":0,\"patience\":0,\"observation\":0} post={\"suppression\":1,\"aim\":0,\"dodge\":0,\"surge\":0,\"standby\":0,\"poison\":0,\"ion\":0,\"immobilize\":0,\"jink\":0,\"patience\":0,\"observation\":0}"
+  },
+  "SLOW": {
+   "n": 11,
+   "ej": "partida 1 >20039 ms en el paso 480 (ronda 4, Rebel vs Republic, IA medium/easy)"
+  },
+  "ACT1": {
+   "n": 1,
+   "ej": "activación repetida u20 ronda 1"
+  }
+ },
+ "RULE": {
+  "ERRAI": "Contrato IA↔motor: toda acción elegida por la IA es legal para el motor (sin error ni excepción)",
+  "STUCK": "La partida avanza hasta el final (no se atasca)",
+  "ROUNDS": "Fin de la Fase Final: tras la 5.ª ronda termina la partida (p.39); la ronda sube de 1 en 1",
+  "ACT1": "Una unidad se activa como mucho una vez por ronda (p.17-20)",
+  "ENDTOK": "Remove Tokens (p.39): se quitan Aim, Dodge, Observation, Surge y Standby y luego 1 Supresión por unidad",
+  "TOK": "Fichas: enteros ≥0",
+  "VP": "Los PV no disminuyen y nunca son negativos (p.39 Score Victory Points)",
+  "MOVE": "Standard Move (p.25): el líder acaba en contacto con la Herramienta de Movimiento (≤ herramienta + peana); Climb Speed 1 (p.28)",
+  "BOARD": "Leaving the Battlefield (p.25): ninguna peana termina un movimiento fuera del campo de batalla",
+  "WOUND": "Heridas: nº de miniaturas ≤ plantilla; unidad derrotada sin miniaturas activas; heridas ≥0",
+  "DEAD": "Una unidad derrotada no actúa",
+  "DEPLOY": "Tras el despliegue todas las unidades no derrotadas están desplegadas con posición finita",
+  "NAN": "Posiciones y fichas finitas",
+  "SLOW": "Rendimiento: una partida IA vs IA completa no excede el presupuesto de tiempo (la IA no se queda calculando)",
+  "ALT": "Turnos alternos (p.23): un jugador no activa dos veces seguidas mientras el rival tenga unidades sin activar, salvo que el rival pase"
+ }
+}

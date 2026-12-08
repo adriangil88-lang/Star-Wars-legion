@@ -296,7 +296,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   CardFx.issueStep(D,S,mkX(S),a.p,ev);
   uids.forEach(id=>CardCmd.chainIssued(D,S,id,true));
   break}
- case 'drawToken':{ // sacar al azar del pool
+ case 'drawToken':{S.freePass=null; // sacar al azar del pool
   if(S.forced)return err('debe activarse la unidad indicada por la carta');
   if(S.phase!=='activation'||S.sub!=='choose'||S.turn!==a.p)return err('turno');
   const ct=P.ctok||[];if(a.from!==undefined&&!(a.from>=0&&a.from<ct.length))return err('ficha de carta inexistente');
@@ -305,8 +305,10 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   let rank;if(a.from!==undefined)rank=ct.splice(a.from,1)[0];else{const i=Math.floor(rnd(S)*P.pool.length);rank=P.pool.splice(i,1)[0]}
   finishDraw(D,S,a.p,rank,ev);break}
  case 'drawnNoneContinue':{ // sin unidad del rango sacado: pierde el turno (Pasa sin gastar ficha)
-  S.sub='choose';S.drawn=null;S.lastPass[a.p]=true;ev.push({t:'pass',p:a.p});S.turn=1-a.p;if(!hasPlay(S,D,S.turn)&&hasPlay(S,D,a.p))S.turn=a.p;checkEndActivation(S,D,ev);break} // el jugador decide pasar/elegir de nuevo con 'pass' o 'activate'
- case 'activate':{
+  S.sub='choose';S.drawn=null;
+  if(hasPlay(S,D,a.p)){S.freePass=a.p;ev.push({t:'noneDrawn',p:a.p});break} // Reglamento p.23: «that player may Pass. If they do not Pass and still have units to activate, they must choose to either activate an allied unit with a faceup Order token or to draw another Order token»
+  S.lastPass[a.p]=true;ev.push({t:'pass',p:a.p});S.turn=1-a.p;if(!hasPlay(S,D,S.turn)&&hasPlay(S,D,a.p))S.turn=a.p;checkEndActivation(S,D,ev);break} // el jugador decide pasar/elegir de nuevo con 'pass' o 'activate'
+ case 'activate':{S.freePass=null;
   if(S.phase!=='activation'||S.turn!==a.p)return err('turno');
   if(S.forced&&(S.forced.p!==a.p||S.forced.uid!==a.uid))return err('debe activarse la unidad indicada por la carta');
   const u=S.units[a.uid];if(!u||u.owner!==a.p||u.defeated||(u.activated&&!(S.sub==='drawn'&&isUnst(D,u))))return err('no activable');
@@ -341,9 +343,9 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
  case 'pass':{if(S.forced)return err('debe activarse la unidad indicada por la carta');S.smokeFree=null;
   if(S.turn!==a.p||S.phase!=='activation')return err('turno');
   if(S.sub!=='choose')return err('estado');
-  if(hasPlay(S,D,a.p)){ // solo se puede pasar gastando 1 Advantage del Pass Pool, si no se pasó en el turno anterior
+  if(hasPlay(S,D,a.p)&&S.freePass!==a.p){ // solo se puede pasar gastando 1 Advantage del Pass Pool, si no se pasó en el turno anterior (salvo tras sacar una ficha sin unidad: p.23)
    if(P.pass<=0||S.lastPass[a.p])return err('no puede pasar: necesita una ficha Advantage y no haber pasado en su turno anterior');P.pass--}
-  S.lastPass[a.p]=true;S.passed[a.p]=true;S.drawn=null;ev.push({t:'pass',p:a.p});
+  S.freePass=null;S.lastPass[a.p]=true;S.passed[a.p]=true;S.drawn=null;ev.push({t:'pass',p:a.p});
   S.turn=1-a.p;if(!hasPlay(S,D,S.turn)&&hasPlay(S,D,a.p))S.turn=a.p;checkEndActivation(S,D,ev);break}
  case 'endActivation':{
   if(S.sub!=='acting'||S.turn!==a.p)return err('estado');
