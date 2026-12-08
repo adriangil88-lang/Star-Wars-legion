@@ -260,7 +260,7 @@ function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.s
  // Embittered (Root Out the Corruption): al formar la reserva, tantos dados blancos de ataque como fichas de Supresión
  if(tfx(A,'Embittered')&&(A.tokens.suppression||0)>0){for(let i=0;i<A.tokens.suppression;i++)colors.push('white');ev.push({t:'upfx',unit:atkId,up:'Embittered',txt:'+'+A.tokens.suppression+' dado(s) blanco(s) de ataque (fichas de Supresión)'})}
  // 4. tirar
- let dice=Dice.rollPool(rnd,'atk',colors);ev.push({t:'roll',dice:dice.map(d=>d.face)});
+ let dice=Dice.rollPool(rnd,'atk',colors);ev.push({t:'roll',dice:dice.map(d=>d.face),col:dice.map(d=>d.color)});
  // relanzar: Aim (2 dados por ficha, +Precise X); Contact, Contact! da Precise 1
  let makashi=false;
  if(po.melee&&hasK(D,A,/^Makashi Mastery$/i)){const pi=kws.findIndex(k=>/^Pierce \d+$/.test(k));if(pi>=0&&askDef('makashi',['no','yes'],{txt:'Makashi Mastery: ¿reducir Pierce en 1 para que el defensor no pueda usar Immune: Melee Pierce, Immune: Pierce ni Impervious?',optl:{yes:'Reducir Pierce 1',no:'No'}},true)==='yes'){const v=+kws[pi].split(' ')[1]-1;if(v>0)kws[pi]='Pierce '+v;else kws.splice(pi,1);makashi=true;ev.push({t:'upfx',unit:atkId,up:'Makashi Mastery',txt:'reduce Pierce en 1: el defensor no puede usar inmunidades a Pierce'})}}
@@ -410,9 +410,10 @@ val=Math.max(0,Math.min(2,val));
   if(!(dSur==='block'||blockSurge||deflB)){const mx=Math.min(surgeT,ddice.filter(d=>d.face==='surge').length);
    if(mx>0){const L=[];for(let k=mx;k>=0;k--)L.push(String(k));surgeT=+askDef('dsurge',L,{dice:ddice.map(d=>d.color[0]+':'+d.face),tokens:surgeT,hits,crits});spend(B,defId,'surge',surgeT,bsAl,'dssrc')}else surgeT=0}else surgeT=0;
   ddice.forEach(d=>{if(d.face==='surge'){if(dSur==='block'||blockSurge||deflB)d.face='block';else if(surgeT>0){d.face='block';surgeT--}}});
-  blocks=ddice.filter(d=>d.face==='block').length;ev.push({t:'defense',dice:ddice.map(d=>d.face)})}
+  blocks=ddice.filter(d=>d.face==='block').length;ev.push({t:'defense',dice:ddice.map(d=>d.face),col:ddice.map(d=>d.color)})}
  if(pierce)blocks=Math.max(0,blocks-pierce);
  let wounds=Math.max(0,hits+crits-blocks);
+ ev.push({t:'atkSum',atk:atkId,def:defId,hits,crits,blocks,pierce:pierce||0,wounds,ranged:!!ranged});
  if(wounds>1&&!po.melee&&upReady(D,B,'Katarn Pattern Armor')&&askDef('upKat',['use','no'],{txt:'Katarn Pattern Armor: vas a sufrir '+wounds+' Heridas. ¿GASTAR la carta para sufrir solo 1?',optl:{use:'Gastar: sufrir 1',no:'No'}})==='use'){upExhaust(B,'Katarn Pattern Armor',true);ev.push({t:'upfx',unit:defId,up:'Katarn Pattern Armor',txt:'se gasta: '+wounds+' Heridas pasan a 1'});wounds=1}if(wounds>0&&A.owner!==B.owner&&upReady(D,B,'Emergency Stims')){const mx=Math.min(2,wounds);const o_=mx===2?['2','1','no']:['1','no'];const r_=askDef('upStim',o_,{txt:'Emergency Stims: vas a sufrir '+wounds+' Heridas. ¿AGOTAR la carta para aplazar hasta 2 al final de tu próxima Activación?',optl:{'2':'Aplazar 2','1':'Aplazar 1',no:'No'}});if(r_!=='no'){const n_=+r_;upExhaust(B,'Emergency Stims');B.stims=(B.stims||0)+n_;if(S.cur&&S.cur.uid===defId)B.stimsWait=true;wounds-=n_;ev.push({t:'upfx',unit:defId,up:'Emergency Stims',txt:'se agota: aplaza '+n_+' Herida'+(n_>1?'s':'')})}}ev.push({t:'result',hits,crits,blocks,wounds});
  // asignar heridas: minis no líder primero (con más heridas antes); el líder solo si es la última
  // p.35: en un ataque a distancia, si el atacante solo tiene LOS a parte de las miniaturas, las Heridas no pueden superar el umbral total de las que están en LOS

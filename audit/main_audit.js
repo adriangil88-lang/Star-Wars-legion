@@ -5,7 +5,7 @@ const D=require('../data/data.json'),E=require('../js/state.js'),AI=require('../
 const N=+process.argv[2]||50,SEED=+process.argv[3]||1,LEARN=process.argv.includes('--learn');
 const BRAINF=path.join(__dirname,'../data/ai_brain.json');
 try{A2.importBrain(JSON.parse(fs.readFileSync(BRAINF,'utf8')))}catch(e){}
-const PERF={n:0,sum:0,max:{ms:0},over2s:0};const V={};let CURG=-1;const viol=(id,msg)=>{const v=V[id]||(V[id]={n:0,ej:null,gs:[]});v.n++;if(v.gs.length<6&&!v.gs.includes(CURG))v.gs.push(CURG);if(!v.ej)v.ej=msg};
+let AB=null,ATKR=0,ATKSKIP=0,ATKCHK=0;const DSTAT={};const PERF={n:0,sum:0,max:{ms:0},over2s:0};const V={};let CURG=-1;const viol=(id,msg)=>{const v=V[id]||(V[id]={n:0,ej:null,gs:[]});v.n++;if(v.gs.length<6&&!v.gs.includes(CURG))v.gs.push(CURG);if(!v.ej)v.ej=msg};
 const RULE={
  ERRAI:'Contrato IA↔motor: toda acción elegida por la IA es legal para el motor (sin error ni excepción)',
  STUCK:'La partida avanza hasta el final (no se atasca)',
@@ -20,6 +20,7 @@ const RULE={
  COHES:'Cohesión (p.24): al acabar una acción cada miniatura está a ≤ Range 1 (6") del líder (aprox. por distancia entre centros + peanas)',
  PANIC:'Pánico (p.24): una unidad con Supresión ≥ doble de su Coraje no hace acciones',
  DICE:'Dados (p.6, componentes físicos): distribución de caras de los 3 dados de ataque (8 caras) y 2 de defensa (6 caras)',
+ ATK:'Resolución de ataque (p.33-35): Heridas = max(0, Impactos+Críticos − Bloqueos), Bloqueos − Pierce, Cobertura/Esquiva/Armor sólo restan, Armor X ≤ X; las caras tiradas siguen la distribución del dado',
  DEAD:'Una unidad derrotada no actúa',
  DEPLOY:'Tras el despliegue todas las unidades no derrotadas están desplegadas con posición finita',
  NAN:'Posiciones y fichas finitas',
@@ -66,6 +67,16 @@ function game(g){
   for(const e of res.events||[])if(e&&e.t==='pass'&&lastAct&&e.p!==lastAct.p)lastAct=null;
   if(['move','endActivation','attack'].includes(a.t)&&a.uid!==undefined)for(const id in S.units){const u=S.units[id];if(u.defeated||!u.deployed)continue;const L=u.minis.find(m=>!m.dead&&m.x!=null);if(!L)continue;const dd=D.units[u.def],bs=(dd.size==='small'?1.2:dd.size==='medium'?2:4)+2;
    for(const m of u.minis)if(m!==L&&!m.dead&&m.x!=null&&Math.hypot(m.x-L.x,m.y-L.y)>6+bs+2.5&&!(S.pend&&S.pend.length)){viol('COHES',dd.name+' mini a '+Math.hypot(m.x-L.x,m.y-L.y).toFixed(1)+' del líder tras '+a.t+' ev='+JSON.stringify((res.events||[]).map(e=>e&&e.t).slice(0,8)));break}}
+  for(const e of res.events||[]){if(!e)continue;if(e.t==='roll'){AB=[];ATKR++;if(e.col)e.col.forEach((c,i)=>{const t=(DSTAT[c]=DSTAT[c]||{n:0,f:{}});t.n++;t.f[e.dice[i]]=(t.f[e.dice[i]]||0)+1})}
+   if(AB){AB.push(e);if(e.t==='atkSum'){const ok=new Set(['roll','afterSurge','cover','coverCancel','dodge','armor','defense','atkSum']);const buf=AB;AB=null;
+    if(!buf.every(x=>ok.has(x.t))){ATKSKIP++;continue}ATKCHK++;
+    const af=buf.find(x=>x.t==='afterSurge'),df=buf.filter(x=>x.t==='defense').pop(),sum=e;
+    if(sum.wounds!==Math.max(0,sum.hits+sum.crits-sum.blocks))viol('ATK','Heridas '+sum.wounds+' != max(0,'+sum.hits+'+'+sum.crits+'-'+sum.blocks+')');
+    if(df){const raw=df.dice.filter(f=>f==='block').length;if(sum.blocks!==Math.max(0,raw-sum.pierce))viol('ATK','Bloqueos '+sum.blocks+' != '+raw+' bloqueos tirados − Pierce '+sum.pierce)}
+    if(af){const cc=buf.filter(x=>x.t==='coverCancel').reduce((t,x)=>t+x.n,0),dg=buf.filter(x=>x.t==='dodge').reduce((t,x)=>t+x.n,0),ar=buf.filter(x=>x.t==='armor').reduce((t,x)=>t+x.cut,0);
+     if(sum.hits+sum.crits!==af.hits+af.crits-cc-dg-ar)viol('ATK','Impactos+Críticos finales '+(sum.hits+sum.crits)+' != tras Surge '+(af.hits+af.crits)+' − Cobertura '+cc+' − Esquiva '+dg+' − Armor '+ar);
+     if(cc>af.hits)viol('ATK','Cobertura cancela '+cc+' > impactos '+af.hits);
+     const dk=(D.units[S.units[sum.def].def].kw||[]).map(k=>/^Armor( (\d+))?$/.exec(k)).find(Boolean);const ax=dk?(dk[2]?+dk[2]:99):0;if(ar>ax)viol('ATK','Armor cancela '+ar+' > Armor '+ax+' de '+D.units[S.units[sum.def].def].name)}}}}
   // oráculos posteriores
   if(a.t==='move'&&a.pos&&a.pos.length){const b=pre.units[a.uid].minis[0],m=a.pos[0];
    if(b&&b.x!==null&&b.x!==undefined&&fin(m.x)){const d=Math.hypot(m.x-b.x,m.y-b.y),sp=Math.max(1,Math.min(3,a.speed||1)),base=(D.units[pre.units[a.uid].def].size==='small'?1.2:D.units[pre.units[a.uid].def].size==='medium'?2:4)+2;
@@ -91,6 +102,7 @@ for(let g=0;g<N;g++){CURG=g;if(process.env.ONLY&&!process.env.ONLY.split(',').in
  if(!R)continue;steps+=R.n;done++;const w=R.S.phase==='over'?R.S.winner:-1;if(w===0||w===1)wins[w]++;else wins[2]++;
  if(LEARN&&R.S.phase==='over')A2.learnAll(R.S.winner,0.015);else{try{A2.pick.rec=[];A2.resetDec();A2.endGameOpp()}catch(e){}}}
 if(LEARN)fs.writeFileSync(BRAINF,JSON.stringify(A2.exportBrain()));
+{const EX={red:{hit:5,crit:1,surge:1,blank:1},black:{hit:3,crit:1,surge:1,blank:3},white:{hit:1,crit:1,surge:1,blank:5}};for(const c in DSTAT){const t=DSTAT[c];if(!EX[c])continue;for(const f in EX[c]){const p=EX[c][f]/8,mu=t.n*p,sd=Math.sqrt(t.n*p*(1-p)),z=((t.f[f]||0)-mu)/(sd||1);if(t.n>400&&Math.abs(z)>4.5)viol('ATK','dado '+c+' cara '+f+': '+(t.f[f]||0)+'/'+t.n+' (esperado '+mu.toFixed(0)+', z='+z.toFixed(1)+')')}}console.log('ataques: tiradas',ATKR,'verificados',ATKCHK,'omitidos por modificadores',ATKSKIP,'; dados atk',JSON.stringify(Object.fromEntries(Object.entries(DSTAT).map(([k,v])=>[k,v.n]))))}
 const rep={perf:PERF,partidas:N,completas:done,pasos:steps,victorias:wins,seg:Math.round((Date.now()-t0)/1000),V,RULE};
 fs.writeFileSync(path.join(__dirname,'main_audit_report.json'),JSON.stringify(rep,null,1));
 console.log('partidas',N,'completas',done,'pasos',steps,'victorias J0/J1/tablas',wins.join('/'),'seg',rep.seg);
