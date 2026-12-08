@@ -66,7 +66,13 @@ function nearSeg(t,A,B){ // descarte rápido: el obstáculo queda lejos del corr
  return Math.hypot(t._c[0]-(a.x+dx*u),t._c[1]-(a.y+dy*u))<=t._c[2]+Math.max(shR(a),shR(b))+0.01}
 // Nov-2026 (legion.takras.net/poi, AMG): la silueta de un POI mide 1" de alto y ancho de la ficha, es área de Cobertura pesada y bloquea LOS en todo momento (como una Barricada)
 function wp(W){if(!W||!W.pois||!W.pois.length)return W;return {terrain:(W.terrain||[]).concat(W.pois.map((q,i)=>({id:'poi'+i,h:1,poly:ringPoly({x:q.x,y:q.y,r:q.r||1}),type:'scatter',cover:'heavy',poi:true}))),blockers:W.blockers}}
-function rays(A,B,W,dense){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>nearSeg(t,A,B));const Tn=TER();const zA=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},A.shape):0,zB=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},B.shape):0;const SA=samples(A,zA,dense),SB=samples(B,zB,dense);const res=[];
+const RC=typeof WeakMap!=='undefined'?new WeakMap():null;
+function poisKey(W){return W&&W.pois&&W.pois.length?W.pois.map(q=>q.x+','+q.y+','+(q.r||1)).join(';'):''}
+function rays(A,B,W,dense){const tr=W&&W.terrain;if(!RC||!tr||typeof tr!=='object')return rays0(A,B,W,dense);
+ let c=RC.get(tr);if(!c||c.n!==tr.length){c={n:tr.length,m:new Map()};RC.set(tr,c)}
+ const k=(dense?'d':'n')+sg(A)+'|'+sg(B)+'|'+poisKey(W)+'|'+(W.blockers||[]).map(v=>v.shape?sg(v):(v.id+':'+JSON.stringify(v.poly))).join(',');
+ let r=c.m.get(k);if(r===undefined){r=rays0(A,B,W,dense);if(c.m.size>20000)c.m.clear();c.m.set(k,r)}return r}
+function rays0(A,B,W,dense){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>nearSeg(t,A,B));const Tn=TER();const zA=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},A.shape):0,zB=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},B.shape):0;const SA=samples(A,zA,dense),SB=samples(B,zB,dense);const res=[];
  if(!bl.length){res.length=SA.length*SB.length;res.fill(null);return res}
  for(const a of SA)for(const b of SB){const hit=bl.find(t=>blockedBy(a,b,t));res.push(hit||null)}
  return res}
@@ -77,9 +83,9 @@ function convex(P){let sg=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P
 const FBC=typeof WeakMap!=='undefined'?new WeakMap():null;
 const sg=m=>{const q=m.shape;return (q.t==='c'?'c'+q.x.toFixed(3)+','+q.y.toFixed(3)+','+q.r:'p'+q.pts.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(';'))+'h'+silHeight(m)+(m.unit||'')+(m.id||'')};
 function fullyBlocked(A,B,W){ // con caché: mismo terreno (misma tabla), mismas siluetas y mismos bloqueadores -> mismo resultado
- const tr=W&&W.terrain;if(!FBC||!tr||W.pois&&W.pois.length||typeof tr!=='object')return fullyBlocked0(A,B,W);
+ const tr=W&&W.terrain;if(!FBC||!tr||typeof tr!=='object')return fullyBlocked0(A,B,W);
  let c=FBC.get(tr);if(!c||c.n!==tr.length){c={n:tr.length,m:new Map()};FBC.set(tr,c)}
- const k=sg(A)+'|'+sg(B)+'|'+(W.blockers||[]).map(v=>v.shape?sg(v):(v.id+':'+JSON.stringify(v.poly))).map(x=>x).join(',');
+ const k=sg(A)+'|'+sg(B)+'|'+poisKey(W)+'|'+(W.blockers||[]).map(v=>v.shape?sg(v):(v.id+':'+JSON.stringify(v.poly))).map(x=>x).join(',');
  let r=c.m.get(k);if(r===undefined){r=fullyBlocked0(A,B,W);if(c.m.size>20000)c.m.clear();c.m.set(k,r)}return r}
 function fullyBlocked0(A,B,W){if(!rays(A,B,W).every(r=>r!==null))return false;const R=rays(A,B,W,true);if(R.some(r=>r===null))return false;
  const ids=new Set(R.map(t=>t.id));let risky=ids.size>1;if(!risky){const t=R[0];risky=!convex(t.poly)||t.h<=Math.max(silHeight(A),silHeight(B))+(TER()&&W&&(W.terrain||[]).length?Math.max(TER().elev({terrain:W.terrain},A.shape),TER().elev({terrain:W.terrain},B.shape)):0)}

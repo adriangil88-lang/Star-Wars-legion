@@ -790,6 +790,7 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
   if(pd.eff==='barricade'){if(r()<0.3)return {skip:true};for(let k=0;k<40;k++){const q=samplePlace(D,S,r,pd.r||0.5,pd.c,60);if(!q)break;q.ang=r()*3.14;if(!placeCheck(D,S,X,pd,q))return q}return {skip:true}}
   if(pd.eff==='ordnanceTok'||pd.eff==='airTok'){// colocar sobre el grupo enemigo más cercano; si no hay unidades visibles, omitir
    const foes=Object.values(S.units).filter(u=>u.owner!==pd.p&&u.deployed&&!u.defeated);if(!foes.length||r()<0.5)return {skip:true};const f=pickR(r,foes),m=mini0(f);const q=samplePlace(D,S,r,0.5,{within:{x:m.x,y:m.y,d:2}},60);return q||{skip:true}}
+  if(pd.eff==='yhPlace'){const [W,H]=Geo.FIELD[S.format];const own=pd.p===0?[3,H/2]:[H-3,H/2];for(let t=0;t<600;t++){const q={x:Math.round((3+r()*(W-6))*2)/2,y:Math.round((3+r()*(H-6))*2)/2};if(!placeCheck(D,S,X,pd,q))return q}for(let y=2;y<H-1;y+=1.5)for(let x=2;x<W-1;x+=1.5){const q={x,y};if(!placeCheck(D,S,X,pd,q))return q}}
   const q=samplePlace(D,S,r,pd.r||0.5,pd.c,300);if(q){if(pd.eff==='barricade')q.ang=r()*3.14;return q}return pd.optional?{skip:true}:{x:0,y:0}}
  return {}}
 function autoMove(D,S,X,pd){const u=S.units[pd.uid],m=mini0(u);if(!m||m.x===null){ // unidad transportada que despliega con un Movimiento de Velocidad 1 desde la peana del transporte: la IA prueba posiciones a su alrededor

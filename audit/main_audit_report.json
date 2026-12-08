@@ -1,26 +1,26 @@
 {
  "perf": {
-  "n": 598,
-  "sum": 20730,
+  "n": 8858,
+  "sum": 372120,
   "max": {
-   "ms": 2809,
+   "ms": 5606,
    "lv": "medium",
-   "t": "move",
+   "t": "attack",
    "sub": "acting",
-   "round": 5,
+   "round": 2,
    "units": 22
   },
-  "over2s": 1
+  "over2s": 20
  },
- "partidas": 25,
- "completas": 1,
- "pasos": 598,
+ "partidas": 14,
+ "completas": 14,
+ "pasos": 8858,
  "victorias": [
-  1,
-  0,
+  8,
+  6,
   0
  ],
- "seg": 22,
+ "seg": 390,
  "V": {},
  "RULE": {
   "ERRAI": "Contrato IA↔motor: toda acción elegida por la IA es legal para el motor (sin error ni excepción)",
@@ -33,6 +33,8 @@
   "MOVE": "Standard Move (p.25): el líder acaba en contacto con la Herramienta de Movimiento (≤ herramienta + peana); Climb Speed 1 (p.28)",
   "BOARD": "Leaving the Battlefield (p.25): ninguna peana termina un movimiento fuera del campo de batalla",
   "WOUND": "Heridas: nº de miniaturas ≤ plantilla; unidad derrotada sin miniaturas activas; heridas ≥0",
+  "COHES": "Cohesión (p.24): al acabar una acción cada miniatura está a ≤ Range 1 (6\") del líder (aprox. por distancia entre centros + peanas)",
+  "PANIC": "Pánico (p.24): una unidad con Supresión ≥ doble de su Coraje no hace acciones",
   "DEAD": "Una unidad derrotada no actúa",
   "DEPLOY": "Tras el despliegue todas las unidades no derrotadas están desplegadas con posición finita",
   "NAN": "Posiciones y fichas finitas",
