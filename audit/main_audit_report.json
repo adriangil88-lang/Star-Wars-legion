@@ -1,26 +1,26 @@
 {
  "perf": {
-  "n": 2735,
-  "sum": 33040,
+  "n": 598,
+  "sum": 20730,
   "max": {
-   "ms": 2370,
+   "ms": 2809,
    "lv": "medium",
-   "t": "attack",
+   "t": "move",
    "sub": "acting",
-   "round": 1,
-   "units": 24
+   "round": 5,
+   "units": 22
   },
   "over2s": 1
  },
  "partidas": 25,
- "completas": 19,
- "pasos": 2754,
+ "completas": 1,
+ "pasos": 598,
  "victorias": [
+  1,
   0,
-  0,
-  19
+  0
  ],
- "seg": 38,
+ "seg": 22,
  "V": {},
  "RULE": {
   "ERRAI": "Contrato IA↔motor: toda acción elegida por la IA es legal para el motor (sin error ni excepción)",
