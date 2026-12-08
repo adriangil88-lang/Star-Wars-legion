@@ -5,7 +5,7 @@ const D=require('../data/data.json'),E=require('../js/state.js'),AI=require('../
 const N=+process.argv[2]||50,SEED=+process.argv[3]||1,LEARN=process.argv.includes('--learn');
 const BRAINF=path.join(__dirname,'../data/ai_brain.json');
 try{A2.importBrain(JSON.parse(fs.readFileSync(BRAINF,'utf8')))}catch(e){}
-const NOISE={};let AB=null,ATKR=0,ATKSKIP=0,ATKCHK=0;const DSTAT={};const PERF={n:0,sum:0,max:{ms:0},over2s:0};const V={};let CURG=-1;const viol=(id,msg)=>{const v=V[id]||(V[id]={n:0,ej:null,gs:[]});v.n++;if(v.gs.length<6&&!v.gs.includes(CURG))v.gs.push(CURG);if(!v.ej)v.ej=msg};
+const NOISE={},MISS={};let CHAIN=false;let AB=null,ATKR=0,ATKSKIP=0,ATKCHK=0;const DSTAT={};const PERF={n:0,sum:0,max:{ms:0},over2s:0};const V={};let CURG=-1;const viol=(id,msg)=>{const v=V[id]||(V[id]={n:0,ej:null,gs:[]});v.n++;if(v.gs.length<6&&!v.gs.includes(CURG))v.gs.push(CURG);if(!v.ej)v.ej=msg};
 const RULE={
  ERRAI:'Contrato IA↔motor: toda acción elegida por la IA es legal para el motor (sin error ni excepción)',
  STUCK:'La partida avanza hasta el final (no se atasca)',
@@ -23,6 +23,7 @@ const RULE={
  ATK:'Resolución de ataque (p.33-35): Heridas = max(0, Impactos+Críticos − Bloqueos), Bloqueos − Pierce, Cobertura/Esquiva/Armor sólo restan, Armor X ≤ X; las caras tiradas siguen la distribución del dado',
  END:'Fin de partida (p.39-40): termina al final de una ronda si un jugador tiene 12 o más PV y más que el rival, o tras la ronda 5; gana quien tenga más PV, y en empate quien haya perdido menos puntos de unidades; si no, empate',
  PRIO:'Prioridad (p.22): el jugador con menos pips elige quién tiene prioridad; si uno no pudo jugar carta, el otro tiene prioridad automática',
+ VPSRC:'Todo PV ganado está anunciado por un evento vp (ningún PV oculto) y los PV se puntúan en la Fase Final de ronda ≥2 o por efectos de misión/carta',
  DEAD:'Una unidad derrotada no actúa',
  DEPLOY:'Tras el despliegue todas las unidades no derrotadas están desplegadas con posición finita',
  NAN:'Posiciones y fichas finitas',
@@ -44,7 +45,7 @@ function game(g){
  const fa=facs[g%4],fb=facs[(g+1+((g>>2)%3))%4];const lvs=(process.env.LEVELS||'easy,medium').split(',');const lv=[lvs[g%3],lvs[(g>>1)%3]];
  const mk=f=>{const a=B.gen(D,f,'standard',0,r);return {faction:f,traitRec:null,bf:null,units:a.units.map(e=>({id:e.id,upgrades:(e.upgrades||[]).slice()})),hand:AI.buildHand(D,f,r,a.units.map(e=>e.id)),pcards:[],assets:[]}};
  let sp;try{sp=[mk(fa),mk(fb)]}catch(e){viol('ERRAI','gen '+fa+'/'+fb+' '+e.message);return null}
- let S=E.newGame(D,sp,SEED*1000+g,{mission:true,secondary:true});A2.startGame();
+ let S=E.newGame(D,sp,SEED*1000+g,{mission:(process.env.MISSIONS?process.env.MISSIONS.split(';')[g%process.env.MISSIONS.split(';').length]:true),secondary:true});A2.startGame();if(S.mission){const mn=S.mission.name;(MISS[mn]=MISS[mn]||{games:0,vp:0}).games++}
  const T0=Date.now();const rr=[AI.mk(g*31+1),AI.mk(g*31+2)];const HIST=[];let n=0,lastRound=S.round,actRound={},lastAct=null,vpPrev=(S.vp||[0,0]).slice();
  while(S.phase!=='over'&&n++<9000&&S.round<=(+process.env.MAXROUND||99)){
   if(Date.now()-T0>(+process.env.GAME_MS||90000)){viol('SLOW','partida '+g+' >'+(Date.now()-T0)+' ms en el paso '+n+' (ronda '+S.round+', '+fa+' vs '+fb+', IA '+lv.join('/')+')');return null}
@@ -58,7 +59,7 @@ function game(g){
   // oráculos previos
   if(a.t==='activate'){const U=S.units[a.uid];if(U.defeated)viol('DEAD','activa derrotada '+a.uid);const k=S.round+':'+a.uid;actRound[k]=(actRound[k]||0)+1;const lim=(D.units[U.def].kw||[]).some(x=>/^Unstoppable$/i.test(x))?2:1;if(actRound[k]>lim)viol('ACT1','activación repetida '+a.uid+' ronda '+S.round+(process.env.DBG?' '+JSON.stringify({u:U.order,act:U.activated,hist:HIST.slice(-8)}):''));
    const opp=Object.values(S.units).filter(x=>x.owner!==a.p&&!x.defeated&&x.deployed&&!x.activated);
-   if(lastAct&&lastAct.p===a.p&&lastAct.round===S.round&&opp.length&&!S.passed[1-a.p])viol('ALT','jugador '+a.p+' activa dos veces seguidas con rival con '+opp.length+' unidades sin activar (ronda '+S.round+') '+(process.env.DBG?JSON.stringify({opp:opp.map(x=>({o:x.order,act:x.activated,def:D.units[x.def].name,rank:D.units[x.def].rank})),pool:S.players[1-a.p].pool,pass:S.passed,cur:S.cur,hist:HIST.slice(-6)}):''));lastAct={p:a.p,round:S.round}}
+   if(lastAct&&lastAct.p===a.p&&lastAct.round===S.round&&opp.length&&!S.passed[1-a.p]&&!S.forced)viol('ALT','jugador '+a.p+' activa dos veces seguidas con rival con '+opp.length+' unidades sin activar (ronda '+S.round+') '+(process.env.DBG?JSON.stringify({opp:opp.map(x=>({o:x.order,act:x.activated,def:D.units[x.def].name,rank:D.units[x.def].rank})),pool:S.players[1-a.p].pool,pass:S.passed,cur:S.cur,hist:HIST.slice(-6)}):''));lastAct={p:a.p,round:S.round}}
   if(['move','attack','aim','dodge','standby'].includes(a.t)&&a.uid&&S.units[a.uid]&&!S.units[a.uid].defeated){const u=S.units[a.uid],dd=D.units[u.def],c=dd.courage;
    if(typeof c==='number'&&c>0&&(u.tokens.suppression||0)>=2*c&&S.sub==='acting'){const lm=u.minis.find(m=>!m.dead&&m.x!=null);const hi=S.players[u.owner].units.some(id=>{if(id===a.uid)return false;const o=S.units[id],od=D.units[o.def];if(o.defeated||!o.deployed||!/Commander|Operative/.test(od.rank||''))return false;const om=o.minis.find(m=>!m.dead&&m.x!=null);return lm&&om&&Math.hypot(om.x-lm.x,om.y-lm.y)<=20&&(od.courage===null||od.courage===undefined||od.courage>c)});
     if(!hi&&!(dd.kw||[]).some(k=>/^Dauntless$|^Compel/.test(k))&&!S.cur.free&&!(u.kwAdd||[]).length)viol('PANIC',D.units[u.def].name+' supresión '+u.tokens.suppression+' coraje '+c+' hace '+a.t+' ups='+JSON.stringify((u.upgrades||[]).map(x=>D.upgrades&&D.upgrades[x]?D.upgrades[x].name:x)))}}
@@ -87,6 +88,8 @@ function game(g){
   for(const e of res.events||[])if(e&&e.t==='reveal'&&!(res.events||[]).some(x=>x&&(x.t==='cmdfx'||x.t==='upfx'))){const pl=S.players,pp=pl.map(q=>q.played);
    if(pp[0]!==null&&pp[1]!==null){const pips=pp.map(c=>D.commands[c].pip);if(pips[0]!==pips[1]){const low=pips[0]<pips[1]?0:1,pc=(S.pend||[]).find(x=>x.eff==='prioChoice');if(pc&&pc.p!==low)viol('PRIO','pips '+pips.join('/')+' pero elige prioridad el jugador '+pc.p+' (debía '+low+')');if(!pc&&S.prioPend!==null&&S.prioPend!==undefined&&S.prioPend!==low)viol('PRIO','elige prioridad '+S.prioPend+' con pips '+pips.join('/')+' (debía '+low+')')}}
    else if(S.prioPend==null&&(pp[0]===null)!==(pp[1]===null)&&!S.players.some(q=>q.played!==null&&false)&&e.priority!==(pp[0]===null?1:0))viol('PRIO','un jugador sin carta pero prioridad '+e.priority)}
+  for(const e of res.events||[])if(e&&e.t==='vp'&&S.mission&&MISS[S.mission.name])MISS[S.mission.name].vp+=e.n||0;
+  if(HIST.length)HIST[HIST.length-1]+=' ['+(res.events||[]).map(e=>e&&(e.t+(e.card?':'+e.card:'')+(e.why?':'+e.why:''))).slice(0,6).join(',')+']'+(S.pend&&S.pend.length?' pend:'+S.pend.map(x=>x.eff).join('/'):'');
   // oráculos posteriores
   if(a.t==='move'&&a.pos&&a.pos.length){const b=pre.units[a.uid].minis[0],m=a.pos[0];
    if(b&&b.x!==null&&b.x!==undefined&&fin(m.x)){const d=Math.hypot(m.x-b.x,m.y-b.y),sp=S.units[a.uid].wheel?3:Math.max(1,Math.min(3,a.speed||1)),base=(D.units[pre.units[a.uid].def].size==='small'?1.2:D.units[pre.units[a.uid].def].size==='medium'?2:4)+2;
@@ -96,6 +99,7 @@ function game(g){
    for(const id in S.units){const u=S.units[id];if(u.defeated)continue;const T=u.tokens||{};for(const k of['aim','dodge','surge','observation','standby'])if(T[k]&&!hasCache(u)&&!(res.events||[]).some(e=>e&&(e.t==='upfx'||e.t==='cmdfx'||e.t==='independent')))viol('ENDTOK',id+' conserva '+k+'='+T[k]+' al acabar la ronda '+pre.round+' act='+a.t+' ev='+JSON.stringify((res.events||[]).map(e=>e&&e.t).slice(-12))+' cards='+S.players.map(q=>q.played!==null&&D.commands[q.played]?D.commands[q.played].name:q.played).join('/')+' up='+JSON.stringify((S.units[id].upgrades||[]).map(x=>D.upgrades?D.upgrades[x]&&D.upgrades[x].name:x))+' (kw '+(D.units[u.def].kw||[]).slice(0,4).join(',')+')');
     const p0=pre.units[id];if(p0&&!p0.defeated){const exp=Math.max(0,(p0.tokens.suppression||0)-1);if((T.suppression||0)>exp&&['endActivation','pass','drawnNoneContinue'].includes(a.t)&&!(res.events||[]).some(e=>e&&(e.t==='suppress'||e.t==='upfx'||e.t==='cmdfx'))&&!(S.mission&&S.mission.name==='CAULDRON'))viol('ENDTOK',id+' Supresión '+(T.suppression)+' > '+exp+' tras Remove Tokens '+D.units[u.def].name+' kw='+(D.units[u.def].kw||[]).join('|')+' courage='+D.units[u.def].courage+' act='+a.t+' H='+HIST.slice(-4).join(',')+' ev='+JSON.stringify((res.events||[]).map(e=>e&&e.t+(e.uid?'/'+e.uid:'')+(e.n!==undefined?'='+e.n:'')).slice(-25))+' pre='+JSON.stringify(p0.tokens)+' post='+JSON.stringify(T))}}}
   if(S.phase==='over'&&S.round>5+1)viol('ROUNDS','partida pasa de la ronda 5: '+S.round);
+  {const vq=(S.vp||[0,0]),ex=[0,0];for(const e of res.events||[])if(e&&e.t==='vp'&&e.p!==undefined)ex[e.p]+=e.n||0;for(let i=0;i<2;i++)if(vq[i]-vpPrev[i]!==ex[i]&&vq[i]>=vpPrev[i])viol('VPSRC','J'+i+' sube '+(vq[i]-vpPrev[i])+' PV pero los eventos suman '+ex[i]+' tras '+a.t+' ev='+JSON.stringify((res.events||[]).filter(e=>e&&e.t==='vp').map(e=>e.why)))}
   const vp=(S.vp||[0,0]);for(let i=0;i<2;i++){if(vp[i]<vpPrev[i])viol('VP','PV de '+i+' bajan '+vpPrev[i]+'→'+vp[i]+' tras '+a.t);}vpPrev=vp.slice();
   if(a.t==='activate'||a.t==='endActivation'||n%25===0)checkState(S,a.t);
   if(S.phase==='setup'&&S.sub===null&&false)0;
@@ -112,7 +116,7 @@ for(let g=0;g<N;g++){CURG=g;if(process.env.ONLY&&!process.env.ONLY.split(',').in
  if(!R)continue;steps+=R.n;done++;const w=R.S.phase==='over'?R.S.winner:-1;if(w===0||w===1)wins[w]++;else wins[2]++;
  if(LEARN&&R.S.phase==='over')A2.learnAll(R.S.winner,0.015);else{try{A2.pick.rec=[];A2.resetDec();A2.endGameOpp()}catch(e){}}}
 if(LEARN)fs.writeFileSync(BRAINF,JSON.stringify(A2.exportBrain()));
-{const EX={red:{hit:5,crit:1,surge:1,blank:1},black:{hit:3,crit:1,surge:1,blank:3},white:{hit:1,crit:1,surge:1,blank:5}};for(const c in DSTAT){const t=DSTAT[c];if(!EX[c])continue;for(const f in EX[c]){const p=EX[c][f]/8,mu=t.n*p,sd=Math.sqrt(t.n*p*(1-p)),z=((t.f[f]||0)-mu)/(sd||1);if(t.n>400&&Math.abs(z)>4.5)viol('ATK','dado '+c+' cara '+f+': '+(t.f[f]||0)+'/'+t.n+' (esperado '+mu.toFixed(0)+', z='+z.toFixed(1)+')')}}console.log('ruido',JSON.stringify(Object.entries(NOISE).sort((a,b)=>b[1]-a[1]).slice(0,25)));console.log('ataques: tiradas',ATKR,'verificados',ATKCHK,'omitidos por modificadores',ATKSKIP,'; dados atk',JSON.stringify(Object.fromEntries(Object.entries(DSTAT).map(([k,v])=>[k,v.n]))))}
+{const EX={red:{hit:5,crit:1,surge:1,blank:1},black:{hit:3,crit:1,surge:1,blank:3},white:{hit:1,crit:1,surge:1,blank:5}};for(const c in DSTAT){const t=DSTAT[c];if(!EX[c])continue;for(const f in EX[c]){const p=EX[c][f]/8,mu=t.n*p,sd=Math.sqrt(t.n*p*(1-p)),z=((t.f[f]||0)-mu)/(sd||1);if(t.n>400&&Math.abs(z)>4.5)viol('ATK','dado '+c+' cara '+f+': '+(t.f[f]||0)+'/'+t.n+' (esperado '+mu.toFixed(0)+', z='+z.toFixed(1)+')')}}console.log('ruido',JSON.stringify(Object.entries(NOISE).sort((a,b)=>b[1]-a[1]).slice(0,25)));console.log('misiones',JSON.stringify(MISS));console.log('ataques: tiradas',ATKR,'verificados',ATKCHK,'omitidos por modificadores',ATKSKIP,'; dados atk',JSON.stringify(Object.fromEntries(Object.entries(DSTAT).map(([k,v])=>[k,v.n]))))}
 const rep={perf:PERF,partidas:N,completas:done,pasos:steps,victorias:wins,seg:Math.round((Date.now()-t0)/1000),V,RULE};
 fs.writeFileSync(path.join(__dirname,'main_audit_report.json'),JSON.stringify(rep,null,1));
 console.log('partidas',N,'completas',done,'pasos',steps,'victorias J0/J1/tablas',wins.join('/'),'seg',rep.seg);
