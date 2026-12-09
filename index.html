@@ -50,7 +50,7 @@ header.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;g
 .uc .in{padding:8px 10px 10px}.uc .nm{font-weight:700;font-size:14px;line-height:1.2}.uc .tt{font-size:12px;color:var(--mut);min-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .uc .ft2{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
 .badge{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#202d49;color:#cfd8ee}
-.badge.pt{background:var(--fac);color:#111}.badge.m{background:#7a4cd6;color:#fff}.badge.cmd{background:#2a5ea8}.badge.beta{background:#35506b}
+.badge.pt{background:var(--fac);color:#111}.badge.m{background:#7a4cd6;color:#fff}.badge.cmd{background:#2a5ea8}.badge.beta{background:#35506b}.badge.old{background:#7a2a2a;color:#fff}
 .add{position:absolute;right:8px;top:8px;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:var(--ac);color:#1a1405;border:0;font-size:20px;font-weight:800;box-shadow:0 3px 10px #000a}
 .uc.cnt:after{content:attr(data-n);position:absolute;right:48px;top:12px;background:#000b;border:1px solid var(--fac);border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700}
 /* roster */
@@ -259,19 +259,21 @@ $('aLoad').onclick=()=>{const l=savedList();const m=document.createElement('div'
  draw2();m.append(p);document.body.append(m)};
 $('q').oninput=draw;
 const RO=['Commander','Operative','Corps','Special Forces','Support','Heavy'];
+let SHOWOLD=false;try{SHOWOLD=localStorage.getItem('legion_showold')==='1'}catch(e){}
 function setView(v){$('cols').className='cols v-'+v;$('vc').className=v==='cat'?'on':'';$('vr').className=v==='ros'?'on':''}
 $('vc').onclick=()=>setView('cat');$('vr').onclick=()=>setView('ros');
 const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
 function draw(){if(!D)return;setTimeout(gatePlay,0);try{if(A.units.length||localStorage.getItem('legion_army')===null)save()}catch(e){}
  const q=$('q').value.toLowerCase();
- const pool=D.units.filter(u=>u.img&&u.dup_of==null&&!u.old&&(A.faction==='Mercenary'?(A.battleForce&&Army.bfAllows(D,A.battleForce,u)):(Army.facOf(u)===A.faction||Army.isMerc(u)&&Army.mercAllows(u,A.faction)))&&(!A.battleForce||Army.bfAllows(D,A.battleForce,u)));
+ const pool=D.units.filter(u=>u.img&&u.dup_of==null&&(SHOWOLD||!u.old)&&(A.faction==='Mercenary'?(A.battleForce&&Army.bfAllows(D,A.battleForce,u)):(Army.facOf(u)===A.faction||Army.isMerc(u)&&Army.mercAllows(u,A.faction)))&&(!A.battleForce||Army.bfAllows(D,A.battleForce,u)));
  const rc={};pool.forEach(u=>rc[u.rank]=(rc[u.rank]||0)+1);
  $('rf').innerHTML='';[['','Todas']].concat(RO.filter(r=>rc[r]).map(r=>[r,(RK[r]||r)+' '+rc[r]])).forEach(([v,t])=>{const b=mk('button','chip'+(RF===v?' on':''),t);b.onclick=()=>{RF=v;draw()};$('rf').append(b)});
+ {const nOld=D.units.filter(u=>u.img&&u.dup_of==null&&u.old&&(A.faction==='Mercenary'?(A.battleForce&&Army.bfAllows(D,A.battleForce,u)):(Army.facOf(u)===A.faction||Army.isMerc(u)&&Army.mercAllows(u,A.faction)))).length;if(nOld||SHOWOLD){const b=mk('button','chip'+(SHOWOLD?' on':''),'Retiradas (1.x) '+nOld);b.title='Mostrar unidades que ya no existen en Legion 2.0';b.onclick=()=>{SHOWOLD=!SHOWOLD;try{localStorage.setItem('legion_showold',SHOWOLD?'1':'0')}catch(e){}draw()};$('rf').append(b)}}
  const av=pool.filter(u=>(!RF||u.rank===RF)&&(u.name+' '+(u.title||'')).toLowerCase().includes(q)).sort((a,b)=>RO.indexOf(a.rank)-RO.indexOf(b.rank)||a.name.localeCompare(b.name));
  const have={};A.units.forEach(e=>have[e.id]=(have[e.id]||0)+1);
  const box=$('avail');box.innerHTML='';
  av.forEach(u=>{const c=mk('div','uc'+(have[u.id]?' cnt':''));if(have[u.id])c.dataset.n='×'+have[u.id];const im=mk('div','im');im.append(img(u.img));c.append(im);
-  c.insertAdjacentHTML('beforeend',`<div class="in"><div class="nm">${u.name}</div><div class="tt">${u.title||'&nbsp;'}</div><div class="ft2"><span><span class="badge ${u.rank==='Commander'?'cmd':''}">${RK[u.rank]||u.rank}</span>${Army.isMerc(u)?' <span class="badge m">Mercenario</span>':''}${u.beta?' <span class="badge beta">BETA</span>':''}</span><span class="badge pt">${u.points}</span></div></div>`);
+  c.insertAdjacentHTML('beforeend',`<div class="in"><div class="nm">${u.name}</div><div class="tt">${u.title||'&nbsp;'}</div><div class="ft2"><span><span class="badge ${u.rank==='Commander'?'cmd':''}">${RK[u.rank]||u.rank}</span>${Army.isMerc(u)?' <span class="badge m">Mercenario</span>':''}${u.beta?' <span class="badge beta">BETA</span>':''}${u.old?' <span class="badge old">RETIRADA 2.0</span>':''}</span><span class="badge pt">${u.points}</span></div></div>`);
   const b=mk('button','add','+');b.title='Añadir';b.onclick=ev=>{ev.stopPropagation();A.units.push({id:u.id,upgrades:[]});draw()};c.append(b);
   c.onclick=ev=>{if(ev.target.tagName==='IMG'&&ev.detail>1)return;A.units.push({id:u.id,upgrades:[]});draw()};box.append(c)});
  if(!av.length)box.append(mk('div','empty','Sin resultados'));

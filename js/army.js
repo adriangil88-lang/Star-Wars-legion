@@ -64,6 +64,7 @@ function validate(D,army,opts){
  for(const e of army.units){
   const u=D.units[e.id];if(!u){errs.push('Unidad inexistente '+e.id);continue}
   if(u.retired)errs.push(u.name+': carta retirada');
+  if(u.old&&!warns.includes(u.name+(u.title?' «'+u.title+'»':'')+': versión retirada, ya no existe en Legion 2.0'))warns.push(u.name+(u.title?' «'+u.title+'»':'')+': versión retirada, ya no existe en Legion 2.0');
   pts+=u.points||0;ranks[(bf&&bf.id==='remnant'&&u.rank==='Special Forces'&&/^(Scout Troopers|Imperial Death Troopers)$/.test(u.name))?'Corps':u.rank]=(ranks[(bf&&bf.id==='remnant'&&u.rank==='Special Forces'&&/^(Scout Troopers|Imperial Death Troopers)$/.test(u.name))?'Corps':u.rank]||0)+1;seen[u.name]=(seen[u.name]||0)+1;
   const merc=isMerc(u);
   if(merc){mercCount[u.rank]=(mercCount[u.rank]||0)+1;if(faction&&!mercAllows(u,faction)&&!bfMerc)errs.push(`${u.name}: mercenario no disponible para ${faction}`)}
