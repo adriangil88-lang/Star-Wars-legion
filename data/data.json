@@ -187,7 +187,7 @@
    "title": "Canny General",
    "type": "Trooper",
    "size": "small",
-   "points": 105,
+   "points": 100,
    "speed": 2,
    "rank": "Commander",
    "upgrades": {
@@ -246,7 +246,7 @@
    "bul": 1,
    "pts_card": 105,
    "pointsPrinted": 105,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "REBEL",
@@ -1185,7 +1185,7 @@
    "title": null,
    "type": "Repulsor Vehicle",
    "size": "huge",
-   "points": 125,
+   "points": 119,
    "speed": 3,
    "rank": "Heavy",
    "upgrades": {
@@ -1233,7 +1233,7 @@
    "sil": 4.633,
    "pts_card": 125,
    "pointsPrinted": 125,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "REBEL",
@@ -1827,7 +1827,7 @@
    "title": null,
    "type": "Creature Trooper",
    "size": "medium",
-   "points": 95,
+   "points": 91,
    "speed": 3,
    "rank": "Support",
    "upgrades": {
@@ -1879,7 +1879,7 @@
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "pts_card": 95,
    "pointsPrinted": 95,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "REBEL",
@@ -2541,7 +2541,7 @@
    "title": "Fearless And Inventive",
    "type": "Trooper",
    "size": "small",
-   "points": 75,
+   "points": 68,
    "speed": 2,
    "rank": "Commander",
    "upgrades": {
@@ -2596,7 +2596,7 @@
    "bul": 1,
    "pts_card": 75,
    "pointsPrinted": 75,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "REBEL",
@@ -2662,7 +2662,7 @@
    "title": "Capable Intelligence Agent",
    "type": "Trooper",
    "size": "small",
-   "points": 90,
+   "points": 86,
    "speed": 2,
    "rank": "Operative",
    "upgrades": {
@@ -2719,7 +2719,7 @@
    "bul": 1,
    "pts_card": 90,
    "pointsPrinted": 90,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "REBEL",
@@ -4076,7 +4076,7 @@
    "title": null,
    "type": "Ground Vehicle",
    "size": "long",
-   "points": 125,
+   "points": 105,
    "speed": 1,
    "rank": "Heavy",
    "upgrades": {
@@ -4136,7 +4136,7 @@
    "sil": 2,
    "pts_card": 125,
    "pointsPrinted": 125,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "EMPIRE",
@@ -4259,7 +4259,7 @@
    "title": "Master Tactician",
    "type": "Trooper",
    "size": "small",
-   "points": 75,
+   "points": 66,
    "speed": 2,
    "rank": "Commander",
    "upgrades": {
@@ -4312,7 +4312,7 @@
    "bul": 1,
    "pts_card": 75,
    "pointsPrinted": 75,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "EMPIRE",
@@ -6892,7 +6892,7 @@
    "title": "Spirited Senator",
    "type": "Trooper",
    "size": "small",
-   "points": 60,
+   "points": 52,
    "speed": 2,
    "rank": "Operative",
    "upgrades": {
@@ -6947,7 +6947,7 @@
    "amgSrc": "SWQ_GalacticRepublic_Commands-2",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "bul": 1,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "REPUBLIC",
@@ -8139,7 +8139,7 @@
    "title": null,
    "type": "Clone Trooper",
    "size": "small",
-   "points": 90,
+   "points": 85,
    "speed": 2,
    "rank": "Support",
    "upgrades": {
@@ -8190,7 +8190,7 @@
    ],
    "note": null,
    "dup_of": null,
-   "pointsSrc": "DOC61 carta oficial 2026",
+   "pointsSrc": "Tabletop Admiral 09-12-2026",
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Units-5",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
@@ -8312,7 +8312,7 @@
     }
    ],
    "note": "Delta Squad",
-   "dup_of": null,
+   "dup_of": 241,
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Units-5.best.txt",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
@@ -8563,7 +8563,7 @@
    "title": "Clan Leader",
    "type": "Wookiee Trooper",
    "size": "small",
-   "points": 85,
+   "points": 100,
    "speed": 2,
    "rank": "Commander",
    "upgrades": {
@@ -8617,7 +8617,9 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Units-7",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "pts_card": 100
+   "pts_card": 100,
+   "pointsPrinted": 85,
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "REPUBLIC",
@@ -9395,7 +9397,7 @@
    "title": "Hero Of Kashyyyk",
    "type": "Wookiee Trooper",
    "size": "small",
-   "points": 90,
+   "points": 75,
    "speed": 2,
    "rank": "Commander",
    "upgrades": {
@@ -9454,7 +9456,7 @@
    "bul": 1,
    "pts_card": 90,
    "pointsPrinted": 90,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "REPUBLIC",
@@ -9463,7 +9465,7 @@
    "title": "Trained For Leadership",
    "type": "Clone Trooper",
    "size": "small",
-   "points": 60,
+   "points": 53,
    "speed": 2,
    "rank": "Commander",
    "upgrades": {
@@ -9510,7 +9512,7 @@
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "pts_card": 60,
    "pointsPrinted": 60,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "REPUBLIC",
@@ -9519,7 +9521,7 @@
    "title": "The Chosen One",
    "type": "Trooper",
    "size": "small",
-   "points": 170,
+   "points": 162,
    "speed": 2,
    "rank": "Commander",
    "upgrades": {
@@ -9565,7 +9567,7 @@
    ],
    "note": null,
    "dup_of": null,
-   "pointsSrc": "DOC61 carta oficial 2026",
+   "pointsSrc": "Tabletop Admiral 09-12-2026",
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Units-7",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
@@ -9580,7 +9582,7 @@
    "title": "Civilized Warrior",
    "type": "Trooper",
    "size": "small",
-   "points": 150,
+   "points": 135,
    "speed": 2,
    "rank": "Commander",
    "upgrades": {
@@ -9636,7 +9638,7 @@
    "bul": 1,
    "pts_card": 150,
    "pointsPrinted": 150,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "SEPARATIST",
@@ -11635,7 +11637,7 @@
    "title": "Super Tactical Droid",
    "type": "Droid Trooper",
    "size": "small",
-   "points": 80,
+   "points": 76,
    "speed": 2,
    "rank": "Commander",
    "upgrades": {
@@ -11696,7 +11698,7 @@
    "bul": 1,
    "pts_card": 80,
    "pointsPrinted": 80,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "SEPARATIST",
@@ -11867,7 +11869,7 @@
    "title": null,
    "type": "Droid Trooper",
    "size": "small",
-   "points": 64,
+   "points": 60,
    "speed": 2,
    "rank": "Special Forces",
    "upgrades": {
@@ -11919,7 +11921,7 @@
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "pts_card": 64,
    "pointsPrinted": 64,
-   "pointsSrc": "DOC61 carta oficial 2026"
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "SEPARATIST",
@@ -14625,7 +14627,7 @@
    "title": "Delta Squad",
    "type": "Clone Trooper",
    "size": "small",
-   "points": 105,
+   "points": 100,
    "speed": 2,
    "rank": "Support",
    "upgrades": {
@@ -14679,7 +14681,9 @@
    "amg": true,
    "amgSrc": "DOC61_GalacticRepublicCards.pdf",
    "amgChk": "carta oficial 2026 (AMG print&play)",
-   "bul": 1
+   "bul": 1,
+   "pointsPrinted": 105,
+   "pointsSrc": "Tabletop Admiral 09-12-2026"
   },
   {
    "faction": "EMPIRE",
