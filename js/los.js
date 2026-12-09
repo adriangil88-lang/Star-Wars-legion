@@ -30,6 +30,10 @@ function intervals(a,b,P){if(segOut(a,b,P))return [];const dx=b[0]-a[0],dy=b[1]-
 function fineFree(A,B,W){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>nearSeg(t,A,B));if(!bl.length)return true;
  const Tn=TER();const zA=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},A.shape):0,zB=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},B.shape):0;
  const hA=silHeight(A),hB=silHeight(B),HA=[0.05,hA*.25,hA*.5,hA*.75,hA].map(v=>zA+v),HB=[0.05,hB*.25,hB*.5,hB*.75,hB].map(v=>zB+v);
+ const ck=shK(A.shape)+'|'+shK(B.shape)+'|'+zA+'|'+zB+'|'+bl.map(t=>t.h+':'+t.poly.map(q=>q[0]+','+q[1]).join(' ')).join(';');const cv=FFC.get(ck);if(cv!==undefined)return cv;if(FFC.size>30000)FFC.clear();
+ const r=ffCalc(A,B,bl,HA,HB);FFC.set(ck,r);return r}
+const FFC=new Map();function shK(sh){return sh.t==='c'?'c'+sh.x+','+sh.y+','+sh.r:'p'+sh.pts.map(q=>q[0]+','+q[1]).join(' ')}
+function ffCalc(A,B,bl,HA,HB){
  const RA=ringOf(A,32,4),RB=ringOf(B,32,4);
  for(const pa of RA)for(const pb of RB){const iv=bl.map(t=>[t,intervals(pa,pb,t.poly)]).filter(x=>x[1].length);
   if(!iv.length)return true;
