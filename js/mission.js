@@ -95,7 +95,7 @@ const sel={ // Cada función devuelve los VP del jugador p
  'INTERCEPT SIGNALS':(c,p)=>c.poi.filter(q=>c.terr(q,p)!=='ally'&&(c.sec[q.id]===p||c.cont[q.id][p].some(id=>c.intel(id)))).length,
  'PAYLOAD':(c,p)=>c.poi.filter(q=>c.sec[q.id]===p).length, // los 2 VP por carro en territorio enemigo se puntúan tras recolocar (payloadBonus)
  'CAULDRON':(c,p)=>{let n=0;const mine=c.poi.filter(q=>c.sec[q.id]===p);
-  for(const q of mine){if(c.terr(q,p)==='ally')n++;else if(c.full[q.id]&&mine.some(o=>o!==q&&dist(q,o)<=12))n++}
+  for(const q of mine){if(c.terr(q,p)==='ally')n++;else if(c.full[q.id]&&mine.some(o=>o!==q&&dist(q,o)<=12+2*POI_R+0.001))n++} // Range 2 entre bordes de las fichas (base de 2")
   const cc=c.poi.filter(q=>c.full[q.id]);if(cc.length>=2&&cc.every(q=>c.sec[q.id]===p))n++;return n},
  'RECOVER THE RESEARCH':(c,p)=>{const k=c.poi.filter(q=>c.cont[q.id][p].length>0).length;return k>=4?3:k===3?2:k===2?1:0},
  'BUNKER ASSAULT':(c,p)=>c.poi.filter(q=>c.sec[q.id]===p).length+3*(c.destroyed[p]||0),
