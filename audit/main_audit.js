@@ -23,7 +23,7 @@ const RULE={
  ATK:'Resolución de ataque (p.33-35): Heridas = max(0, Impactos+Críticos − Bloqueos), Bloqueos − Pierce, Cobertura/Esquiva/Armor sólo restan, Armor X ≤ X; las caras tiradas siguen la distribución del dado',
  END:'Fin de partida (p.39-40): termina al final de una ronda si un jugador tiene 12 o más PV y más que el rival, o tras la ronda 5; gana quien tenga más PV, y en empate quien haya perdido menos puntos de unidades; si no, empate',
  PRIO:'Prioridad (p.22): el jugador con menos pips elige quién tiene prioridad; si uno no pudo jugar carta, el otro tiene prioridad automática',
- MISSV:'Puntuación de misión (texto de la carta): Shifting Priorities, Recover the Research, Bunker Assault, Close the Pocket e Intercept Signals se recalculan de forma independiente desde las posiciones y se comparan con los PV que otorga el motor',
+ MISSV:'Puntuación de misión (texto de la carta): las 10 misiones estándar y 7 Turning Points se recalculan de forma independiente desde las posiciones y se comparan con los PV que otorga el motor',
  VPSRC:'Todo PV ganado está anunciado por un evento vp (ningún PV oculto) y los PV se puntúan en la Fase Final de ronda ≥2 o por efectos de misión/carta',
  DEAD:'Una unidad derrotada no actúa',
  DEPLOY:'Tras el despliegue todas las unidades no derrotadas están desplegadas con posición finita',
@@ -110,31 +110,48 @@ function game(g){
  return {S,n,lv,fa,fb}}
 let wins=[0,0,0],steps=0,done=0;const t0=Date.now();
 
-// ---- Oráculo de misiones (texto de carta): recalcula los PV de la Fase Final desde el estado en bruto ----
+// ---- Oráculo de misiones (texto de las cartas, OCR de docs/c_batalla_mazos.pdf y c_tour_of_duty.pdf): recalcula los PV de la Fase Final desde el estado en bruto ----
 (function(){const Ms=require('../js/mission.js'),Geo=require('../js/geometry.js');const orig=Ms.scoreEndPhase;
- const NM=new Set(['SHIFTING PRIORITIES','RECOVER THE RESEARCH','BUNKER ASSAULT','CLOSE THE POCKET','INTERCEPT SIGNALS']);
+ const NM=new Set(['SHIFTING PRIORITIES','RECOVER THE RESEARCH','BUNKER ASSAULT','CLOSE THE POCKET','INTERCEPT SIGNALS','BREAKTHROUGH','CONTACT, CONTACT!','OUTFLANK','PAYLOAD','CAULDRON','tp:WIPE THEM OUT','tp:THE BIG ONE','tp:THE HAMMER FALLS','tp:CAUGHT IN THE ACT','tp:RUNNING OUT OF TIME','tp:STAKE YOUR CLAIM','tp:GOLDEN OPPORTUNITY']);
  const cont=(Dd,S,q)=>{const r=[[],[]];for(const id in S.units){const u=S.units[id];if(!u.deployed||u.defeated||Ms.panicked(Dd,u,S))continue;
   if(!u.incogLost&&((Dd.units[u.def].kw||[]).concat(u.kwAdd||[])).some(k=>/^Incognito$/.test(k)))continue;
   const i=u.minis.findIndex(m=>!m.dead);if(i<0)continue;const m=u.minis[i];const sh=Geo.baseShape(Geo.baseKey(Dd.units[u.def]),m.x,m.y,m.ang);
   if(Geo.gap(sh,{t:'c',x:q.x,y:q.y,r:1})<=3.001)r[u.owner].push(id)}return r};
+ const pc=(S,q)=>{const o=[],t=S.mission.t;for(let i=Math.floor((q.x-1)/3);i<=Math.floor((q.x+1)/3);i++)for(let j=Math.floor((q.y-1)/3);j<=Math.floor((q.y+1)/3);j++){const dx=Math.max(i*3-q.x,0,q.x-(i+1)*3),dy=Math.max(j*3-q.y,0,q.y-(j+1)*3);if(dx*dx+dy*dy<1)o.push(t[j]&&t[j][i]?t[j][i]:'.')}return o};
  const sec=c=>c[0].length>c[1].length?0:c[1].length>c[0].length?1:null;
+ const rec=k=>k>=4?3:k===3?2:k===2?1:0;
  Ms.scoreEndPhase=function(Dd,S,ev){const M=S.mission;if(!M||!NM.has(M.name)||S.round<2||ev.length===undefined||!S.vp)return orig(Dd,S,ev);
-  const exp=[0,0];let ok=true;try{
-   const live0=M.poi.filter(q=>!q.destroyed);const cc={};live0.forEach(q=>cc[q.id]=cont(Dd,S,q));const sc={};live0.forEach(q=>sc[q.id]=sec(cc[q.id]));
-   if(M.name==='SHIFTING PRIORITIES'||M.name==='CLOSE THE POCKET'){
+  const lo=[0,0],hi=[0,0];let ok=true;const add=(p,a,b)=>{lo[p]+=a;hi[p]+=(b===undefined?a:b)};try{
+   const live0=M.poi.filter(q=>!q.destroyed);const cc={},sc={};live0.forEach(q=>{cc[q.id]=cont(Dd,S,q);sc[q.id]=sec(cc[q.id])});
+   const terr=(q,p)=>{const cs=pc(S,q),col=p===S.blue?'B':'R';return cs.some(x=>x===col)?'ally':cs.some(x=>x!=='.')?'enemy':'contested'},full=q=>{const c=pc(S,q);return c.length>0&&c.every(x=>x==='.')};
+   const nm=M.name,both=f=>{for(let p=0;p<2;p++)f(p)};
+   if(nm==='SHIFTING PRIORITIES'||nm==='CLOSE THE POCKET'||nm==='PAYLOAD'){
     const cx=M.W/2,cy=M.H/2;const ctr=live0.slice().sort((a,b)=>Math.hypot(a.x-cx,a.y-cy)-Math.hypot(b.x-cx,b.y-cy))[0];
-    for(const q of live0)if(sc[q.id]!==null)exp[sc[q.id]]+=(M.name==='CLOSE THE POCKET'&&q===ctr)?2:1}
-   else if(M.name==='RECOVER THE RESEARCH'){for(let p=0;p<2;p++){const k=live0.filter(q=>cc[q.id][p].length>0).length;exp[p]=k>=4?3:k===3?2:k===2?1:0}}
-   else if(M.name==='INTERCEPT SIGNALS'){for(let p=0;p<2;p++)exp[p]=live0.filter(q=>Ms.terrOfPoi(S,q,p)!=='ally'&&(sc[q.id]===p||cc[q.id][p].some(id=>S.units[id].intel))).length}
+    for(const q of live0)if(sc[q.id]!==null)add(sc[q.id],(nm==='CLOSE THE POCKET'&&q===ctr)?2:1)}
+   else if(nm==='RECOVER THE RESEARCH'||nm==='tp:CAUGHT IN THE ACT'){both(p=>add(p,rec(live0.filter(q=>cc[q.id][p].length>0).length)))}
+   else if(nm==='INTERCEPT SIGNALS'){both(p=>add(p,live0.filter(q=>terr(q,p)!=='ally'&&(sc[q.id]===p||cc[q.id][p].some(id=>S.units[id].intel))).length))}
+   else if(nm==='BREAKTHROUGH'){both(p=>{for(const q of live0){const t=terr(q,p);if(t==='ally'&&cc[q.id][1-p].length===0)add(p,1);if(t==='enemy'&&sc[q.id]===p)add(p,2)}})}
+   else if(nm==='CONTACT, CONTACT!'){both(p=>{for(const q of live0){if(sc[q.id]!==p)continue;const t=terr(q,p);if(t==='enemy')add(p,2);else if(t==='ally'||full(q))add(p,1)}})}
+   else if(nm==='OUTFLANK'){both(p=>{const mine=live0.filter(q=>sc[q.id]===p);const vg=new Set();mine.forEach(q=>cc[q.id][p].forEach(id=>{if(S.units[id].vanguard)vg.add(id)}));add(p,mine.length+(vg.size>=2?1:0))})}
+   else if(nm==='CAULDRON'){both(p=>{const mine=live0.filter(q=>sc[q.id]===p);let n=0;for(const q of mine){if(terr(q,p)==='ally')n++;else if(full(q)&&mine.some(o=>o!==q&&Math.hypot(q.x-o.x,q.y-o.y)<=12))n++}
+    const fc=live0.filter(full);if(fc.length>=2&&fc.every(q=>sc[q.id]===p))n++;add(p,n)})}
+   else if(nm==='tp:WIPE THEM OUT'){both(p=>{const n=live0.filter(q=>sc[q.id]===p).length;add(p,n+(p===S.blue?n:0))})}
+   else if(nm==='tp:THE BIG ONE'){both(p=>{for(const q of live0)if(sc[q.id]===p)add(p,(q.type==='Command Center'?2:1)+(p===S.blue?1:0))})}
+   else if(nm==='tp:THE HAMMER FALLS'){both(p=>{const n=live0.filter(q=>q.type==='Defense Cannon'&&sc[q.id]===p).length;if(p===S.blue&&n>=2)add(p,n,n+1);else add(p,n)})}
+   else if(nm==='tp:RUNNING OUT OF TIME'){both(p=>{let n=0;for(const q of live0)if(q.type==='Cargo Container'&&sc[q.id]===p&&(q.supp||0)>=1)n+=1+((q.supp||0)>=3?1:0);add(p,n)})}
+   else if(nm==='tp:STAKE YOUR CLAIM'){both(p=>{const n=live0.filter(q=>sc[q.id]===p&&!(q.rubble>0)).length;add(p,n,n+1)})}
+   else if(nm==='tp:GOLDEN OPPORTUNITY'){const red=1-S.blue;let n=0;for(const q of live0){if(sc[q.id]!==red)continue;if(q.type==='Military Equipment')n++;else if(q.type==='Cargo Ramp')n+=2}add(red,n);lo[S.blue]=0;hi[S.blue]=1e9}
    else{ // BUNKER ASSAULT
     const w={};live0.forEach(q=>w[q.id]=q.wounds||0);
     for(const p of [S.blue,1-S.blue])for(const q of live0){if(q.owner===p||sc[q.id]!==p)continue;let a=1;if(cc[q.id][p].some(id=>['Commander','Operative','Special Forces'].includes(Dd.units[S.units[id].def].rank)))a=2;w[q.id]+=a}
-    const dead=live0.filter(q=>w[q.id]>=3);const alive=live0.filter(q=>w[q.id]<3);
-    for(const q of alive)if(sc[q.id]!==null)exp[sc[q.id]]++;
-    for(const q of dead)exp[1-q.owner]+=3}
+    const dead=live0.filter(q=>w[q.id]>=3),alive=live0.filter(q=>w[q.id]<3);
+    for(const q of alive)if(sc[q.id]!==null)add(sc[q.id],1);
+    for(const q of dead)add(1-q.owner,3)}
   }catch(e){ok=false}
-  const b=S.vp.slice();const r=orig(Dd,S,ev);
-  if(ok){const got=[S.vp[0]-b[0],S.vp[1]-b[1]];for(let p=0;p<2;p++)if(got[p]!==exp[p])viol('MISSV',M.name+' R'+S.round+' J'+p+': motor '+got[p]+' PV, carta '+exp[p]);if(MISS[M.name])MISS[M.name].chk=(MISS[M.name].chk||0)+1}
+  const n0=ev.length;const r=orig(Dd,S,ev);
+  if(ok){const got=[0,0];for(const e of ev.slice(n0))if(e&&e.t==='vp'&&e.why===M.name)got[e.p]+=e.n||0;
+   for(let p=0;p<2;p++)if(got[p]<lo[p]||got[p]>hi[p])viol('MISSV',M.name+' R'+S.round+' J'+p+': motor '+got[p]+' PV, carta '+(lo[p]===hi[p]?lo[p]:lo[p]+'..'+hi[p]));
+   if(MISS[M.name])MISS[M.name].chk=(MISS[M.name].chk||0)+1}
   return r}})();
 (function(){const Dc=require('../js/dice.js');const cnt=a=>a.reduce((o,x)=>(o[x]=(o[x]||0)+1,o),{});const eq=(a,b)=>JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());
  const EXP={atk:{red:{hit:5,crit:1,surge:1,blank:1},black:{hit:3,crit:1,surge:1,blank:3},white:{hit:1,crit:1,surge:1,blank:5}},def:{red:{block:3,surge:1,blank:2},white:{block:1,surge:1,blank:4}}};

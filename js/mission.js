@@ -17,12 +17,12 @@ function orient(m,blueTop){let rows=m.t.slice(),poi=m.poi.map(p=>p.slice());cons
 const colorOf=(S,p)=>p===S.blue?'B':'R';
 function cell(S,x,y){const M=S.mission;if(!M)return '.';const i=Math.floor(x/3),j=Math.floor(y/3);const r=M.t[j];return r&&r[i]?r[i]:'.'}
 const inAllied=(S,p,x,y)=>cell(S,x,y)===colorOf(S,p);
-// POI respecto a un jugador: 'ally' | 'enemy' | 'contested' (por el centro de la ficha)
-function terrOfPoi(S,poi,p){const c=cell(S,poi.x,poi.y);return c==='.'?'contested':c===colorOf(S,p)?'ally':'enemy'}
-function cellsOf(S,poi){const M=S.mission,out=[];if(!M||!M.t)return out;const r=POI_R;for(let i=Math.floor((poi.x-r)/3);i<=Math.floor((poi.x+r)/3);i++)for(let j=Math.floor((poi.y-r)/3);j<=Math.floor((poi.y+r)/3);j++){const dx=Math.max(i*3-poi.x,0,poi.x-(i+1)*3),dy=Math.max(j*3-poi.y,0,poi.y-(j+1)*3);if(dx*dx+dy*dy<r*r+1e-9){const row=M.t[j];out.push(row&&row[i]?row[i]:'.')}}return out}
-function fullyContested(S,poi){const c=cellsOf(S,poi);return c.length>0&&c.every(x=>x==='.')}
+// POI respecto a un jugador: 'ally' (alguna parte dentro de su Territorio) | 'enemy' (alguna parte en el del rival) | 'contested' (por completo en Disputado); «within» = alguna parte, «completely within» = por completo
+function terrOfPoi(S,poi,p){const cs=poiCells(S,poi),col=colorOf(S,p);if(cs.length){if(cs.some(x=>x===col))return 'ally';if(cs.some(x=>x!=='.'))return 'enemy';return 'contested'}const c=cell(S,poi.x,poi.y);return c==='.'?'contested':c===colorOf(S,p)?'ally':'enemy'}
+function poiCells(S,poi){const M=S.mission,out=[];if(!M||!M.t)return out;const r=POI_R;for(let i=Math.floor((poi.x-r)/3);i<=Math.floor((poi.x+r)/3);i++)for(let j=Math.floor((poi.y-r)/3);j<=Math.floor((poi.y+r)/3);j++){const dx=Math.max(i*3-poi.x,0,poi.x-(i+1)*3),dy=Math.max(j*3-poi.y,0,poi.y-(j+1)*3);if(dx*dx+dy*dy<r*r+1e-9){const row=M.t[j];out.push(row&&row[i]?row[i]:'.')}}return out}
+function fullyContested(S,poi){const c=poiCells(S,poi);return c.length>0&&c.every(x=>x==='.')}
 // 'within' = alguna parte del POI dentro del territorio de ese tipo
-function partsIn(S,poi,p){const c=cellsOf(S,poi),col=colorOf(S,p);return {ally:c.some(x=>x!=='.'&&x===col),enemy:c.some(x=>x!=='.'&&x!==col),cont:c.some(x=>x==='.')}}
+function partsIn(S,poi,p){const c=poiCells(S,poi),col=colorOf(S,p);return {ally:c.some(x=>x!=='.'&&x===col),enemy:c.some(x=>x!=='.'&&x!==col),cont:c.some(x=>x==='.')}}
 // Coraje efectivo para comprobar Pánico (p.24): si hay unidades aliadas de rango Commander con más coraje a Range 3, usa el mayor; Commander con coraje nulo => nunca Pánico.
 const tf_=(u,n)=>{const T=u&&u.tours;return !!T&&((T.comm||[]).includes(n)||T.high===n||(T.sb||[]).includes(n)||T.atrait===n||T.trait===n)};
 function panicCourage(D,u,S){const c=(u.courDash?'-':cbase(D,u));if(c===null||c===undefined||c===''||c==='-')return null;let best=c+(u.cbonus||0);
@@ -249,6 +249,6 @@ function objTouch(D,S,uid){const u=S.units[uid];if(!u||u.defeated||!u.deployed)r
  return [].concat(M.assets||[],(M.holos||[]).filter(h=>!h.holder),M.bombs||[],M.prisoners||[],(S.objs||[]).filter(o=>!o.holder&&o.x!==undefined)).some(t=>t.x!==undefined&&near(t,t.r));}
 function contestingAny(D,S,uid){const M=S.mission;if(!M||M.name!=='CAULDRON')return false;return M.poi.some(q=>contesting(D,S,q).some(a=>a.includes(uid)))}
 function cellsOf(S,p){const out=[];const M=S.mission;M.t.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]===colorOf(S,p))out.push([i*3+1.5,j*3+1.5])});return out}
-const API={cacheRefill,collectDrops,curD,setD,duelProtected,wtoSync,bbRallyReroll,rallyDelta,holoActivationEnd,finalize,paragonOf,afterAction,actions,actionRun,endRoundFx,edgePoints,contestingPoi,objTouch,payloadBonus,shortPortion,inShortPortion,orient,setup,available,scoreEndPhase,contesting,securedBy,inAllied,cell,colorOf,terrOfPoi,contestingAny,cellsOf,panicked,panicCourage,POI_R};
+const API={cacheRefill,collectDrops,curD,setD,duelProtected,wtoSync,bbRallyReroll,rallyDelta,holoActivationEnd,finalize,paragonOf,afterAction,actions,actionRun,endRoundFx,edgePoints,contestingPoi,objTouch,payloadBonus,shortPortion,inShortPortion,orient,setup,available,scoreEndPhase,contesting,securedBy,inAllied,cell,colorOf,terrOfPoi,contestingAny,cellsOf,poiCells,panicked,panicCourage,POI_R};
 if(typeof module!=='undefined')module.exports=API;else root.Mission=API;
 })(this);
