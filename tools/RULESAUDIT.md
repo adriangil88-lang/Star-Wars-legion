@@ -305,3 +305,9 @@ Pendiente / sin fuente accesible: Fliers y Flying Vehicles (sin unidades en los 
 Republic, Rebel, Empire, Separatist y Mercenary (muestra de cartas exclusivas) comparadas con las cartas de TA (puntos, vida, valentía, armas, dados, palabras clave).
 Correcciones: Axe Woves (rojo2+negro2, Lethal 1), R2-D2 Republic 53, ICWS Delta Squad negro 2, IG-11 negro 3/3, Paz Vizsla vibrocuchillo rojo2+blanco2.
 Pendiente: coraje X de Hondo (ours 1) a decidir según regla; T-65 y Fliers (sin mecánica/peana).
+
+## Auditoría de cartas de mando / planes de batalla vs Tabletop Admiral (2026-12-09)
+- Añadida la carta de mando que faltaba: «Not Out of it Yet» (Rebel, 3 pips, Han Solo & Luke Skywalker; sin imagen, efecto sin automatizar).
+- Confirmadas por TA las facciones de las condiciones/ventajas: Coordinated Strike y Rapid Deployment (Republic), Black Ops y Extreme Discipline (Empire), Command Override y Armored Assault (Separatist). Corregidos los marcadores «?» en los textos.
+- Objetivos (10), despliegues (10) y condiciones genéricas coinciden con TA; nombres y pips de las cartas de mando sin requisito de comandante coinciden en las 4 facciones comprobadas (Rebel, Republic, Empire, Separatist).
+- Modelos 3D: siguen sin modelo Imperial Royal Guards, Palpatine, Phase I/II Clone Troopers (retirados); no se encontraron fuentes gratuitas descargables desde aquí.
