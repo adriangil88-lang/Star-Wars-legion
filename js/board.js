@@ -16,7 +16,7 @@ Board.prototype.badges=function(u){const out=[];if(u.vanguard)out.push('V');if(u
  return out.join('')};
 Board.prototype.toWorld=function(px,py){if(this.v3)return this.v3.toWorld(px,py);const r=this.c.getBoundingClientRect(),k=this.c.width/r.width;return [(px*k-this.ox)/this.s,(py*k-this.oy)/this.s]};
 // Deslizamiento animado de fichas (350 ms) y modo «mapa sin fichas»
-Board.prototype._animUnits=function(S){if(this.hideMinis)return {};const now=performance.now(),P=this._pp||(this._pp={}),A=this._an||(this._an={});let moving=false,out=null;
+Board.prototype._animUnits=function(S){if(this.hideMinis)return {};if(window.SWL_NOANIM){this._pp={};this._an={};return S.units}const now=performance.now(),P=this._pp||(this._pp={}),A=this._an||(this._an={});let moving=false,out=null;
  for(const id in S.units){const u=S.units[id];if(!u.deployed||!u.minis)continue;let mm=null;
   u.minis.forEach((m,i)=>{if(m.dead||m.x===null||m.x===undefined)return;const k=id+':'+i,p=P[k];
    if(p&&(Math.abs(p[0]-m.x)>0.05||Math.abs(p[1]-m.y)>0.05)&&!(A[k]&&A[k].x1===m.x&&A[k].y1===m.y)){const cur=A[k]?this._ap(A[k],now):p;A[k]={x0:cur[0],y0:cur[1],x1:m.x,y1:m.y,t0:now}}

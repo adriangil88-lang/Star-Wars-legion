@@ -54,23 +54,15 @@ function labels(){document.querySelectorAll('[data-up=map]').forEach(function(b)
 function mkb(txt,key,fn,short){var b=document.createElement('button');b.dataset.up=key;if(short)b.dataset.short='1';b.onclick=function(e){e.stopPropagation();fn()};b.textContent=txt;return b}
 
 /* ---------- entrenamiento de la IA entre partidas (IA vs IA en el propio dispositivo) ---------- */
-var TR={run:false,done:0,total:0,res:{},t0:0,G:0};
-function armyOf(DD,AI,f,gg,r){var uu=D.units.map(function(u,i){return {u:u,i:i}}),P_=uu.filter(function(x){return x.u.faction.toUpperCase()===f&&x.u.img&&x.u.dup_of==null&&x.u.rank==='Corps'}),c=uu.filter(function(x){return x.u.faction.toUpperCase()===f&&x.u.img&&x.u.dup_of==null&&x.u.rank==='Commander'});
- var x=[c[gg%c.length],P_[gg%P_.length],P_[(gg+3)%P_.length],P_[(gg+5)%P_.length]];return {faction:f==='EMPIRE'?'Empire':'Rebel',units:x.map(function(q){return {id:q.i}}),hand:AI.buildHand(D,f==='EMPIRE'?'Empire':'Rebel',r,x.map(function(q){return q.i}))}}
-var PAIRS=[['easy','medium'],['medium','medium'],['medium','hard'],['hard','hard'],['hard','medium'],['easy','hard']];
-function trainStep(cfg,ui){if(!TR.run)return fin(ui);var E=R(),AI=window.AI,A2=window.AI2,DD=(typeof D!=='undefined')?D:null;
- if(!TR.g){var gg=100000+Math.floor(Math.random()*1e6)+TR.done,pr=PAIRS[TR.done%PAIRS.length],sw=gg%2,lv=sw?[pr[1],pr[0]]:pr,r=AI.mk(gg*13+7);
-  var sp=[armyOf(DD,AI,'EMPIRE',gg,r),armyOf(DD,AI,'REBEL',gg+1,r)];TR.g={S:E.newGame(DD,sp,gg,{mission:true}),lv:lv,pr:pr,sw:sw,n:0,rr:[AI.mk(gg*31+1),AI.mk(gg*31+2)]};A2.startGame();A2.pick.EXPLORE=Math.max(0.04,0.18*(1-TR.done/Math.max(1,TR.total)))}
- var g=TR.g,t0=performance.now();
- while(g.S.phase!=='over'&&g.n++<7000&&performance.now()-t0<14){var ac=null,pp=0,t=g.S.turn===null?0:g.S.turn;
-  for(var k=0;k<2;k++){var p=k?1-t:t;ac=AI.choose(DD,g.S,p,g.lv[p],g.rr[p]);if(ac){pp=p;break}}
-  if(!ac){g.n=1e9;break}A2.observe(DD,g.S,ac,pp);var res=E.apply(DD,g.S,ac);
-  if(res.error){var fb=g.S.sub==='acting'?{t:'endActivation',p:g.S.turn}:{t:'pass',p:g.S.turn};var r2=E.apply(DD,g.S,fb);if(r2.error){g.n=1e9;break}g.S=r2.state;continue}g.S=res.state}
- if(g.S.phase==='over'||g.n>=7000){var w=g.S.phase==='over'?g.S.winner:-1,key=g.pr.join('>'),rs=TR.res[key]=TR.res[key]||[0,0,0];
-  if(w<0||w===null||w===undefined)rs[2]++;else if(g.lv[w]===g.pr[0]&&(g.lv[0]!==g.lv[1]||w===g.sw))rs[0]++;else rs[1]++;
-  A2.learnAll(w,0.015);A2.pick.EXPLORE=0;TR.g=null;TR.done++;if(TR.done%5===0)A2.saveAll();ui()}
- if(TR.done>=TR.total)return fin(ui);setTimeout(function(){trainStep(cfg,ui)},0)}
-function fin(ui){TR.run=false;try{window.AI2.pick.EXPLORE=0;window.AI2.saveAll()}catch(e){}TR.g=null;ui(1)}
+var TR={run:false,done:0,total:0,res:{},t0:0,w:null};
+function trainStart(total,ui){var A2=window.AI2;try{A2.loadAll()}catch(e){}TR.run=true;TR.done=0;TR.total=total;TR.res={};TR.t0=Date.now();
+ try{TR.w=new Worker('js/trainworker.js')}catch(e){TR.w=null}
+ if(!TR.w){TR.run=false;ui();alert('Este navegador no permite Web Workers.');return}
+ TR.w.onmessage=function(ev){var m=ev.data;if(m.t==='err'){TR.run=false;ui(1);console.error(m.e);alert('Error en el entrenamiento: '+m.e.slice(0,200));return}
+  TR.done=m.done;TR.res=m.res;if(m.brain){try{A2.importBrain(m.brain);A2.saveAll()}catch(e){}}
+  if(m.t==='done'){TR.run=false;try{TR.w.terminate()}catch(e){}TR.w=null}ui(m.t==='done')};
+ TR.w.postMessage({t:'go',brain:A2.exportBrain(),total:total,seed0:100000+Math.floor(Math.random()*1e6)});ui()}
+function trainStop(){if(TR.w){TR.w.postMessage({t:'stop'})}}
 function openTrain(){var p=P();var S=p&&p.state;if(S&&S.phase!=='over'&&TR.run===false&&!(document.getElementById('play').classList.contains('setup'))){/* partida en curso: se avisa pero se permite */}
  var ov=document.createElement('div');ov.className='upm';var bx=document.createElement('div');ov.append(bx);
  bx.innerHTML='<h3>🧠 Autoaprendizaje de la IA</h3><div style="opacity:.8">La IA juega contra sí misma (niveles fácil, medio y difícil) en este dispositivo y ajusta sus pesos y decisiones. Lo aprendido se guarda y se usa en tus partidas.</div>'+
@@ -82,16 +74,16 @@ function openTrain(){var p=P();var S=p&&p.state;if(S&&S.phase!=='over'&&TR.run==
  function ui(final){var pct=TR.total?TR.done/TR.total*100:0;$q('trB').style.width=pct+'%';var el=(Date.now()-TR.t0)/1000;$q('trT').textContent=TR.run?('Partida '+Math.min(TR.done+1,TR.total)+' de '+TR.total+' · '+el.toFixed(0)+' s'):(TR.done?('Terminado: '+TR.done+' partidas en '+el.toFixed(0)+' s · guardado'):'');
   var h='<tr><th>Emparejamiento</th><th>Gana 1.º</th><th>Gana 2.º</th><th>Sin res.</th></tr>';Object.keys(TR.res).forEach(function(k){var v=TR.res[k];h+='<tr><td>'+k.replace('>',' vs ')+'</td><td>'+v[0]+'</td><td>'+v[1]+'</td><td>'+v[2]+'</td></tr>'});$q('trR').innerHTML=h;
   $q('trGo').disabled=TR.run;$q('trSt').disabled=!TR.run}
- $q('trGo').onclick=function(){if(TR.run)return;try{window.AI2.loadAll();window.AI2.resetDec&&0}catch(e){}TR.run=true;TR.done=0;TR.total=+$q('trN').value;TR.res={};TR.t0=Date.now();TR.g=null;ui();trainStep({},ui)};
- $q('trSt').onclick=function(){TR.run=false};
+ $q('trGo').onclick=function(){if(TR.run)return;trainStart(+$q('trN').value,ui)};
+ $q('trSt').onclick=function(){trainStop()};
  $q('trRs').onclick=function(){if(TR.run)return;if(confirm('¿Borrar lo aprendido en este dispositivo y volver al cerebro de fábrica?')){try{localStorage.removeItem('legion_brain2');localStorage.removeItem('legion_dec');window.AI2.loadAll.done=false;if(window.AIBRAIN)window.AI2.importBrain(window.AIBRAIN)}catch(e){}$q('trT').textContent='Cerebro restablecido.'}};
- $q('trX').onclick=function(){if(TR.run&&!confirm('El entrenamiento está en marcha. ¿Pararlo y cerrar?'))return;TR.run=false;ov.remove()};
+ $q('trX').onclick=function(){if(TR.run&&!confirm('El entrenamiento sigue en segundo plano mientras cierras. ¿Cerrar la ventana?'))return;ov.remove()};
  ui()}
 
 /* ---------- botones en la barra de la partida (en HUD pasan al menú ☰) ---------- */
-function install(){var ptb=$('ptb');if(!ptb||ptb._up)return;ptb._up=1;
+var install=function(){var ptb=$('ptb');if(!ptb||ptb._up)return;ptb._up=1;
  ptb.append(mkb('👁 Mapa sin fichas: no','map',toggleMap),mkb('✅ Confirmar mis acciones: no','conf',toggleConf),mkb('🧠 Entrenar IA','train',openTrain));
- var t=$('hudTools');if(t&&!t.querySelector('[data-up=map]'))t.append(mkb('👁','map',toggleMap,true));labels()}
+ var t=$('hudTools');if(t&&!t.querySelector('[data-up=map]'))t.append(mkb('👁','map',toggleMap,true));labels()};
 setInterval(function(){install();var t=$('hudTools');if(t&&!t.querySelector('[data-up=map]')){t.append(mkb('👁','map',toggleMap,true));labels()}},800);
 document.addEventListener('DOMContentLoaded',install);
 
@@ -101,4 +93,92 @@ document.addEventListener('pointerup',function(e){var t=e.target;if(!t||t.closes
  if(t.tagName==='IMG'&&t.src&&t.id!=='pi'&&(t.naturalWidth>120||t.width>56)){
   if(dbl&&LT.el===t){e.preventDefault();e.stopPropagation();LT.t=0;if(window.zoom)window.zoom(t.currentSrc||t.src);return}LT={t:now,x:e.clientX,y:e.clientY,el:t};return}
  if(t.id==='cv'){var p=P(),bd=p&&p.bd;if(!bd||!p.state)return;if(dbl&&LT.el===t){LT.t=0;var r=t.getBoundingClientRect(),w=bd.toWorld(e.clientX-r.left,e.clientY-r.top);bd.stackAt(w[0],w[1]);return}LT={t:now,x:e.clientX,y:e.clientY,el:t}}},true);
+
+/* ================= v2: sonido, tutorial, accesibilidad, diagnóstico, partida exportable, estado de red ================= */
+var LSG=function(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},LSS=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+function toastU(msg,ms){var d=document.createElement('div');d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(120px + env(safe-area-inset-bottom));max-width:88vw;background:#1b2430f2;color:#fff;border:1px solid #34405a;border-radius:12px;padding:10px 14px;z-index:99998;font:14px system-ui;text-align:center';d.textContent=msg;document.body.append(d);setTimeout(function(){d.remove()},ms||3000)}
+
+/* --- sonido sintetizado (sin archivos): dados, impacto, baja, turno --- */
+var AC=null,SND=LSG('swl_snd','1')==='1';
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type,vol,t0,f2){var a=ac();if(!a)return;var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(t0||0);o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol||0.15,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+0.02)}
+function noise(d,vol,t0){var a=ac();if(!a)return;var n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(var i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);var s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;g.gain.value=vol||0.2;s.buffer=b;s.connect(f);f.connect(g);g.connect(a.destination);s.start(a.currentTime+(t0||0))}
+var Sfx={on:SND,play:function(k){if(!Sfx.on)return;try{if(k==='tick'){for(var i=0;i<5;i++)noise(0.05,0.12,i*0.06)}else if(k==='hit'){tone(180,0.18,'square',0.16,0,70);noise(0.1,0.2)}else if(k==='hard'){tone(120,0.5,'sawtooth',0.18,0,40);noise(0.3,0.25)}else if(k==='win'){[523,659,784,1046].forEach(function(f,i){tone(f,0.25,'triangle',0.15,i*0.12)})}else if(k==='turn'){tone(660,0.12,'sine',0.1);tone(880,0.14,'sine',0.1,0.1)}else if(k==='ok'){tone(520,0.08,'sine',0.08)}}catch(e){}}};
+window.Sfx=Sfx;
+(function hook(){if(window.Haptic&&!window.Haptic._sfx){window.Haptic._sfx=1;var o=window.Haptic.pulse;window.Haptic.pulse=function(k){Sfx.play(k);return o.apply(this,arguments)}}else if(!window.Haptic)setTimeout(hook,500)})();
+function toggleSnd(){Sfx.on=!Sfx.on;LSS('swl_snd',Sfx.on?'1':'0');if(Sfx.on)Sfx.play('ok');labels2()}
+
+/* --- probabilidades de ataque / accesibilidad --- */
+function oddsOn(){var p=P();return p?p.oddsOn:LSG('legion_odds','0')==='1'}
+function toggleOdds(){var p=P();if(p)p.oddsOn=!p.oddsOn;else LSS('legion_odds',oddsOn()?'0':'1');labels2()}
+var TZ=+LSG('swl_tz','100');function applyTZ(){document.documentElement.style.setProperty('--tz',(TZ/100).toString());document.body.dataset.tz=String(TZ)}
+function cycleTZ(){TZ=TZ>=130?100:TZ+15;LSS('swl_tz',String(TZ));applyTZ();labels2()}
+var NOA=LSG('swl_noanim','0')==='1';window.SWL_NOANIM=NOA;function toggleAnim(){NOA=!NOA;window.SWL_NOANIM=NOA;LSS('swl_noanim',NOA?'1':'0');labels2()}
+var HC=LSG('swl_hc','0')==='1';function applyHC(){document.body.classList.toggle('hc',HC)}function toggleHC(){HC=!HC;LSS('swl_hc',HC?'1':'0');applyHC();labels2()}
+var ONE=LSG('swl_one','0')==='1';function applyOne(){document.body.classList.toggle('one',ONE)}function toggleOne(){ONE=!ONE;LSS('swl_one',ONE?'1':'0');applyOne();labels2()}
+var st2=document.createElement('style');st2.textContent=`
+body.hud #hudBody{zoom:var(--tz,1)}
+body.hud #hudTools button,#hudBtn,body.hud #hudTabs button{min-width:44px;min-height:44px}
+body.hc{--line:#8fa6d8}body.hc button{border-color:#8fa6d8}body.hc #hudSheet,body.hc #hudMenu{border-color:#fff}
+body.one.hud #hudTools{top:auto;bottom:calc(150px + env(safe-area-inset-bottom));right:8px}
+body.one.hud #hudTop{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));left:8px;right:auto;width:auto;z-index:41}
+body.one.hud #hudSheet{bottom:calc(66px + env(safe-area-inset-bottom))}
+.netchip{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top));z-index:60;background:#3a2a10ee;color:#ffd9a0;border:1px solid #a87a2a;border-radius:99px;padding:3px 10px;font:12px system-ui;pointer-events:none}
+.tutm{position:fixed;inset:0;z-index:99995;background:#0008}.tutb{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;background:#161f33;border:1px solid #f0c24b;border-radius:14px;padding:14px;color:#eee;font:14px/1.45 system-ui;z-index:99997}
+.tuth{position:fixed;z-index:99996;border:2px solid #f0c24b;border-radius:12px;box-shadow:0 0 0 9999px #0009;pointer-events:none;transition:all .25s}
+`;document.head.append(st2);
+applyTZ();applyHC();applyOne();
+function labels2(){document.querySelectorAll('[data-up=odds]').forEach(function(b){b.textContent='📊 Probabilidades de ataque: '+(oddsOn()?'sí':'no');b.classList.toggle('on',oddsOn())});
+ document.querySelectorAll('[data-up=snd]').forEach(function(b){b.textContent='🔊 Sonido: '+(Sfx.on?'sí':'no')});
+ document.querySelectorAll('[data-up=tz]').forEach(function(b){b.textContent='🔠 Tamaño del texto: '+TZ+'%'});
+ document.querySelectorAll('[data-up=anim]').forEach(function(b){b.textContent='🎞 Animaciones: '+(NOA?'no':'sí')});
+ document.querySelectorAll('[data-up=hc]').forEach(function(b){b.textContent='◐ Alto contraste: '+(HC?'sí':'no')});
+ document.querySelectorAll('[data-up=one]').forEach(function(b){b.textContent='☝ Modo una mano: '+(ONE?'sí':'no')})}
+
+/* --- tutorial guiado --- */
+var TUT=[
+ {sel:'#hudBtn',t:'☰ Menú: aquí están las opciones (confirmar acciones, probabilidades, sonido, entrenar la IA, diagnóstico).'},
+ {sel:'#hudScore',t:'Marcador: ronda, puntos de victoria y fase. El «?» abre las reglas de la fase actual.'},
+ {sel:'#cv',t:'El mapa: toca una unidad para elegirla; doble toque en una casilla para ver todas las unidades que hay; pellizca para hacer zoom.'},
+ {sel:'#hudSheet',t:'Hoja inferior: «Acción» muestra lo que puedes hacer ahora; «Unidades» tus cartas; «Registro» lo ocurrido; «Reglas» la sección que toca.'},
+ {sel:'#hudTools',t:'Herramientas del mapa: velocidad de la IA, repetir, deshacer, mover la cámara y el ojo 👁 para ver el mapa sin fichas.'},
+ {sel:null,t:'Cada ronda: Mando (eliges carta y emites órdenes) → Activación (turnos alternados: mover, atacar, apuntar…) → Fase final. ¡Suerte!'}];
+function tutorial(){var i=0,ov=document.createElement('div');ov.className='tutm';var hi=document.createElement('div');hi.className='tuth';var bx=document.createElement('div');bx.className='tutb';document.body.append(ov,hi,bx);
+ function show(){var s=TUT[i],el=s.sel&&document.querySelector(s.sel);if(el){var r=el.getBoundingClientRect();hi.style.display='block';hi.style.left=(r.left-4)+'px';hi.style.top=(r.top-4)+'px';hi.style.width=(r.width+8)+'px';hi.style.height=(r.height+8)+'px';ov.style.background='transparent'}else{hi.style.display='none';ov.style.background='#0008'}
+  bx.innerHTML='<div style="opacity:.6;font-size:12px">Tutorial '+(i+1)+'/'+TUT.length+'</div><div style="margin:6px 0 12px">'+s.t+'</div>';
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px';var nx=document.createElement('button');nx.className='pri';nx.textContent=i<TUT.length-1?'Siguiente ▶':'Terminar';nx.style.flex='1';nx.onclick=function(){if(i<TUT.length-1){i++;show()}else end()};var sk=document.createElement('button');sk.textContent='Saltar';sk.onclick=end;row.append(nx,sk);bx.append(row)}
+ function end(){ov.remove();hi.remove();bx.remove();LSS('swl_tut','1')}show()}
+function maybeTutorial(){if(LSG('swl_tut','0')==='1')return;var t=setInterval(function(){if(document.body.classList.contains('hud')&&document.getElementById('hudBtn')&&P()&&P().state){clearInterval(t);setTimeout(tutorial,900)}},1500)}
+
+/* --- diagnóstico: versión, errores, exportar/importar partida --- */
+var ERRS=[];try{ERRS=JSON.parse(LSG('swl_errlog','[]'))||[]}catch(e){}
+function logErr(m){ERRS.push({t:Date.now(),m:String(m).slice(0,300)});ERRS=ERRS.slice(-30);LSS('swl_errlog',JSON.stringify(ERRS))}
+window.addEventListener('error',function(e){logErr((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+e.lineno)});
+window.addEventListener('unhandledrejection',function(e){logErr('promesa: '+(e.reason&&e.reason.message||e.reason))});
+function download(name,text){var b=new Blob([text],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+function swInfo(cb){try{caches.keys().then(function(k){cb(k.join(', ')||'sin caché')}).catch(function(){cb('?')})}catch(e){cb('?')}}
+function openDiag(){var ov=document.createElement('div');ov.className='upm';var bx=document.createElement('div');ov.append(bx);document.body.append(ov);
+ var p=P(),S=p&&p.state,nU=(typeof D!=='undefined'&&D)?D.units.length:0;
+ bx.innerHTML='<h3>🛠 Diagnóstico y partida</h3><div id="dgI" style="font-size:13px;opacity:.85"></div><div class="row"><button id="dgEx">⬇ Exportar partida</button><button id="dgIm">⬆ Importar partida</button><button id="dgCp">📋 Copiar informe</button></div><div style="font-size:12px;opacity:.7">Errores recientes:</div><pre id="dgE" style="font-size:11px;white-space:pre-wrap;max-height:30vh;overflow:auto;background:#0b1120;border-radius:8px;padding:6px;margin:4px 0"></pre><div class="row"><button id="dgCl">Borrar registro</button><button id="dgX" style="margin-left:auto">Cerrar</button></div><input type="file" id="dgF" accept=".json,application/json" style="display:none">';
+ var q=function(i){return bx.querySelector('#'+i)};var info='';
+ function fill(c){info='Unidades en datos: '+nU+'\nPartida: '+(S?('ronda '+S.round+' · fase '+S.phase+' · IA '+(p.level||'?')+' · acciones registradas '+((p.rec&&p.rec.acts&&p.rec.acts.length)||0)):'ninguna')+'\nRed: '+(navigator.onLine?'en línea':'sin conexión')+'\nCachés: '+c+'\nPantalla: '+innerWidth+'×'+innerHeight+' ('+document.body.dataset.dev+(document.body.classList.contains('land')?', horizontal':', vertical')+')\nNavegador: '+navigator.userAgent;q('dgI').innerText=info;q('dgE').textContent=ERRS.length?ERRS.map(function(e){return new Date(e.t).toLocaleTimeString()+' '+e.m}).join('\n'):'(ninguno)'}
+ swInfo(fill);
+ q('dgEx').onclick=function(){if(!S){toastU('No hay partida en curso');return}download('legion-partida-'+Date.now()+'.json',JSON.stringify({v:1,app:'swl',t:Date.now(),LEVEL:p.level,S:S,rec:p.rec}))};
+ q('dgIm').onclick=function(){q('dgF').click()};
+ q('dgF').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.S||!o.S.units)throw new Error('formato no válido');var a=[];try{a=JSON.parse(localStorage.getItem('legion_saves')||'[]')}catch(e){}var id=Date.now();a.unshift({id:id,t:id,LEVEL:o.LEVEL||'easy',S:o.S});LSS('legion_saves',JSON.stringify(a.slice(0,5)));ov.remove();if(!p){var d=document.getElementById('demo');d&&d.click();setTimeout(function(){P()&&P().resume(id)},800)}else p.resume(id)}catch(e){toastU('No se pudo importar: '+e.message,4000)}};r.readAsText(f)};
+ q('dgCp').onclick=function(){var t=info+'\n\nErrores:\n'+q('dgE').textContent;try{navigator.clipboard.writeText(t);toastU('Informe copiado')}catch(e){}};
+ q('dgCl').onclick=function(){ERRS=[];LSS('swl_errlog','[]');q('dgE').textContent='(ninguno)'};q('dgX').onclick=function(){ov.remove()}}
+
+/* --- estado de red --- */
+var chip=null;function netState(){var off=!navigator.onLine;if(off&&!chip){chip=document.createElement('div');chip.className='netchip';chip.textContent='Sin conexión · el juego funciona igual';document.body.append(chip);try{window.dispatchEvent(new Event('swl-offline'))}catch(e){}}else if(!off&&chip){chip.remove();chip=null}}
+window.addEventListener('online',netState);window.addEventListener('offline',netState);netState();
+
+/* --- enlace de invitación (#j=código): abre «Unirme con código» solo --- */
+(function(){var m=/^#j=(.+)$/.exec(location.hash||'');if(!m)return;try{window.SWL_JOIN_CODE=decodeURIComponent(m[1])}catch(e){return}try{history.replaceState(null,'',location.pathname)}catch(e){}
+ var n=0,t=setInterval(function(){n++;if(n>40){clearInterval(t);return}if(typeof tab!=='function'||!document.getElementById('demo'))return;try{tab(1)}catch(e){return}var d=document.getElementById('demo');if(!P())d.click();var b=[].slice.call(document.querySelectorAll('#panel button')).filter(function(x){return /Unirme con código/.test(x.textContent)})[0];if(b){clearInterval(t);b.click()}},700)})();
+
+/* --- instalar botones extra en el menú ☰ --- */
+var oldInstall=install;install=function(){oldInstall();var ptb=$('ptb');if(!ptb||ptb._up2)return;ptb._up2=1;
+ ptb.append(mkb('📊 Probabilidades de ataque: no','odds',toggleOdds),mkb('🔊 Sonido: sí','snd',toggleSnd),mkb('🔠 Tamaño del texto: 100%','tz',cycleTZ),mkb('🎞 Animaciones: sí','anim',toggleAnim),mkb('◐ Alto contraste: no','hc',toggleHC),mkb('☝ Modo una mano: no','one',toggleOne),mkb('❓ Tutorial','tut',tutorial),mkb('🛠 Diagnóstico y partida','diag',openDiag));labels2()};
+maybeTutorial();
 })();

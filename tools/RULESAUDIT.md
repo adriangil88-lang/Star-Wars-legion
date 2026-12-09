@@ -340,3 +340,9 @@ Fuente: atomicmassgames.com/transmission/legion-november-rules-update (fechada 1
 - js/uiplus.js: 🧠 Entrenar IA (autojuego IA vs IA en el navegador, guarda en legion_brain2), 👁 mapa sin fichas, ✅ Confirmar mis acciones (opción, off por defecto; también humano vs humano), doble toque (zoom de carta / desglose de casilla), clases body.land/port y data-dev.
 - play.js: partidas guardadas múltiples (legion_saves, 5), confirmación (CONFT), rastro de la jugada rival (IA y red P2P), board.js/view3d.js: deslizamiento animado 350 ms y resaltado.
 - Verificado con Chrome headless (móvil vertical/horizontal): menú ☰, entrenamiento 10 partidas, modal de confirmación, animación, rastro, desglose.
+
+## UI v2 (Dic-2026)
+- Tests: `bases` y `combos` no fallan, son barridos largos (≈2 y ≈7 min); `caught` ≈70 s. Todos pasan.
+- Entrenamiento IA en Web Worker (js/trainworker.js); probabilidades de ataque (Monte Carlo con el motor, 120 ataques); toasts de error legal y de resumen de la IA; sonido sintetizado; tutorial; tamaño de texto, alto contraste, modo una mano, sin animaciones; diagnóstico con exportar/importar partida y registro de errores.
+- Online: enlace de invitación (#j=código) y compartir; si cae la conexión, la partida del anfitrión se guarda y se puede reanudar contra la IA. El estado lo envía siempre el anfitrión completo, así que no hay desincronización posible.
+- Offline verificado con Chrome sin red (SW legion-v212: 100 archivos base + 264 en legion-data); aviso «Sin conexión» al perder la red.
