@@ -332,8 +332,8 @@ function openUp(idx){const e=A.units[idx],u=D.units[e.id],sh=$('sheet');sh.style
 // ---- pestañas ----
 function tab(p){document.body.classList.toggle('inplay',!!p);document.querySelector('main').style.display=p?'none':'';$('play').style.display=p?'block':'none';$('tabP').className=p?'pri':'';$('tabB').className=p?'':'pri';if(p&&PL&&PL.state)setTimeout(()=>dispatchEvent(new Event('resize')),0)}
 function canPlay(){try{return !!(D&&A.units.length&&Builder.playable(D,A))}catch(e){return false}}
-function gatePlay(){const b=$('tabP');if(!b)return;const ok=canPlay();b.classList.toggle('dis',!ok);b.setAttribute('aria-disabled',ok?'false':'true');b.title=ok?'':'Crea un ejército válido para poder jugar'}
-$('tabB').onclick=()=>tab(false);$('tabP').onclick=()=>{if(!canPlay()){toast('Crea primero un ejército válido (con comandante y las unidades obligatorias) para poder jugar');return}save();tab(true);if(!PL){PL=new Play(D,$('cv'),$('panel'),$('plog'),$('info'));PL.start()}else if(PL.menuIdle)PL.menuIdle()};
+function gatePlay(){const b=$('tabP');if(!b)return;const ok=canPlay();b.classList.toggle('dis',!ok);b.setAttribute('aria-disabled',ok?'false':'true');b.title=ok?'':'Crea un ejército válido (todas las condiciones y sin pasar del límite de puntos del formato) para poder jugar'}
+$('tabB').onclick=()=>tab(false);$('tabP').onclick=()=>{if(!canPlay()){toast('Crea primero un ejército válido: que cumpla todas las condiciones y no supere los puntos del formato elegido (Estándar, Escaramuza o Recon)');return}save();tab(true);if(!PL){PL=new Play(D,$('cv'),$('panel'),$('plog'),$('info'));PL.start()}else if(PL.menuIdle)PL.menuIdle()};
 window.openArmyTab=function(f,fm,bf){if(f&&A.faction!==f){A.faction=f;A.units=[]}if(fm&&A.format!==fm){A.format=fm;A.limit=Army.FORMATS[fm]?Army.FORMATS[fm].default:A.limit}if(bf!==undefined)A.battleForce=bf;sync();draw();tab(false)};
 // ---- partida (humano = Imperio, IA fácil = Rebeldes) ----
 let PL=null,BD=null;
