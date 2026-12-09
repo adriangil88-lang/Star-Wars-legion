@@ -355,8 +355,11 @@
      "rng": "melee-2",
      "dice": {
       "red": 2,
-      "white": 2
-     }
+      "black": 2
+     },
+     "kw": [
+      "Lethal 1"
+     ]
     }
    ],
    "note": null,
@@ -9124,7 +9127,7 @@
    "title": "Hero of a Thousand Devices",
    "type": "Droid Trooper",
    "size": "small",
-   "points": 55,
+   "points": 53,
    "speed": 1,
    "rank": "Operative",
    "upgrades": {
@@ -9379,8 +9382,11 @@
      "rng": "melee-2",
      "dice": {
       "red": 2,
-      "white": 2
-     }
+      "black": 2
+     },
+     "kw": [
+      "Lethal 1"
+     ]
     }
    ],
    "note": null,
@@ -12828,8 +12834,11 @@
      "rng": "melee-2",
      "dice": {
       "red": 2,
-      "white": 2
-     }
+      "black": 2
+     },
+     "kw": [
+      "Lethal 1"
+     ]
     }
    ],
    "note": null,
@@ -14669,7 +14678,7 @@
      "n": "DC-17M ICWS Blaster",
      "rng": "1-2",
      "dice": {
-      "white": 2
+      "black": 2
      },
      "kw": [
       "Suppressive"
