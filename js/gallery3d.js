@@ -4,7 +4,7 @@ import * as THREE from '../vendor/three.module.js';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
 import {OrbitControls} from '../vendor/OrbitControls.js';
 import {MeshoptDecoder} from '../vendor/meshopt_decoder.module.js';
-import {prepBase,tintBase} from './basefix.js';
+import {prepBase,tintBase,cleanTex} from './basefix.js';
 const BASE='models3d/',R3=u=>window.PK3?window.PK3(u):Promise.resolve(u);
 let ST=null;
 const el=(t,css,txt)=>{const e=document.createElement(t);if(css)e.style.cssText=css;if(txt!==undefined)e.textContent=txt;return e};
@@ -16,8 +16,8 @@ export async function openGallery(D){
  const loadImg=u=>new Promise((ok,no)=>tl.load(u,ok,undefined,no));
  async function tex(h){let p=texs.get(h);if(p)return p;
   p=(async()=>{const t=new THREE.Texture();t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;let done=false;
-   if(window.HQ&&window.HQ.on()){const u=await window.HQ.get('t/'+h+'.jpg');if(u){try{t.image=(await loadImg(u)).image;done=true}catch(e){}}}
-   if(!done){try{t.image=(await loadImg(await R3(BASE+'t/'+h+'.jpg'))).image}catch(e){return null}}
+   if(window.HQ&&window.HQ.on()){const u=await window.HQ.get('t/'+h+'.jpg');if(u){try{t.image=cleanTex((await loadImg(u)).image);done=true}catch(e){}}}
+   if(!done){try{t.image=cleanTex((await loadImg(await R3(BASE+'t/'+h+'.jpg'))).image)}catch(e){return null}}
    t.needsUpdate=true;return t})();texs.set(h,p);return p}
  function model(id){let p=models.get(id);if(p)return p;
   p=(async()=>{const gl=await ldr.loadAsync(await R3(BASE+'g/'+id+'.glb')),root=gl.scene,def=(M.t[id]||[])[0],jobs=[];

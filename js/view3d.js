@@ -3,7 +3,7 @@
 // Los modelos miran a -Z, por lo que rotation.y = -ang - PI/2.
 import * as THREE from '../vendor/three.module.js';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
-import {prepBase,tintBase} from './basefix.js';
+import {prepBase,tintBase,cleanTex} from './basefix.js';
 import {OrbitControls} from '../vendor/OrbitControls.js';
 import {MeshoptDecoder} from '../vendor/meshopt_decoder.module.js';
 
@@ -123,8 +123,8 @@ export class View3D{
      if(h)mat.map=this.tex(h);if(h&&String(j.id).startsWith('S_')){mat.color.multiplyScalar(5.5);mat.emissive=new THREE.Color(0x242424)};o.material=mat}});
     try{prepBase(root)}catch(e){}const bb=new THREE.Box3().setFromObject(root);root.userData.h=bb.max.y;j.ok(root)}).catch(e=>j.no(e)).finally(()=>{this.busy--;this.pump()})}}
  setQ(q){const ua=navigator.userAgent||'',touch=('ontouchstart' in window)||navigator.maxTouchPoints>0,tablet=touch&&(Math.min(screen.width,screen.height)>=700||/iPad/.test(ua));const QT={max:{pr:3,sh:4096,an:16},alta:{pr:2.5,sh:4096,an:8},media:{pr:2,sh:2048,an:4},baja:{pr:1.25,sh:1024,an:2}};if(!QT[q])q=touch&&!tablet?'alta':(tablet?'alta':'max');this.ql=q;this.Q=QT[q];const an=Math.min(this.Q.an,this.r.capabilities.getMaxAnisotropy());this.sc.traverse(o=>{const m=o.material;if(m)for(const mm of(Array.isArray(m)?m:[m]))if(mm.map){mm.map.anisotropy=an;mm.map.needsUpdate=true}if(o.isDirectionalLight&&o.shadow){o.shadow.mapSize.set(this.Q.sh,this.Q.sh);if(o.shadow.map){o.shadow.map.dispose();o.shadow.map=null}}});for(const t of this.texs.values())t.anisotropy=an;this.r.setPixelRatio(Math.min(devicePixelRatio||1,this.Q.pr));this.fit();this.req()}
- hqUp(t,path){if(!window.HQ||!window.HQ.on())return;window.HQ.get(path).then(u=>{if(!u)return;this.tl.load(u,im=>{try{t.dispose()}catch(e){}t.image=im.image;t.needsUpdate=true;this.req()})})}
- tex(h){let t=this.texs.get(h);if(!t){t=new THREE.Texture();const ok=im=>{t.image=im.image;t.needsUpdate=true;this.req();this.hqUp(t,'t/'+h+'.jpg')},fb=()=>this.tl.load(BASE+'t/'+h+'.jpg?'+Date.now(),ok,undefined,()=>{});R3(BASE+'t/'+h+'.jpg').then(u=>this.tl.load(u,ok,undefined,fb),fb);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(this.Q.an,this.r.capabilities.getMaxAnisotropy());this.texs.set(h,t)}return t}
+ hqUp(t,path){if(!window.HQ||!window.HQ.on())return;window.HQ.get(path).then(u=>{if(!u)return;this.tl.load(u,im=>{try{t.dispose()}catch(e){}t.image=path.startsWith('t/')?cleanTex(im.image):im.image;t.needsUpdate=true;this.req()})})}
+ tex(h){let t=this.texs.get(h);if(!t){t=new THREE.Texture();const ok=im=>{t.image=cleanTex(im.image);t.needsUpdate=true;this.req();this.hqUp(t,'t/'+h+'.jpg')},fb=()=>this.tl.load(BASE+'t/'+h+'.jpg?'+Date.now(),ok,undefined,()=>{});R3(BASE+'t/'+h+'.jpg').then(u=>this.tl.load(u,ok,undefined,fb),fb);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(this.Q.an,this.r.capabilities.getMaxAnisotropy());this.texs.set(h,t)}return t}
  label(txt){let s=this.sprites.get(txt);if(!s){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='bold 40px system-ui';g.textAlign='center';g.textBaseline='middle';g.lineWidth=7;g.strokeStyle='#000';g.strokeText(txt,128,32);g.fillStyle='#fff';g.fillText(txt,128,32);
    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;s=new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true});this.sprites.set(txt,s)}return s}
  baseGeo(sh,ol){if(sh.t==='c')return ol?new THREE.RingGeometry(sh.r,sh.r+0.22,32):new THREE.CircleGeometry(sh.r,24);const s=new THREE.Shape();sh.pts.forEach(([x,y],k)=>k?s.lineTo(x-sh.x,-(y-sh.y)):s.moveTo(x-sh.x,-(y-sh.y)));return new THREE.ShapeGeometry(s)}
