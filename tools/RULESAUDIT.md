@@ -300,3 +300,8 @@ Pendiente / sin fuente accesible: Fliers y Flying Vehicles (sin unidades en los 
 - 9 Dec: Cauldron "dentro de Range 2 de otro Waypoint" corregido a borde-a-borde (centros ≤14"). MISSV ampliado: Seize Your Destiny, Block by Block, Daring Rescue, Golden Opportunity. Oráculo ATK admite Primitive tras Armor; ENDTOK exime Independent.
 
 - 09-12-2026 (Tabletop Admiral, carta publicada en su web, captura docs/xwing_card_TA_20261209.png): T-65 X-wing Fighter (Rebel, 115 pts, Flying Vehicle, 1 miniatura, Heavy): Armor 4, Cover 1, Recharge 1, Shielded 3; Heridas 6, Velocidad 4, defensa roja, sin Resiliencia/Valor; arma Laser Cannons alcance 1-2, dados rojo 3 + blanco 3, Fixed: Front, Impact 3, Overwhelm, Strafe 3. NO añadida a data.json: el motor no tiene mecánica de Fliers (peana de vuelo, Dogfight, unidades sin desplegar) y las dimensiones de la peana no se han publicado. Pendiente hasta tener ambas.
+
+## Verificación carta a carta contra Tabletop Admiral (2026-12-09)
+Republic, Rebel, Empire, Separatist y Mercenary (muestra de cartas exclusivas) comparadas con las cartas de TA (puntos, vida, valentía, armas, dados, palabras clave).
+Correcciones: Axe Woves (rojo2+negro2, Lethal 1), R2-D2 Republic 53, ICWS Delta Squad negro 2, IG-11 negro 3/3, Paz Vizsla vibrocuchillo rojo2+blanco2.
+Pendiente: coraje X de Hondo (ours 1) a decidir según regla; T-65 y Fliers (sin mecánica/peana).

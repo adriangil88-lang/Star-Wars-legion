@@ -12605,7 +12605,7 @@
      "rng": "melee",
      "dice": {
       "red": 2,
-      "black": 2
+      "white": 2
      },
      "kw": [
       "Pierce 1"
