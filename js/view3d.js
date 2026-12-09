@@ -3,6 +3,7 @@
 // Los modelos miran a -Z, por lo que rotation.y = -ang - PI/2.
 import * as THREE from '../vendor/three.module.js';
 import {GLTFLoader} from '../vendor/GLTFLoader.js';
+import {prepBase,tintBase} from './basefix.js';
 import {OrbitControls} from '../vendor/OrbitControls.js';
 import {MeshoptDecoder} from '../vendor/meshopt_decoder.module.js';
 
@@ -120,7 +121,7 @@ export class View3D{
      if(ud.glow){mat=new THREE.MeshBasicMaterial({color:c?new THREE.Color(c[0],c[1],c[2]):0xffffff,transparent:true,opacity:0.9})}
      else{mat=new THREE.MeshLambertMaterial({color:c?new THREE.Color(c[0],c[1],c[2]):h?0xffffff:0xc8d0c8})}
      if(h)mat.map=this.tex(h);if(h&&String(j.id).startsWith('S_')){mat.color.multiplyScalar(5.5);mat.emissive=new THREE.Color(0x242424)};o.material=mat}});
-    const bb=new THREE.Box3().setFromObject(root);root.userData.h=bb.max.y;j.ok(root)}).catch(e=>j.no(e)).finally(()=>{this.busy--;this.pump()})}}
+    try{prepBase(root)}catch(e){}const bb=new THREE.Box3().setFromObject(root);root.userData.h=bb.max.y;j.ok(root)}).catch(e=>j.no(e)).finally(()=>{this.busy--;this.pump()})}}
  setQ(q){const ua=navigator.userAgent||'',touch=('ontouchstart' in window)||navigator.maxTouchPoints>0,tablet=touch&&(Math.min(screen.width,screen.height)>=700||/iPad/.test(ua));const QT={max:{pr:3,sh:4096,an:16},alta:{pr:2.5,sh:4096,an:8},media:{pr:2,sh:2048,an:4},baja:{pr:1.25,sh:1024,an:2}};if(!QT[q])q=touch&&!tablet?'alta':(tablet?'alta':'max');this.ql=q;this.Q=QT[q];const an=Math.min(this.Q.an,this.r.capabilities.getMaxAnisotropy());this.sc.traverse(o=>{const m=o.material;if(m)for(const mm of(Array.isArray(m)?m:[m]))if(mm.map){mm.map.anisotropy=an;mm.map.needsUpdate=true}if(o.isDirectionalLight&&o.shadow){o.shadow.mapSize.set(this.Q.sh,this.Q.sh);if(o.shadow.map){o.shadow.map.dispose();o.shadow.map=null}}});for(const t of this.texs.values())t.anisotropy=an;this.r.setPixelRatio(Math.min(devicePixelRatio||1,this.Q.pr));this.fit();this.req()}
  hqUp(t,path){if(!window.HQ||!window.HQ.on())return;window.HQ.get(path).then(u=>{if(!u)return;this.tl.load(u,im=>{try{t.dispose()}catch(e){}t.image=im.image;t.needsUpdate=true;this.req()})})}
  tex(h){let t=this.texs.get(h);if(!t){t=new THREE.Texture();const ok=im=>{t.image=im.image;t.needsUpdate=true;this.req();this.hqUp(t,'t/'+h+'.jpg')},fb=()=>this.tl.load(BASE+'t/'+h+'.jpg?'+Date.now(),ok,undefined,()=>{});R3(BASE+'t/'+h+'.jpg').then(u=>this.tl.load(u,ok,undefined,fb),fb);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(this.Q.an,this.r.capabilities.getMaxAnisotropy());this.texs.set(h,t)}return t}
@@ -141,7 +142,7 @@ export class View3D{
     if(!o){const g=new THREE.Group();const geo=this.baseGeo(Geo.baseShape(key,0,0,0),1);const ring=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:COL[u.owner],transparent:true,opacity:0.5,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=0.03;
      const mg=new THREE.Group();g.add(ring);g.add(mg);o={g,mg,ring,mid:null,model:null,lab:null,uid:id,i};this.units.set(k,o);this.dyn.add(g);
      }
-    if(!o.mid&&this.map&&!o.tried){o.tried=1;const ids=this.idsFor(u,i);if(ids){o.mid=ids[0];this.loadModel(ids[0]).then(root=>{if(this.units.get(k)!==o)return;const mm=root.clone(true);const of=this.map.m[o.mid].o;if(of)mm.position.set(-of[0],-of[1],-of[2]);o.model=mm;mm.userData.h=root.userData.h-(of?of[1]:0);o.mg.add(mm);this.req()}).catch(()=>{})}}
+    if(!o.mid&&this.map&&!o.tried){o.tried=1;const ids=this.idsFor(u,i);if(ids){o.mid=ids[0];this.loadModel(ids[0]).then(root=>{if(this.units.get(k)!==o)return;const mm=root.clone(true);try{tintBase(mm,(this.D.units[u.def]||{}).faction)}catch(e){}const of=this.map.m[o.mid].o;if(of)mm.position.set(-of[0],-of[1],-of[2]);o.model=mm;mm.userData.h=root.userData.h-(of?of[1]:0);o.mg.add(mm);this.req()}).catch(()=>{})}}
     if(!this.map&&!this._mw){this._mw=1;this.mapP.then(()=>{this._mw=0;this.sync()})}
     o.g.userData.mini=m;o.g.position.set(m.x,0,m.y);o.mg.rotation.y=-(m.ang||0)-Math.PI/2;
     {const sh=Geo.baseShape(key,0,0,m.ang||0);if(sh.t==='p'&&o.rk!==m.ang){o.ring.geometry.dispose();o.ring.geometry=this.baseGeo(sh,1);o.rk=m.ang}}
