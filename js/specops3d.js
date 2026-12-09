@@ -45,7 +45,7 @@ export class SpecOps3D{
   const c=this.c3=document.createElement('canvas');c.style.cssText='position:absolute;pointer-events:none;border-radius:10px;z-index:1;display:none';
   cv.parentNode.style.position='relative';cv.parentNode.insertBefore(c,cv);cv.style.position='relative';cv.style.zIndex='2';
   const ua=navigator.userAgent||'',touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
-  this.Q=touch?{pr:2.5,sh:2048,an:8}:{pr:3,sh:4096,an:16};
+  this.Q=(touch&&!(window.HQ&&window.HQ.on()))?{pr:2.5,sh:2048,an:8}:{pr:3,sh:4096,an:16};
   this.r=new THREE.WebGLRenderer({canvas:c,antialias:true,powerPreference:'high-performance',stencil:false});
   this.r.setClearColor(0x0b0e14);this.r.shadowMap.enabled=true;this.r.shadowMap.type=THREE.PCFSoftShadowMap;
   this.sc=new THREE.Scene();this.cam=new THREE.PerspectiveCamera(42,1,0.5,400);
@@ -97,7 +97,7 @@ export class SpecOps3D{
     else mat=new THREE.MeshLambertMaterial({color:c?new THREE.Color(c[0],c[1],c[2]):h?0xffffff:0xc8d0c8});
     if(h)mat.map=this.tex(h);o.material=mat}});
    const bb=new THREE.Box3().setFromObject(root);root.userData.h=bb.max.y;j.ok(root)}).catch(e=>j.no(e)).finally(()=>{this.busy--;this.pump()})}}
- tex(h){let t=this.texs.get(h);if(!t){t=new THREE.Texture();const ok=im=>{t.image=im.image;t.needsUpdate=true;this.req()};R3(BASE+'t/'+h+'.jpg').then(u=>this.tl.load(u,ok,undefined,()=>{}));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(this.Q.an,this.r.capabilities.getMaxAnisotropy());this.texs.set(h,t)}return t}
+ tex(h){let t=this.texs.get(h);if(!t){t=new THREE.Texture();const ok=im=>{t.image=im.image;t.needsUpdate=true;this.req();if(window.HQ&&window.HQ.on())window.HQ.get('t/'+h+'.jpg').then(u=>u&&this.tl.load(u,im2=>{try{t.dispose()}catch(e){}t.image=im2.image;t.needsUpdate=true;this.req()}))};R3(BASE+'t/'+h+'.jpg').then(u=>this.tl.load(u,ok,undefined,()=>{}));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(this.Q.an,this.r.capabilities.getMaxAnisotropy());this.texs.set(h,t)}return t}
  label(txt){let s=this.sprites.get(txt);if(!s){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='bold 40px system-ui';g.textAlign='center';g.textBaseline='middle';g.lineWidth=7;g.strokeStyle='#000';g.strokeText(txt,128,32);g.fillStyle='#fff';g.fillText(txt,128,32);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;s=new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true});this.sprites.set(txt,s)}return s}
  // ---- terreno: discos de cobertura bajos (no bloquean LOS en Spec-Ops)
