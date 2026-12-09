@@ -674,7 +674,7 @@
      "n": "Modified E-11 Blaster",
      "rng": "melee-2",
      "dice": {
-      "white": 3
+      "black": 3
      },
      "kw": [
       "Pierce 1"
@@ -684,7 +684,7 @@
      "n": "Modified DLT-20A",
      "rng": "1-4",
      "dice": {
-      "white": 3
+      "black": 3
      },
      "kw": [
       "Impact 1"
@@ -6469,7 +6469,7 @@
      "n": "Modified E-11 Blaster",
      "rng": "melee-2",
      "dice": {
-      "white": 3
+      "black": 3
      },
      "kw": [
       "Pierce 1"
@@ -6479,7 +6479,7 @@
      "n": "Modified DLT-20A",
      "rng": "1-4",
      "dice": {
-      "white": 3
+      "black": 3
      },
      "kw": [
       "Impact 1"
