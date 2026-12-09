@@ -2246,7 +2246,7 @@
    "key": "SABINE WREN EXPLOSIVE ARTIST",
    "name": "Sabine Wren",
    "title": "Explosive Artist",
-   "type": "Trooper",
+   "type": "Mandalorian Trooper",
    "size": "small",
    "points": 105,
    "speed": 3,
@@ -3207,7 +3207,7 @@
    "key": "BOBA FETT DAIMYO OF MOS ESPA",
    "name": "Boba Fett",
    "title": "Daimyo of Mos Espa",
-   "type": "Trooper",
+   "type": "Mandalorian Trooper",
    "size": "small",
    "points": 120,
    "speed": 2,
@@ -3288,7 +3288,7 @@
    },
    "ncmd": 3,
    "atk_surge": "crit",
-   "nmini": 1,
+   "nmini": 0,
    "cmds": [
     "Never Tell Me The Odds",
     "Wookiee Life Debt",
@@ -4587,7 +4587,7 @@
    "title": null,
    "type": "Repulsor Vehicle",
    "size": "snail",
-   "points": 100,
+   "points": 117,
    "speed": 1,
    "rank": "Heavy",
    "upgrades": {
@@ -4645,7 +4645,8 @@
    "amgSrc": "DOC51_GalacticRepublic_Units-5",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "sil": 2.44,
-   "aff": "Raiders"
+   "aff": "Raiders",
+   "pts_card": 100
   },
   {
    "faction": "EMPIRE",
@@ -5527,7 +5528,7 @@
    "key": "BOBA FETT INFAMOUS BOUNTY HUNTER",
    "name": "Boba Fett",
    "title": "Infamous Bounty Hunter",
-   "type": "Trooper",
+   "type": "Mandalorian Trooper",
    "size": "small",
    "points": 130,
    "speed": 3,
@@ -7020,7 +7021,7 @@
    "title": null,
    "type": "Repulsor Vehicle",
    "size": "medium",
-   "points": 70,
+   "points": 67,
    "speed": 3,
    "rank": "Support",
    "upgrades": {
@@ -7071,7 +7072,8 @@
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Units-2",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "sil": 1.891
+   "sil": 1.891,
+   "pts_card": 70
   },
   {
    "faction": "REPUBLIC",
@@ -7561,7 +7563,7 @@
    "title": null,
    "type": "Repulsor Vehicle",
    "size": "snail",
-   "points": 100,
+   "points": 117,
    "speed": 1,
    "rank": "Heavy",
    "upgrades": {
@@ -7619,7 +7621,8 @@
    "amgSrc": "DOC51_GalacticRepublic_Units-5",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "sil": 2.44,
-   "aff": "Raiders"
+   "aff": "Raiders",
+   "pts_card": 100
   },
   {
    "faction": "REPUBLIC",
@@ -9073,7 +9076,7 @@
    "title": null,
    "type": "Clone Trooper",
    "size": "small",
-   "points": 56,
+   "points": 53,
    "speed": 2,
    "rank": "Corps",
    "upgrades": {
@@ -9118,7 +9121,8 @@
    "dup_of": null,
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Units-1",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "pts_card": 56
   },
   {
    "faction": "REPUBLIC",
@@ -10253,7 +10257,7 @@
    "title": null,
    "type": "Repulsor Vehicle",
    "size": "snail",
-   "points": 100,
+   "points": 117,
    "speed": 1,
    "rank": "Heavy",
    "upgrades": {
@@ -10311,7 +10315,8 @@
    "amgSrc": "DOC51_GalacticRepublic_Units-5",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "sil": 2.44,
-   "aff": "Raiders"
+   "aff": "Raiders",
+   "pts_card": 100
   },
   {
    "faction": "SEPARATIST",
@@ -11396,7 +11401,8 @@
    "amg": true,
    "amgSrc": "DOC51_UpgradeCards-5",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "sil": 2.57
+   "sil": 2.57,
+   "bul": 1
   },
   {
    "faction": "SEPARATIST",
@@ -12974,7 +12980,7 @@
    "key": "MANDALORIAN SUPER COMMANDOS",
    "name": "Mandalorian Super Commandos",
    "title": null,
-   "type": "Trooper",
+   "type": "Mandalorian Trooper",
    "size": "small",
    "points": 66,
    "speed": 3,
@@ -13037,7 +13043,7 @@
    "title": null,
    "type": "Repulsor Vehicle",
    "size": "medium",
-   "points": 70,
+   "points": 67,
    "speed": 3,
    "rank": "Support",
    "upgrades": {
@@ -13341,7 +13347,7 @@
    "title": "Head of Clan Saxon",
    "type": "Mandalorian Trooper",
    "size": "small",
-   "points": 115,
+   "points": 90,
    "speed": 3,
    "rank": "Commander",
    "upgrades": {
@@ -13405,7 +13411,8 @@
    "amgSrc": "DOC13_Mercenary_Units-3",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "bul": 1,
-   "old": true
+   "old": true,
+   "pts_card": 115
   },
   {
    "faction": "MERCENARY",
@@ -13722,7 +13729,7 @@
    "key": "GAR SAXON MILITANT COMMANDO",
    "name": "Gar Saxon",
    "title": "Militant Commander",
-   "type": "Trooper",
+   "type": "Mandalorian Trooper",
    "size": "small",
    "points": 90,
    "speed": 3,
@@ -14242,7 +14249,7 @@
    "title": "Treetop Defenders",
    "type": "Wookiee Trooper",
    "size": "small",
-   "points": 69,
+   "points": 62,
    "speed": 2,
    "rank": "Corps",
    "upgrades": {
@@ -14290,7 +14297,8 @@
    "dup_of": null,
    "beta": true,
    "betaSrc": "Workshop 2841247874 (carta del mod)",
-   "old": true
+   "old": true,
+   "pts_card": 69
   },
   {
    "faction": "REPUBLIC",
@@ -14299,7 +14307,7 @@
    "title": "Fearsome Guardians",
    "type": "Wookiee Trooper",
    "size": "small",
-   "points": 72,
+   "points": 62,
    "speed": 2,
    "rank": "Special Forces",
    "upgrades": {
@@ -14344,7 +14352,8 @@
    "note": "Special Issue: Wookiee War Grove",
    "dup_of": null,
    "beta": true,
-   "betaSrc": "Workshop 2841247874 (carta del mod)"
+   "betaSrc": "Workshop 2841247874 (carta del mod)",
+   "pts_card": 72
   },
   {
    "faction": "EMPIRE",
@@ -14353,7 +14362,7 @@
    "title": "Trench Busters",
    "type": "Trooper",
    "size": "small",
-   "points": 50,
+   "points": 44,
    "speed": 2,
    "rank": "Special Forces",
    "upgrades": {
@@ -14400,7 +14409,8 @@
    "note": "Special Issue: 224th Armored Division",
    "dup_of": null,
    "beta": true,
-   "betaSrc": "Workshop 2841247874 (carta del mod)"
+   "betaSrc": "Workshop 2841247874 (carta del mod)",
+   "pts_card": 50
   },
   {
    "faction": "REPUBLIC",
@@ -14981,7 +14991,7 @@
    "i": 2,
    "name": "Jedi Training, Tactical Acumen",
    "type": "Training",
-   "points": 8,
+   "points": 3,
    "restr": {
     "include": {
      "unit": [
@@ -15002,7 +15012,8 @@
    "amgChk": "ok (imagen=texto, dados con zoom)",
    "bul": 2,
    "txt_es": "Solo Jedi Knight o Jedi Knight General. Esta unidad gana [acción de carta] Guidance: Trooper.",
-   "imgEn": "img/g2.webp"
+   "imgEn": "img/g2.webp",
+   "pts_card": 8
   },
   {
    "i": 3,
@@ -15206,7 +15217,7 @@
    "i": 11,
    "name": "Snowtrooper Squad",
    "type": "Personnel",
-   "points": 40,
+   "points": 36,
    "restr": {
     "include": {
      "unit": [
@@ -15224,7 +15235,8 @@
    "pointsErrata": 40,
    "amg": true,
    "amgSrc": "DOC51_GalacticEmpire_Upgrades-09",
-   "txt_es": "Solo Snowtroopers. Añade 5 miniaturas de Snowtrooper. Esta unidad gana Indomitable. Esta unidad tiene esa palabra clave aunque estas miniaturas sean derrotadas. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad tiene esta regla aunque estas miniaturas sean derrotadas. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport salvo que la unidad con Transport tenga la misma Afiliación que esta unidad."
+   "txt_es": "Solo Snowtroopers. Añade 5 miniaturas de Snowtrooper. Esta unidad gana Indomitable. Esta unidad tiene esa palabra clave aunque estas miniaturas sean derrotadas. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad tiene esta regla aunque estas miniaturas sean derrotadas. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport salvo que la unidad con Transport tenga la misma Afiliación que esta unidad.",
+   "pts_card": 40
   },
   {
    "i": 12,
@@ -15371,7 +15383,7 @@
    "i": 17,
    "name": "AT-RT Rotary Blaster",
    "type": "Hardpoint",
-   "points": 15,
+   "points": 10,
    "restr": {
     "include": {
      "unit": [
@@ -15398,7 +15410,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-09",
    "txt_es": "Solo AT-RT.",
-   "imgEn": "img/g17.webp"
+   "imgEn": "img/g17.webp",
+   "pts_card": 15
   },
   {
    "i": 18,
@@ -15468,7 +15481,7 @@
    "i": 20,
    "name": "BARC Ion Gunner",
    "type": "Crew",
-   "points": 21,
+   "points": 8,
    "restr": {
     "include": {
      "unit": [
@@ -15495,7 +15508,8 @@
    "amg": true,
    "amgSrc": "texto parcial en PDF AMG (OCR)",
    "amgChk": "imagen mod dice 28 pts; datos: impreso 25, errata 21 (discrepancia, pendiente de fuente)",
-   "txt_es": "Solo BARC Speeder. Reduce en 1 tu Velocidad máxima."
+   "txt_es": "Solo BARC Speeder. Reduce en 1 tu Velocidad máxima.",
+   "pts_card": 21
   },
   {
    "i": 21,
@@ -15703,7 +15717,7 @@
    "i": 29,
    "name": "Jedi Training, Force Adept",
    "type": "Training",
-   "points": 5,
+   "points": 2,
    "restr": {
     "include": {
      "unit": [
@@ -15724,7 +15738,8 @@
    "amgChk": "ok (imagen=texto)",
    "bul": 2,
    "txt_es": "Solo Jedi Knight o Jedi Knight General. Esta unidad gana [acción de carta] Jump 2 y 1 ranura de mejora de Fuerza. Cuando esta unidad fuera a gastar 1 o más mejoras de Fuerza, en su lugar agota esas mejoras.",
-   "imgEn": "img/g29.webp"
+   "imgEn": "img/g29.webp",
+   "pts_card": 5
   },
   {
    "i": 30,
@@ -15789,7 +15804,7 @@
    "i": 32,
    "name": "Sliced Comms",
    "type": "Programming",
-   "points": 8,
+   "points": 16,
    "restr": {
     "include": {
      "unit": [
@@ -15808,7 +15823,8 @@
    "amgChk": "ok (imagen=texto)",
    "bul": 2,
    "txt_es": "Solo Super Tactical Command Droid. [agotar][acción gratuita] Elige una unidad enemiga a alcance 2 y con LDV de esta unidad. La unidad elegida gana 2 fichas de Supresión. Si la unidad elegida tiene una ficha de Orden boca arriba, baraja esa ficha de Orden de nuevo en la reserva de Órdenes de tu oponente.",
-   "imgEn": "img/g32.webp"
+   "imgEn": "img/g32.webp",
+   "pts_card": 8
   },
   {
    "i": 33,
@@ -16264,7 +16280,7 @@
    "i": 50,
    "name": "E-5S B1 Battle Droid",
    "type": "Heavy Weapon",
-   "points": 18,
+   "points": 20,
    "restr": {
     "include": {
      "unit": [
@@ -16289,7 +16305,8 @@
    "amg": true,
    "amgSrc": "DOC51_SeparatistAlliance_Upgrades-02",
    "txt_es": "Solo B1 Battle Droids. Añade 1 miniatura de E-5s B1 Battle Droid.",
-   "imgEn": "img/g50.webp"
+   "imgEn": "img/g50.webp",
+   "pts_card": 18
   },
   {
    "i": 51,
@@ -16612,7 +16629,7 @@
    "i": 64,
    "name": "C-3PO Human Cyborg Relations",
    "type": "Counterpart",
-   "points": 15,
+   "points": 7,
    "restr": {
     "include": {
      "unit": [
@@ -16639,7 +16656,8 @@
    "amgChk": "ok contra imagen (sin fuente AMG)",
    "cpw": 2,
    "bul": 1,
-   "txt_es": "[acción de carta] Calculate Odds. [acción gratuita] Distract. Counterpart: R2-D2."
+   "txt_es": "[acción de carta] Calculate Odds. [acción gratuita] Distract. Counterpart: R2-D2.",
+   "pts_card": 15
   },
   {
    "i": 65,
@@ -16667,7 +16685,7 @@
    "i": 66,
    "name": "Vibro Axe",
    "type": "Armament",
-   "points": 8,
+   "points": 3,
    "restr": {
     "include": {
      "unit": [
@@ -16694,7 +16712,8 @@
    "amgProv": true,
    "amgChk": "ok contra imagen (sin fuente AMG)",
    "txt_es": "Solo Rebel Agent o Rebel Officer. Esta unidad gana Charge.",
-   "imgEn": "img/g66.webp"
+   "imgEn": "img/g66.webp",
+   "pts_card": 8
   },
   {
    "i": 67,
@@ -17042,7 +17061,7 @@
    "i": 80,
    "name": "Tyrannical Taskmaster",
    "type": "Doctrine",
-   "points": 8,
+   "points": 14,
    "restr": {
     "include": {
      "unit": [
@@ -17061,7 +17080,8 @@
    "amgChk": "ok (imagen=texto)",
    "bul": 2,
    "txt_es": "Solo Super Tactical Command Droid. Esta unidad gana 1 ranura de mejora de Programming. Al final de la Activación de esta unidad, prepara hasta 1 de sus cartas de mejora de Programming agotadas.",
-   "imgEn": "img/g80.webp"
+   "imgEn": "img/g80.webp",
+   "pts_card": 8
   },
   {
    "i": 81,
@@ -17084,7 +17104,7 @@
    "i": 82,
    "name": "Twin Blaster Cannons (ISP)",
    "type": "Hardpoint",
-   "points": 25,
+   "points": 20,
    "restr": {
     "include": {
      "unit": [
@@ -17109,7 +17129,8 @@
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-09",
    "amgChk": " | dados ?→black6 (imagen, zoom; negro=fondo oscuro/número claro, blanco=fondo claro, rojo visible)",
    "txt_es": "Solo Infantry Support Platform. Al inicio de la Activación de esta unidad, puedes reducir a la mitad los dados y los valores de palabras clave de esta arma hasta el final de su Activación. Si lo haces, esta unidad gana Gunslinger hasta el final de su Activación.",
-   "imgEn": "img/g82.webp"
+   "imgEn": "img/g82.webp",
+   "pts_card": 25
   },
   {
    "i": 83,
@@ -17177,7 +17198,7 @@
    "i": 85,
    "name": "Combat Armor (Empire)",
    "type": "Gear",
-   "points": 15,
+   "points": 11,
    "restr": {
     "include": {
      "unit": [
@@ -17197,7 +17218,8 @@
    "amgProv": true,
    "amgChk": "ok contra imagen",
    "txt_es": "Solo Imperial Agent o Imperial Officer. La Defensa de esta unidad pasa a ser roja en lugar de blanca y esta unidad no tiene Surge: block.",
-   "imgEn": "img/g85.webp"
+   "imgEn": "img/g85.webp",
+   "pts_card": 15
   },
   {
    "i": 86,
@@ -17722,7 +17744,7 @@
    "i": 105,
    "name": "Pintle-Mounted DLT-19",
    "type": "Hardpoint",
-   "points": 14,
+   "points": 6,
    "restr": {
     "include": {
      "unit": [
@@ -17748,7 +17770,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticEmpire_Upgrades-11 (nombre OCR banda)",
    "txt_es": "Solo TX-225 GAVw Occupier Tank.",
-   "imgEn": "img/g105.webp"
+   "imgEn": "img/g105.webp",
+   "pts_card": 14
   },
   {
    "i": 106,
@@ -17802,7 +17825,7 @@
    "i": 108,
    "name": "Tranquility",
    "type": "Force",
-   "points": 10,
+   "points": 5,
    "restr": {
     "include": {
      "alignment": [
@@ -17818,7 +17841,8 @@
    "retired": false,
    "amg": true,
    "amgSrc": "DOC51_UpgradeCards-2",
-   "txt_es": "Solo Lado Luminoso. Después de que otra unidad aliada a alcance 2 de esta unidad se reagrupe (Rally), pero antes de su paso de Hacer acciones, puedes agotar esta carta. Si lo haces, tira un número de dados de defensa blancos igual al Coraje de esta unidad. Por cada resultado de bloqueo y surge, esta unidad y la unidad aliada retiran 1 ficha de Supresión. Cuando fueras a agotar esta carta, puedes gastarla en su lugar. Si lo haces, tira dados de defensa rojos en lugar de blancos al resolver el efecto de esta carta."
+   "txt_es": "Solo Lado Luminoso. Después de que otra unidad aliada a alcance 2 de esta unidad se reagrupe (Rally), pero antes de su paso de Hacer acciones, puedes agotar esta carta. Si lo haces, tira un número de dados de defensa blancos igual al Coraje de esta unidad. Por cada resultado de bloqueo y surge, esta unidad y la unidad aliada retiran 1 ficha de Supresión. Cuando fueras a agotar esta carta, puedes gastarla en su lugar. Si lo haces, tira dados de defensa rojos en lugar de blancos al resolver el efecto de esta carta.",
+   "pts_card": 10
   },
   {
    "i": 109,
@@ -17868,7 +17892,7 @@
    "i": 111,
    "name": "Jedi Training, Peacekeeping Mission",
    "type": "Training",
-   "points": 8,
+   "points": 5,
    "restr": {
     "include": {
      "unit": [
@@ -17889,7 +17913,8 @@
    "amgChk": "ok imagen: texto, puntos y rangos verificados contra imagen; no hallada en PDFs AMG",
    "bul": 2,
    "txt_es": "Solo Jedi Knight o Jedi Knight General. Esta unidad gana Prepared Position, Reliable 2 y Sentinel.",
-   "imgEn": "img/g111.webp"
+   "imgEn": "img/g111.webp",
+   "pts_card": 8
   },
   {
    "i": 112,
@@ -17956,7 +17981,7 @@
    "i": 114,
    "name": "Clone Specialist",
    "type": "Personnel",
-   "points": 17,
+   "points": 14,
    "restr": {
     "include": {
      "rank": [
@@ -17976,7 +18001,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-05",
    "txt_es": "Solo Clone Trooper (Corps). Añade 1 miniatura de Clone Specialist. Esta unidad gana un icono de mejora de Gear. [agotar][acción gratuita] Gana 1 ficha de Aim, Dodge o Surge.",
-   "imgEn": "img/g114.webp"
+   "imgEn": "img/g114.webp",
+   "pts_card": 17
   },
   {
    "i": 115,
@@ -18732,7 +18758,7 @@
    "i": 143,
    "name": "Mark II Medium Blaster",
    "type": "Hardpoint",
-   "points": 21,
+   "points": 40,
    "restr": {
     "include": {
      "unit": [
@@ -18757,7 +18783,8 @@
    "amgSrc": "DOC51_RebelAlliance_Units-01",
    "amgChk": " | dados ?→black4 (imagen, zoom; negro=fondo oscuro/número claro, blanco=fondo claro, rojo visible)",
    "txt_es": "Solo X-34 Landspeeder.",
-   "imgEn": "img/g143.webp"
+   "imgEn": "img/g143.webp",
+   "pts_card": 21
   },
   {
    "i": 144,
@@ -18786,7 +18813,7 @@
    "i": 145,
    "name": "Clone Captain",
    "type": "Squad Leader",
-   "points": 22,
+   "points": 21,
    "restr": {
     "include": {
      "unit": [
@@ -18803,7 +18830,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-04",
    "txt_es": "Solo Clone Trooper. Añade 1 miniatura de Clone Captain. Leader. Esta unidad gana Outmaneuver y Defend 1.",
-   "imgEn": "img/g145.webp"
+   "imgEn": "img/g145.webp",
+   "pts_card": 22
   },
   {
    "i": 146,
@@ -19235,7 +19263,7 @@
    "i": 161,
    "name": "Overclock",
    "type": "Programming",
-   "points": 5,
+   "points": 10,
    "restr": {
     "include": {
      "unit": [
@@ -19254,13 +19282,14 @@
    "amgChk": "ok (imagen=texto; dados verificados con zoom)",
    "bul": 2,
    "txt_es": "Solo Super Tactical Command Droid. [agotar][acción gratuita] Elige otra unidad aliada con la palabra clave AI a alcance 2 de esta unidad. La unidad elegida hace un Movimiento de Velocidad 2 y después gana 1 ficha de Immobilize.",
-   "imgEn": "img/g161.webp"
+   "imgEn": "img/g161.webp",
+   "pts_card": 5
   },
   {
    "i": 162,
    "name": "AT-RT Flamethrower",
    "type": "Hardpoint",
-   "points": 15,
+   "points": 13,
    "restr": {
     "include": {
      "unit": [
@@ -19285,13 +19314,14 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-09",
    "txt_es": "Solo AT-RT.",
-   "imgEn": "img/g162.webp"
+   "imgEn": "img/g162.webp",
+   "pts_card": 15
   },
   {
    "i": 163,
    "name": "Twin Missile Pods",
    "type": "Hardpoint",
-   "points": 25,
+   "points": 20,
    "restr": {
     "include": {
      "unit": [
@@ -19316,13 +19346,14 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-09",
    "txt_es": "Solo Infantry Support Platform. Al inicio de la Activación de esta unidad, puedes reducir a la mitad los dados y los valores de palabras clave de esta arma hasta el final de su Activación. Si lo haces, esta unidad gana Gunslinger hasta el final de su Activación.",
-   "imgEn": "img/g163.webp"
+   "imgEn": "img/g163.webp",
+   "pts_card": 25
   },
   {
    "i": 164,
    "name": "Combat Armor (Rebel)",
    "type": "Gear",
-   "points": 15,
+   "points": 11,
    "restr": {
     "include": {
      "unit": [
@@ -19342,7 +19373,8 @@
    "amgProv": true,
    "amgChk": "ok contra imagen",
    "txt_es": "Solo Rebel Agent o Rebel Officer. La Defensa de esta unidad pasa a ser roja en lugar de blanca y esta unidad no tiene Surge: block.",
-   "imgEn": "img/g164.webp"
+   "imgEn": "img/g164.webp",
+   "pts_card": 15
   },
   {
    "i": 165,
@@ -19556,7 +19588,7 @@
    "i": 173,
    "name": "Seeker Droid",
    "type": "Gear",
-   "points": 8,
+   "points": 4,
    "restr": {
     "include": {
      "unit": [
@@ -19576,7 +19608,8 @@
    "amgProv": true,
    "amgChk": "ok imagen: texto, puntos, rango y dados verificados; no hallada en PDFs AMG",
    "txt_es": "Solo Imperial Agent o Imperial Officer. Esta unidad gana Recharge 1, Shielded 1 y [acción gratuita] Observe 1.",
-   "imgEn": "img/g173.webp"
+   "imgEn": "img/g173.webp",
+   "pts_card": 8
   },
   {
    "i": 174,
@@ -20487,7 +20520,7 @@
    "i": 209,
    "name": "Sonic Cannon Warrior",
    "type": "Heavy Weapon",
-   "points": 25,
+   "points": 23,
    "restr": {
     "include": {
      "unit": [
@@ -20512,7 +20545,8 @@
    "amg": true,
    "amgSrc": "DOC51_SeparatistAlliance_Upgrades-03",
    "txt_es": "Solo Geonosian Warriors. Añade 1 miniatura de Sonic Cannon Warrior.",
-   "imgEn": "img/g209.webp"
+   "imgEn": "img/g209.webp",
+   "pts_card": 25
   },
   {
    "i": 210,
@@ -20626,7 +20660,7 @@
    "i": 214,
    "name": "Shoretrooper Squad",
    "type": "Personnel",
-   "points": 52,
+   "points": 48,
    "restr": {
     "include": {
      "unit": [
@@ -20645,7 +20679,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticEmpire_Upgrades-09",
    "txt_es": "Solo Shoretroopers. Añade 5 miniaturas de Shoretrooper. Esta unidad gana Indomitable. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport.",
-   "imgEn": "img/g214.webp"
+   "imgEn": "img/g214.webp",
+   "pts_card": 52
   },
   {
    "i": 215,
@@ -20735,7 +20770,7 @@
    "i": 218,
    "name": "BARC RPS-6 Gunner",
    "type": "Crew",
-   "points": 14,
+   "points": 5,
    "restr": {
     "include": {
      "unit": [
@@ -20762,7 +20797,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-08",
    "txt_es": "Solo BARC Speeder. Esta unidad reduce en 1 su Velocidad máxima.",
-   "imgEn": "img/g218.webp"
+   "imgEn": "img/g218.webp",
+   "pts_card": 14
   },
   {
    "i": 219,
@@ -21177,7 +21213,7 @@
    "i": 234,
    "name": "Limiter Override",
    "type": "Programming",
-   "points": 5,
+   "points": 10,
    "restr": {
     "include": {
      "unit": [
@@ -21195,7 +21231,8 @@
    "amgSrc": "texto parcial en PDF AMG (OCR)",
    "amgChk": "ok (imagen=texto; dados con zoom)",
    "bul": 2,
-   "txt_es": "Solo Super Tactical Command Droid. [agotar][acción gratuita] Elige otra unidad aliada con la palabra clave AI a alcance 2 de esta unidad. Elige y resuelve 1 de los siguientes efectos: retira hasta 3 fichas de Supresión o hasta 1 ficha de Immobilize de la unidad elegida. / La unidad elegida gana 1 ficha de Aim o de Dodge. / Prepara 1 de las cartas de mejora agotadas de la unidad elegida."
+   "txt_es": "Solo Super Tactical Command Droid. [agotar][acción gratuita] Elige otra unidad aliada con la palabra clave AI a alcance 2 de esta unidad. Elige y resuelve 1 de los siguientes efectos: retira hasta 3 fichas de Supresión o hasta 1 ficha de Immobilize de la unidad elegida. / La unidad elegida gana 1 ficha de Aim o de Dodge. / Prepara 1 de las cartas de mejora agotadas de la unidad elegida.",
+   "pts_card": 5
   },
   {
    "i": 235,
@@ -21218,7 +21255,7 @@
    "i": 236,
    "name": "Jedi Negotiator",
    "type": "Doctrine",
-   "points": 5,
+   "points": 0,
    "restr": {
     "include": {
      "unit": [
@@ -21246,7 +21283,8 @@
    "amgChk": "ok imagen: texto, puntos, rango y dados verificados; no hallada en PDFs AMG",
    "bul": 1,
    "txt_es": "Solo Jedi Knight o Jedi Knight General. Esta unidad gana 1 ranura de mejora de Fuerza.",
-   "imgEn": "img/g236.webp"
+   "imgEn": "img/g236.webp",
+   "pts_card": 5
   },
   {
    "i": 237,
@@ -21654,7 +21692,7 @@
    "i": 252,
    "name": "Stormtrooper Squad",
    "type": "Personnel",
-   "points": 40,
+   "points": 36,
    "restr": {
     "include": {
      "unit": [
@@ -21672,7 +21710,8 @@
    "pointsErrata": 40,
    "amg": true,
    "amgSrc": "DOC51_GalacticEmpire_Upgrades-07",
-   "txt_es": "Solo Stormtroopers. Añade 5 miniaturas de Stormtrooper. Esta unidad gana Indomitable. Esta unidad tiene esa palabra clave aunque estas miniaturas sean derrotadas. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad tiene esta regla aunque estas miniaturas sean derrotadas. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport."
+   "txt_es": "Solo Stormtroopers. Añade 5 miniaturas de Stormtrooper. Esta unidad gana Indomitable. Esta unidad tiene esa palabra clave aunque estas miniaturas sean derrotadas. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad tiene esta regla aunque estas miniaturas sean derrotadas. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport.",
+   "pts_card": 40
   },
   {
    "i": 253,
@@ -22516,7 +22555,7 @@
    "i": 285,
    "name": "Echo, ARC Marksman",
    "type": "Heavy Weapon",
-   "points": 36,
+   "points": 46,
    "restr": {
     "include": {
      "unit": [
@@ -22545,7 +22584,8 @@
    "amgChk": " | dados ?→red2 (imagen, zoom; negro=fondo oscuro/número claro, blanco=fondo claro, rojo visible)",
    "bul": 1,
    "txt_es": "Solo Arc Troopers o Clone Trooper Marksmen. Añade 1 miniatura de Echo, Arc Marksman. Esta unidad gana Reliable 1. Leader.",
-   "imgEn": "img/dev_285.webp"
+   "imgEn": "img/dev_285.webp",
+   "pts_card": 36
   },
   {
    "i": 286,
@@ -22605,7 +22645,7 @@
    "i": 288,
    "name": "Command and Control Uplink",
    "type": "Gear",
-   "points": 8,
+   "points": 13,
    "restr": {
     "include": {
      "unit": [
@@ -22625,7 +22665,8 @@
    "amgChk": "ok (imagen=texto; dados con zoom)",
    "bul": 1,
    "txt_es": "Solo Imperial Agent o Imperial Officer. Durante la Fase de Mando, tras revelar las Cartas de Mando pero antes de determinar la Prioridad, puedes gastar esta carta. Si lo haces, puedes tratar tu Carta de Mando revelada como si tuviera 1 pip menos hasta el final de la Ronda.",
-   "imgEn": "img/g288.webp"
+   "imgEn": "img/g288.webp",
+   "pts_card": 8
   },
   {
    "i": 289,
@@ -22867,7 +22908,7 @@
    "i": 298,
    "name": "RPS-6 Clone Trooper",
    "type": "Heavy Weapon",
-   "points": 21,
+   "points": 16,
    "restr": {
     "include": {
      "unit": [
@@ -22893,7 +22934,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-01",
    "txt_es": "Solo Clone Trooper Infantry o Clone Marksmen. Añade 1 miniatura de RPS-6 Clone Trooper.",
-   "imgEn": "img/g298.webp"
+   "imgEn": "img/g298.webp",
+   "pts_card": 21
   },
   {
    "i": 299,
@@ -22952,7 +22994,7 @@
    "i": 301,
    "name": "RPS-6 ARF Trooper",
    "type": "Heavy Weapon",
-   "points": 24,
+   "points": 16,
    "restr": {
     "include": {
      "unit": [
@@ -22977,7 +23019,8 @@
    "amgSrc": "texto parcial en PDF AMG (OCR)",
    "amgChk": "ok (imagen=texto; dados con zoom)",
    "txt_es": "Solo ARF Troopers. Añade 1 miniatura de RPS-6 ARF Trooper.",
-   "imgEn": "img/g301.webp"
+   "imgEn": "img/g301.webp",
+   "pts_card": 24
   },
   {
    "i": 302,
@@ -23391,7 +23434,7 @@
    "i": 317,
    "name": "Jedi Training, Master Duelist",
    "type": "Training",
-   "points": 8,
+   "points": 5,
    "restr": {
     "include": {
      "unit": [
@@ -23412,7 +23455,8 @@
    "amgChk": "ok imagen: texto, puntos, rangos y dados verificados; no hallada en PDFs AMG",
    "bul": 2,
    "txt_es": "Solo Jedi Knight o Jedi Knight General. Si esta unidad tiene Block, gana Outmaneuver. Si no lo tiene, esta unidad gana Block en su lugar. Las armas cuerpo a cuerpo de esta unidad ganan Critical 1. Esta unidad gana [acción de carta] Jump 1.",
-   "imgEn": "img/g317.webp"
+   "imgEn": "img/g317.webp",
+   "pts_card": 8
   },
   {
    "i": 318,
@@ -23513,7 +23557,7 @@
    "i": 321,
    "name": "Portable Scanner",
    "type": "Gear",
-   "points": 6,
+   "points": 3,
    "restr": {
     "override": {
      "unit": [
@@ -23530,7 +23574,8 @@
    "amg": true,
    "amgSrc": "DOC51_Generic_Upgrades-03",
    "txt_es": "Esta unidad gana [acción de carta] Take Cover 1. Las unidades de B1 Battle Droids pueden equipar esta carta aunque no tengan ranura de mejora de Gear.",
-   "imgEn": "img/g321.webp"
+   "imgEn": "img/g321.webp",
+   "pts_card": 6
   },
   {
    "i": 322,
@@ -23582,7 +23627,7 @@
    "i": 324,
    "name": "Geonosian Warrior",
    "type": "Personnel",
-   "points": 11,
+   "points": 13,
    "restr": {
     "include": {
      "unit": [
@@ -23599,7 +23644,8 @@
    "amg": true,
    "amgSrc": "DOC51_SeparatistAlliance_Upgrades-09",
    "txt_es": "Solo Geonosian Warriors. Añade 1 miniatura de Geonosian Warrior.",
-   "imgEn": "img/g324.webp"
+   "imgEn": "img/g324.webp",
+   "pts_card": 11
   },
   {
    "i": 325,
@@ -23740,7 +23786,7 @@
    "i": 330,
    "name": "Terror",
    "type": "Force",
-   "points": 6,
+   "points": 3,
    "restr": {
     "include": {
      "alignment": [
@@ -23757,7 +23803,8 @@
    "amg": true,
    "amgSrc": "DOC51_UpgradeCards-1",
    "txt_es": "Solo Lado Oscuro. Mientras esta unidad no esté Trabada, cuando una unidad enemiga a alcance 2 y con LDV de esta unidad hace un ataque a distancia contra otra unidad aliada, la unidad atacante gana 1 ficha de Supresión tras resolver ese ataque.",
-   "imgEn": "img/g330.webp"
+   "imgEn": "img/g330.webp",
+   "pts_card": 6
   },
   {
    "i": 331,
@@ -23914,7 +23961,7 @@
    "i": 337,
    "name": "Thermal Detonator",
    "type": "Grenades",
-   "points": 3,
+   "points": 5,
    "restr": {
     "include": {
      "unit": [
@@ -23939,7 +23986,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-07",
    "txt_es": "Solo Rebel Agent o Rebel Officer.",
-   "imgEn": "img/g337.webp"
+   "imgEn": "img/g337.webp",
+   "pts_card": 3
   },
   {
    "i": 338,
@@ -24274,7 +24322,7 @@
    "i": 351,
    "name": "Clone Commander",
    "type": "Squad Leader",
-   "points": 18,
+   "points": 27,
    "restr": {
     "include": {
      "type": [
@@ -24291,7 +24339,8 @@
    "amg": true,
    "amgSrc": "DOC51_UpgradeCards-4",
    "txt_es": "Solo Clone Trooper. Añade 1 miniatura de Clone Commander. Leader. Esta unidad gana Inspire 1 y Reliable 1.",
-   "imgEn": "img/g351.webp"
+   "imgEn": "img/g351.webp",
+   "pts_card": 18
   },
   {
    "i": 352,
@@ -24386,7 +24435,7 @@
    "i": 355,
    "name": "Mission Objective",
    "type": "Training",
-   "points": 6,
+   "points": 3,
    "restr": {
     "include": {
      "type": [
@@ -24403,7 +24452,8 @@
    "amg": true,
    "amgSrc": "DOC51_UpgradeCards-1",
    "txt_es": "Solo Tropa. Cuando esta unidad ataca a una unidad enemiga que posee o Disputa 1 o más fichas de Objetivo, durante el paso de Repetir dados de ataque, puedes agotar esta carta. Si lo haces, esta unidad repite 1 dado de ataque. Al inicio de la Activación de esta unidad, prepara esta carta.",
-   "imgEn": "img/g355.webp"
+   "imgEn": "img/g355.webp",
+   "pts_card": 6
   },
   {
    "i": 356,
@@ -24561,7 +24611,7 @@
    "i": 361,
    "name": "BARC Twin Laser Gunner",
    "type": "Crew",
-   "points": 12,
+   "points": 3,
    "restr": {
     "include": {
      "unit": [
@@ -24587,7 +24637,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-08",
    "txt_es": "Solo BARC Speeder. Esta unidad reduce en 1 su Velocidad máxima.",
-   "imgEn": "img/g361.webp"
+   "imgEn": "img/g361.webp",
+   "pts_card": 12
   },
   {
    "i": 362,
@@ -24752,7 +24803,7 @@
    "i": 368,
    "name": "Z-6 Clone Trooper",
    "type": "Heavy Weapon",
-   "points": 22,
+   "points": 19,
    "restr": {
     "include": {
      "unit": [
@@ -24777,13 +24828,14 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-01",
    "txt_es": "Solo Clone Trooper Infantry. Añade 1 miniatura de Z-6 Trooper.",
-   "imgEn": "img/g368.webp"
+   "imgEn": "img/g368.webp",
+   "pts_card": 22
   },
   {
    "i": 369,
    "name": "Electrobinoculars",
    "type": "Gear",
-   "points": 8,
+   "points": 3,
    "restr": {
     "override": {
      "unit": [
@@ -24800,7 +24852,8 @@
    "amg": true,
    "amgSrc": "DOC51_Generic_Upgrades-02",
    "txt_es": "Esta unidad gana [acción de carta] Spotter 1. Las unidades de B1 Battle Droids pueden equipar esta carta aunque no tengan ranura de mejora de Gear.",
-   "imgEn": "img/g369.webp"
+   "imgEn": "img/g369.webp",
+   "pts_card": 8
   },
   {
    "i": 370,
@@ -25352,7 +25405,7 @@
    "i": 391,
    "name": "Jedi Consular",
    "type": "Doctrine",
-   "points": 8,
+   "points": 3,
    "restr": {
     "include": {
      "unit": [
@@ -25380,7 +25433,8 @@
    "amgChk": "ok imagen: dado ?3→black3 (zoom); no hallada en PDFs AMG",
    "bul": 1,
    "txt_es": "Solo Jedi Knight o Jedi Knight General. Esta unidad gana 1 ranura de mejora de Fuerza y Steady.",
-   "imgEn": "img/g391.webp"
+   "imgEn": "img/g391.webp",
+   "pts_card": 8
   },
   {
    "i": 392,
@@ -25416,7 +25470,7 @@
    "i": 393,
    "name": "Beam Turret",
    "type": "Hardpoint",
-   "points": 15,
+   "points": 10,
    "restr": {
     "include": {
      "unit": [
@@ -25441,7 +25495,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-09",
    "txt_es": "Solo Saber-class Tank.",
-   "imgEn": "img/g393.webp"
+   "imgEn": "img/g393.webp",
+   "pts_card": 15
   },
   {
    "i": 394,
@@ -25859,7 +25914,7 @@
    "i": 410,
    "name": "Double-Bladed Lightsaber",
    "type": "Armament",
-   "points": 0,
+   "points": 5,
    "restr": {
     "include": {
      "unit": [
@@ -25886,7 +25941,8 @@
    "amgProv": true,
    "amgChk": "ok imagen: dados corregidos a red1,white3,black2 (zoom); no hallada en PDFs AMG",
    "txt_es": "Solo Jedi Knight o Jedi Knight General. Si esta unidad tiene Charge, gana Tactical 1. Si no lo tiene, esta unidad gana Charge en su lugar.",
-   "imgEn": "img/g410.webp"
+   "imgEn": "img/g410.webp",
+   "pts_card": 0
   },
   {
    "i": 411,
@@ -25896,11 +25952,12 @@
    "restr": {
     "include": {
      "unit": [
-      "Din Djarin (CotW)"
+      "Din Djarin (CotW)",
+      "IG-11"
      ]
     }
    },
-   "txt": "Counterpart: Din Djarin. Hunted. Latent Power. Small. [Counterpart Grogu, wound 1]",
+   "txt": "Counterpart: Din Djarin, IG-11. Hunted. Latent Power. Small. [Counterpart Grogu, wound 1]",
    "weapons": [],
    "ex": null,
    "note": "Counterpart card",
@@ -25912,7 +25969,7 @@
    "amgChk": "texto ok; PENDIENTE: icono Mercenary (emblema Rebelde?) e icono martillo/clan; Hunted/Latent Power/Small: Small hecho, Hunted y Latent Power pendientes de glifos",
    "cpw": 1,
    "bul": 1,
-   "txt_es": "Counterpart: Din Djarin. Hunted. Latent Power. Small. [Counterpart Grogu, Heridas 1]"
+   "txt_es": "Counterpart: Din Djarin, IG-11. Hunted. Latent Power. Small. [Counterpart Grogu, Heridas 1]"
   },
   {
    "i": 412,
@@ -26164,7 +26221,7 @@
    "i": 421,
    "name": "Heavy Blaster Pistol (Empire)",
    "type": "Armament",
-   "points": 5,
+   "points": 8,
    "restr": {
     "include": {
      "unit": [
@@ -26191,7 +26248,8 @@
    "amgProv": true,
    "amgChk": "ok imagen: texto, puntos, rangos y dados verificados (zoom); no hallada en PDFs AMG",
    "txt_es": "Solo Imperial Agent o Imperial Officer. Esta unidad gana Sharpshooter 1 y Target 1.",
-   "imgEn": "img/g421.webp"
+   "imgEn": "img/g421.webp",
+   "pts_card": 5
   },
   {
    "i": 422,
@@ -26650,7 +26708,7 @@
    "i": 438,
    "name": "Pintle-Mounted RT-97C",
    "type": "Hardpoint",
-   "points": 10,
+   "points": 4,
    "restr": {
     "include": {
      "unit": [
@@ -26676,7 +26734,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticEmpire_Upgrades-11 (nombre OCR banda)",
    "txt_es": "Solo TX-225 GAVw Occupier Tank.",
-   "imgEn": "img/g438.webp"
+   "imgEn": "img/g438.webp",
+   "pts_card": 10
   },
   {
    "i": 439,
@@ -26726,11 +26785,12 @@
    "restr": {
     "include": {
      "unit": [
-      "Din Djarin"
+      "Din Djarin",
+      "IG-11"
      ]
     }
    },
-   "txt": "Counterpart: Din Djarin. Hunted. Latent Power. Small. [Counterpart Grogu, wound 1]",
+   "txt": "Counterpart: Din Djarin, IG-11. Hunted. Latent Power. Small. [Counterpart Grogu, wound 1]",
    "weapons": [],
    "ex": null,
    "note": "Counterpart card (duplicate of u411)",
@@ -26742,13 +26802,13 @@
    "amgChk": "texto ok; PENDIENTE: icono Mercenary (emblema Rebelde?) e icono martillo/clan; Hunted/Latent Power/Small: Small hecho, Hunted y Latent Power pendientes de glifos",
    "cpw": 1,
    "bul": 1,
-   "txt_es": "Counterpart: Din Djarin. Hunted. Latent Power. Small. [Counterpart Grogu, Heridas 1]"
+   "txt_es": "Counterpart: Din Djarin, IG-11. Hunted. Latent Power. Small. [Counterpart Grogu, Heridas 1]"
   },
   {
    "i": 442,
    "name": "Heavy Blaster Pistol (Rebel)",
    "type": "Armament",
-   "points": 5,
+   "points": 12,
    "restr": {
     "include": {
      "unit": [
@@ -26775,7 +26835,8 @@
    "amgProv": true,
    "amgChk": "dados ok (red1,white1); CONFLICTO de puntos: imagen del mod 8, PDF AMG (DOC13 Mercenary) 5 → se mantiene 5 (AMG) hasta que el usuario decida",
    "txt_es": "Solo Rebel Agent o Rebel Officer. Esta unidad gana Arsenal 2.",
-   "imgEn": "img/g442.webp"
+   "imgEn": "img/g442.webp",
+   "pts_card": 5
   },
   {
    "i": 443,
@@ -26804,7 +26865,7 @@
    "i": 444,
    "name": "Radiation Cannon B1 Battle Droid",
    "type": "Heavy Weapon",
-   "points": 16,
+   "points": 12,
    "restr": {
     "include": {
      "unit": [
@@ -26829,7 +26890,8 @@
    "amg": true,
    "amgSrc": "DOC51_SeparatistAlliance_Upgrades-01 (nombre OCR banda)",
    "txt_es": "Solo B1 Battle Droids. Añade 1 miniatura de Radiation Cannon B1 Battle Droid.",
-   "imgEn": "img/g444.webp"
+   "imgEn": "img/g444.webp",
+   "pts_card": 16
   },
   {
    "i": 445,
@@ -27110,7 +27172,7 @@
    "i": 455,
    "name": "E-60R B1 Battle Droid",
    "type": "Heavy Weapon",
-   "points": 18,
+   "points": 14,
    "restr": {
     "include": {
      "unit": [
@@ -27134,7 +27196,8 @@
    "amg": true,
    "amgSrc": "DOC51_SeparatistAlliance_Upgrades-01",
    "txt_es": "Solo B1 Battle Droids. Añade 1 miniatura de E-60R B1 Battle Droid.",
-   "imgEn": "img/g455.webp"
+   "imgEn": "img/g455.webp",
+   "pts_card": 18
   },
   {
    "i": 456,
@@ -27222,7 +27285,7 @@
    "i": 459,
    "name": "Defend in Depth",
    "type": "Doctrine",
-   "points": 10,
+   "points": 5,
    "restr": {
     "include": {
      "unit": [
@@ -27242,7 +27305,8 @@
    "amgChk": "ok (imagen=texto)",
    "bul": 1,
    "txt_es": "Solo Imperial Agent o Imperial Officer. Durante la Fase de Final, elige 1 unidad aliada de Tropa a alcance 1 de esta unidad. La unidad elegida no retira 1 ficha de Aim. Esta unidad gana Aid: Emplacement Trooper Unit, Prepared Position y [acción de carta] Spotter 1.",
-   "imgEn": "img/g459.webp"
+   "imgEn": "img/g459.webp",
+   "pts_card": 10
   },
   {
    "i": 460,
@@ -27638,7 +27702,7 @@
    "i": 475,
    "name": "Twin Laser Turret",
    "type": "Hardpoint",
-   "points": 14,
+   "points": 10,
    "restr": {
     "include": {
      "unit": [
@@ -27663,7 +27727,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-09",
    "txt_es": "Solo Saber-class Tank.",
-   "imgEn": "img/g475.webp"
+   "imgEn": "img/g475.webp",
+   "pts_card": 14
   },
   {
    "i": 476,
@@ -27692,7 +27757,7 @@
    "i": 477,
    "name": "DP-23 Clone Trooper",
    "type": "Heavy Weapon",
-   "points": 22,
+   "points": 24,
    "restr": {
     "include": {
      "unit": [
@@ -27717,7 +27782,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Upgrades-01",
    "txt_es": "Solo Clone Trooper Infantry. Añade 1 miniatura de DP-23 Clone Trooper.",
-   "imgEn": "img/g477.webp"
+   "imgEn": "img/g477.webp",
+   "pts_card": 22
   },
   {
    "i": 478,
@@ -27777,7 +27843,7 @@
    "i": 480,
    "name": "Stun Baton",
    "type": "Armament",
-   "points": 8,
+   "points": 3,
    "restr": {
     "include": {
      "unit": [
@@ -27802,7 +27868,8 @@
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Units-1",
    "txt_es": "Solo Imperial Agent o Imperial Officer. Esta unidad gana Demoralize 1.",
-   "imgEn": "img/g480.webp"
+   "imgEn": "img/g480.webp",
+   "pts_card": 8
   },
   {
    "i": 481,
@@ -30100,7 +30167,7 @@
    ],
    "pip": 1,
    "units": "DARTH VADER",
-   "txt": "This Round, Darth Vader gains the following free action. [free action] Choose another non-Heavy unit within Range 1. Place the chosen unit's unit leader on the battlefield within Range ½ and within Height 1 of its current position. Then place the rest of the chosen unit in cohesion with the unit leader. Then, if it is an enemy unit, roll 1 white defense die for each miniature in the unit. That unit suffers 1 Wound for each block and surge result in the roll.",
+   "txt": "This Round, Darth Vader gains the following free action. [free action] Choose another Trooper unit within Range 1. Place the chosen unit's unit leader on the battlefield within Range ½ and within Height 1 of its current position. Then place the rest of the chosen unit in cohesion with the unit leader. Then, if it is an enemy unit, roll 1 white defense die for each miniature in the unit. That unit suffers 1 Wound for each block or surge result in the roll.",
    "req": "DARTH VADER",
    "weapons": null,
    "note": "Carta oficial AMG; texto verificado contra la imagen de la carta (iconos de rango leídos de la imagen); efecto aún no automatizado",
@@ -30111,7 +30178,7 @@
    "txt_fixed": true,
    "amg": false,
    "amgSrc": null,
-   "txt_es": "Esta Ronda, Darth Vader gana la siguiente acción gratuita. [acción gratuita] Elige otra unidad que no sea Heavy a Alcance 1. Coloca al líder de la unidad elegida en el campo de batalla a Alcance ½ y a Altura 1 de su posición actual. Luego coloca el resto de la unidad elegida en cohesión con el líder. Después, si es una unidad enemiga, tira 1 dado blanco de defensa por cada miniatura de la unidad. Esa unidad sufre 1 Herida por cada resultado de bloqueo y de surge de la tirada."
+   "txt_es": "Esta Ronda, Darth Vader gana la siguiente acción gratuita. [acción gratuita] Elige otra unidad Trooper a Alcance 1. Coloca al líder de la unidad elegida en el campo de batalla a Alcance ½ y a Altura 1 de su posición actual. Luego coloca el resto de la unidad elegida en cohesión con el líder. Después, si es una unidad enemiga, tira 1 dado blanco de defensa por cada miniatura de la unidad. Esa unidad sufre 1 Herida por cada resultado de bloqueo o de surge de la tirada."
   },
   {
    "i": 73,
@@ -31499,7 +31566,7 @@
    "pip": 0,
    "units": "HAN SOLO",
    "txt": "_ While building a Command Hand, treat this card as though it has 1 pip. When Han Solo is issued an Order with this card, he gains 1 Aim token and 1 Dodge token.",
-   "req": "HAN SOLO",
+   "req": "HAN SOLO, UNORTHODOX GENERAL",
    "weapons": null,
    "note": "Carta oficial AMG (PDF); texto por OCR, iconos de rango sin leer; efecto aún no automatizado",
    "img": "img/cc_Rebel_03_2.webp",
@@ -31522,7 +31589,7 @@
    "pip": 2,
    "units": "HAN SOLO & 1 UNIT",
    "txt": "This Round, each time an enemy unit makes an attack, it must attack a Trooper unit that has a faceup Order token, if able. Allied Trooper units that have faceup Order tokens do not benefit from Backup this Round.",
-   "req": "HAN SOLO",
+   "req": "HAN SOLO, UNORTHODOX GENERAL",
    "weapons": null,
    "note": "Carta oficial AMG (PDF); texto por OCR, iconos de rango sin leer; efecto aún no automatizado",
    "img": "img/cc_Rebel_03_3.webp",
@@ -31544,7 +31611,7 @@
    "pip": 3,
    "units": "HAN SOLO & 2 UNITS",
    "txt": "When this card is revealed, you may discard it to return an opponent’s Command Card to their Command Hand and return to the Select Command Card step. That opponent cannot select the Command Card that was returned to their Command Hand.",
-   "req": "HAN SOLO",
+   "req": "HAN SOLO, UNORTHODOX GENERAL",
    "weapons": null,
    "note": "Carta oficial AMG (PDF); texto por OCR, iconos de rango sin leer; efecto aún no automatizado",
    "img": "img/cc_Rebel_03_4.webp",
@@ -31755,7 +31822,7 @@
    "pip": 1,
    "units": "LUKE SKYWALKER",
    "txt": "This Round, Luke Skywalker gains the following free action. [free action] Choose an allied non-Commander, non-Operative Trooper unit within Range 1, or a Suppressed enemy non-Commander, non-Operative Trooper unit within Range 1. If the chosen unit is an allied unit, make 1 free Move or Attack action with that unit. If the chosen unit is an enemy unit, it gains 3 Suppression tokens.",
-   "req": "LUKE SKYWALKER, JED! KNIGHT",
+   "req": "LUKE SKYWALKER, JEDI KNIGHT",
    "weapons": null,
    "note": "Carta oficial AMG (PDF); texto transcrito a mano del recorte; efecto aún no automatizado",
    "img": "img/cc_Rebel_04_4.webp",
@@ -31778,7 +31845,7 @@
    "pip": 3,
    "units": "LUKE SKYWALKER",
    "txt": "This Round, Luke Skywalker gains [defense surge: block] and cannot make attacks. Choose up to 2 enemy Trooper units within Range 1 of Luke Skywalker. The chosen units cannot make attacks until the end of the Round.",
-   "req": "LUKE SKYWALKER, JED! KNIGHT",
+   "req": "LUKE SKYWALKER, JEDI KNIGHT",
    "weapons": null,
    "note": "Carta oficial AMG (PDF); texto transcrito a mano del recorte; efecto aún no automatizado",
    "img": "img/cc_Rebel_04_5.webp",
@@ -32680,7 +32747,7 @@
    "pip": 1,
    "units": "GENERAL GRIEVOUS",
    "txt": "General Grievous gains 1 Dodge token and gains DISENGAGE this Round. At the end of General Grievous' next Activation he may make an attack against each enemy unit within Range 1 and in LOS using the weapon below. Trophy Lightsabers: melee-1, red 1, black 2, white 1; Suppressive, Versatile.",
-   "req": "GENERAL GRIEVOUS",
+   "req": "GENERAL GRIEVOUS, SINISTER CYBORG",
    "weapons": [
     [
      "Trophy Lightsabers",
@@ -33147,7 +33214,7 @@
    "mode": "standard",
    "kind": "deployment",
    "name": "CONTACT, CONTACT!",
-   "txt": "Setup: Place 5 Listening Posts (POI) as shown on the Contact, Contact! Map Card. Special Rules: Units Contesting 1 or more Listening Posts have Precise 1. Scoring: Starting in the second Round, during each End Phase, players score 1 VP for each Listening Post they Secure in allied or Contested Territory and 2 VP for each Listening Post they Secure in enemy Territory.",
+   "txt": "Setup: Place 5 Listening Posts (POI) as shown on the Contact, Contact! Map Card. Special Rules: Units Contesting 1 or more Listening Posts have Precise 1. Scoring: Starting in the second Round, during each End Phase, players score 1 VP for each Listening Post they Secure within allied Territory or completely within Contested Territory and 2 VP for each Listening Post they Secure in enemy Territory.",
    "note": null,
    "zone": [
     [
@@ -34280,7 +34347,7 @@
    "mode": "standard",
    "kind": "condition",
    "name": "COORDINATED STRIKE",
-   "txt": "Special Rules: [Republic] Only. During Setup, place 1 Advantage token on this card. During the Issue Orders step of the Command Phase, you may remove 1 Advantage token on this card. If you do, choose up to 2 allied Republic units. Each unit gains Coordinate: Clone Trooper or Coordinate: Republic Vehicle.",
+   "txt": "Special Rules: [Republic] Only. During Setup, place 1 Advantage token on this card. During the Issue Orders step of the Command Phase, you may remove 1 Advantage token on this card. If you do, choose up to 2 allied Republic units. Each unit gains Coordinate: Clone Trooper or Coordinate: Vehicle this Round.",
    "note": "condition/advantage; facción confirmada TA",
    "zone": null,
    "type": "vertical",

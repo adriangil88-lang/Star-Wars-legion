@@ -327,3 +327,11 @@ Fuente: atomicmassgames.com/transmission/legion-november-rules-update (fechada 1
 - Unidades nuevas presentes: Wookiee Warriors (Treetop Defenders / Fearsome Guardians) y Stormtrooper Riot Squad (Trench Busters). Fuerzas de Batalla presentes: Custom Clone Battalion, Irregulars, Wookiee War Grove y la 224th (en los datos «224th Armored Division»; AMG la nombra «Armored Battalion», el texto impreso de las cartas dice Division: sin cambio).
 - Sin poder verificar (falta el PDF de erratas dic-2026): texto de las erratas de Han & Chewie, Trained in Your Jedi Arts (restringida a General Grievous, Sinister Cyborg), Grogu, Hunter and Prey (no existe en los datos), Contact! Contact!, Scrambled Orders, Vader's Might, Sorry About the Mess, Reckless Diversion, Change of Plans; puntos nov-2026 (la página no da valores); retirada en la errata de junio 2026 de Rebel Officer/Pathfinders y Mandalorian Resistance (fuente solo de terceros; TA aún los lista).
 - Tests: army/orders/cardcmd igual que antes; cards/builder/bases/combos fallan o son lentos también sin estos cambios.
+
+## Auditoría Errata Dic-2026 (DOC61_ErrataReference.pdf)
+- Puntos: tabla NUEVA aplicada (63 cambios; pts_card conserva el valor impreso).
+- Tipo Mandalorian Trooper (ids 53, 91, 226, 214, 37); Grievous Wheel Bike bul=1; Han & Chewie nmini 0; Grogu contrapartida IG-11.
+- Restricciones de mando: Han Solo (Change of Plans, Reckless Diversion, Sorry About the Mess), Grievous (Trained in Your Jedi Arts), Luke (I Am a Jedi, You Serve Your Master Well).
+- Vader's Might: solo otra unidad Trooper (vmCands), «bloqueo o surge».
+- Coordinated Strike: Coordinate: Vehicle. Contact, Contact!: territorio aliado o totalmente en disputado.
+- Test `caught` agota tiempo también en la base (preexistente).

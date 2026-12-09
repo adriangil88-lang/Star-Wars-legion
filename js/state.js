@@ -848,7 +848,7 @@ function ucardActions(D,S,uid){const U=S.units[uid];if(!U||U.defeated||!U.deploy
  return out}
 function ysmCands(D,S,uid){const U=S.units[uid];return Object.keys(S.units).filter(id=>{const V=S.units[id];if(id===uid||V.defeated||!V.deployed||!/Trooper$/.test((D.units[V.def].type||'').trim()))return false;const rk=rankOf(D,V);if(rk==='Commander'||rk==='Operative')return false;if(!unitWithin(D,S,uid,id,6))return false;return V.owner===U.owner||(V.tokens.suppression>0)})}
 function wbCands(D,S,uid){return Object.keys(S.units).filter(id=>{const V=S.units[id];return V.owner!==S.units[uid].owner&&!V.defeated&&V.deployed&&unitWithin(D,S,uid,id,6)&&Attack.losUnits(D,S,uid,id)})}
-function vmCands(D,S,uid){return Object.keys(S.units).filter(id=>{const V=S.units[id];return id!==uid&&!V.defeated&&V.deployed&&!/Vehicle/.test(D.units[V.def].type)&&unitWithin(D,S,uid,id,6)})}
+function vmCands(D,S,uid){return Object.keys(S.units).filter(id=>{const V=S.units[id];return id!==uid&&!V.defeated&&V.deployed&&/Trooper/.test(D.units[V.def].type)&&!/Vehicle/.test(D.units[V.def].type)&&unitWithin(D,S,uid,id,6)})}
 function flCands(D,S,uid){const U=S.units[uid];return (S.terrain||[]).filter(t=>t.barricade&&U.minis.some((m,i)=>!m.dead&&m.x!==null&&Geo.gap(Attack.miniShape(D,U,i).shape,{t:'p',pts:t.poly})<=6.001))}
 function incapCands(D,S,uid){const U=S.units[uid];const ci=U.minis.findIndex(m=>m.cp&&!m.dead&&m.x!==null&&D.upgrades[m.up]&&/ID10/i.test(D.upgrades[m.up].name));if(ci<0)return [];const W=Attack.worldOf(D,S),sh=Attack.miniShape(D,U,ci);const out=[];
  for(const id in S.units){const V=S.units[id];if(V.owner===U.owner||V.defeated||!V.deployed||!/Trooper$/.test(D.units[V.def].type.trim()))continue;

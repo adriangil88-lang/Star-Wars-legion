@@ -605,7 +605,7 @@ const effects={
  advIssue:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const p=pd.p,a=S.adv[p];
   if(a.name==='COORDINATED STRIKE'){a.tok--;const cand=alive(S,p).filter(id=>unitFac(D,S.units[id])==='GAR');unshiftMany(S,[{k:'units',p,eff:'csUnits',cand,min:0,max:2,data:{}}])}
   else if(a.name==='COMMAND OVERRIDE'){a.tok--;const cand=alive(S,p).filter(id=>!S.units[id].order&&hasKw(D,S.units[id],/^AI(:|$)/));unshiftMany(S,[{k:'units',p,eff:'coUnit',cand,min:1,max:1,data:{}}])}},
- csUnits:(D,S,X,pd,ans)=>{unshiftMany(S,ans.uids.map(id=>({k:'choice',p:pd.p,eff:'csKw',opts:['Clone Trooper','Republic Vehicle'],data:{uid:id}})))},
+ csUnits:(D,S,X,pd,ans)=>{unshiftMany(S,ans.uids.map(id=>({k:'choice',p:pd.p,eff:'csKw',opts:['Clone Trooper','Vehicle'],data:{uid:id}})))},
  csKw:(D,S,X,pd,ans)=>{const u=S.units[pd.data.uid];(u.kwAdd=u.kwAdd||[]).push('Coordinate: '+ans.choice);(u.kwRound=u.kwRound||[]).push('Coordinate: '+ans.choice)},
  coUnit:(D,S,X,pd,ans,ev)=>{const id=ans.uids[0];S.units[id].order={rank:rankOf(D,S.units[id]),faceup:true};ev.push({t:'selfOrder',uid:id});afterIssued(D,S,X,id,ev)},
  transportPick:(D,S,X,pd,ans,ev)=>{const id=(ans.uids||[])[0];if(!id)return;S.units[pd.data.src].transport=id;ev.push({t:'upfx',unit:pd.data.src,up:'Transport',txt:'transporta a '+D.units[S.units[id].def].name})},
