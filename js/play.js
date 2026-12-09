@@ -32,20 +32,37 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
  // Cámara guiada: durante el turno de la IA y en las repeticiones la vista 3D se desplaza hasta donde actúa (aiMul 2 = media velocidad)
  function guide(a,ms){try{const v=BD&&BD.v3;if(!v||!v.focusSmooth||!S||!a)return;const mp=id=>{const u=S.units[id],m=u&&u.minis&&u.minis.find(z=>!z.dead&&z.x!==null&&z.x!==undefined);return m?[m.x,m.y]:null};const ids=[a.uid,a.target,a.def].filter(x=>x!==undefined&&x!==null);const pts=ids.map(mp).filter(Boolean);if(!pts.length)return;const x=pts.reduce((t,q)=>t+q[0],0)/pts.length,y=pts.reduce((t,q)=>t+q[1],0)/pts.length;const sp=pts.length>1?Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]):0;v.focusSmooth(x,y,Math.max(14,Math.min(36,sp*1.5+14)),(ms||650)*aiMul)}catch(e){}}
  function askYN(msg,yes,no,cb){const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:#000b;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';const bx=document.createElement('div');bx.style.cssText='background:#16202c;color:#e8eef5;border:1px solid #e0a02a;border-radius:12px;padding:16px;max-width:360px;font:15px system-ui;white-space:pre-line';bx.textContent=msg;const r=document.createElement('div');r.style.cssText='display:flex;gap:10px;margin-top:14px';[[yes,true],[no,false]].forEach(([l,v])=>{const b=document.createElement('button');b.textContent=l;b.style.cssText='flex:1;padding:12px;border-radius:10px;border:0;font:600 15px system-ui;background:'+(v?'#e0a02a':'#33414f')+';color:'+(v?'#111':'#fff');b.onclick=()=>{ov.remove();cb(v)};r.append(b)});bx.append(r);ov.append(bx);document.body.append(ov)}
- function dispatch(a){if(replaying)return false;if(a.t==='move'&&S&&S.cal&&a.p===H&&!a.calAsked&&!a.free&&!a.pivot&&root.Calamity.glassPrompt(D,S,a.uid)){const b=Object.assign({},a,{calAsked:true});askYN('Glassed Surface: todo el terreno abierto es difícil en este movimiento.\n¿Ganar 1 Supresión para ignorar el efecto?','Ganar 1 Supresión','No, terreno difícil',v=>{if(v)b.calIgnore=true;dispatch(b)});return false}
+ // ---- Confirmar mis acciones (opción; desactivada por defecto). Se aplica a 1 y 2 jugadores.
+ const CONFT=new Set(['move','attack','card','activate','issue','aim','dodge','standby','endActivation','ucard','smoke','recover','nominate','promote','selectCard','drawToken','pass','prepPick']);
+ let CONF=false;try{CONF=localStorage.getItem('legion_confirm')==='1'}catch(e){}
+ function describe(a){const nm=id=>S&&S.units&&S.units[id]?name(id):null;const L={move:'Mover',attack:'Atacar',card:'Jugar carta de mando',activate:'Activar',issue:'Dar una Orden',aim:'Apuntar',dodge:'Esquivar',standby:'Standby',endActivation:'Terminar la activación',ucard:'Usar carta de mejora',smoke:'Lanzar humo',recover:'Recuperarse',nominate:'Nombrar Commander',promote:'Ascender',selectCard:'Elegir carta',drawToken:'Sacar ficha de orden',pass:'Pasar',prepPick:'Elegir preparación'}[a.t]||a.t;
+  let t='<b>'+L+'</b>';const u=nm(a.uid),tg=nm(a.target!==undefined?a.target:a.def);if(u)t+='<br>Unidad: '+u;if(tg)t+='<br>Objetivo: '+tg;if(a.t==='card'&&a.card!==undefined&&D.commands&&D.commands[a.card])t+='<br>'+D.commands[a.card].name;
+  if(a.t==='move'&&a.pos&&a.pos.length)t+='<br>Destino: ('+(+a.pos[0].x||+a.pos[0][0]||0).toFixed(1)+'", '+(+a.pos[0].y||+a.pos[0][1]||0).toFixed(1)+'")';if(a.t==='move'&&a.speed)t+=' · velocidad '+a.speed;return t}
+ function askConfirm(a){const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:#000b;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';const bx=document.createElement('div');bx.style.cssText='background:#1b2430;color:#eee;padding:16px;border-radius:12px;max-width:min(92vw,420px);font:15px system-ui';bx.innerHTML='<div style="font-size:12px;opacity:.7;margin-bottom:6px">¿Confirmar esta acción?</div>'+describe(a);
+  const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;margin-top:14px';const c=btn('Confirmar',()=>{ov.remove();dispatch(Object.assign({},a,{_ok:1}))},'pri'),x=btn('Cancelar',()=>{ov.remove();try{adjClear&&adj&&adjClear()}catch(e){}render()});c.style.flex=x.style.flex='1';row.append(c,x);bx.append(row);ov.append(bx);ov.addEventListener('pointerdown',e=>e.stopPropagation());document.body.append(ov)}
+ // ---- Rastro de la última jugada del rival (se ilumina en el tablero): unidades, destino, objetivo y camino
+ let TRACE=null,TRTM=0;
+ function posOf(id){const u=S&&S.units[id],m=u&&u.minis&&u.minis.find(z=>!z.dead&&z.x!==null&&z.x!==undefined);return m?[m.x,m.y]:null}
+ function mkTrace(a,before){try{if(!a||!S)return null;const tg=(a.target!==undefined?a.target:a.def);const ids=[a.uid,tg].filter(x=>x!==undefined&&S.units[x]);if(!ids.length)return null;
+  return {a:a.t,p:a.p,uid:a.uid,tgt:tg,from:before||null,to:a.uid!==undefined?posOf(a.uid):null,tp:tg!==undefined?posOf(tg):null,path:(a.path&&a.path.length)?a.path.map(q=>Array.isArray(q)?q:[q.x,q.y]):null}}catch(e){return null}}
+ function showTrace(tr){try{if(!tr||!BD)return;TRACE=Object.assign({t:Date.now()},tr);BD.trace=TRACE;clearTimeout(TRTM);TRTM=setTimeout(()=>{TRACE=null;if(BD){BD.trace=null;BD.draw()}},9000);BD.draw()}catch(e){}}
+ function setTrace(a,before){showTrace(mkTrace(a,before))}
+ function dispatch(a){if(replaying)return false;if(CONF&&a.p===H&&!a._ok&&CONFT.has(a.t)&&!NET_NOCONF()&&S&&!(S.pend&&S.pend.length)){askConfirm(a);return false}if(a._ok){a=Object.assign({},a);delete a._ok}if(a.t==='move'&&S&&S.cal&&a.p===H&&!a.calAsked&&!a.free&&!a.pivot&&root.Calamity.glassPrompt(D,S,a.uid)){const b=Object.assign({},a,{calAsked:true});askYN('Glassed Surface: todo el terreno abierto es difícil en este movimiento.\n¿Ganar 1 Supresión para ignorar el efecto?','Ganar 1 Supresión','No, terreno difícil',v=>{if(v)b.calIgnore=true;dispatch(b)});return false}
  if(flipAct&&(a.t==='move'||a.t==='attack')&&a.p===H){const k=a.t==='move'?'Move':'Attack';if(S.units[a.uid]&&flipOpts(S.units[a.uid],k).some(x=>x.name===flipAct))a.flip=[flipAct];flipAct=null}
   if(NET&&NET.role==='guest'){if(NETWAIT)return false;NETWAIT=setTimeout(()=>{NETWAIT=0},4000);NET.send({t:'act',a});return true}
+  const bfPos=(a.uid!==undefined&&S)?posOf(a.uid):null;
   const snap=(!NET&&a.p===H)?JSON.stringify(S):null;
   const midRival=!!(recOpen&&a.p===H&&S&&S.pend&&S.pend.length);
   const R=root.Engine.apply(D,S,a);if(R.error){if(snap)S=JSON.parse(snap);log('<i>⚠ '+R.error+'</i>');return false}
   if(snap&&midRival&&!R.error){REC.acts.push(JSON.parse(JSON.stringify(a)));HIST=[]}else if(snap){recOpen=false;if(R.state&&S&&R.state.rng!==S.rng){HIST=[];undoMsg='Esta acción usó el azar (tiradas): no se puede deshacer, ni lo anterior, para no repetir el resultado.';log('<i>⚠ '+undoMsg+'</i>')}else{HIST.push(snap);if(HIST.length>60)HIST.shift();undoMsg=''}}
   if(!NET&&root.AI2&&a.p===H)root.AI2.observe(D,S,a,H); // modelo del humano: la IA anticipa sus decisiones
   try{if(root.Haptic){const ts=R.events.map(e=>e.t);if(ts.includes('defeated'))root.Haptic.pulse('hard');else if(ts.includes('down'))root.Haptic.pulse('hit');else if(ts.includes('roll')||ts.includes('defense'))root.Haptic.pulse('tick')}}catch(e){}
-  S=R.state;const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log(t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});if(NET)NET.send({t:'st',S,ev:evs});BD.draw();render();announce();learnCheck();saveGame();return true}
+  S=R.state;const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log(t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});if(NET)NET.send({t:'st',S,ev:evs,tr:mkTrace(a,bfPos)});BD.draw();render();announce();learnCheck();saveGame();return true}
 
 
  // Elección de armas por el jugador: una ventana con las armas elegibles de cada miniatura (Arsenal X permite X por miniatura).
  // Si ninguna miniatura tiene más armas elegibles que las que puede aportar, no hay nada que elegir y se ataca directamente.
+function NET_NOCONF(){return false}
  function weaponPicker(uid,tid,ls,auto,cb,opt){const u=S.units[uid],po=root.Attack.poolOptions(D,S,uid,tid,ls),W=root.Attack.weaponsOf(D,u);opt=opt||{};
   if(opt.only||opt.ban){po.eligible=po.eligible.map(el=>({mini:el.mini,weapons:el.weapons.filter(wi=>!(opt.ban&&opt.ban.has(W[wi].n)))})).filter(el=>el.weapons.length&&(!opt.only||opt.only.includes(el.mini)));auto=auto.filter(c=>po.eligible.some(el=>el.mini===c.mini&&el.weapons.includes(c.weapon)))}
   const ars=root.Attack.kwVal(root.Attack.ukw(D,u),'Arsenal')||1;
@@ -68,11 +85,16 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
    const okb=btn('Atacar',()=>{const ch=[];po.eligible.forEach(el=>sel[el.mini].forEach(wi=>ch.push({mini:el.mini,weapon:wi})));if(!ch.length){log('\u26a0 Elige al menos un arma');return}m.remove();cb(ch)},'pri');okb.style.marginTop='8px';b.append(okb)}
   draw();m.append(b);document.body.append(m)}
  const SAVEK='legion_game';
- function saveGame(){try{if(NET)return;if(S&&S.phase!=='over')localStorage.setItem(SAVEK,JSON.stringify({S,LEVEL,t:Date.now()}));else localStorage.removeItem(SAVEK)}catch(e){}}
+ const SLOTK='legion_saves';let PLAYID=0;
+ function slots(){try{const a=JSON.parse(localStorage.getItem(SLOTK)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+ function putSlots(a){try{localStorage.setItem(SLOTK,JSON.stringify(a))}catch(e){try{localStorage.setItem(SLOTK,JSON.stringify(a.slice(0,2)))}catch(e2){}}}
+ function saveGame(){try{if(NET)return;if(!PLAYID)PLAYID=Date.now();let a=slots().filter(x=>x.id!==PLAYID);
+  if(S&&S.phase!=='over'){const g={S,LEVEL,t:Date.now()};localStorage.setItem(SAVEK,JSON.stringify(g));a.unshift({id:PLAYID,t:g.t,LEVEL,S});a=a.slice(0,5)}else localStorage.removeItem(SAVEK);putSlots(a)}catch(e){}}
+ function delSlot(id){putSlots(slots().filter(x=>x.id!==id))}
  function savedGame(){try{const s=JSON.parse(localStorage.getItem(SAVEK));return s&&s.S&&s.S.phase!=='over'?s:null}catch(e){return null}}
- function resume(){const g=savedGame();if(!g)return false;if(NET){NET.close();NET=null}H=0;A=1;S=g.S;LEVEL=g.LEVEL||'easy';learned=false;rng=root.AI.mk((Math.random()*2**32)>>>0);if(root.AI2){root.AI2.loadAll();root.AI2.resetDec();root.AI2.pick.rec=[];root.AI2.startGame()}
+ function resume(id){let g=null;if(id){const x=slots().find(z=>z.id===id);if(x){g=x;PLAYID=x.id}}if(!g)g=savedGame();if(!g)return false;if(NET){NET.close();NET=null}H=0;A=1;S=g.S;LEVEL=g.LEVEL||'easy';learned=false;rng=root.AI.mk((Math.random()*2**32)>>>0);if(root.AI2){root.AI2.loadAll();root.AI2.resetDec();root.AI2.pick.rec=[];root.AI2.startGame()}
   if(!BD){BD=new root.BoardUI.Board(boardCanvas,D,()=>S,{onPick:onPick});addEventListener('resize',()=>BD.fit())}
-  delete o._specs;logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.fit();log('Partida reanudada (ronda '+S.round+')');render();return true}
+  delete o._specs;logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.hideMinis=false;BD.trace=null;BD.fit();log('Partida reanudada (ronda '+S.round+')');render();return true}
  const NF=f=>f==='Mandalorian'?'Mercenary':f,mTile=a=>a&&a.faction==='Mercenary'?(a.battleForce==='mando'?'Mandalorian':'Mercenary'):(a&&a.faction);
  const pretty=s=>s.toLowerCase().replace(/(^|[ ,])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
  const SETK='legion_setup';let PREF={};try{PREF=JSON.parse(localStorage.getItem(SETK)||'{}')||{}}catch(e){}
@@ -113,7 +135,10 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   // cabecera
   const sv=savedGame();
   panel.append($('div','mh','<h1>Nueva partida</h1><p>Prepara el campo de batalla en cuatro pasos.</p>'));
-  if(sv){const r=$('div','resume','<div><b>Partida guardada</b><span>Ronda '+sv.S.round+' · '+new Date(sv.t).toLocaleString()+'</span></div>');r.append(btn('Continuar ▶',()=>{resume()},'pri'));panel.append(r)}
+  {const L=slots();if(!L.length&&sv)L.push({id:0,t:sv.t,LEVEL:sv.LEVEL,S:sv.S});
+   if(L.length){const bx=$('div','resume','<div><b>Partidas guardadas</b><span>'+L.length+' disponible(s)</span></div>');panel.append(bx);
+    L.forEach(x=>{const r=$('div','resume','<div><b>'+(x.S.mission&&x.S.mission.name?x.S.mission.name:'Partida')+'</b><span>Ronda '+x.S.round+'/5 · VP '+x.S.vp[0]+'–'+x.S.vp[1]+' · IA '+(x.LEVEL||'easy')+' · '+new Date(x.t).toLocaleString()+'</span></div>');
+     r.append(btn('Continuar ▶',()=>{resume(x.id||undefined)},'pri'));if(x.id)r.append(btn('🗑',()=>{if(confirm('¿Borrar esta partida guardada?')){delSlot(x.id);menu()}}));panel.append(r)})}}
   // 1 modo
   let MODE=PREF.mode||'ai';const s1=sec(1,'Rival','Elige contra quién juegas y con qué bando.');
   const modeSeg=$('div','seg wide');const bAi=btn('🤖 Contra la IA',()=>{MODE='ai';savePref('mode',MODE);upd()}),bNet=btn('🌐 Humano vs humano',()=>{MODE='net';savePref('mode',MODE);upd()});modeSeg.append(bAi,bNet);s1.append(modeSeg);
@@ -184,11 +209,11 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
  // ---- partida en línea (WebRTC, códigos manuales) ----
  function ta(ph,ro){const t=$('textarea');t.placeholder=ph;t.rows=3;t.style.cssText='width:100%;font-size:12px;margin:6px 0';if(ro){t.readOnly=true;t.onclick=()=>{t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}}}return t}
  function netMsgs(){NET.onmsg=m=>{
-   if(m.t==='init'&&NET.role==='guest'){H=1;A=0;S=m.S;if(!BD){BD=new root.BoardUI.Board(boardCanvas,D,()=>S,{onPick:onPick});addEventListener('resize',()=>BD.fit())}logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.fit();log('Partida en línea: juegas con '+S.players[1].faction+' contra '+S.players[0].faction);render()}
-   else if(m.t==='st'&&NET.role==='guest'){netFree();S=m.S;(m.ev||[]).forEach(e=>{log(e[0]);if(e[1])annQ.push(e[0])});BD.draw();render();announce()}
+   if(m.t==='init'&&NET.role==='guest'){H=1;A=0;S=m.S;if(!BD){BD=new root.BoardUI.Board(boardCanvas,D,()=>S,{onPick:onPick});addEventListener('resize',()=>BD.fit())}logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.hideMinis=false;BD.trace=null;BD.fit();log('Partida en línea: juegas con '+S.players[1].faction+' contra '+S.players[0].faction);render()}
+   else if(m.t==='st'&&NET.role==='guest'){netFree();S=m.S;(m.ev||[]).forEach(e=>{log(e[0]);if(e[1])annQ.push(e[0])});if(m.tr&&m.tr.p!==H)showTrace(m.tr);BD.draw();render();announce()}
    else if(m.t==='act'&&NET.role==='host'){const a=m.a;if(!a||a.p!==1){NET.send({t:'err',e:'acción inválida'});return}
-     const R=root.Engine.apply(D,S,a);if(R.error){NET.send({t:'err',e:R.error});NET.send({t:'st',S,ev:[]});return}
-     S=R.state;const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log('Rival: '+t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});NET.send({t:'st',S,ev:evs});BD.draw();render();announce()}
+     const bfPos=a.uid!==undefined?posOf(a.uid):null;const R=root.Engine.apply(D,S,a);if(R.error){NET.send({t:'err',e:R.error});NET.send({t:'st',S,ev:[]});return}
+     S=R.state;setTrace(a,bfPos);const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log('Rival: '+t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});NET.send({t:'st',S,ev:evs,tr:mkTrace(a,bfPos)});BD.draw();render();announce()}
    else if(m.t==='cfg'&&NET.role==='guest'){guestCfg=m;guestSetup(m)}
    else if(m.t==='spec'&&NET.role==='host'){hostGotSpec(m)}
    else if(m.t==='err'){netFree();log('<i>⚠ '+m.e+'</i>');if(NET&&NET.role==='guest'&&!S&&guestCfg)guestSetup(guestCfg)}};
@@ -239,7 +264,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   S=root.Engine.newGame(D,o._specs,(Math.random()*2**32)>>>0,
    {ground:GRD,terrain:GRD==='hangar'?[root.Terrain.make('pit',55.5,19.9,0,'t_pit_mod')]:[],terrainPreset:o.terr!=='declare',format:fmt||'standard',edgeChoice:true,mission:o.mission,calamity:o.cal||undefined,secondary:/^tp:/.test(o.mission)?false:o.secondary,advantage:/^tp:/.test(o.mission)?[null,null]:o.advantage,blue:o.blue,tpOwner:/^tp:/.test(o.mission)?H:undefined,terrainSetup:o.terr==='declare'});
   if(!BD){BD=new root.BoardUI.Board(boardCanvas,D,()=>S,{onPick:onPick});addEventListener('resize',()=>BD.fit())}
-  delete o._specs;logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.fit();if(S.terrPreset){const m=S.terrain.length,t='Terreno predefinido del mapa: '+m+' piezas ya colocadas (distribución simétrica).';log(t);annQ.push(t)}log('Nueva partida: '+fs[0]+' (tú) contra '+fs[1]+(o.net?' (rival humano)':' (IA)'));if(S.sec)log('Secundaria: '+pretty(S.sec.name));[H,A].forEach(p=>{if(S.adv&&S.adv[p])log((p===H?'Tu':'Su')+' Ventaja: '+pretty(S.adv[p].name))});if(o.net&&NET)NET.send({t:'init',S});render()}
+  delete o._specs;logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.hideMinis=false;BD.trace=null;BD.fit();if(S.terrPreset){const m=S.terrain.length,t='Terreno predefinido del mapa: '+m+' piezas ya colocadas (distribución simétrica).';log(t);annQ.push(t)}log('Nueva partida: '+fs[0]+' (tú) contra '+fs[1]+(o.net?' (rival humano)':' (IA)'));if(S.sec)log('Secundaria: '+pretty(S.sec.name));[H,A].forEach(p=>{if(S.adv&&S.adv[p])log((p===H?'Tu':'Su')+' Ventaja: '+pretty(S.adv[p].name))});if(o.net&&NET)NET.send({t:'init',S});render()}
  // filtro de unidades elegibles según fase
  function eligible(){const P=S.players[H];const al=root.Engine.alive(S,H);
   if(S.pend&&S.pend.length){const pd=S.pend[0];return pd.p===H&&pd.k==='units'?pd.cand:[]}
@@ -391,14 +416,14 @@ const FACE={blank:'▫',hit:'✸',crit:'✹',surge:'⚡',block:'🛡'};const DEC
   for(const p of[A]){const need=(S.pend&&S.pend.length&&S.pend[0].p===A)||(S.phase==='promote'&&S.turn===A)||(S.phase==='command'&&(S.sub==='select'&&S.players[A].played===null||S.sub==='nominate'&&!S.players[A].commander||S.sub==='issue'&&S.turn===A))||(S.phase==='activation'&&S.turn===A);
    if(!need)continue;let a=root.AI.choose(D,S,A,LEVEL,rng);
    if(!a&&S.phase==='command'&&S.sub==='select'&&S.players[A].played===null)a={t:'selectCard',p:A,card:S.players[A].hand[0],force:true};
-   if(!a)continue;if(!recOpen){recOpen=true;REC={base:JSON.stringify(S),acts:[]};HIST=[]}const R=root.Engine.apply(D,S,a);if(!R.error)REC.acts.push(JSON.parse(JSON.stringify(a)));if(R.error){const fb=S.sub==='acting'?{t:'endActivation',p:A}:{t:'pass',p:A};const R2=root.Engine.apply(D,S,fb);if(!R2.error){S=R2.state}acted=true;break}
-   S=R.state;guide(a);R.events.forEach(e=>{const t=evText(e);if(t)log('IA: '+t)});if(a.t==='attack')log('IA ataca a '+name(a.target));acted=true;break}
+   if(!a)continue;const bfPos=a.uid!==undefined?posOf(a.uid):null;if(!recOpen){recOpen=true;REC={base:JSON.stringify(S),acts:[]};HIST=[]}const R=root.Engine.apply(D,S,a);if(!R.error)REC.acts.push(JSON.parse(JSON.stringify(a)));if(R.error){const fb=S.sub==='acting'?{t:'endActivation',p:A}:{t:'pass',p:A};const R2=root.Engine.apply(D,S,fb);if(!R2.error){S=R2.state}acted=true;break}
+   S=R.state;setTrace(a,bfPos);guide(a);R.events.forEach(e=>{const t=evText(e);if(t)log('IA: '+t)});if(a.t==='attack')log('IA ataca a '+name(a.target));acted=true;break}
   BD.draw();render();learnCheck();saveGame();if(acted&&S.phase!=='over'&&!(S.phase==='activation'&&S.turn===H&&S.sub!=='acting'||false)){}}
  bindMapTap();
  const undo=()=>{if(replaying||NET||!HIST.length)return false;S=JSON.parse(HIST.pop());mode=null;sel=null;orders=[];BD.draw();render();saveGame();log('<i>↶ Acción deshecha</i>');return true};
  const stopReplay=()=>{if(!replaying)return;clearTimeout(replayTm);replaying=false;if(REC.fin)S=JSON.parse(REC.fin);BD.draw();render()};
  const replay=(sp)=>{if(replaying){stopReplay();return false}if(!REC.base||!REC.acts.length||!S)return false;REC.fin=JSON.stringify(S);replaying=true;S=JSON.parse(REC.base);BD.draw();let i=0;const dl=1300/(sp||1);
   const step=()=>{if(!replaying)return;if(i>=REC.acts.length){replayTm=setTimeout(stopReplay,dl);return}const ra=REC.acts[i++];const R=root.Engine.apply(D,S,ra);if(!R.error){S=R.state;guide(ra,Math.min(900,dl*.6)/aiMul);const t=(R.events||[]).map(evText).filter(Boolean).slice(0,2).join(' · ');if(t)window.dispatchEvent(new CustomEvent('legion-replay',{detail:t}))}BD.draw();replayTm=setTimeout(step,dl)};replayTm=setTimeout(step,dl/2);return true};
- return {undo,replay,stopReplay,get aiSpeed(){return aiMul},set aiSpeed(v){aiMul=v===2?2:1;try{localStorage.setItem('legionAiSpd',String(aiMul))}catch(e){}},get undoMsg(){return undoMsg},get canUndo(){return !replaying&&!NET&&HIST.length>0},get canReplay(){return !replaying&&!!REC.base&&REC.acts.length>0},get replaying(){return replaying},get mode(){return mode},get orders(){return orders},get eligible(){try{return replaying||!S?[]:eligible()}catch(e){return[]}},focusUnit(id){try{const u=S.units[id],m=u&&u.minis.find(z=>!z.dead&&z.x!==null&&z.x!==undefined);if(m&&BD.v3)BD.v3.focus(m.x,m.y,18)}catch(e){}},prepPick(uid){dispatch({t:'prepPick',p:H,uid})},get H(){return H},get A(){return A},menuIdle(){const pl=document.getElementById('play');if(pl&&pl.classList.contains('setup'))menu()},get bd(){return BD},_wp:weaponPicker,start,resume,dispatch,pick:onPick,get state(){return S},get rng(){return rng}}}
+ return {undo,replay,stopReplay,get aiSpeed(){return aiMul},set aiSpeed(v){aiMul=v===2?2:1;try{localStorage.setItem('legionAiSpd',String(aiMul))}catch(e){}},get undoMsg(){return undoMsg},get canUndo(){return !replaying&&!NET&&HIST.length>0},get canReplay(){return !replaying&&!!REC.base&&REC.acts.length>0},get replaying(){return replaying},get mode(){return mode},get orders(){return orders},get eligible(){try{return replaying||!S?[]:eligible()}catch(e){return[]}},focusUnit(id){try{const u=S.units[id],m=u&&u.minis.find(z=>!z.dead&&z.x!==null&&z.x!==undefined);if(m&&BD.v3)BD.v3.focus(m.x,m.y,18)}catch(e){}},prepPick(uid){dispatch({t:'prepPick',p:H,uid})},get H(){return H},get A(){return A},menuIdle(){const pl=document.getElementById('play');if(pl&&pl.classList.contains('setup'))menu()},get bd(){return BD},get confirmOn(){return CONF},set confirmOn(v){CONF=!!v;try{localStorage.setItem('legion_confirm',CONF?'1':'0')}catch(e){}},get slots(){return slots()},_wp:weaponPicker,start,resume,dispatch,pick:onPick,get state(){return S},get rng(){return rng}}}
 if(typeof module!=='undefined')module.exports={Play};else root.Play=Play;
 })(this);

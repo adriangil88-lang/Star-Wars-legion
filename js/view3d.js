@@ -136,6 +136,8 @@ export class View3D{
   const [W,H]=this.field(),K=8,cv=document.createElement('canvas');cv.width=W*K;cv.height=H*K;const g=cv.getContext('2d');g.fillStyle='rgba(61,255,106,0.26)';for(const [x,y] of pz.cells)g.fillRect((x-0.5)*K,(y-0.5)*K,K,K);
   const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(W/2,0.07,H/2);m.userData.noShadow=1;m._sh=1;m.renderOrder=3;this.pzG.add(m);this.req()}
  // ---- sincronización con el estado
+ _mv(o,x,z){const g=o.g;if(!o._i){g.position.set(x,0,z);o._i=1;return}if(o.an&&o.an.x1===x&&o.an.z1===z)return;if(!o.an&&Math.abs(g.position.x-x)<0.05&&Math.abs(g.position.z-z)<0.05)return;o.an={x0:g.position.x,z0:g.position.z,x1:x,z1:z,t0:performance.now()};this._tickMv()}
+ _tickMv(){if(this._mvq)return;this._mvq=1;const f=()=>{const now=performance.now();let any=false;this.units.forEach(o=>{const a=o.an;if(!a)return;const t=Math.min(1,(now-a.t0)/350),e=1-Math.pow(1-t,3);o.g.position.set(a.x0+(a.x1-a.x0)*e,0,a.z0+(a.z1-a.z0)*e);if(t>=1)o.an=null;else any=true});this.req();if(any)requestAnimationFrame(f);else this._mvq=0};requestAnimationFrame(f)}
  sync(){if(this.off)return;const S=this.get();if(!S||!S.units)return;this.buildGround(S);this.buildTerrain(S);this.buildPZ();const seen=new Set(),bd=this.bd,D=this.D,Geo=this.Geo;
   for(const id in S.units){const u=S.units[id];if(!u.deployed||u.defeated)continue;const def=D.units[u.def],key=Geo.baseKey(def);
    u.minis.forEach((m,i)=>{if(m.dead||m.x===null||m.x===undefined)return;const k=id+':'+i;seen.add(k);let o=this.units.get(k);
@@ -144,10 +146,10 @@ export class View3D{
      }
     if(!o.mid&&this.map&&!o.tried){o.tried=1;const ids=this.idsFor(u,i);if(ids){o.mid=ids[0];this.loadModel(ids[0]).then(root=>{if(this.units.get(k)!==o)return;const mm=root.clone(true);try{tintBase(mm,(this.D.units[u.def]||{}).faction)}catch(e){}const of=this.map.m[o.mid].o;if(of)mm.position.set(-of[0],-of[1],-of[2]);o.model=mm;mm.userData.h=root.userData.h-(of?of[1]:0);o.mg.add(mm);this.req()}).catch(()=>{})}}
     if(!this.map&&!this._mw){this._mw=1;this.mapP.then(()=>{this._mw=0;this.sync()})}
-    o.g.userData.mini=m;o.g.position.set(m.x,0,m.y);o.mg.rotation.y=-(m.ang||0)-Math.PI/2;
+    o.g.userData.mini=m;this._mv(o,m.x,m.y);o.g.visible=!bd.hideMinis;o.mg.rotation.y=-(m.ang||0)-Math.PI/2;
     {const sh=Geo.baseShape(key,0,0,m.ang||0);if(sh.t==='p'&&o.rk!==m.ang){o.ring.geometry.dispose();o.ring.geometry=this.baseGeo(sh,1);o.rk=m.ang}}
     o.ring.material.opacity=u.activated?0.25:0.55;
-    const sel=id===bd.sel,hl=bd.hl&&bd.hl.has(id);o.ring.material.color.setHex(sel?0xffffff:hl?0x66ff66:COL[u.owner]);
+    const sel=id===bd.sel,hl=bd.hl&&bd.hl.has(id),tr=bd.trace&&(id===String(bd.trace.uid)?0xffd23c:id===String(bd.trace.tgt)?0xff5a4d:0);o.ring.material.color.setHex(sel?0xffffff:tr?tr:hl?0x66ff66:COL[u.owner]);if(tr)o.ring.material.opacity=0.95;
     // fichas sobre la miniatura líder
     if(i===0||(!u.minis.slice(0,i).some(q=>!q.dead&&q.x!==null))){const t=u.tokens||{};const b=(t.suppression?'S'+t.suppression+' ':'')+(t.aim?'A ':'')+(t.dodge?'D ':'')+(t.standby?'⏸ ':'')+(t.observation?'👁'+t.observation+' ':'')+(u.vanguard?'V ':'')+(u.intel?'I ':'')+(u.marked?'◎ ':'')+((u.holds&&u.holds.length)?'📦'+u.holds.length+' ':'');
      if(b.trim()){if(!o.lab){o.lab=new THREE.Sprite(this.label(b.trim()));o.lab.scale.set(3.2,0.8,1);o.g.add(o.lab)}if(o.lk!==b){o.lab.material=this.label(b.trim());o.lk=b}o.lab.position.y=((o.model&&o.model.userData.h)||2)+0.9;o.lab.visible=true}else if(o.lab)o.lab.visible=false}

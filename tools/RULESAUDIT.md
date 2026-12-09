@@ -335,3 +335,8 @@ Fuente: atomicmassgames.com/transmission/legion-november-rules-update (fechada 1
 - Vader's Might: solo otra unidad Trooper (vmCands), «bloqueo o surge».
 - Coordinated Strike: Coordinate: Vehicle. Contact, Contact!: territorio aliado o totalmente en disputado.
 - Test `caught` agota tiempo también en la base (preexistente).
+
+## UI (Dic-2026): autoaprendizaje, confirmación, rastro, animación, orientación
+- js/uiplus.js: 🧠 Entrenar IA (autojuego IA vs IA en el navegador, guarda en legion_brain2), 👁 mapa sin fichas, ✅ Confirmar mis acciones (opción, off por defecto; también humano vs humano), doble toque (zoom de carta / desglose de casilla), clases body.land/port y data-dev.
+- play.js: partidas guardadas múltiples (legion_saves, 5), confirmación (CONFT), rastro de la jugada rival (IA y red P2P), board.js/view3d.js: deslizamiento animado 350 ms y resaltado.
+- Verificado con Chrome headless (móvil vertical/horizontal): menú ☰, entrenamiento 10 partidas, modal de confirmación, animación, rastro, desglose.
