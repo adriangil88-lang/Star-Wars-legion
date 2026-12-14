@@ -20,8 +20,8 @@ const gu=D.units.find(u=>!u.dup_of&&(u.kw||[]).includes('Divine Influence'));
 const chewR=D.units.findIndex(u=>u.name==='Chewbacca'&&u.faction==='REPUBLIC');
 console.log('c3',gu.name,'chewR',chewR);
 run('Rebel Troopers','Rebel Troopers',false,false);
-run('C-3P0','Rebel Troopers',true,true); // Divine Influence: las demás tropas protegen a C-3PO y cancelan críticos
-run('Rebel Troopers','C-3P0',false,true); // C-3PO no protege a las demás tropas
+run('C-3PO','Rebel Troopers',true,true); // Divine Influence: las demás tropas protegen a C-3PO y cancelan críticos
+run('Rebel Troopers','C-3PO',false,true); // C-3PO no protege a las demás tropas
 run('Rebel Troopers','Rebel Troopers',false,true); // sin C-3PO no hay Guardian
 run('Mace Windu','x',true,false,'Republic',chewR); // Guardian 2: Commander protege a unidades Commander (icono de rango)
 run('Clone Trooper Infantry','x',false,false,'Republic',chewR); // un Corps no es Commander: Chewbacca no lo protege

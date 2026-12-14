@@ -58,7 +58,11 @@
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-09",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Rebel",
+    "Republic"
+   ]
   },
   {
    "faction": "REBEL",
@@ -178,7 +182,13 @@
    "aff": "Pyke Syndicate",
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Units-1",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Empire",
+    "Rebel",
+    "Republic",
+    "Separatist"
+   ]
   },
   {
    "faction": "REBEL",
@@ -367,7 +377,11 @@
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Upgrades-6",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Rebel",
+    "Republic"
+   ]
   },
   {
    "faction": "REBEL",
@@ -428,7 +442,13 @@
    "dup_of": null,
    "amg": false,
    "amgSrc": null,
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Empire",
+    "Rebel",
+    "Republic",
+    "Separatist"
+   ]
   },
   {
    "faction": "REBEL",
@@ -490,7 +510,11 @@
    "amgSrc": "DOC13_Mercenary_Units-2",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "sil": 1.891,
-   "pts_card": 70
+   "pts_card": 70,
+   "facs": [
+    "Rebel",
+    "Republic"
+   ]
   },
   {
    "faction": "REBEL",
@@ -699,7 +723,11 @@
    "amgSrc": "DOC61 Mercenary Cards (nov 2026)",
    "amgChk": "tarjeta nueva leída a 300 ppp",
    "bul": 1,
-   "pts_card": 105
+   "pts_card": 105,
+   "facs": [
+    "Empire",
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -812,7 +840,10 @@
    "aff": "Bright Tree",
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Ewoks-1.best.txt",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -868,7 +899,13 @@
    "aff": "Pyke Syndicate",
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Units-2",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Empire",
+    "Rebel",
+    "Republic",
+    "Separatist"
+   ]
   },
   {
    "faction": "REBEL",
@@ -1062,7 +1099,13 @@
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "sil": 2.44,
    "aff": "Raiders",
-   "pts_card": 100
+   "pts_card": 100,
+   "facs": [
+    "Empire",
+    "Rebel",
+    "Republic",
+    "Separatist"
+   ]
   },
   {
    "faction": "REBEL",
@@ -1268,7 +1311,7 @@
    ],
    "weapons": [],
    "note": "Ewok icon | tipo verificado con la imagen (23-nov): Droid Trooper",
-   "dup_of": null,
+   "dup_of": 239,
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Units-6 (nombre con 0 en el mod)",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
@@ -1339,7 +1382,13 @@
    "amgSrc": "DOC51_Mercenary_Commands_05-01_Update-5",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "courX": true,
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Empire",
+    "Rebel",
+    "Republic",
+    "Separatist"
+   ]
   },
   {
    "faction": "REBEL",
@@ -1517,7 +1566,10 @@
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-02",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -1757,7 +1809,11 @@
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-04",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Empire",
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -1821,7 +1877,13 @@
    "dup_of": null,
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Units-6",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Empire",
+    "Rebel",
+    "Republic",
+    "Separatist"
+   ]
   },
   {
    "faction": "REBEL",
@@ -2116,7 +2178,11 @@
    "aff": "Clan Kryze",
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-10.best.txt",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Rebel",
+    "Republic"
+   ]
   },
   {
    "faction": "REBEL",
@@ -2429,7 +2495,10 @@
    "aff": "Clan Wren",
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-10.best.txt",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -2488,7 +2557,11 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Units-3",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "old": true
+   "old": true,
+   "facs": [
+    "Rebel",
+    "Republic"
+   ]
   },
   {
    "faction": "REBEL",
@@ -2535,7 +2608,10 @@
    "aff": "Bright Tree",
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Ewoks-1.best.txt",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -3007,7 +3083,10 @@
    "amg": true,
    "amgSrc": "SWQ_GalacticRepublic_Commands-4",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -3139,7 +3218,11 @@
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-04",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Empire",
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -3270,7 +3353,10 @@
    "amg": true,
    "amgSrc": "DOC51_Mercenary_Commands_05-01_Update-3",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -3314,7 +3400,10 @@
    "amg": true,
    "amgSrc": "DOC51_RebelAlliance_Units-10",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -3371,7 +3460,11 @@
    "pointsErrata": 62,
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Units-3",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Rebel",
+    "Republic"
+   ]
   },
   {
    "faction": "REBEL",
@@ -3443,7 +3536,10 @@
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Ewoks-7",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Rebel"
+   ]
   },
   {
    "faction": "REBEL",
@@ -3498,7 +3594,11 @@
    "amgSrc": "SWQ_GalacticRepublic_Commands-4",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "bul": 1,
-   "pts_card": 55
+   "pts_card": 55,
+   "facs": [
+    "Rebel",
+    "Republic"
+   ]
   },
   {
    "faction": "REBEL",
@@ -3799,7 +3899,11 @@
    "aff": "Black Sun",
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Upgrades-3",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Empire",
+    "Separatist"
+   ]
   },
   {
    "faction": "EMPIRE",
@@ -4070,7 +4174,10 @@
    "amgSrc": "DOC61 Mercenary Cards (nov 2026)",
    "amgChk": "tarjeta nueva leída a 300 ppp",
    "bul": 1,
-   "pts_card": 110
+   "pts_card": 110,
+   "facs": [
+    "Empire"
+   ]
   },
   {
    "faction": "EMPIRE",
@@ -4929,7 +5036,13 @@
    "amg": true,
    "amgSrc": "DOC61 Mercenary Cards (nov 2026)",
    "amgChk": "tarjeta nueva leída a 300 ppp",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Empire",
+    "Rebel",
+    "Republic",
+    "Separatist"
+   ]
   },
   {
    "faction": "EMPIRE",
@@ -5600,7 +5713,10 @@
    "amg": true,
    "amgSrc": "DOC51_Mercenary_Commands_05-01_Update-3",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": [
+    "Empire"
+   ]
   },
   {
    "faction": "EMPIRE",
@@ -5938,7 +6054,11 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticEmpire_Units-09",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "sil": 6.36
+   "sil": 6.36,
+   "facs": [
+    "Empire",
+    "Republic"
+   ]
   },
   {
    "faction": "EMPIRE",
@@ -6129,7 +6249,11 @@
    "amgSrc": "DOC61 Mercenary Cards (nov 2026)",
    "amgChk": "tarjeta nueva leída a 300 ppp",
    "bul": 1,
-   "pts_card": 105
+   "pts_card": 105,
+   "facs": [
+    "Empire",
+    "Separatist"
+   ]
   },
   {
    "faction": "EMPIRE",
@@ -6244,7 +6368,11 @@
    "aff": "Black Sun",
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Units-3",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": [
+    "Empire",
+    "Separatist"
+   ]
   },
   {
    "faction": "EMPIRE",
@@ -6707,7 +6835,7 @@
     }
    ],
    "note": null,
-   "dup_of": 28,
+   "dup_of": 51,
    "aff": "Children of the Watch",
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-04",
@@ -12330,7 +12458,8 @@
    "amg": true,
    "amgSrc": "DOC51_RebelAlliance_Units-10",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -12449,7 +12578,8 @@
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-03",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -12635,7 +12765,8 @@
    "amg": false,
    "amgSrc": null,
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -13034,7 +13165,8 @@
    "aff": "Maul Loyalists",
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Units-6",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -13163,7 +13295,8 @@
    "amg": false,
    "amgSrc": null,
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -13222,7 +13355,8 @@
    "aff": "Clan Saxon",
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Units-5.best.txt",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -13282,7 +13416,8 @@
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-05",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "old": true
+   "old": true,
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -13412,7 +13547,8 @@
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
    "bul": 1,
    "old": true,
-   "pts_card": 115
+   "pts_card": 115,
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -13472,7 +13608,8 @@
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Units-4",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -13598,7 +13735,8 @@
    "dup_of": null,
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-05",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -13722,7 +13860,8 @@
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Units-3",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -13791,7 +13930,8 @@
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Units-3",
    "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
-   "bul": 1
+   "bul": 1,
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -14116,7 +14256,7 @@
     }
    ],
    "note": null,
-   "dup_of": 28,
+   "dup_of": 51,
    "aff": "Children of the Watch",
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-04",
@@ -14186,7 +14326,8 @@
    "dup_of": null,
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Upgrades-4",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": []
   },
   {
    "faction": "MERCENARY",
@@ -14240,7 +14381,8 @@
    "dup_of": null,
    "amg": true,
    "amgSrc": "DOC56_Mandalorian_BattleForceCards-3-08",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "facs": []
   },
   {
    "faction": "REPUBLIC",

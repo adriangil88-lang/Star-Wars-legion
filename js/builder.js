@@ -4,7 +4,7 @@ const AR=()=>root.Army||(typeof require!=='undefined'?require('./army.js'):null)
 const FACNAME={Empire:'EMPIRE',Rebel:'REBEL',Republic:'REPUBLIC',Separatist:'SEPARATIST',Mercenary:'MERCENARY'};
 const RANKS=['Commander','Operative','Corps','Special Forces','Support','Heavy'];
 const RN={Commander:'Comandante',Operative:'Agente',Corps:'Cuerpo','Special Forces':'Fuerzas Especiales',Support:'Apoyo',Heavy:'Pesada'};
-const pool=(D,fac)=>D.units.map((u,i)=>({u,i})).filter(({u})=>u.dup_of==null&&!u.retired&&!u.old&&u.img&&u.faction===(FACNAME[fac]||fac));
+const pool=(D,fac)=>D.units.map((u,i)=>({u,i})).filter(({u})=>u.dup_of==null&&!u.retired&&!u.old&&u.img&&(u.faction===(FACNAME[fac]||fac)||(u.facs&&u.facs.some(f=>FACNAME[f]===(FACNAME[fac]||fac)))));
 function check(D,army){return AR().validate(D,army)}
 // jugable: ejército 100 % legal, sin superar el límite de puntos del formato elegido (Estándar 1000 / Escaramuza 500 / Recon 600 como máximo; el límite elegido nunca excede ese tope)
 function playable(D,army){const F=AR().FORMATS[(army&&army.format)||'standard'];if(!F)return false;if((army.limit||F.default)>F.max)return false;return AR().validate(D,army).ok}
