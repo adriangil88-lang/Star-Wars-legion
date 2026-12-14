@@ -36,7 +36,7 @@ header.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;g
 .step{display:inline-flex;align-items:center;gap:4px}.step button{width:34px;min-height:34px;padding:0;font-size:18px}.step input{width:70px;text-align:center;padding:7px 4px;font-weight:700}
 /* columnas */
 .cols{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:960px){.cols{grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr)}.dock{display:none!important}.cols>div{display:block!important}.ros{position:sticky;top:72px;max-height:calc(100vh - 92px);overflow:auto}}
+@media(min-width:960px){.cols{grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr)}.dock{display:none!important}.cols>div{display:block!important}.cols>#colR{display:flex!important;flex-direction:column}.ros{flex:1}}
 .panel{background:var(--pn);border:1px solid var(--line);border-radius:var(--r);padding:12px}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ph h3{margin:0;font-size:16px}
 .search{position:relative;flex:1;min-width:140px}.search input{width:100%;padding-left:34px}.search:before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-52%);color:var(--mut);font-size:17px}
@@ -54,7 +54,7 @@ header.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;g
 .add{position:absolute;right:8px;top:8px;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:var(--ac);color:#1a1405;border:0;font-size:20px;font-weight:800;box-shadow:0 3px 10px #000a}
 .uc.cnt:after{content:attr(data-n);position:absolute;right:48px;top:12px;background:#000b;border:1px solid var(--fac);border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700}
 /* roster */
-.rk{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.rk{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:12px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .rk b{font-size:11px;padding:2px 8px;border-radius:99px;background:#0d1424;border:1px solid var(--line)}.rk b.ok{color:var(--ok);border-color:#1f6b4f}.rk b.bad{color:var(--bad);border-color:#7a2f2b}
 .abar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}.abar button{flex:1 1 30%;min-height:42px;font-size:13px;padding:6px 8px}
 .rc{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;background:#0d1424;padding:8px;margin-bottom:8px}
@@ -285,7 +285,7 @@ function draw(){if(!D)return;setTimeout(gatePlay,0);try{if(A.units.length||local
  const ar=$('army');ar.innerHTML='';const F=Army.FORMATS[A.format].ranks;
  if(!A.units.length)ar.append(mk('div','empty','Toca una unidad del catálogo para añadirla.<br><span class="sm">Necesitas al menos un comandante.</span>'));
  RO.forEach(rk=>{const L=A.units.map((e,idx)=>({e,idx,u:D.units[e.id]})).filter(x=>x.u.rank===rk);const lim=F[rk]||[0,9];if(!L.length&&!lim[0])return;
-  const st=L.length<lim[0]||L.length>lim[1]?'bad':'ok';ar.append(mk('div','rk',`<span>${RK[rk]}</span><b class="${st}">${L.length} / ${lim[0]===lim[1]?lim[0]:lim[0]+'–'+lim[1]}</b>`));
+  const nm=L.filter(x=>Army.isMerc(x.u)).length;const rkBad=res.errors.some(x=>x.indexOf('Rango '+rk+':')===0);const st=rkBad||L.length<lim[0]||L.length>lim[1]?'bad':'ok';ar.append(mk('div','rk',`<span>${RK[rk]}</span><b class="${st}">${L.length} / ${lim[0]===lim[1]?lim[0]:lim[0]+'–'+lim[1]}</b>`+(nm&&rkBad?`<small style="flex-basis:100%;opacity:.8;font-weight:400">${nm} mercenario${nm>1?'s':''} no cuenta${nm>1?'n':''} para el mínimo</small>`:'')));
   L.forEach(({e,idx,u})=>{const r=mk('div','rc');const im=mk('div','im');im.append(img(u.img));r.append(im);
    const ups=e.upgrades.map(i=>D.upgrades[i]);const tot=u.points+ups.reduce((s,x)=>s+x.points,0);
    r.insertAdjacentHTML('beforeend',`<div><div class="nm">${u.name} <span class="badge pt">${tot}</span></div><div class="sub">${u.title||''}</div><div>${ups.map(x=>`<span class="up">${x.name} · ${x.points}</span>`).join('')||'<span class="sub">sin mejoras</span>'}</div></div>`);
