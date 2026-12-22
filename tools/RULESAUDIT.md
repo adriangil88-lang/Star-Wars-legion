@@ -447,3 +447,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 65: Emergency Transponder (43 mejoras pendientes).
 - Lote 66: Smoke Grenades (42 mejoras pendientes).
 - Lote 67: Seize The Initiative, Trusted Agent (41 mejoras pendientes).
+- Lote 68: Seeker Droid, Portable Scanner, Electrobinoculars (38 mejoras pendientes).
