@@ -77,8 +77,25 @@ for(const card of ['Duel of the Fates','Standing Orders']){cases++;
   const R=attackOn(S,a,v,{split:true});if(!R){V('Fear And Dead Men','sin pool')}else{ran++;const wv=S.units[v].minis.reduce((q,m)=>q+(m.wounds||0),0)-wv0;const evF=[];CC.afterAttack(D,S,{rnd:Math.random},0,a,v,{wounds:wv,ranged:!R.melee,events:R.ev},evF);if(process.env.DBG)console.log('FEAR',wv,JSON.stringify(evF).slice(0,300),JSON.stringify(S.pend));const wa=S.units[a].minis.reduce((q,m)=>q+(m.wounds||0),0)-wa0+(S.pend||[]).filter(p=>p.eff==='woundPick'&&p.data&&p.data.uid===a).length;
    if(wv>0&&wa!==wv)V('Fear And Dead Men','Vader sufre '+wv+' Heridas y el atacante '+wa);if(wv===0)V('Fear And Dead Men (oráculo)','el escenario no hirió a Vader')}}
 
+
+// ====== LOTE 3: tras el ataque ======
+// 12) Ruthless Tactics: unidad aliada con Orden boca arriba que hace un ataque A DISTANCIA → el defensor gana 1 Observation tras el ataque (no si es cuerpo a cuerpo ni con Orden boca abajo)
+for(const [tag,faceup,ranged,want] of [['a distancia, Orden boca arriba',true,true,1],['cuerpo a cuerpo',true,false,0],['a distancia, Orden boca abajo',false,true,0]]){cases++;
+  const S=game('Rebel',['Rebel Troopers'],'Ruthless Tactics',['Stormtroopers']);const u=ids(S);const a=u[0],b=u.find(i=>S.units[i].owner===1);S.terrain=[];place(S,a,10,10);place(S,b,16,10);
+  S.units[a].order={faceup};S.units[b].tokens.observation=0;const ev=[];CC.afterAttack(D,S,{rnd:Math.random},0,a,b,{ranged,wounds:0,events:[]},ev);ran++;
+  const got=S.units[b].tokens.observation||0;if(got!==want)V('Ruthless Tactics',tag+' → esperado '+want+' Observation en el defensor y hay '+got)}
+// 13) Relentless Resistance: tras el ataque de la unidad con la Orden, atacante +2 Surge y defensor +2 Observation; solo una vez por Turno
+{cases++;const S=game('Rebel',['Rebel Troopers','Rebel Troopers'],'Relentless Resistance',['Stormtroopers']);const u=ids(S);const a=u[0],b=u.find(i=>S.units[i].owner===1);S.terrain=[];place(S,a,10,10);place(S,b,16,10);
+  S.players[1].played=so;CC.onReveal(D,S,{rnd:Math.random},[]);issue(S,[a]);S.units[a].order={faceup:true};S.tseq=S.tseq||1;const s0=S.units[a].tokens.surge||0,o0=S.units[b].tokens.observation||0;
+  CC.afterAttack(D,S,{rnd:Math.random},0,a,b,{ranged:true,wounds:0,events:[]},[]);ran++;
+  const ds=(S.units[a].tokens.surge||0)-s0,dO=(S.units[b].tokens.observation||0)-o0;
+  if(ds!==2||dO!==2)V('Relentless Resistance','1er ataque: esperado +2 Surge y +2 Observation; el motor da +'+ds+' y +'+dO);
+  CC.afterAttack(D,S,{rnd:Math.random},0,a,b,{ranged:true,wounds:0,events:[]},[]);
+  const ds2=(S.units[a].tokens.surge||0)-s0-ds,dO2=(S.units[b].tokens.observation||0)-o0-dO;
+  if(ds2!==0||dO2!==0)V('Relentless Resistance','2º ataque en el mismo Turno: «una vez por Turno» → +0/+0 y el motor da +'+ds2+'/+'+dO2)}
+
 // ====== Registro de cobertura: cartas de mando con efecto propio y caso escrito ======
-const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men'];
+const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance'];
 const OWN=D.commands.filter(c=>CC.SPEC[c.name]&&!/^When a unit is issued an Order with this card, (?:it|that unit) gains (\d|an?|one) (Aim|Dodge|Surge|Standby) tokens?\.$/.test((c.txt||'').trim()));
 const PEND=OWN.filter(c=>!COVERED.includes(c.name)).map(c=>c.name);
 console.log('cartas de mando con efecto propio:',OWN.length,'| con caso escrito:',COVERED.length,'| SIN caso escrito (pendientes de añadir):',PEND.length);
