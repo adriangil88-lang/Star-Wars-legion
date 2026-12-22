@@ -414,3 +414,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 32: Crashing Counterattack, Double the Fall, Over the Top (111 cartas con caso escrito; 53 pendientes).
 - Lote 33: I Am a Jedi, Son of Skywalker, I Like Those Odds, Smoke Screen (115 cartas con caso escrito; 49 pendientes).
 - Lote 34: Creeping Barrage, You Have Something I Want, Legacy of Mandalore, Notorious Scoundrels (119 cartas con caso escrito; 45 pendientes).
+- Lote 35: Sorry About the Mess, Reckless Diversion, Symbol of Rebellion, Family Reunion, Z-6 Jetpack Rocket, Impromptu Immolation (125 cartas con caso escrito; 39 pendientes).
