@@ -195,8 +195,29 @@ const upStartPend=R=>R.state&&(R.state.pend||[]).find(p=>p.eff==='upStart'&&p.da
  const self=tryHH(h,h);if(self&&!self[1].error)V('Helping Hand','«otro» Trooper: la unidad con la carta no puede usarla sobre sí misma');
  if(ok1&&!ok1[1].error){const r2=(()=>{const U=JSON.parse(JSON.stringify(S));U.units[h].upx={'Helping Hand':'x'};U.cur={uid:al[0],actions:2,done:[],moved:false,nMoves:0};const m=U.units[al[0]].minis[0];const a=AI_.moveTo(D,U,0,al[0],m.x,m.y+3,{});if(!a)return null;a.helpHand=h;a.jump=true;return E.apply(D,U,a)})();if(!r2)V('Helping Hand','caso de control sin Move');else if(!r2.error||!/Helping Hand/.test(r2.error))V('Helping Hand','agotada: no puede usarse otra vez ('+(r2.error||'sin error')+')')}}
 
+// ====== LOTE 11: Force Lift ======
+// [acción gratuita] Elige una barricada a Range 1 y muévela a Range 1 de su posición actual (altura 1). Agota.
+{cases++;const [S,h]=mk('Rebel','Luke Skywalker','Force Lift',[['Stormtroopers',60,0]]);
+ const bar=(id,x,y)=>({id,poly:[[x-1.5,y-.5],[x+1.5,y-.5],[x+1.5,y+.5],[x-1.5,y+.5]],h:1,type:'scatter',cover:'heavy',barricade:true,cx:x,cy:y,ang:0,owner:0});
+ S.terrain=[bar('b1',10,13)];const a0=S.cur.actions;const R=act(S,h,'Force Lift');
+ if(R.error)V('Force Lift','barricada a Range 1: debe poder usarse ('+R.error+')');else{const pd=R.state.pend&&R.state.pend[0];
+  if(R.state.cur.actions!==a0)V('Force Lift','[free action]: no gasta acciones');
+  if(!pd||pd.p!==0)V('Force Lift','pide colocar la barricada al jugador de la mejora');
+  else{const bad=E.apply(D,R.state,{t:'decide',p:0,x:10,y:19.5,ang:0});if(!bad.error)V('Force Lift','mover a más de Range 1 (6.5") de su posición actual se rechaza');
+   const bad2=E.apply(D,R.state,{t:'decide',p:0,x:10,y:19.2,ang:0});if(!bad2.error)V('Force Lift','Range 1 es 6" desde la posición actual (6.2" se rechaza)');
+   const good=E.apply(D,R.state,{t:'decide',p:0,x:10,y:18.5,ang:0.3});if(good.error)V('Force Lift','mover a 5.5" es válido ('+good.error+')');else{const t=good.state.terrain.find(q=>q.id==='b1');
+    if(!t||Math.abs(t.cx-10)>1e-6||Math.abs(t.cy-18.5)>1e-6)V('Force Lift','la barricada queda en la nueva posición');if(t&&t.h!==1)V('Force Lift','sigue siendo altura 1');
+    if(good.state.terrain.length!==1)V('Force Lift','se mueve la barricada, no se crea otra');
+    if(At.upReady(D,good.state.units[h],'Force Lift'))V('Force Lift','«exhaust»: queda agotada');
+    const again=E.apply(D,good.state,{t:'ucard',p:0,uid:h,name:'Force Lift'});if(!again.error)V('Force Lift','agotada: no se repite')}}}
+ // barricada fuera de Range 1: no hay acción
+ const [S2,h2]=mk('Rebel','Luke Skywalker','Force Lift',[['Stormtroopers',60,0]]);S2.terrain=[bar('b2',10,19)];const R2=act(S2,h2,'Force Lift');if(!R2.error)V('Force Lift','barricada a más de Range 1 (≈7.5" de hueco): no hay acción');
+ // dos barricadas, una a Range 1 y otra lejos: solo mueve la cercana
+ const [S3,h3]=mk('Rebel','Luke Skywalker','Force Lift',[['Stormtroopers',60,0]]);S3.terrain=[bar('lejos',10,25),bar('cerca',10,13)];const R3=act(S3,h3,'Force Lift');
+ if(R3.error)V('Force Lift','con 2 barricadas, la cercana basta ('+R3.error+')');else{const pd=R3.state.pend&&R3.state.pend[0];if(!pd||(pd.data&&pd.data.bar!=='cerca'))V('Force Lift','solo la barricada a Range 1 es candidata')}}
+
 // ====== LÍMITES / SIN VERIFICAR ======
-const UNVERIFIED=[['Helping Hand','Se prepara al final de la Activación de la unidad con la carta (state.js ~368): solo comprobado el agotado (x) y los filtros de uso; el ready al fin de Activación no se ejercita aquí'],
+const UNVERIFIED=[['Force Lift','«height 1»: el motor no mueve la barricada en vertical (h fijo = 1); el oráculo solo comprueba que h sigue siendo 1; el choque/solape con otras miniaturas al colocarla no se prueba aquí'],['Helping Hand','Se prepara al final de la Activación de la unidad con la carta (state.js ~368): solo comprobado el agotado (x) y los filtros de uso; el ready al fin de Activación no se ejercita aquí'],
  ['Burst Of Speed','la ficha de Immobilize en la Fase Final solo se verifica como marca (burst); la Fase Final no se ejecuta aquí'],
  ['Force Agility / Force Enhanced Defense','Disengage solo se comprueba como palabra clave de Ronda; que el escudo volteado sea máximo = Shielded 1 y el límite de fichas no se verifican más allá del caso'],
  ['Clone Medic / FX-9 / 2-1B / EV-Series / PK-Series','la cantidad quitada por Treat 1/Repair 1 (1 Herida/Veneno o 1 miniatura; Repair: Ion/daño de Vehículo) y la miniatura añadida/Noncombatant no se verifican aquí; mutación equivalente: «free» de la acción de capacidad (la rama cap de doUcard nunca gasta acciones)'],
@@ -215,7 +236,7 @@ const UNVERIFIED=[['Helping Hand','Se prepara al final de la Activación de la u
  ['Force Push','el Move de Velocidad 1 «aunque esté Engaged» y que lo resuelva el jugador de la mejora se verifican hasta la oferta del Move (jugador y Velocidad); el desplazamiento resultante no se ejecuta aquí'],
  ['Governor Pryce / Shriv Suurgav / Clone Commander Fox','«This unit gains Field Commander» y las restricciones de facción/icono Pilot no se verifican aquí (el caso equipa la mejora sin pasar por el constructor de ejércitos)']];
 // ====== Registro de cobertura ======
-const COVERED=['Force Reflexes','Targeting Relay','Sliced Comms','Force Choke','Jedi Mind Trick','Force Guidance','Force Push','Governor Pryce','Shriv Suurgav','Clone Commander Fox','Electro Grappling Line','Whipcord Launcher','Agent Kallus','Hunter','Offensive Push','Plo Koon','Ascension Cables','Call to Arms','Lok Durd','Overclock','Limiter Override','Clone Specialist','Stormtrooper Specialist','Rebel Trooper Specialist','Ki-Adi-Mundi','Pirate Captain','Onward to Victory','Herbal Medicine','Rebel Marksman','Stormtrooper Marksman','Caught in a Web','Wedge Antilles','Hatred','Clone Medic','FX-9 Medical Droid','2-1B Medical Droid','EV-Series Medical Droid','PK-Series Worker Droid','Burst Of Speed','Force Agility','Force Enhanced Defense','Command and Control Uplink','Helping Hand'];
+const COVERED=['Force Reflexes','Targeting Relay','Sliced Comms','Force Choke','Jedi Mind Trick','Force Guidance','Force Push','Governor Pryce','Shriv Suurgav','Clone Commander Fox','Electro Grappling Line','Whipcord Launcher','Agent Kallus','Hunter','Offensive Push','Plo Koon','Ascension Cables','Call to Arms','Lok Durd','Overclock','Limiter Override','Clone Specialist','Stormtrooper Specialist','Rebel Trooper Specialist','Ki-Adi-Mundi','Pirate Captain','Onward to Victory','Herbal Medicine','Rebel Marksman','Stormtrooper Marksman','Caught in a Web','Wedge Antilles','Hatred','Clone Medic','FX-9 Medical Droid','2-1B Medical Droid','EV-Series Medical Droid','PK-Series Worker Droid','Burst Of Speed','Force Agility','Force Enhanced Defense','Command and Control Uplink','Helping Hand','Force Lift'];
 const OWN=D.upgrades.filter(x=>!x.retired&&!x.dup_of&&x.txt&&/\[(card )?action|\[exhaust\]|\[free action\]|expend this card|you may flip this card/i.test(x.txt));
 const names=[...new Set(OWN.map(x=>x.name))];const PEND=names.filter(n=>!COVERED.includes(n));
 console.log('LÍMITES declarados sin verificar: '+UNVERIFIED.length);if(process.env.LIST)UNVERIFIED.forEach(x=>console.log('  · '+x[0]+': '+x[1]));

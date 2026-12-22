@@ -436,3 +436,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 54: Burst Of Speed, Force Agility, Force Enhanced Defense (inicio de Activación) (52 mejoras pendientes).
 - Lote 55: Command and Control Uplink (Fase de Mando) (51 mejoras pendientes).
 - Lote 56: Helping Hand (50 mejoras pendientes).
+- Lote 57: Force Lift (49 mejoras pendientes).
