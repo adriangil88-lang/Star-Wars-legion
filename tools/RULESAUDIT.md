@@ -408,3 +408,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 26: Crack Shot, I Rebel, Last Stand, There Is No Try, Swift Protector (88 cartas con caso escrito; 73 pendientes tras este lote según el contador del oráculo: 76). La expiración de kwAct se verifica con el flujo real endActivation.
 - Lote 27: Victory or Death!, Fight Another Day, Blast Off!, Reptilian Rampage, Sacrifice (93 cartas con caso escrito; 71 pendientes). Límites nuevos en UNVERIFIED (Sacrifice, Reptilian Rampage).
 - Lote 28: Marked For Elimination, Evasive Maneuvers, Size Matters Not, Return of the Jedi (97 cartas con caso escrito; 67 pendientes). Nota: Darth Vader no tiene valor de Courage y no puede recibir Supresión (se usa General Veers en el caso).
+- Lote 29: Implacable, Squadron On Me, Armored Cavalry (100 cartas con caso escrito; 64 pendientes). Arcos de Armored Cavalry (frente/lateral/trasera) verificados con geometría independiente y mutación.
