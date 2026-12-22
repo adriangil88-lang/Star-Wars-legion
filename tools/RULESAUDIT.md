@@ -430,3 +430,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 48: Force Guidance, Force Push, Governor Pryce, Shriv Suurgav, Clone Commander Fox (83 mejoras pendientes).
 - Lote 49: Electro Grappling Line, Whipcord Launcher, Agent Kallus, Hunter (75 mejoras pendientes).
 - Lote 50: Offensive Push, Plo Koon, Ascension Cables, Call to Arms, Lok Durd, Overclock, Limiter Override (72 mejoras pendientes).
+- Lote 51: Clone/Stormtrooper/Rebel Trooper Specialist, Ki-Adi-Mundi, Pirate Captain, Onward to Victory, Herbal Medicine, Rebel Marksman, Stormtrooper Marksman (63 mejoras pendientes).
