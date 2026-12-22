@@ -389,3 +389,9 @@ Sin cubrir: Backup (se evita en los escenarios), efectos de cartas de mejora/man
 - `card_upgrade_play_oracle.js`: 483 mejoras jugadas en partida real (~71 000 acciones IA), sin errores; comprueba equipado y número de miniaturas añadidas (mutación detectada).
 - Fliers: `flier_audit.py` lista las 7 cartas Flier citadas por las Battle Forces que no existen en ninguna fuente entregada; rango `fl` y límites de Fliers por fuerza verificados en `army_oracle.js`. No se pueden verificar sus reglas de juego sin sus cartas.
 - Límite que queda: el efecto de juego completo de cada carta con efecto propio (fuera de fichas/keywords/miniaturas) se prueba por ejecución sin errores, no por una expectativa independiente.
+
+### Ampliación 4 del Oráculo 2 (expectativas por carta)
+- `card_play_oracle.js` ahora también comprueba, desde el texto, las keywords que concede cada carta de mando jugada (a la unidad nombrada y a las unidades con Orden).
+- `card_effects_oracle.js`: expectativas escritas a mano desde el texto, con situaciones exactas (posiciones, fichas, derrotas): General Kenobi (Surge por aliada a Range 1), Crush Them! (por unidad enemiga derrotada), Supreme Commander (LOS + Range 1), We're Not Programmed, I Am No Jedi (+1 dado blanco por Dodge, máx. 3) y Full of Surprises (dados extra = Valor − Supresión). Mutaciones detectadas.
+- Not Out of it Yet implementada; Vader's Might, The Best of Us, Enemy Down! y Objective Complete! ya lo estaban.
+- Límite que queda: el resto de cartas con efecto propio se prueba por ejecución + fichas/keywords/miniaturas, sin expectativa escrita por carta (se amplía caso a caso en `card_effects_oracle.js`).

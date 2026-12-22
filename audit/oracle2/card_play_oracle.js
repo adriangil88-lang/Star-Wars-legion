@@ -4,13 +4,13 @@
 //  (3) «<Unidad nombrada> gains N <ficha>[ and N <ficha>]» y «gains <KEYWORD> this Round» incondicionales → la unidad nombrada las tiene al empezar la Activación.
 const J=require('path').resolve(__dirname,'../../js');const fs=require('fs');
 const D=JSON.parse(fs.readFileSync(J+'/../data/data.json'));
-const E=require(J+'/testprio.js')(require(J+'/state.js')),AI=require(J+'/ai.js'),CC=require(J+'/cardcmd.js');
+const At=require(J+'/attack.js');const E=require(J+'/testprio.js')(require(J+'/state.js')),AI=require(J+'/ai.js'),CC=require(J+'/cardcmd.js');
 const key=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const ui=n=>D.units.findIndex(u=>u.name===n&&!u.dup_of&&u.img);const so=D.commands.find(c=>c.name==='Standing Orders').i;
 const FAC={Empire:'Empire',Rebel:'Rebel',Republic:'Republic',Separatist:'Separatist',Mercenary:'Mercenary'};
 const viol={};const V=(k,m,x)=>{(viol[k]=viol[k]||[]).push({m,x})};
 const N={a:1,an:1,one:1,two:2,three:3};const num=x=>N[String(x).toLowerCase()]||+x;
-const PRE={};const DATOS=['AI Coordination'];let played=0,skippedC=0,tokChecks=0,issuedChecks=0;
+const PRE={};const DATOS=['AI Coordination'];let kwChecks=0,played=0,skippedC=0,tokChecks=0,issuedChecks=0;
 const ONLY=process.env.ONLY;for(const c of D.commands){if(ONLY&&c.name!==ONLY)continue;const sp=CC.SPEC[c.name];if(!sp||!FAC[c.faction])continue;
   const names=new Set();String(c.req||'').split(/&|\band\b|,/i).forEach(x=>{const k=key(x);if(!k)return;const u=D.units.find(u=>key(u.name)===k&&u.img);if(u)names.add(u.name)});
   String(c.units||'').split(/&|\band\b|,/i).forEach(x=>{const k=key(x.replace(/\d+ /,''));const u=D.units.find(u=>key(u.name)===k&&u.img);if(u)names.add(u.name)});
@@ -36,11 +36,25 @@ const ONLY=process.env.ONLY;for(const c of D.commands){if(ONLY&&c.name!==ONLY)co
   if(m&&!/\bif\b|\bor\b/i.test(c.txt.split(/(?<=\.)\s+/).find(s=>/issued an Order with this card/.test(s))||'')){issuedChecks++;const t=m[2].toLowerCase(),n=num(m[1]);
     if(!ordered.length&&DATOS.includes(c.name))V('DATO','«'+c.name+'»: la carta del juego no tiene definida a quién da Órdenes (units=null, sin imagen oficial): el motor no emite ninguna Orden','pendiente de la carta oficial');else if(!ordered.length)V('ORDEN','«'+c.name+'»: ninguna unidad recibió Orden',all.length+' unidades');
     ordered.forEach(u=>{if((u.tokens[t]||0)<n)V('FICHA','«'+c.name+'»: la unidad '+D.units[u.def].name+' con Orden tiene '+(u.tokens[t]||0)+' '+t+' y el texto dice '+n,JSON.stringify(u.tokens))})}
+
+  // (4) keywords concedidas por el texto: «<Nombre> gains KW[, KW and KW] this Round» y «When a unit is issued an Order with this card, it gains KW this Round»
+  const norm=x=>x.toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');
+  const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+  const has=(u,k)=>{const nk=norm(k);return At.ukw(D,u).some(x=>{const nx=norm(x);return nx===nk||nx.includes(nk)||lev(nx,nk)<=Math.max(2,Math.ceil(nk.length/4))})};
+  const KWRE=/^(?:[A-Z][A-Za-z'’\-]*(?: [A-Z][A-Za-z'’\-]*)*)(?: \d+)?(?:: [A-Za-z ]+)?$/i;
+  const kwlist=t=>t.split(/,\s*(?:and\s+)?|\s+and\s+/).map(x=>x.trim()).filter(x=>x&&KWRE.test(x)&&!/\b(token|unit|units|action|attack|speed|move|range|order|orders|wound|wounds|upgrade)\b/i.test(x));
+  c.txt.split(/(?<=\.)\s+/).forEach(s=>{s=s.trim();
+    let g=/^(?:This Round, )?([A-Z][\w'’\-. ]+?) gains ([^.]+?) this Round\.?$/i.exec(s);
+    if(g&&!/\bif\b|\bwhile\b|\bwhen\b|\buntil\b|\bone\b|\bor\b|\btoken/i.test(g[2])){const u=mine.find(x=>key(D.units[x.def].name)===key(g[1]));
+      if(u)kwlist(g[2]).forEach(k=>{kwChecks++;if(!has(u,k))V('KW-NOMBRADA','«'+c.name+'»: '+g[1]+' debería tener «'+k+'» esta Ronda y tiene ['+At.ukw(D,u).join('|')+']','')})}
+    g=/^When a(?:n allied| friendly)? unit is issued an Order with this card, (?:it|that unit) gains ([^.]+?) this Round\.?$/i.exec(s);
+    if(g&&!/\bif\b|\bor\b|\btoken/i.test(g[1])){ordered.forEach(u=>kwlist(g[1]).forEach(k=>{kwChecks++;if(!has(u,k))V('KW-ORDEN','«'+c.name+'»: la unidad '+D.units[u.def].name+' con Orden debería tener «'+k+'» esta Ronda','['+At.ukw(D,u).join('|')+']')}))}
+  });
   // (3) unidad nombrada que gana fichas
   c.txt.split(/(?<=\.)\s+/).forEach(s=>{const g=/^(?:This Round, )?([A-Z][\w'’\-. ]+?) gains (\d|an?|one) (Aim|Dodge|Surge) tokens?(?: and (\d|an?|one) (Aim|Dodge|Surge) tokens?)?\.?$/.exec(s.trim());if(!g)return;
     const nm=g[1].trim();const u=mine.find(x=>key(D.units[x.def].name)===key(nm));if(!u)return;tokChecks++;
     [[g[3],g[2]],[g[5],g[4]]].forEach(([t,n])=>{if(!t)return;t=t.toLowerCase();if((u.tokens[t]||0)<num(n))V('FICHA-NOMBRADA','«'+c.name+'»: '+nm+' debería tener '+num(n)+' '+t+' y tiene '+(u.tokens[t]||0),JSON.stringify(u.tokens))})});
 }
-console.log('precondición no montable (Ronda 1 / carta de una unidad concreta fuera del ejército):',Object.keys(PRE).join('; '));console.log('cartas de mando jugadas en partida real',played,'| sin ejército posible',skippedC,'| comprobaciones de fichas por Orden',issuedChecks,'| fichas a unidad nombrada',tokChecks);
+console.log('precondición no montable (Ronda 1 / carta de una unidad concreta fuera del ejército):',Object.keys(PRE).join('; '));console.log('cartas de mando jugadas en partida real',played,'| sin ejército posible',skippedC,'| comprobaciones de fichas por Orden',issuedChecks,'| fichas a unidad nombrada',tokChecks,'| keywords de la carta',kwChecks);
 let n=0;for(const k in viol){console.log(k,viol[k].length);viol[k].slice(0,25).forEach(v=>console.log('   ',v.m,'|',v.x));n+=viol[k].length}
 console.log(n?'VIOLACIONES '+n:'SIN VIOLACIONES');

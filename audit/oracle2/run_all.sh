@@ -15,3 +15,4 @@ node card_coverage.js | tail -2
 python3 flier_audit.py | tail -3
 node card_play_oracle.js | tail -4
 node card_upgrade_play_oracle.js | tail -3
+node card_effects_oracle.js | tail -3
