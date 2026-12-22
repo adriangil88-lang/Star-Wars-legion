@@ -150,8 +150,27 @@ for(const [card,fn] of [
 for(const [tag,nm,want] of [['Corps Trooper',CORPSTR,true],['no Corps (Heavy/vehículo)',VEHN,false]]){cases++;const S=game('Rebel',[nm],'Debark for Ground Assault',['Stormtroopers']);const u=ids(S);place(S,u[0],10,10);issue(S,[u[0]]);
   const spur=hasK(S,u[0],/^Spur$/i),wk=(S.units[u[0]].wkRound||[]).includes('Suppressive');if(spur!==want||wk!==want)V('Debark for Ground Assault',tag+' → Spur/arma Suppressive esperado '+want+' y el motor '+spur+'/'+wk)}
 
+// ====== LOTE 8: cartas con elección al recibir la Orden (opciones y resultado según el texto) ======
+const CFX=require(J+'/cardfx.js');const ans=(S,u,c)=>{const pd=(S.pend||[]).find(p=>p.eff==='cmdOpt'&&p.data.uid===u);if(!pd)return false;CFX.effects.cmdOpt(D,S,{rnd:Math.random},pd,{choice:c},[]);return true};
+const CH=[ // [carta, unidad, opciones esperadas (texto), [opción, ficha esperada tras elegirla y Supresión inicial 2]]
+ ['Roger, Roger!','Rebel Troopers',['dodge','surge'],[['dodge',{dodge:1,surge:0}],['surge',{dodge:0,surge:1}]]],
+ ['Attack Of the Clones','Rebel Troopers',['surge','unsupp'],[['surge',{surge:1,suppression:2}],['unsupp',{surge:0,suppression:1}]]],
+ ['Flexible Strategy','Rebel Troopers',['unsupp','move'],[['unsupp',{suppression:1}]]],
+ ['Flexible Strategy',VEHN,['aim','dodge'],[['aim',{aim:1,dodge:0}],['dodge',{aim:0,dodge:1}]]],
+ ['Speak Softly and Drive a Big Tank','Rebel Troopers',['move','aim','dodge'],[['aim',{aim:1,dodge:0}],['dodge',{aim:0,dodge:1}]]],
+ ['Unstoppable Advance','Rebel Troopers',['move'],[]],
+ ['Courage of the Rebellion','Rebel Troopers',['recover'],[]],
+ ['Imperial Discipline','Stormtroopers',['recover'],[]]];
+for(const [card,nm,want,res] of CH){cases++;const fac=card==='Imperial Discipline'?'Empire':'Rebel';
+  const S=game(fac,[nm],card,['Stormtroopers']);const u=ids(S);place(S,u[0],10,10);S.players[1].played=so;S.units[u[0]].tokens.suppression=2;issue(S,[u[0]]);
+  const pd=(S.pend||[]).find(p=>p.eff==='cmdOpt'&&p.data.uid===u[0]);if(!pd){V(card,'no ofrece ninguna elección');continue}
+  const got=pd.opts.filter(o=>o!=='skip').map(o=>o.replace('movefull','move')).sort().join(),w=want.slice().sort().join();if(got!==w)V(card,'opciones esperadas ['+w+'] y el motor ofrece ['+got+']');
+  if(!pd.opts.includes('skip')&&card!=='Roger, Roger!')V(card,'«may»: debe poder no hacer nada (skip)');if(pd.opts.includes('skip')&&card==='Roger, Roger!')V(card,'«gains 1 Dodge token or 1 Surge token» no es opcional');
+  for(const [opt,exp] of res){const S2=game(fac,[nm],card,['Stormtroopers']);const u2=ids(S2);place(S2,u2[0],10,10);S2.players[1].played=so;S2.units[u2[0]].tokens.suppression=2;issue(S2,[u2[0]]);ans(S2,u2[0],opt);
+   for(const [k,v] of Object.entries(exp))if(tk(S2,u2[0],k)!==v)V(card,'elegir «'+opt+'» → '+k+' esperado '+v+' y es '+tk(S2,u2[0],k))}}
+
 // ====== Registro de cobertura: cartas de mando con efecto propio y caso escrito ======
-const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire','Bring It Down!','Constantly Alert','Hold at Any Cost','Hiding in Plain Sight','We Need Reinforcements','I Care Not for your Struggles','For the Cause','Moment of Consideration','AI Coordination','Debark for Ground Assault'];
+const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire','Bring It Down!','Constantly Alert','Hold at Any Cost','Hiding in Plain Sight','We Need Reinforcements','I Care Not for your Struggles','For the Cause','Moment of Consideration','AI Coordination','Debark for Ground Assault','Roger, Roger!','Attack Of the Clones','Flexible Strategy','Speak Softly and Drive a Big Tank','Unstoppable Advance','Courage of the Rebellion','Imperial Discipline'];
 const OWN=D.commands.filter(c=>CC.SPEC[c.name]&&!/^When a unit is issued an Order with this card, (?:it|that unit) gains (\d|an?|one) (Aim|Dodge|Surge|Standby) tokens?\.$/.test((c.txt||'').trim()));
 const PEND=OWN.filter(c=>!COVERED.includes(c.name)).map(c=>c.name);
 console.log('cartas de mando con efecto propio:',OWN.length,'| con caso escrito:',COVERED.length,'| SIN caso escrito (pendientes de añadir):',PEND.length);
