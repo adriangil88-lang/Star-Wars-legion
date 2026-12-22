@@ -428,3 +428,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 46: Combined Arms. TODAS las cartas de mando con efecto propio (161) tienen caso escrito. Siguiente: mejoras (upgrades) con efecto propio.
 - Lote 47: nuevo audit/oracle2/upgrade_effects_oracle.js (mejoras con acción/efecto propio, 93 detectadas): Force Reflexes, Targeting Relay, Sliced Comms, Force Choke, Jedi Mind Trick (88 pendientes).
 - Lote 48: Force Guidance, Force Push, Governor Pryce, Shriv Suurgav, Clone Commander Fox (83 mejoras pendientes).
+- Lote 49: Electro Grappling Line, Whipcord Launcher, Agent Kallus, Hunter (75 mejoras pendientes).
