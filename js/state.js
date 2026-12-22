@@ -741,6 +741,7 @@ function doMove(D,S,a,ev,err){
    else if(Math.abs(Geo.wrapA(aF-(m0.ang||0)))>0.02)return err('para girar sin moverse use Pivot');
    if(!live.every(i=>Math.abs(Geo.wrapA((a.pos[i].ang||0)-aF))<0.02))return err('peanas con muesca: todas las miniaturas con la orientación del líder')}}
  if(!Geo.cohesionOk(leader,live.slice(1).map(i=>shapes[i])))return err('cohesión');
+ for(let q1=0;q1<live.length;q1++)for(let q2=q1+1;q2<live.length;q2++)if(Geo.overlap(shapes[live[q1]],shapes[live[q2]]))return err('solape entre miniaturas de la misma unidad'); // las peanas no pueden quedar solapadas
  for(const o of S.objs||[])if(o.bane&&!o.revealed&&live.some(i=>Geo.overlap(shapes[i],{t:'c',x:o.x,y:o.y,r:o.r||0.5})))return err('no puede terminar solapando una ficha Bane')
  // sin solapes con otras unidades
  for(const id in S.units){if(id===a.uid)continue;const o=S.units[id];if(!o.deployed)continue;const ok=D.units[o.def];
