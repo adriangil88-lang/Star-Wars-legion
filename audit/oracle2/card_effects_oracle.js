@@ -119,8 +119,23 @@ for(const [card,key] of [['Ruthless Tactics','ruthObs'],['Bring It Down!','bidOb
   const sup=S.units[b].tokens.suppression||0;SUPB[card]=SUPB[card]||{};SUPB[card][ans+obs0]=sup}
 for(const c of ['Ruthless Tactics','Bring It Down!']){const m=SUPB[c];if(m&&m.use2!==undefined&&m.no2!==undefined&&m.use2!==m.no2+1)V(c,'gastar Observation → SUPPRESSIVE: el defensor debe acabar con 1 Supresión más que sin gastar ('+m.no2+') y acaba con '+m.use2);if(m&&m.use0!==undefined&&m.use0!==m.no2)V(c,'sin Observation que gastar no hay SUPPRESSIVE: Supresión esperada '+m.no2+' y es '+m.use0)}
 
+
+// ====== LOTE 6: fichas por Orden (texto de la carta) ======
+const VEHN=D.units.find(x=>x.faction==='REBEL'&&/Vehicle/.test(x.type||'')&&!x.dup_of&&x.weapons&&x.weapons.length).name;
+const tk=(S,i,k)=>S.units[i].tokens[k]||0;
+// 17) Constantly Alert: 1 Aim por cada unidad enemiga a Range 1; si no gana ninguna Aim, gana 1 Standby
+for(const k of [0,1,2]){cases++;const S=game('Rebel',['Rebel Troopers'],'Constantly Alert',['Stormtroopers','Stormtroopers','Stormtroopers']);const u=ids(S);const a=u[0],en=u.filter(i=>S.units[i].owner===1);S.terrain=[];place(S,a,10,10);
+  en.forEach((e,i)=>place(S,e,i<k?[13,10,13][i]:40+i*8,i<k?[14,13,17][i]:40+i*8));issue(S,[a]);
+  const wantA=k,wantS=k===0?1:0;if(tk(S,a,'aim')!==wantA||tk(S,a,'standby')!==wantS)V('Constantly Alert',k+' enemigas a Range 1 → esperado '+wantA+' Aim y '+wantS+' Standby; motor '+tk(S,a,'aim')+'/'+tk(S,a,'standby'))}
+// 18) Hold at Any Cost: solo una unidad Trooper gana 1 Aim y 1 Standby
+for(const [tag,nm,want] of [['Trooper','Rebel Troopers',1],['no Trooper (vehículo)',VEHN,0]]){cases++;const S=game('Rebel',[nm],'Hold at Any Cost',['Stormtroopers']);const u=ids(S);const a=u[0];place(S,a,10,10);issue(S,[a]);
+  if(tk(S,a,'aim')!==want||tk(S,a,'standby')!==want)V('Hold at Any Cost',tag+' → esperado '+want+' Aim y '+want+' Standby; motor '+tk(S,a,'aim')+'/'+tk(S,a,'standby'))}
+// 19) Hiding in Plain Sight: las unidades con la Orden ganan Inconspicuous (las demás no)
+{cases++;const S=game('Rebel',['Rebel Troopers','Rebel Troopers'],'Hiding in Plain Sight',['Stormtroopers']);const u=ids(S);place(S,u[0],10,10);place(S,u[1],20,10);S.players[1].played=so;CC.onReveal(D,S,{rnd:Math.random},[]);issue(S,[u[0]]);
+  const has=i=>At.ukw(D,S.units[i]).some(k=>/^Inconspicuous$/i.test(k));if(!has(u[0]))V('Hiding in Plain Sight','la unidad con la Orden debe ganar Inconspicuous');if(has(u[1]))V('Hiding in Plain Sight','una unidad sin la Orden no debe tener Inconspicuous')}
+
 // ====== Registro de cobertura: cartas de mando con efecto propio y caso escrito ======
-const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire','Bring It Down!'];
+const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire','Bring It Down!','Constantly Alert','Hold at Any Cost','Hiding in Plain Sight'];
 const OWN=D.commands.filter(c=>CC.SPEC[c.name]&&!/^When a unit is issued an Order with this card, (?:it|that unit) gains (\d|an?|one) (Aim|Dodge|Surge|Standby) tokens?\.$/.test((c.txt||'').trim()));
 const PEND=OWN.filter(c=>!COVERED.includes(c.name)).map(c=>c.name);
 console.log('cartas de mando con efecto propio:',OWN.length,'| con caso escrito:',COVERED.length,'| SIN caso escrito (pendientes de añadir):',PEND.length);
