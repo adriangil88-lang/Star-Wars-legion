@@ -412,3 +412,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 30: Common Cause, Deploy The Garrison, Aerial Assault, Tactical Strike (104 cartas con caso escrito; 60 pendientes). Nota: CardFx.startActivation (Tactical Strike…) solo corre con S.adv, que fija CardFx.setup en partida real.
 - Lote 31: Brutal Enforcer, Ferocious Leadership, Not Out of it Yet, In the Trenches (108 cartas con caso escrito; 56 pendientes).
 - Lote 32: Crashing Counterattack, Double the Fall, Over the Top (111 cartas con caso escrito; 53 pendientes).
+- Lote 33: I Am a Jedi, Son of Skywalker, I Like Those Odds, Smoke Screen (115 cartas con caso escrito; 49 pendientes).
