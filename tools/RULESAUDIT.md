@@ -442,3 +442,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 60: Backworld Medic (BUG REAL corregido: es acción gratuita; el motor gastaba 1 acción) (46 mejoras pendientes).
 - Lote 61: Unstable Astromech + auditoría de coherencia texto↔UPACT (45 mejoras pendientes).
 - Lote 62: Improvised Orders (44 mejoras pendientes).
+- Lote 63: Tranquility (43 mejoras pendientes).
