@@ -426,3 +426,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 44: They Too Will Suffer. FALLO REAL CORREGIDO: la carta dice Operative, Special Forces, Support o Heavy (el motor usaba Corps en lugar de Operative); test actualizado. (2 pendientes: Seize What Power We Can, Combined Arms)
 - Lote 45: Seize What Power We Can (1 pendiente: Combined Arms).
 - Lote 46: Combined Arms. TODAS las cartas de mando con efecto propio (161) tienen caso escrito. Siguiente: mejoras (upgrades) con efecto propio.
+- Lote 47: nuevo audit/oracle2/upgrade_effects_oracle.js (mejoras con acción/efecto propio, 93 detectadas): Force Reflexes, Targeting Relay, Sliced Comms, Force Choke, Jedi Mind Trick (88 pendientes).
