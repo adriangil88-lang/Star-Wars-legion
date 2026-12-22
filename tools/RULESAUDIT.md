@@ -422,3 +422,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 40: A Machine Made For Killing, Lying in Wait, Making His Way in the Galaxy, A Simple Man, I'm in Control, Independent Programming (153 cartas con caso; 11 pendientes).
 - Lote 41: New Ways To Motivate Them, I'm Your Worst Nightmare, Anti-Capture Protocols, The Phantom Menace, Mechanical Carnage (158 cartas con caso; 6 pendientes).
 - Lote 42: We Do What We Do, ISB Investigation (160 cartas con caso; 4 pendientes: Seize What Power We Can, Combined Arms, Size Matters Sometimes, They Too Will Suffer).
+- Lote 43: Size Matters Sometimes (3 pendientes: Seize What Power We Can, Combined Arms, They Too Will Suffer).
