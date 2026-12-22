@@ -169,6 +169,20 @@ const upStartPend=R=>R.state&&(R.state.pend||[]).find(p=>p.eff==='upStart'&&p.da
 {cases++;const [S,h]=mk('Rebel','Rebel Troopers','Force Enhanced Defense',[['Stormtroopers',60]]);if(!At.ukw(D,S.units[h]).some(k=>/^Shielded 1$/i.test(k)))V('Force Enhanced Defense','gana Shielded 1');S.units[h].sh=0;const R=startAct(S,h);
  if(R.error)V('Force Enhanced Defense','no se puede activar: '+R.error);else{const q=upStartPend(R);if(!q||q.data.up!=='Force Enhanced Defense')V('Force Enhanced Defense','ofrece voltear 1 Escudo inactivo');else{const T=E.apply(D,R.state,{t:'decide',p:q.p,choice:'use'}).state;if(T.units[h].sh!==1)V('Force Enhanced Defense','voltea 1 ficha de Escudo (0 → '+T.units[h].sh+')');const T0=E.apply(D,R.state,{t:'decide',p:q.p,choice:'skip'}).state;if(T0.units[h].sh!==0)V('Force Enhanced Defense','«puede»: si no quiere no voltea')}}}
 
+// ====== LOTE 9: Command and Control Uplink (Fase de Mando) ======
+// Tras revelar las cartas de mando y antes de determinar la Prioridad, puedes gastar la carta: tu carta revelada cuenta 1 pip menos hasta el final de la Ronda
+{cases++;const two=D.commands.filter(c=>c.pip===2&&!E.parseOrders(c.units).named.length&&!E.cardNeed(D,c)&&c.i!==so).slice(0,2);
+ const mkU=(sel)=>{let S=E.newGame(D,[{faction:'Empire',units:[{id:ui('Darth Vader')},{id:ui('Imperial Officer'),upgrades:[upi('Command and Control Uplink')]}],hand:[two[0].i,so]},{faction:'Rebel',units:[{id:ui('Luke Skywalker')}],hand:[two[1].i,so]}],5,{});
+  const R1=E.apply(D,S,{t:'selectCard',p:1,card:two[1].i});S=R1.state;if(sel){const mid=S.pend&&S.pend.length;if(mid)V('Command and Control Uplink','no se ofrece antes de revelar las cartas')}
+  return E.apply(D,S,{t:'selectCard',p:0,card:two[0].i})};
+ const R=mkU(true);if(R.error)V('Command and Control Uplink','selectCard: '+R.error);else{let S=R.state;const pd=S.pend&&S.pend[0];
+  if(!pd||pd.eff!=='uplink'||pd.p!==0)V('Command and Control Uplink','se ofrece al revelar, antes de la Prioridad, al dueño de la carta');else{
+   const off=pd.opts.slice().sort().join();if(off!=='skip,use')V('Command and Control Uplink','«puedes»: opciones usar/omitir ('+off+')');
+   const T=E.apply(D,S,{t:'decide',p:0,choice:'use'}).state;const up=Object.values(T.units).find(u=>u.upgrades&&u.upgrades.includes&&0);
+   const hold=T.players[0].units[1];if(At.upReady(D,T.units[hold],'Command and Control Uplink'))V('Command and Control Uplink','«expend»: la carta queda gastada');if((T.units[hold].upx||{})['Command and Control Uplink']!=='X')V('Command and Control Uplink','«expend»: queda gastada (X), no solo agotada ('+JSON.stringify(T.units[hold].upx)+')');
+   if(T.priority!==0)V('Command and Control Uplink','2 pips −1 = 1 contra 2: gana la Prioridad el jugador 0 ('+T.priority+')');
+   const U=E.apply(D,S,{t:'decide',p:0,choice:'skip'}).state;const h2=U.players[0].units[1];if(!At.upReady(D,U.units[h2],'Command and Control Uplink'))V('Command and Control Uplink','si no se usa, la carta sigue lista');if(U.pipAdj&&U.pipAdj[0])V('Command and Control Uplink','si no se usa, los pips no cambian')}}}
+
 // ====== LÍMITES / SIN VERIFICAR ======
 const UNVERIFIED=[
  ['Burst Of Speed','la ficha de Immobilize en la Fase Final solo se verifica como marca (burst); la Fase Final no se ejecuta aquí'],
@@ -189,7 +203,7 @@ const UNVERIFIED=[
  ['Force Push','el Move de Velocidad 1 «aunque esté Engaged» y que lo resuelva el jugador de la mejora se verifican hasta la oferta del Move (jugador y Velocidad); el desplazamiento resultante no se ejecuta aquí'],
  ['Governor Pryce / Shriv Suurgav / Clone Commander Fox','«This unit gains Field Commander» y las restricciones de facción/icono Pilot no se verifican aquí (el caso equipa la mejora sin pasar por el constructor de ejércitos)']];
 // ====== Registro de cobertura ======
-const COVERED=['Force Reflexes','Targeting Relay','Sliced Comms','Force Choke','Jedi Mind Trick','Force Guidance','Force Push','Governor Pryce','Shriv Suurgav','Clone Commander Fox','Electro Grappling Line','Whipcord Launcher','Agent Kallus','Hunter','Offensive Push','Plo Koon','Ascension Cables','Call to Arms','Lok Durd','Overclock','Limiter Override','Clone Specialist','Stormtrooper Specialist','Rebel Trooper Specialist','Ki-Adi-Mundi','Pirate Captain','Onward to Victory','Herbal Medicine','Rebel Marksman','Stormtrooper Marksman','Caught in a Web','Wedge Antilles','Hatred','Clone Medic','FX-9 Medical Droid','2-1B Medical Droid','EV-Series Medical Droid','PK-Series Worker Droid','Burst Of Speed','Force Agility','Force Enhanced Defense'];
+const COVERED=['Force Reflexes','Targeting Relay','Sliced Comms','Force Choke','Jedi Mind Trick','Force Guidance','Force Push','Governor Pryce','Shriv Suurgav','Clone Commander Fox','Electro Grappling Line','Whipcord Launcher','Agent Kallus','Hunter','Offensive Push','Plo Koon','Ascension Cables','Call to Arms','Lok Durd','Overclock','Limiter Override','Clone Specialist','Stormtrooper Specialist','Rebel Trooper Specialist','Ki-Adi-Mundi','Pirate Captain','Onward to Victory','Herbal Medicine','Rebel Marksman','Stormtrooper Marksman','Caught in a Web','Wedge Antilles','Hatred','Clone Medic','FX-9 Medical Droid','2-1B Medical Droid','EV-Series Medical Droid','PK-Series Worker Droid','Burst Of Speed','Force Agility','Force Enhanced Defense','Command and Control Uplink'];
 const OWN=D.upgrades.filter(x=>!x.retired&&!x.dup_of&&x.txt&&/\[(card )?action|\[exhaust\]|\[free action\]|expend this card|you may flip this card/i.test(x.txt));
 const names=[...new Set(OWN.map(x=>x.name))];const PEND=names.filter(n=>!COVERED.includes(n));
 console.log('LÍMITES declarados sin verificar: '+UNVERIFIED.length);if(process.env.LIST)UNVERIFIED.forEach(x=>console.log('  · '+x[0]+': '+x[1]));
