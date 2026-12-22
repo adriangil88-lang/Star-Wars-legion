@@ -51,7 +51,7 @@ function poolOptions(D,S,atkId,defId,ls,ov,beam){ // beam: ataque adicional de B
    const isOv=(w.kw||[]).some(k=>/^Overrun/.test(k));if(ov){if(isOv&&idx===liveMinis(D,A)[0].id.split(':')[1]*1)ws.push(wi);return}if(isOv)return;const r=parseRange(w.rng);if(imm1&&r.max===1)return;if(ls&&(w.kw||[]).includes('Long Shot')&&r.max>0)r.max++;{const cp=A.rngPlus?4:(A.rngRd&&A.rngRd.r===S.round?A.rngRd.cap:0);if(cp&&r.max>0&&r.max<cp&&!/melee/.test(w.rng))r.max=Math.min(r.max+1,cp)}const isMelee=r.max===0||/melee/.test(w.rng);
    if(beam&&!(w.kw||[]).some(k=>/^Beam \d+$/.test(k)))return;const okRange=band>=r.min&&(band<=r.max||!!beam);
    if(r.max===0){if(!melee)return}else if(melee&&!/melee/.test(w.rng))return; // arma a distancia no si hay Melee
-   if(engaged&&r.max>0&&!/melee/.test(w.rng)&&!(w.kw||[]).includes('Versatile'))return;
+   if(engaged&&r.max>0&&!/melee/.test(w.rng)&&!(w.kw||[]).includes('Versatile')&&!(A.wkRound||[]).includes('Versatile'))return;
    if(!ov&&r.max>0&&!/melee/.test(w.rng)&&(S.noRangedAt||[]).includes(defId))return; // Sacrifice
    if(defEng&&!A.token&&!melee&&r.max>0&&!/melee/.test(w.rng))return; // una unidad Engaged no es objetivo de ataques a distancia
    if(!okRange&&!(melee&&/melee/.test(w.rng)))return;if(!fixedOk(w,mi,dm,A))return;ws.push(wi)});
