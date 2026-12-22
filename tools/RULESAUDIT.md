@@ -445,3 +445,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 63: Tranquility (43 mejoras pendientes).
 - Lote 64: Extra Supplies (44 mejoras pendientes).
 - Lote 65: Emergency Transponder (43 mejoras pendientes).
+- Lote 66: Smoke Grenades (42 mejoras pendientes).
