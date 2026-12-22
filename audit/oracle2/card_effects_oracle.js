@@ -179,8 +179,18 @@ for(const card of ['Defiance','Grroooogrrraaaawrrrrrrrrmph'])
  for(const [tag,ord,cm,wound,want] of [['herida/baja y Comandante Wookiee','Wookiee Warriors','Wookiee Chieftain',true,1],['sin heridas','Wookiee Warriors','Wookiee Chieftain',false,0],['herida pero Comandante no Wookiee','Wookiee Warriors','Darth Vader',true,0],['unidad no Wookiee con baja','Rebel Troopers','Wookiee Chieftain',true,1]]){cases++;
   const [S,a]=wk(card,ord,cm,wound);for(const k of ['aim','dodge','surge'])if(tk(S,a,k)!==want)V(card,tag+' → '+k+' esperado '+want+' y es '+tk(S,a,k))}
 
+// ====== LOTE 10 ======
+// 22) Covert Observation (la juega el rival): cuando una unidad enemiga recibe una Orden con una carta de mando gana 1 Supresión
+for(const [tag,cov,want] of [['con la carta activa',true,1],['control sin la carta',false,0]]){cases++;
+  const S=game('Rebel',['Rebel Troopers'],'Standing Orders',['Stormtroopers']);const u=ids(S);place(S,u[0],10,10);S.players[1].played=cov?ci('Covert Observation'):so;S.units[u[0]].tokens.suppression=0;issue(S,[u[0]]);
+  if(tk(S,u[0],'suppression')!==want)V('Covert Observation',tag+' → Supresión esperada '+want+' y es '+tk(S,u[0],'suppression'))}
+// 23) Recon Division: esta Ronda cada unidad Trooper aliada gana Observe 1 (un vehículo no)
+for(const [tag,nm,want] of [['Trooper','Rebel Troopers',true],['vehículo',VEHN,false]]){cases++;
+  const S=game('Rebel',[nm],'Recon Division',['Stormtroopers']);const u=ids(S);place(S,u[0],10,10);S.players[1].played=so;const b0=hasK(S,u[0],/^Observe 1$/i);CC.onReveal(D,S,{rnd:Math.random},[]);
+  const got=hasK(S,u[0],/^Observe 1$/i)&&!b0;if(got!==want)V('Recon Division',tag+' → Observe 1 esperado '+want+' y el motor '+got)}
+
 // ====== Registro de cobertura: cartas de mando con efecto propio y caso escrito ======
-const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire','Bring It Down!','Constantly Alert','Hold at Any Cost','Hiding in Plain Sight','We Need Reinforcements','I Care Not for your Struggles','For the Cause','Moment of Consideration','AI Coordination','Debark for Ground Assault','Roger, Roger!','Attack Of the Clones','Flexible Strategy','Speak Softly and Drive a Big Tank','Unstoppable Advance','Courage of the Rebellion','Imperial Discipline','Daring Defense','YHWARGGHHHHHHHHHH!','MROWGH GHRRMROWRIG!','Get In Position','Defiance','Grroooogrrraaaawrrrrrrrrmph'];
+const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire','Bring It Down!','Constantly Alert','Hold at Any Cost','Hiding in Plain Sight','We Need Reinforcements','I Care Not for your Struggles','For the Cause','Moment of Consideration','AI Coordination','Debark for Ground Assault','Roger, Roger!','Attack Of the Clones','Flexible Strategy','Speak Softly and Drive a Big Tank','Unstoppable Advance','Courage of the Rebellion','Imperial Discipline','Daring Defense','YHWARGGHHHHHHHHHH!','MROWGH GHRRMROWRIG!','Get In Position','Defiance','Grroooogrrraaaawrrrrrrrrmph','Covert Observation','Recon Division'];
 const OWN=D.commands.filter(c=>CC.SPEC[c.name]&&!/^When a unit is issued an Order with this card, (?:it|that unit) gains (\d|an?|one) (Aim|Dodge|Surge|Standby) tokens?\.$/.test((c.txt||'').trim()));
 const PEND=OWN.filter(c=>!COVERED.includes(c.name)).map(c=>c.name);
 console.log('cartas de mando con efecto propio:',OWN.length,'| con caso escrito:',COVERED.length,'| SIN caso escrito (pendientes de añadir):',PEND.length);
