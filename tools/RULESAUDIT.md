@@ -437,3 +437,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 55: Command and Control Uplink (Fase de Mando) (51 mejoras pendientes).
 - Lote 56: Helping Hand (50 mejoras pendientes).
 - Lote 57: Force Lift (49 mejoras pendientes).
+- Lote 58: Insatiable Curiosity (48 mejoras pendientes).
