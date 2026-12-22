@@ -22,3 +22,4 @@ cd ../oracle4 && node geo_oracle.js | tail -3
 cd ../oracle5 && node los_oracle.js | tail -3
 cd ../oracle6 && node attack_flow_oracle.js | tail -3
 cd ../oracle7 && node mission_oracle.js | tail -3
+cd ../oracle8 && node standby_oracle.js | tail -3
