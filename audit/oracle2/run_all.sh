@@ -17,3 +17,4 @@ node card_play_oracle.js | tail -4
 node card_upgrade_play_oracle.js | tail -3
 node card_effects_oracle.js | tail -3
 node upgrade_effects_oracle.js | tail -3
+cd ../oracle3 && node flow_oracle.js | tail -3
