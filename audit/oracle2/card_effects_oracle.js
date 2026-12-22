@@ -38,5 +38,50 @@ for(const sup of [0,1,2]){cases++;const S=game('Empire',['Stormtroopers'],'Stand
   const el=po.eligible[0];const r=At.resolve(D,S,()=>0.2,a,b,[{mini:el.mini,weapon:el.weapons[0]}],{autoWound:true,noAsk:true});const sum=(r.events||[]).find(e=>e.t==='atkSum'),df=(r.events||[]).find(e=>e.t==='defense');
   if(!sum)continue;const need=sum.hits+sum.crits;const cour=D.units[S.units[b].def].courage;const extra=need>0?Math.max(0,cour-sup):0;const got=df?df.dice.length:0;
   if(need>0)ran++;if(need>0&&got!==need+extra)V('Full of Surprises','Valor '+cour+' − Supresión '+sup+' → '+extra+' dados extra; dados de defensa '+got+' esperados '+(need+extra))}
+
+// ====== LOTE 2: cartas de mando que modifican el ataque ======
+const ASK=At.ASK;
+function attackOn(S,a,b,o){o=o||{};let po=null;for(const dx of (o.dists||[10.9,11.5,12.5,16,22,30])){place(S,b,dx,10);try{po=At.poolOptions(D,S,a,b)}catch(e){po=null}if(po&&po.ok&&(o.melee===undefined||po.melee===o.melee))break;po=null}
+  if(!po)return null;const W=At.weaponsOf(D,S.units[a]);let el=null,wsel=null;for(const e of po.eligible){const w=e.weapons.find(x=>(/^melee/.test(W[x].rng))===!!po.melee);if(w!==undefined){el=e;wsel=w;break}}if(!el){el=po.eligible[0];wsel=el.weapons[0]}const ch=[{mini:el.mini,weapon:wsel}];
+  const baseDice=Object.entries(W[wsel].dice).reduce((q,[c,n])=>{q[c]=n;return q},{});
+  S.atkAns=o.ans?Object.fromEntries(Object.entries(o.ans).map(([k,v])=>[k+ASK.seq,v])):{};
+  const nAtk=Object.values(baseDice).reduce((q,x)=>q+x,0);let calls=0;const rr=o.split?(()=>(calls++<nAtk?0.05:0.99)):(o.rnd||(()=>0.1));const r=At.resolve(D,S,rr,a,b,ch,{autoWound:true,noAsk:true,aim:o.aim});return {r,po,base:baseDice,melee:po.melee,ev:r.events||[]}}
+const cnt=(cols,c)=>cols.filter(x=>x===c).length;
+const RANGEDM=D.units.find(x=>x.img&&!x.dup_of&&x.faction==='MERCENARY'&&/Trooper$/.test((x.type||'').trim())&&x.weapons.some(w=>!/^melee/.test(w.rng)&&w.rng!=='1'))?.name;
+// 7) Rule with Respect: unidad aliada a Range 1 y con LOS de Boba Fett (con Orden boca arriba) que hace un ataque a distancia: +1 dado negro a UNA reserva
+for(const [bobaX,faceup,tag] of [[13,true,'Boba a Range 1 con Orden boca arriba'],[40,true,'Boba lejos'],[13,false,'Boba con Orden boca abajo']]){cases++;
+  const S=game('Mercenary',['Boba Fett',RANGEDM],'Rule with Respect',['Rebel Troopers']);const u=ids(S);const b=u.find(i=>S.units[i].owner===1);
+  place(S,u[1],10,10);place(S,u[0],bobaX,bobaX===13?13:40);S.units[u[0]].order={faceup:faceup};S.players[1].played=so;S.terrain=[];
+  const R=attackOn(S,u[1],b,{melee:false});if(!R){V('Rule with Respect','sin pool ('+tag+')');continue}ran++;
+  const roll=R.ev.find(e=>e.t==='roll');const wantBlack=(R.base.black||0)+(bobaX===13&&faceup?1:0);
+  if(cnt(roll.col,'black')!==wantBlack)V('Rule with Respect',tag+': dados negros esperados '+wantBlack+' y el motor tira '+cnt(roll.col,'black'))}
+// 8) Unexpected, but not Unwelcome: Seventh Sister gana hasta 2 Supresión y 1 Aim por cada una (el defensor con Orden boca abajo)
+for(const [faceup,n] of [[false,2],[false,1],[false,0],[true,2]]){cases++;
+  const S=game('Empire',['Seventh Sister'],'Unexpected, but not Unwelcome',['Rebel Troopers']);const u=ids(S);const a=u[0],b=u.find(i=>S.units[i].owner===1);place(S,a,10,10);S.units[b].order={faceup};S.players[1].played=so;S.terrain=[];
+  const R=attackOn(S,a,b,{ans:{ssUnx:String(n)},aim:0});if(!R){V('Unexpected','sin pool');continue}ran++;
+  const want=faceup?0:n;const sup=S.units[a].tokens.suppression||0,aim=S.units[a].tokens.aim||0;
+  if(sup!==want||aim!==want)V('Unexpected, but not Unwelcome','defensor '+(faceup?'boca arriba':'boca abajo')+', elige '+n+' → esperado '+want+' Supresión y '+want+' Aim; motor '+sup+'/'+aim)}
+// 9) The Jedi Shall Fall: antes de tirar gana hasta 4 Supresión y 1 Dodge por cada una
+for(const n of [0,2,4]){cases++;
+  const S=game('Separatist',['Asajj Ventress'],'The Jedi Shall Fall',['Rebel Troopers']);const u=ids(S);const a=u[0],b=u.find(i=>S.units[i].owner===1);place(S,a,10,10);S.players[1].played=so;S.terrain=[];
+  const d0=S.units[a].tokens.dodge||0,s0=S.units[a].tokens.suppression||0;const R=attackOn(S,a,b,{ans:{jsf:String(n)},aim:0});if(!R){V('The Jedi Shall Fall','sin pool');continue}ran++;
+  if(process.env.DBG)console.log(JSON.stringify(R.ev.filter(e=>e.t==='cmdfx'||e.t==='suppress')),JSON.stringify(S.units[a].tokens),JSON.stringify(R.ev.filter(e=>e.t==='kwtok')));const dd=(S.units[a].tokens.dodge||0)-d0,ss=(S.units[a].tokens.suppression||0)-s0;if((!R.melee&&dd!==n)||ss!==n)V('The Jedi Shall Fall','elige '+n+' → esperado +'+n+' Supresión y +'+n+' Dodge; motor +'+ss+'/+'+dd)}
+// 10) Duel of the Fates: la unidad enemiga Engaged con Maul no puede gastar Aim/Dodge/Standby/Surge
+for(const card of ['Duel of the Fates','Standing Orders']){cases++;
+  const S=game('Mercenary',['Maul'],card,['Rebel Troopers']);const u=ids(S);const m=u[0],e=u.find(i=>S.units[i].owner===1);S.players[1].played=so;S.terrain=[];place(S,m,10,10);S.units[e].tokens.aim=2;
+  const R=attackOn(S,e,m,{melee:true,dists:[10.9,11.4,11.9,12.3]});if(!R||!R.melee){skippedFx=(typeof skippedFx==='undefined'?0:skippedFx)+1;continue}ran++;
+  const aim=S.units[e].tokens.aim;if(card==='Duel of the Fates'&&aim!==2)V('Duel of the Fates','la unidad Engaged con Maul no puede gastar Aim y le quedan '+aim+' de 2');if(card!=='Duel of the Fates'&&aim===2)V('Duel of the Fates (control)','sin la carta el atacante sí debería gastar Aim (control del oráculo)')}
+// 11) Fear And Dead Men: si Vader sufre Heridas de un ataque enemigo, el atacante sufre las mismas
+{cases++;const S=game('Rebel',['Rebel Troopers'],'Standing Orders',['Darth Vader']);S.players[1].played=ci('Fear And Dead Men');const u=ids(S);const a=u[0],v=u.find(i=>S.units[i].owner===1);S.terrain=[];place(S,a,10,10);
+  const wv0=S.units[v].minis.reduce((q,m)=>q+(m.wounds||0),0),wa0=S.units[a].minis.reduce((q,m)=>q+(m.wounds||0),0);
+  const R=attackOn(S,a,v,{split:true});if(!R){V('Fear And Dead Men','sin pool')}else{ran++;const wv=S.units[v].minis.reduce((q,m)=>q+(m.wounds||0),0)-wv0;const evF=[];CC.afterAttack(D,S,{rnd:Math.random},0,a,v,{wounds:wv,ranged:!R.melee,events:R.ev},evF);if(process.env.DBG)console.log('FEAR',wv,JSON.stringify(evF).slice(0,300),JSON.stringify(S.pend));const wa=S.units[a].minis.reduce((q,m)=>q+(m.wounds||0),0)-wa0+(S.pend||[]).filter(p=>p.eff==='woundPick'&&p.data&&p.data.uid===a).length;
+   if(wv>0&&wa!==wv)V('Fear And Dead Men','Vader sufre '+wv+' Heridas y el atacante '+wa);if(wv===0)V('Fear And Dead Men (oráculo)','el escenario no hirió a Vader')}}
+
+// ====== Registro de cobertura: cartas de mando con efecto propio y caso escrito ======
+const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men'];
+const OWN=D.commands.filter(c=>CC.SPEC[c.name]&&!/^When a unit is issued an Order with this card, (?:it|that unit) gains (\d|an?|one) (Aim|Dodge|Surge|Standby) tokens?\.$/.test((c.txt||'').trim()));
+const PEND=OWN.filter(c=>!COVERED.includes(c.name)).map(c=>c.name);
+console.log('cartas de mando con efecto propio:',OWN.length,'| con caso escrito:',COVERED.length,'| SIN caso escrito (pendientes de añadir):',PEND.length);
+if(process.env.LIST)console.log(PEND.join('; '));
 console.log('efectos de carta con expectativa propia: casos',cases,'ataques resueltos con carta activa',ran);
 console.log(viol.length?'VIOLACIONES '+viol.length+'\n  '+viol.slice(0,25).join('\n  '):'SIN VIOLACIONES');

@@ -395,3 +395,6 @@ Sin cubrir: Backup (se evita en los escenarios), efectos de cartas de mejora/man
 - `card_effects_oracle.js`: expectativas escritas a mano desde el texto, con situaciones exactas (posiciones, fichas, derrotas): General Kenobi (Surge por aliada a Range 1), Crush Them! (por unidad enemiga derrotada), Supreme Commander (LOS + Range 1), We're Not Programmed, I Am No Jedi (+1 dado blanco por Dodge, máx. 3) y Full of Surprises (dados extra = Valor − Supresión). Mutaciones detectadas.
 - Not Out of it Yet implementada; Vader's Might, The Best of Us, Enemy Down! y Objective Complete! ya lo estaban.
 - Límite que queda: el resto de cartas con efecto propio se prueba por ejecución + fichas/keywords/miniaturas, sin expectativa escrita por carta (se amplía caso a caso en `card_effects_oracle.js`).
+
+### Ampliación 5 (lote 2 de casos por carta)
+`card_effects_oracle.js` añade Rule with Respect, Unexpected but not Unwelcome, The Jedi Shall Fall, Duel of the Fates y Fear And Dead Men (11 cartas con caso escrito) y un **registro de cobertura** que lista las cartas de mando con efecto propio aún sin caso (151 de 161); se van añadiendo por lotes.
