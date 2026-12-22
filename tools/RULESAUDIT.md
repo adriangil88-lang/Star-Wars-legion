@@ -443,3 +443,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 61: Unstable Astromech + auditoría de coherencia texto↔UPACT (45 mejoras pendientes).
 - Lote 62: Improvised Orders (44 mejoras pendientes).
 - Lote 63: Tranquility (43 mejoras pendientes).
+- Lote 64: Extra Supplies (44 mejoras pendientes).
