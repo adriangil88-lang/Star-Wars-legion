@@ -109,8 +109,18 @@ for(const [tag,rk,ranged,want] of [['Corps a distancia','Corps',true,true],['Cor
   const ch=(S.pend||[]).find(p=>p.eff==='cmdGive');if(!!ch!==want)V('Covering Fire',tag+' → '+(want?'debe ofrecer 1 Dodge a otra aliada a Range 2':'no debe ofrecer nada')+' y el motor '+(ch?'lo ofrece':'no ofrece'));
   if(want&&ch&&(ch.opts.includes(a)||!ch.opts.includes(c)))V('Covering Fire','las opciones deben incluir a la otra aliada ('+c+') y no a la atacante: '+ch.opts)}
 
+
+const SUPB={};
+// 16) Ruthless Tactics / Bring It Down!: el atacante puede gastar 1 Observation del defensor → el ataque gana SUPPRESSIVE (Trooper); si no se gasta, la ficha se queda
+for(const [card,key] of [['Ruthless Tactics','ruthObs'],['Bring It Down!','bidObs']])for(const [ans,obs0,wantObs,wantSup] of [['use',2,1,true],['no',2,2,false],['use',0,0,false]]){cases++;
+  const S=game('Rebel',['Rebel Troopers'],card,['Stormtroopers']);const u=ids(S);const a=u[0],b=u.find(i=>S.units[i].owner===1);S.terrain=[];place(S,a,10,10);S.players[1].played=so;
+  S.units[b].tokens.observation=obs0;S.units[b].tokens.suppression=0;const R=attackOn(S,a,b,{ans:{[key]:ans},aim:0,melee:false});if(!R){V(card,'sin pool');continue}ran++;
+  const o1=S.units[b].tokens.observation||0;if(o1!==wantObs)V(card,'respuesta «'+ans+'» con '+obs0+' Observation → deben quedar '+wantObs+' y quedan '+o1);
+  const sup=S.units[b].tokens.suppression||0;SUPB[card]=SUPB[card]||{};SUPB[card][ans+obs0]=sup}
+for(const c of ['Ruthless Tactics','Bring It Down!']){const m=SUPB[c];if(m&&m.use2!==undefined&&m.no2!==undefined&&m.use2!==m.no2+1)V(c,'gastar Observation → SUPPRESSIVE: el defensor debe acabar con 1 Supresión más que sin gastar ('+m.no2+') y acaba con '+m.use2);if(m&&m.use0!==undefined&&m.use0!==m.no2)V(c,'sin Observation que gastar no hay SUPPRESSIVE: Supresión esperada '+m.no2+' y es '+m.use0)}
+
 // ====== Registro de cobertura: cartas de mando con efecto propio y caso escrito ======
-const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire'];
+const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire','Bring It Down!'];
 const OWN=D.commands.filter(c=>CC.SPEC[c.name]&&!/^When a unit is issued an Order with this card, (?:it|that unit) gains (\d|an?|one) (Aim|Dodge|Surge|Standby) tokens?\.$/.test((c.txt||'').trim()));
 const PEND=OWN.filter(c=>!COVERED.includes(c.name)).map(c=>c.name);
 console.log('cartas de mando con efecto propio:',OWN.length,'| con caso escrito:',COVERED.length,'| SIN caso escrito (pendientes de añadir):',PEND.length);

@@ -399,4 +399,4 @@ Sin cubrir: Backup (se evita en los escenarios), efectos de cartas de mejora/man
 ### Ampliación 5 (lote 2 de casos por carta)
 `card_effects_oracle.js` añade Rule with Respect, Unexpected but not Unwelcome, The Jedi Shall Fall, Duel of the Fates y Fear And Dead Men (11 cartas con caso escrito)
 
-Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering Fire (15 cartas con caso escrito; 147 pendientes, listadas con `LIST=1 node card_effects_oracle.js`). y un **registro de cobertura** que lista las cartas de mando con efecto propio aún sin caso (151 de 161); se van añadiendo por lotes.
+Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering Fire. Lote 5: gasto de Observation de Ruthless Tactics y Bring It Down! (16 cartas con caso escrito; 146 pendientes, listadas con `LIST=1 node card_effects_oracle.js`). y un **registro de cobertura** que lista las cartas de mando con efecto propio aún sin caso (151 de 161); se van añadiendo por lotes.
