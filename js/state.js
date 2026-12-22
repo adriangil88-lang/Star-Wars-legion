@@ -909,7 +909,7 @@ function doUcard(D,S,a,ev,err){
   if(!U.defeated)CardFx.wound(D,S,a.uid,999,ev,null);return {state:S,events:ev}}
  if(sp.name==='Quick Thinking'){t.aim++;t.dodge++}
  else{if(sp.name==='Strategize')t.suppression++;
-  const cand=ucardCands(D,S,a.uid,sp.name);const n=sp.name==='Calculate Odds'?1:sp.name==='Master Storyteller'?(S.round||1):sp.x;
+  const cand=ucardCands(D,S,a.uid,sp.name);const n=(sp.name==='Calculate Odds'||sp.name==='Observe')?1:sp.name==='Master Storyteller'?(S.round||1):sp.x;
   if(cand.length)CardFx.push(S,{k:'units',p:a.p,eff:'ucardTgt',cand,min:1,max:Math.min(n,cand.length),data:{name:sp.name,x:sp.x,src:a.uid}});else if(sp.name==='Guidance')ev.push({t:'compNone',unit:a.uid})}
  if(!sp.free)spendAct(S,1);S.cur.done.push(sp.key);ev.push({t:'ucard',unit:a.uid,name:sp.name});return {state:S,events:ev}}
 function doAction(D,S,a,ev,err){
