@@ -466,3 +466,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 84: Imperial Probe Droid (gasto/agotado de la carta al declarar defensor con Observation, solo atacante, oferta; Observe 1 libre). BUG REAL del motor corregido: «[free action] Observe 1.» sin «This unit gains» no concedía la acción (state.js). Pendientes por oráculo: 15.
 - Lote 85: Hound & Grizzer (Observe 4) e Iden's ID10 Seeker Droid (Observe 1, Counterpart): coste, 1 enemigo a Range 3, X fichas; mutación X y rango detectadas. Pendientes por oráculo: 13.
 - Lote 86: C-3PO (3 versiones; Calculate Odds y Distract). BUG REAL del motor corregido: «[free action] Distract.» de la carta no se concedía (Distract faltaba en KWOK y en la lista de acciones de carta, state.js). Pendientes por oráculo: 10.
+- Lote 87: Sabine Wren (mejora; Graffiti libre: Range 1, terreno, una sola ficha aliada, enemigas no cuentan; mutaciones detectadas). Pendientes por oráculo: 9.
