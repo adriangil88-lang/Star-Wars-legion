@@ -433,3 +433,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 51: Clone/Stormtrooper/Rebel Trooper Specialist, Ki-Adi-Mundi, Pirate Captain, Onward to Victory, Herbal Medicine, Rebel Marksman, Stormtrooper Marksman (63 mejoras pendientes).
 - Lote 52: Caught in a Web, Wedge Antilles, Hatred (60 mejoras pendientes).
 - Lote 53: Clone Medic, FX-9 Medical Droid, 2-1B Medical Droid, EV-Series Medical Droid, PK-Series Worker Droid (Treat/Repair: Capacity) (55 mejoras pendientes).
+- Lote 54: Burst Of Speed, Force Agility, Force Enhanced Defense (inicio de Activación) (52 mejoras pendientes).
