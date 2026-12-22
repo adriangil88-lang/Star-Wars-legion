@@ -155,6 +155,7 @@ function apply(D,S0,a){Mission.setD(D);
   S1.pend.unshift({k:'choice',p:q.p,eff:'atkAsk',opts:q.opts,data:Object.assign({a,key:q.key,kind:q.kind},q.data)});
   return {state:S1,events:q.events.filter(x=>!x.seen).concat([{t:'atkAsk',kind:q.kind,unit:q.data.unit,p:q.p}])}}
  aidCheck(D,S0,r.state);teamCheck(D,S0,r.state,r.events);acnCheck(D,S0,r.state,r.events);Mission.afterAction(D,S0,r.state,r.events);CardFx.dropFx(D,r.state,mkX(r.state),r.events);CardFx.drAdvFx(D,r.state,mkX(r.state),r.events);CardCmd.questionCheck&&CardCmd.questionCheck(D,S0,r.state,r.events);
+ if(r.state.phase!=='over'&&r.state.phase!=='setup'&&r.state.phase!=='deploy'){const lf=r.state.players.map((_,i)=>alive(r.state,i).length);if(lf[0]===0||lf[1]===0){r.state.phase='over';r.state.sub=null;r.state.winner=lf[0]?0:(lf[1]?1:null);r.events.push({t:'gameOver',winner:r.state.winner})}} // p.5: si en cualquier momento solo un jugador tiene unidades sin derrotar, la partida termina
  delete r.state.atkAns;r.events=r.events.filter(x=>!x.seen);return r}
 
 /* Adaptive Combat Network: cuando OTRA unidad equipada con la carta sufre >=1 Heridas, el jugador puede agotar esta carta; si lo hace, su unidad gana 1 Aim. */
