@@ -94,8 +94,23 @@ for(const [tag,faceup,ranged,want] of [['a distancia, Orden boca arriba',true,tr
   const ds2=(S.units[a].tokens.surge||0)-s0-ds,dO2=(S.units[b].tokens.observation||0)-o0-dO;
   if(ds2!==0||dO2!==0)V('Relentless Resistance','2º ataque en el mismo Turno: «una vez por Turno» → +0/+0 y el motor da +'+ds2+'/+'+dO2)}
 
+
+// ====== LOTE 4 ======
+const unitOf=(fac,rk)=>D.units.find(u=>u.faction===fac.toUpperCase()&&u.rank===rk&&!u.dup_of&&u.weapons&&u.weapons.length&&!/Commander|Operative/.test(u.rank)&&u.size!=='Vehicle').name;
+// 14) Pinned Down: unidad Support/Heavy aliada que ataca a una unidad con Orden boca arriba → tras el ataque su ficha vuelve a la reserva (Corps no; boca abajo no)
+for(const [tag,rk,faceup,want] of [['Support, objetivo con Orden boca arriba','Support',true,true],['Heavy, objetivo con Orden boca arriba','Heavy',true,true],['Corps (no aplica)','Corps',true,false],['Support, objetivo con Orden boca abajo','Support',false,false]]){cases++;
+  const S=game('Rebel',[unitOf('Rebel',rk)],'Pinned Down',['Stormtroopers']);const u=ids(S);const a=u[0],b=u.find(i=>S.units[i].owner===1);S.terrain=[];place(S,a,10,10);place(S,b,16,10);
+  S.units[b].order={faceup,rank:'Corps'};const pool0=S.players[1].pool.length;CC.afterAttack(D,S,{rnd:Math.random},0,a,b,{ranged:true,wounds:0,events:[]},[]);ran++;
+  const back=S.players[1].pool.length===pool0+1&&!S.units[b].order;if(back!==want)V('Pinned Down',tag+' → '+(want?'la ficha debe volver a la reserva':'no debe volver')+' y el motor '+(back?'la devuelve':'no la devuelve'))}
+// 15) Covering Fire: tras un ataque a distancia de una unidad Corps aliada, otra aliada a Range 2 puede ganar 1 Dodge (se ofrece elección); ni Support ni cuerpo a cuerpo
+for(const [tag,rk,ranged,want] of [['Corps a distancia','Corps',true,true],['Corps cuerpo a cuerpo','Corps',false,false],['Support a distancia','Support',true,false]]){cases++;
+  const S=game('Rebel',[unitOf('Rebel',rk),'Rebel Troopers'],'Covering Fire',['Stormtroopers']);const u=ids(S);const a=u[0],c=u[1],b=u.find(i=>S.units[i].owner===1);S.terrain=[];place(S,a,10,10);place(S,c,13,10);place(S,b,16,10);
+  const n0=(S.pending||S.pend||[]).length;CC.afterAttack(D,S,{rnd:Math.random},0,a,b,{ranged,wounds:0,events:[]},[]);ran++;
+  const ch=(S.pend||[]).find(p=>p.eff==='cmdGive');if(!!ch!==want)V('Covering Fire',tag+' → '+(want?'debe ofrecer 1 Dodge a otra aliada a Range 2':'no debe ofrecer nada')+' y el motor '+(ch?'lo ofrece':'no ofrece'));
+  if(want&&ch&&(ch.opts.includes(a)||!ch.opts.includes(c)))V('Covering Fire','las opciones deben incluir a la otra aliada ('+c+') y no a la atacante: '+ch.opts)}
+
 // ====== Registro de cobertura: cartas de mando con efecto propio y caso escrito ======
-const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance'];
+const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire'];
 const OWN=D.commands.filter(c=>CC.SPEC[c.name]&&!/^When a unit is issued an Order with this card, (?:it|that unit) gains (\d|an?|one) (Aim|Dodge|Surge|Standby) tokens?\.$/.test((c.txt||'').trim()));
 const PEND=OWN.filter(c=>!COVERED.includes(c.name)).map(c=>c.name);
 console.log('cartas de mando con efecto propio:',OWN.length,'| con caso escrito:',COVERED.length,'| SIN caso escrito (pendientes de añadir):',PEND.length);
