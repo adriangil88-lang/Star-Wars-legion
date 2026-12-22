@@ -420,3 +420,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 38: You Disappoint Me, Fear Surprise Intimidation, Preservation Protocols, Aggressive Negotiations, Trained in Your Jedi Arts, The Sith Will Rule (142 cartas con caso; 22 pendientes). Fallo real corregido en attack.js: Versatile concedido por carta (wkRound: Fear Surprise Intimidation, Weapons Are Our Religion) no permitía atacar a distancia estando Engaged.
 - Lote 39: This is the Way, A New Beginning, Our Fate is in Your Hands, Somebody Has to Save Our Skins, Rebellions Are Built on Hope (147 cartas con caso; 17 pendientes).
 - Lote 40: A Machine Made For Killing, Lying in Wait, Making His Way in the Galaxy, A Simple Man, I'm in Control, Independent Programming (153 cartas con caso; 11 pendientes).
+- Lote 41: New Ways To Motivate Them, I'm Your Worst Nightmare, Anti-Capture Protocols, The Phantom Menace, Mechanical Carnage (158 cartas con caso; 6 pendientes).
