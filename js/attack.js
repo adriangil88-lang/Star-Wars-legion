@@ -7,7 +7,7 @@ function parseRange(s){s=(s||'').replace('?','');if(s==='melee')return {min:0,ma
  let m=/^melee-(\d+|inf)$/.exec(s);if(m)return {min:0,max:m[1]==='inf'?99:+m[1]};
  m=/^(\d+)-(\d+|inf)$/.exec(s);if(m)return {min:+m[1],max:m[2]==='inf'?99:+m[2]};
  m=/^(\d+)$/.exec(s);if(m)return {min:1,max:+m[1]};return {min:1,max:1}}
-function kwVal(kws,name){let t=0,has=false;for(const k of kws||[]){const m=new RegExp('^'+name+'(?:\\s+(\\d+))?$','i').exec(k);if(m){has=true;t+=m[1]?+m[1]:0}}return has?t:null}
+function kwVal(kws,name){let t=0,has=false;for(const k of kws||[]){const m=new RegExp('^'+name+'(?:\\s+(\\d+))?(?:\\s+\\((?:free )?(?:card )?action\\))?$','i').exec(k);if(m){has=true;t+=m[1]?+m[1]:0}}return has?t:null}
 function miniShape(D,u,i){const def=D.units[u.def];const m=u.minis[i];return {id:u.uid+':'+i,unit:u.uid,x:m.x,y:m.y,shape:Geo.baseShape(Geo.baseKey(def),m.x,m.y,m.ang),large:/Vehicle|Emplacement|Creature/.test(def.type)||/Heavy/.test(def.type),h:(/Vehicle/.test(def.type)&&def.sil)?def.sil:undefined,dead:!!m.dead,small:!!m.small}}
 const liveMinis=(D,u)=>u.minis.map((m,i)=>m.dead?null:miniShape(D,u,i)).filter(Boolean);
 function isEngaged(D,S,u){ // Trooper en contacto de base con unidad Trooper enemiga
