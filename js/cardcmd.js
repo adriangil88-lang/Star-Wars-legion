@@ -114,7 +114,7 @@ const SPEC={
  'Mechanical Carnage':{reveal:[{who:'IG-11',carnage:true}]},
  'Come and Prove It':{reveal:[{who:'Fifth Brother',kw:['Indomitable']},{who:'Seventh Sister',kw:['Indomitable']}]},
  'His Eminence':{reveal:[{who:'Maul',eminence:true}]},
- 'A Disturbance in the Force':{issued:[{kw:['Danger Sense 1','Indomitable']}]},
+ 'A Disturbance in the Force':{dyn:[{scope:'issued',kw:['Danger Sense 1','Indomitable']}],round:{disturbance:true}},
  'Wisdom of the Council':{wisdom:true},
  'We Are Mandalorians':{issued:[{kw:['Inspire 2'],choose:['move','skip']}],dyn:[{scope:'issued',kw:[]}]},
  'The Empire Does Not Tolerate Failure':{issued:[{ednf:true}]},
