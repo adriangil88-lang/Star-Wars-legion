@@ -6,3 +6,5 @@ python3 kw_oracle.py
 python3 flier_audit.py
 node army_oracle.js 6000 5 | grep -A1 DISCREP
 node attack_oracle.js 3000 3 | tail -3
+node attack_oracle2.js 4000 4 | tail -3
+node attack_oracle2.js 4000 7 | tail -3

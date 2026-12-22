@@ -364,3 +364,11 @@ Verifica sin reutilizar código del motor, desde el texto del reglamento 2026, l
   - No cubierto por este oráculo (hay otros): efectos de mejoras/cartas de mando, cobertura de terreno, Aim/rerolls, Guardian, Deflect, Blast/Spray.
 - `flier_audit.py`: tope de Flier por Battle Force (estándar 2, skirmish 1) y lista de Fliers permitidos del PDF añadidos a `data.battleforces` (`ranks_std.fl`, `ranks_skirmish.fl`, `fliers_en`); el motor ya los respeta (`BFRANK.fl`). Las cartas de unidad Flier (V-Wing, TIE/ln, T-65 X-Wing, Vulture Droid, Fang Fighter, Stolen TIE/ln) NO figuran en ninguna fuente entregada, así que no se pueden añadir ni verificar; el oráculo lo deja listado como hueco.
 - `run_all.sh` ejecuta todo el oráculo 2.
+
+## Oráculo 2 — ataque v2 (`audit/oracle2/attack_oracle2.js`)
+Cubre además del v1: cobertura de terreno (área), Supresión del defensor, Aim y Precise (rerolls), Cover X / Sharpshooter / Low Profile, Blast / Unconcerned, Spray, Deflect (herida al atacante), Immune (Blast, Pierce, Melee, 1 Weapons) y **Guardian X** (cancelación, dados del guardián, heridas solo por Blank, Supresión).
+Motor corregido gracias a él:
+- `Immune: A, B, C` combinado no se expandía (LAAT/LE, T-47, Raddaugh Gnasp ignoraban Immune: Blast/Melee/1 Weapons).
+- Deflect/Guardian que eliminaba al último atacante anulaba el tope de LOS y las heridas del defensor: ahora se usa la LOS de las minis atacantes al empezar la resolución (`amStart`).
+Pruebas de mutación detectadas: cover heavy, Low Profile, Sharpshooter, cover por supresión, Spray+1, Immune, Guardian X+1, Guardian con surge como herida.
+Sin cubrir: Backup (se evita en los escenarios), efectos de cartas de mejora/mando concretas, Fliers (sin cartas en ninguna fuente).
