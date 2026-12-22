@@ -36345,7 +36345,8 @@
     "Strike Team Leader",
     "Waxer",
     "Squadron Leader",
-    "Jedi Guardian"
+    "Jedi Guardian",
+    "Clone Commander Cody"
    ]
   },
   {
@@ -36558,7 +36559,7 @@
      3
     ],
     "sup": [
-     1,
+     0,
      3
     ],
     "hv": [
@@ -36694,7 +36695,7 @@
    "units_en": {
     "cmd": [
      {
-      "name": "C-3P0"
+      "name": "C-3PO"
      },
      {
       "name": "Han Solo"
@@ -36977,8 +36978,7 @@
     ],
     "corps": [
      {
-      "name": "B1 Battle Droids",
-      "max": 2
+      "name": "B1 Battle Droids"
      },
      {
       "name": "B2 Super Battle Droids",
@@ -37252,6 +37252,10 @@
     "sup": [
      0,
      3
+    ],
+    "hv": [
+     0,
+     1
     ]
    },
    "rules_fr": "Mercenaires comptent pour minimums de rang, nombre illimité par rang. Toutes unités avec même affiliation que >=1 unité P ou O. Mise en place: alignement Côté Obscur ou Lumineux au choix. Si toutes les P/O partagent affiliation: règle d'affiliation (Initiés illimités, -5 pts Personnel unique; Phase Finale: 3 pions verts non retirés; soldats mandaloriens ont Gardien 1; Gardien X partageable; après vaincre un ennemi: action Récupérer ou déplacement vitesse 1). CHOISIR 2 OPTIONS: Vétérans (-5 pts Carabines GALAAR-15 pour Guerriers; 2 unités alliées gagnent Intrépide) | Instruments de travail (1 exemplaire gratuit de Projecteur de Flammes, Roquettes Dorsales, Lanceur de Corde pour soldats mandaloriens) | Déploiement rapide (2 unités en réserve avec pion Avantage; première activation: déploiement >2 de tout ennemi) | Tueurs à gages (peut inclure Camion Speeder A-A5, Tank Occupier TX-225 GAVw ou Char Speeder WLO-5; affiliation Mando, Coordination: Guerriers Mandaloriens, Autonome: adrénaline 1) | Exploits héroïques (pions Exploit: 1 Intrépide, 2 +1 Viser/Esquive/Adrénaline début d'activation, 3 Exemplaire; cumulatifs).",
@@ -37321,17 +37325,6 @@
      {
       "name": "Mandalorian Warriors",
       "title": "Fire Support"
-     }
-    ],
-    "hv": [
-     {
-      "name": "A-A5 Speeder Truck"
-     },
-     {
-      "name": "TX-225 GAVw Occupier Tank"
-     },
-     {
-      "name": "WLO-5 Speeder Tank"
      }
     ]
    },
@@ -37882,18 +37875,15 @@
     "Raiding Party Leader",
     "Rook Kast",
     "Rook Kast (Saxon)",
-    "Saxon's Combat Shield",
     "Saxon's Galar-90 Rifle",
     "Saxon's Jetpack Rockets",
-    "Saxon's ZX Flame Projector",
     "The Darksaber",
     "The Darksaber (Bo-Katan)",
     "The Darksaber (Din)",
     "The Darksaber (Gar)",
     "The Darksaber (Gideon)",
     "The Darksaber (Maul)",
-    "Trusted Agent",
-    "War Party Leader"
+    "Trusted Agent"
    ]
   },
   {
@@ -38220,10 +38210,6 @@
     "Jedi Négociateur"
    ],
    "ranks_std": {
-    "cmdop": [
-     1,
-     2
-    ],
     "cmd_min": 1,
     "corps": [
      3,
@@ -38240,13 +38226,17 @@
     "hv": [
      0,
      2
-    ]
-   },
-   "ranks_skirmish": {
-    "cmdop": [
+    ],
+    "cmd": [
      1,
      2
     ],
+    "op": [
+     0,
+     2
+    ]
+   },
+   "ranks_skirmish": {
     "cmd_min": 1,
     "corps": [
      2,
@@ -38261,6 +38251,14 @@
      2
     ],
     "hv": [
+     0,
+     1
+    ],
+    "cmd": [
+     1,
+     2
+    ],
+    "op": [
      0,
      1
     ]
@@ -38292,7 +38290,8 @@
      },
      {
       "name": "Wookiee Warriors",
-      "title": "Treetop Defenders"
+      "title": "Treetop Defenders",
+      "min": 2
      }
     ],
     "sf": [
@@ -38537,7 +38536,11 @@
     "Academy Trained",
     "Defend in Depth",
     "Platoon Commander",
-    "Tip of the Spear"
+    "Tip of the Spear",
+    "Command and Control Uplink",
+    "Fire Control",
+    "Strike Team Leader",
+    "Trusted Agent"
    ],
    "ranks_std": {
     "cmdop": [
@@ -38573,7 +38576,7 @@
     ],
     "cmd_min": 1,
     "corps": [
-     2,
+     3,
      5
     ],
     "sf": [

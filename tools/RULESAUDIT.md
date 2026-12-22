@@ -346,3 +346,12 @@ Fuente: atomicmassgames.com/transmission/legion-november-rules-update (fechada 1
 - Entrenamiento IA en Web Worker (js/trainworker.js); probabilidades de ataque (Monte Carlo con el motor, 120 ataques); toasts de error legal y de resumen de la IA; sonido sintetizado; tutorial; tamaño de texto, alto contraste, modo una mano, sin animaciones; diagnóstico con exportar/importar partida y registro de errores.
 - Online: enlace de invitación (#j=código) y compartir; si cae la conexión, la partida del anfitrión se guarda y se puede reanudar contra la IA. El estado lo envía siempre el anfitrión completo, así que no hay desincronización posible.
 - Offline verificado con Chrome sin red (SW legion-v212: 100 archivos base + 264 en legion-data); aviso «Sin conexión» al perder la red.
+
+## Oráculo 2 (independiente): construcción de ejército y datos (audit/oracle2/)
+Verifica sin reutilizar código del motor, desde el texto del reglamento 2026, las FAQ/Errata y el PDF de Battle Forces:
+- `pts_parse.py` + `pts_audit.py`: tabla de puntos de la Errata (98 filas) vs cartas: 0 discrepancias.
+- `bf_parse.py` + `bf_audit.py`: Battle Forces (rangos, unidades, mejoras únicas, máx/mín) vs `data.battleforces`: 10 defectos de datos corregidos (p. ej. C-3PO no permitido en Bright Tree, Mando sin Heavy, Shadow Collective con cartas de otro bando, rangos de 224th/Blizzard/Wookiee).
+- `army_oracle.js [n] [semilla]`: ejércitos aleatorios (≈40 000 probados), compara por categoría con `Army.validate`: puntos (incl. rebajas de texto de carta), rangos mín/máx, facción, ranuras, mejora repetida, únicas/limitadas, restricciones, Detachment, Heavy Weapon Team, Mercenary (+ Allies of Convenience), Associate/Entourage, Field Commander. Resultado final: 0 discrepancias.
+- Fallos reales del motor corregidos: (1) error falso «usada N veces» (solo las • limitan copias por ejército; una unidad no puede llevar la misma carta dos veces); (2) Field Commander ignora el mínimo de Commander; (3) «Detachment: icono de facción» exigía anfitrión; (4) un Mercenary no cuenta como de la Facción del ejército para restricciones de mejoras.
+- Mutación: puntos +1, mínimo Commander, Detachment de icono, bypass mercenario, tope Mercenary Corps → las 5 detectadas.
+- Sin verificar: cartas Flier (no hay datos), resolución de ataque diferencial con dados fijos, glosario de palabras clave.

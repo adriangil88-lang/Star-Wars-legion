@@ -15,9 +15,11 @@ const facAllows=(u,f)=>u.facs?u.facs.includes(f):facOf(u)===f; // facs = faccion
 const mercAllows=(u,f)=>{if(u.facs)return u.facs.includes(f);const m=mercF(u);return !m||m.includes(f)};
 const isMerc=u=>(u.kw||[]).some(k=>/^Mercenary/i.test(k))||u.faction==='MERCENARY';
 function typeMatch(u,t){const ut=norm(u.type);return ut===t||(t==='Trooper'&&/Trooper$/.test(ut))||(t==='Vehicle'&&/Vehicle$/.test(ut))||(ut==='Heavy Droid Trooper'&&(t==='Droid Trooper'||t==='Heavy Trooper'))}
+let _strictMerc=false;
 function unitMatches(u,m){ // m = {faction,unit,alignment,type,rank,slot}
  if(!m)return true;
  if(m.faction&&!m.faction.includes(facOf(u))&&!(isMerc(u)&&false))return false;
+ if(m.faction&&_strictMerc&&isMerc(u))return false; // reglamento: un Mercenary «no se considera parte de la Facción del ejército» (fuera de Fuerzas de Batalla mercenarias)
  if(m.alignment&&!m.alignment.includes(ALIGN[facOf(u)]))return false;
  if(m.unit&&!m.unit.some(n=>{n=ALIAS[n]||n;return n.toLowerCase()===u.name.toLowerCase()||(/^(Vehicle|Droid Trooper)$/.test(n)&&typeMatch(u,n))}))return false;
  if(m.title&&!m.title.some(t=>String(u.title||'').toLowerCase()===t.toLowerCase()))return false;
@@ -37,7 +39,7 @@ const CLONE_TRAITS={bat:['Assault','Garrison','Scout'],jedi:['Decisive','Patient
 // Unidades que cada Rasgo añade a las unidades permitidas (BattleForces.pdf pp.7-8)
 const CLONE_ADD={'Assault':['Arc Troopers'],'Garrison':['ARF Troopers'],'Scout':['LAAT/LE Patrol Transport','BARC Speeder'],'Armored Support':['Saber-Class Tank'],'Elite Repulsor Crews':['LAAT/LE Patrol Transport','BARC Speeder'],'Forward Observers':['ARF Troopers'],'Hand Picked':['Clone Commandos'],'Superior ARC Training':['Arc Troopers']};
 function traitUnits(tr){const L=[];if(tr)for(const k of ['bat','jedi','vet'])for(const n of (CLONE_ADD[tr[k]]||[]))if(!L.includes(n))L.push(n);return L}
-function upgradeAllowed(up,u,nanny,upNames,bfid,creed){u=irrF(bfid,u);
+function upgradeAllowed(up,u,nanny,upNames,bfid,creed){_strictMerc=!bfid&&!irrF(bfid,u).__x;u=irrF(bfid,u);
  if(bfid==='mando'&&(creed||[]).includes('Tools of the Trade')&&['Flame Projector','Jetpack Rockets','Whipcord Launcher'].includes(up.name)&&/Mandalorian Trooper/.test(u.type))return true; // Creedless: Tools of the Trade, cualquier Mandalorian Trooper aliado, ignorando restricciones
  if(bfid==='remnant'&&up.type==='Heavy Weapon'&&/Trooper$/.test(String(u.type).trim())&&!/Droid/.test(u.type)&&up.restr&&up.restr.include&&up.restr.include.unit&&up.restr.include.unit.every(n=>/^(Stormtroopers|Shoretroopers|Scout Troopers|Imperial Death Troopers)/.test(n))&&!up.restr.aff&&!(up.restr.exclude&&((up.restr.exclude.unit||[]).includes(u.name))))return true; // Imperial Remnant: ignora la restricción de las mejoras Heavy de Stormtroopers/Shoretroopers/Scout/Death Troopers
 
@@ -93,7 +95,7 @@ function validate(D,army,opts){
   for(const e of army.units){const u=D.units[e.id];if(!u)continue;add(u.name,u.bul||0);
    for(const id of (e.upgrades||[])){const up=D.upgrades[id];if(up&&!(bf&&bf.id==='irreg'&&up.name==='Unseen Saboteur'))add(up.name,(up.bul||0)+(bf&&bf.id==='a224'&&A224X.includes(up.name)?1:0))}}
   for(const n in cnt)if(cap[n]&&cnt[n]>cap[n])errs.push(cap[n]===1?`«${n}» es única (•): solo 1 carta con ese nombre`:`«${n}» es limitada (${'•'.repeat(cap[n])}): máximo ${cap[n]} cartas con ese nombre`)}
- for(const n in upNames)if(!(bf&&bf.id==='irreg'&&n==='Unseen Saboteur')&&upNames[n]>(bf&&bf.id==='a224'&&A224X.includes(n)?2:1)&&!opts.allowDupUpgrades)errs.push(`Mejora «${n}» usada ${upNames[n]} veces`);
+ // Reglamento p.17 («Unique and Limited»): solo las cartas con • tienen tope por ejército (ya comprobado arriba con `bul`); una carta SIN bullets puede usarse en varias unidades distintas (la única restricción es que una misma unidad no la equipe dos veces: «mejora repetida»).
  if(pts>limit)errs.push(`Puntos ${pts}/${limit}`);
  if(pts>F.max)errs.push(`Máximo del formato ${F.max}`);
  // palabras clave de construcción: Detachment, Entourage, Special Issue, Heavy Weapon Team, Equip
@@ -102,7 +104,8 @@ function validate(D,army,opts){
   const isDet=u=>!noDetU(u)&&kwOf(u,/^Detachment: (.+)$/i).length>0;const freeHosts=L.map((u,i)=>isDet(u)?null:i).filter(i=>i!==null);const usedHost=new Set();
   army.units.forEach(e=>{const u=D.units[e.id];if(!u)return;
    if(bf&&bf.id==='remnant'&&kwOf(u,/^Detachment: (.+)$/i).length)errs.push(`${u.name}: Imperial Remnant no puede incluir destacamentos`);
-   for(const m of (noDetU(u)?[]:kwOf(u,/^Detachment: (.+)$/i))){const t=nk(m[1]);if(/icon$/.test(t)){exMax[u.rank]=(exMax[u.rank]||0)+1;continue}
+   for(const m of (noDetU(u)?[]:kwOf(u,/^Detachment: (.+)$/i))){const t=nk(m[1]);if(/icon$/.test(t)){const hi=freeHosts.find(i=>!usedHost.has(i)&&!isMerc(L[i])); // «Detachment: <icono de facción>»: necesita otra unidad de esa Facción (no Mercenary) sin Detachment
+    if(hi===undefined)errs.push(`${u.name}: Detachment requiere otra unidad «${m[1]}» sin Detachment (una por cada destacamento)`);else{usedHost.add(hi);exMax[u.rank]=(exMax[u.rank]||0)+1}continue}
     const h=freeHosts.find(i=>!usedHost.has(i)&&(nk(L[i].name)===t||nk(L[i].name).includes(t)||t.includes(nk(L[i].name))||nk(L[i].type)===t));
     if(h===undefined)errs.push(`${u.name}: Detachment requiere otra unidad «${m[1]}» sin Detachment (una por cada destacamento)`);else{usedHost.add(h);exMax[u.rank]=(exMax[u.rank]||0)+1}}
    for(const m of kwOf(u,/^Entourage: (.+)$/i)){const t=nk(m[1]);const v=L.find(x=>x!==u&&(nk(x.name)===t||nk(x.name).includes(t)||t.includes(nk(x.name))));if(v)exMax[v.rank]=(exMax[v.rank]||0)+1}
@@ -124,7 +127,8 @@ function validate(D,army,opts){
   for(const r of Object.values(BFRANK))if(!rr[r])rr[r]=[0,0]}
  const mercFree=bfMerc||(bf&&/Mercenar|Bright|Mandal|Ohnaka|Shadow/i.test(bf.name+bf.faction));
  if(bf&&bf.id==='custclone'&&army.traits&&army.traits.vet==='Reinforced'){rr=Object.assign({},rr);rr['Special Forces']=[rr['Special Forces'][0],rr['Special Forces'][1]+1];rr.Operative=[rr.Operative[0],rr.Operative[1]+1]} // Reinforced: hasta 1 unidad Special Forces y 1 Operative adicional
- for(const r in rr){if(r==='_cmdop')continue;const [mn,mx]=rr[r];const n=ranks[r]||0;const m=mercCount[r]||0;
+  const fieldCmd=army.units.some(e=>{const u=D.units[e.id];return u&&(u.kw||[]).includes('Field Commander')}); // reglamento (Field Commander): el ejército puede ignorar el mínimo de Commander
+ for(const r in rr){if(r==='_cmdop')continue;let [mn,mx]=rr[r];if(r==='Commander'&&fieldCmd)mn=0;const n=ranks[r]||0;const m=mercCount[r]||0;
   const eff=mercFree?n:n-m; // mercenarios no cuentan para mínimos (salvo BF que lo permiten)
   if(eff<mn)errs.push(`Rango ${r}: ${eff}<${mn}`);if(n-(exMax[r]||0)>mx&&!(mercFree&&bfMerc))errs.push(`Rango ${r}: ${n-(exMax[r]||0)}>${mx}`)}
  if(rr._cmdop){const t=(ranks.Commander||0)+(ranks.Operative||0);if(t<rr._cmdop[0]||t>rr._cmdop[1])errs.push(`Comandante+Agente ${t} fuera de ${rr._cmdop}`)}
