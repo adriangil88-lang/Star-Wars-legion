@@ -12,3 +12,6 @@ node card_oracle.js | tail -3
 node card_weapons_oracle.js | tail -3
 node card_cmd_spec_oracle.js | tail -3
 node card_coverage.js | tail -2
+python3 flier_audit.py | tail -3
+node card_play_oracle.js | tail -4
+node card_upgrade_play_oracle.js | tail -3

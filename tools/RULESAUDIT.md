@@ -382,3 +382,10 @@ Sin cubrir: Backup (se evita en los escenarios), efectos de cartas de mejora/man
 - `card_cmd_spec_oracle.js`: la tabla SPEC de 163 cartas de mando contra su texto (fichas, cantidades, keywords).
 - `card_coverage.js`: informe de cobertura. **Cartas de mando sin automatizar (efecto aún no implementado): Vader's Might, The Best of Us, Enemy Down!, Objective Complete!, Not Out of it Yet.** Cartas Flier: sin datos en ninguna fuente.
 - Límite: las cartas con efecto propio solo se verifican por nombre (referenciadas en el motor) y por su tabla; no hay prueba diferencial por carta del efecto de juego completo.
+
+### Ampliación 3 del Oráculo 2 (cartas en juego)
+- **Not Out of it Yet** implementada (Han y Luke: Move Vel. 1 al revelar; al empezar la Activación a Range 2 del otro, 1 Aim + 1 Dodge). Test en `cardcmd.test.js`. Vader's Might, The Best of Us, Enemy Down! y Objective Complete! SÍ estaban implementadas (en `state.js`/`tfx.js`): el informe de cobertura buscaba mal; ahora escanea todo `js/` y los apóstrofos escapados.
+- `card_play_oracle.js`: juega en partida real (motor + IA) las 156 cartas de mando con SPEC y comprueba, desde el texto, que llegan a la Fase de Activación y que las fichas por Orden / a unidad nombrada son las del texto. Precondiciones no montables (Ronda 1, carta de unidad concreta, Ewok Commander) se listan. **Dato abierto: «AI Coordination» no tiene definida a quién da Órdenes (units=null, sin imagen oficial).**
+- `card_upgrade_play_oracle.js`: 483 mejoras jugadas en partida real (~71 000 acciones IA), sin errores; comprueba equipado y número de miniaturas añadidas (mutación detectada).
+- Fliers: `flier_audit.py` lista las 7 cartas Flier citadas por las Battle Forces que no existen en ninguna fuente entregada; rango `fl` y límites de Fliers por fuerza verificados en `army_oracle.js`. No se pueden verificar sus reglas de juego sin sus cartas.
+- Límite que queda: el efecto de juego completo de cada carta con efecto propio (fuera de fichas/keywords/miniaturas) se prueba por ejecución sin errores, no por una expectativa independiente.

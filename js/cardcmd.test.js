@@ -544,4 +544,14 @@ console.log(fails?('cardcmd FALLOS '+fails):'cardcmd ok')
  try{CC.afterAttack(D,S,{},0,'u1','u2',{events:[{t:'defeated',unit:'u2'}]},[])}catch(e){}
  ok(S.cmdRound[0].ednf.vp===true&&S.units.u1.ednfKill===true,'EDNTF: afterAttack registra derrota y VP pendiente');
  const ev=[];CC.ednfVp(D,S,ev);CC.ednfVp(D,S,ev);ok(S.vp[0]===1,'EDNTF: 1 VP una sola vez '+S.vp)}
+// Not Out of it Yet: Han y Luke -> Move Vel. 1 al revelar y 1 Aim + 1 Dodge al empezar la Activación a Range 2 del otro
+run('Not Out of it Yet',['Han Solo','Luke Skywalker'],{fac:'Rebel',fn:(S,ev)=>{
+ const han=mine(S).find(u=>D.units[u.def].name==='Han Solo'),luke=mine(S).find(u=>D.units[u.def].name==='Luke Skywalker');
+ ok(S.cmdRound&&S.cmdRound.some(r=>r.pairTok),'Not Out of it Yet: efecto de Ronda registrado');
+ const place=(u,x,y)=>{u.deployed=true;u.minis.forEach((m,i)=>{m.x=x+i*1.2;m.y=y;m.ang=0})};
+ place(han,10,10);place(luke,14,10);han.tokens.aim=0;han.tokens.dodge=0;luke.tokens.aim=0;luke.tokens.dodge=0;
+ const e1=[];CC.onAct(D,S,{},Object.keys(S.units).find(k=>S.units[k]===luke),'start',e1);
+ ok(luke.tokens.aim===1&&luke.tokens.dodge===1,'Not Out of it Yet: Luke a Range 2 de Han gana Aim y Dodge '+JSON.stringify(luke.tokens));
+ place(luke,40,40);const e2=[];CC.onAct(D,S,{},Object.keys(S.units).find(k=>S.units[k]===han),'start',e2);
+ ok(han.tokens.aim===0&&han.tokens.dodge===0,'Not Out of it Yet: Han lejos de Luke no gana nada '+JSON.stringify(han.tokens))}});
 console.log(fails?'cardcmd FALLOS '+fails:'cardcmd ok2');
