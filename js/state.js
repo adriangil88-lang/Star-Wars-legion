@@ -798,7 +798,7 @@ const UPACT={
  'Overclock':{tgt:'ally',d:12,f:(D,V)=>Attack.hasK(D,V,/^AI\b/),max:1,ef:'overclock'},
  'Limiter Override':{tgt:'ally',d:12,f:(D,V)=>Attack.hasK(D,V,/^AI\b/),max:1,ef:'limiter'},
  'Agent Kallus':{tgt:'foe',d:1,f:(D,V,S,U)=>engagedPair(D,U,V),max:1,ef:'immob2'}, // [agotar][acción de carta gratuita] (icono verificado con la imagen de la carta, 23-nov; antes se leyó como acción doble sin agotar): enemigo Engaged con esta unidad gana 2 Inmovilización
- 'Backworld Medic':{exhaust:false,free:false,tgt:'ally',d:6,los:true,f:(D,V)=>trooper(D,V)&&!/Droid/.test(D.units[V.def].type),max:1,ef:'medic'},
+ 'Backworld Medic':{exhaust:false,free:true,tgt:'ally',d:6,los:true,f:(D,V)=>trooper(D,V)&&!/Droid/.test(D.units[V.def].type),max:1,ef:'medic'},
  'Caught in a Web':{exhaust:false,free:false,twice:true,tgt:'foe',d:30,los:true,max:2,ef:'ploy'}, // Admiral Trench: [card action x1] hasta 2 enemigos a Range 5 y LOS ganan 1 ficha Ploy; 2 veces por Activación
  'Hatred':{exhaust:false,tgt:null,ef:'hatred'},
  'Offensive Push':{tgt:null,ef:'self',kwAct:['Tactical 1']},
