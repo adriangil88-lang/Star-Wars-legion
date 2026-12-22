@@ -1,0 +1,8 @@
+#!/bin/sh
+# Oráculo 2 completo. Requiere /tmp/or/*.txt (PyMuPDF sobre los PDF oficiales). Ejecutar desde audit/oracle2.
+python3 bf_parse.py /tmp/or/DOC61_BattleForces.txt /tmp/bf.json >/dev/null && python3 bf_audit.py | tail -3
+python3 pts_audit.py 2>/dev/null | tail -2
+python3 kw_oracle.py
+python3 flier_audit.py
+node army_oracle.js 6000 5 | grep -A1 DISCREP
+node attack_oracle.js 3000 3 | tail -3

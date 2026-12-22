@@ -36261,6 +36261,10 @@
     "hv": [
      1,
      3
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -36287,6 +36291,10 @@
     "hv": [
      1,
      2
+    ],
+    "fl": [
+     0,
+     1
     ]
    },
    "rules_fr": "Quand une unité de véhicule alliée non-commandant non-opérative attaque ou défend, peut dépenser jusqu'à 1 pion Viser/Esquive/Adrénaline d'un véhicule allié non-P non-O à 2 et en LdV, ou 1 Viser/Esquive d'une unité de soldats clones alliée à 2 et en LdV, comme si elle l'avait.",
@@ -36347,6 +36355,9 @@
     "Squadron Leader",
     "Jedi Guardian",
     "Clone Commander Cody"
+   ],
+   "fliers_en": [
+    "V-Wing"
    ]
   },
   {
@@ -36405,6 +36416,10 @@
     "hv": [
      0,
      1
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -36429,6 +36444,10 @@
      2
     ],
     "hv": [
+     0,
+     1
+    ],
+    "fl": [
      0,
      1
     ]
@@ -36490,6 +36509,9 @@
     "Echo, ARC Marksman",
     "Fives",
     "Improvised Orders"
+   ],
+   "fliers_en": [
+    "V-Wing"
    ]
   },
   {
@@ -36543,6 +36565,10 @@
     "hv": [
      0,
      2
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -36563,6 +36589,10 @@
      3
     ],
     "hv": [
+     0,
+     1
+    ],
+    "fl": [
      0,
      1
     ]
@@ -36616,6 +36646,9 @@
     "General Weiss",
     "Improvised Orders",
     "Tip of the Spear"
+   ],
+   "fliers_en": [
+    "TIE/ln Fighter"
    ]
   },
   {
@@ -36800,6 +36833,10 @@
     "hv": [
      0,
      2
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -36817,6 +36854,10 @@
      3
     ],
     "hv": [
+     0,
+     1
+    ],
+    "fl": [
      0,
      1
     ]
@@ -36882,6 +36923,9 @@
     "Unseen Saboteur",
     "Wedge Antilles",
     "Squadron Leader"
+   ],
+   "fliers_en": [
+    "T-65 X-Wing Fighter"
    ]
   },
   {
@@ -36933,6 +36977,10 @@
     "hv": [
      0,
      2
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -36957,6 +37005,10 @@
      1
     ],
     "hv": [
+     0,
+     1
+    ],
+    "fl": [
      0,
      1
     ]
@@ -37011,6 +37063,9 @@
     "Strike Team Leader",
     "Kraken",
     "Improvised Orders"
+   ],
+   "fliers_en": [
+    "Vulture Droid"
    ]
   },
   {
@@ -37068,6 +37123,10 @@
     "hv": [
      0,
      2
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -37085,6 +37144,10 @@
      1
     ],
     "hv": [
+     0,
+     1
+    ],
+    "fl": [
      0,
      1
     ]
@@ -37156,6 +37219,9 @@
     "Tip of the Spear",
     "Trusted Agent",
     "Improvised Orders"
+   ],
+   "fliers_en": [
+    "TIE/ln Fighter"
    ]
   },
   {
@@ -37233,6 +37299,10 @@
     "hv": [
      0,
      2
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -37254,6 +37324,10 @@
      3
     ],
     "hv": [
+     0,
+     1
+    ],
+    "fl": [
      0,
      1
     ]
@@ -37356,6 +37430,9 @@
     "Tristan Wren",
     "Ursa Wren",
     "War Party Leader"
+   ],
+   "fliers_en": [
+    "Fang Fighter"
    ]
   },
   {
@@ -37505,6 +37582,10 @@
     "hv": [
      0,
      3
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -37528,6 +37609,10 @@
     "hv": [
      0,
      2
+    ],
+    "fl": [
+     0,
+     1
     ]
    },
    "rules_fr": "Début 1re Phase de Commandement: 1 pion Avantage sur chaque unité alliée de soldats droïdes lourds ou Véhicule; une 3e action Se déplacer en activation donne 1 Avantage si absent. Après révélation des cartes Commandement: si votre carte a moins de points lumineux, choisir jusqu'à 3 unités éligibles sans Avantage pour en poser 1; si égal ou plus, 1 seule. Début d'activation: dépenser Avantage -> +/-1 vitesse aux déplacements de l'activation OU 1 pion Esquive. Droïdes Commandos BX comptent comme unités M(rang spécial) et gagnent Infiltration.",
@@ -37591,6 +37676,9 @@
     "Improvised Orders",
     "Squadron Leader",
     "Caught in a Web"
+   ],
+   "fliers_en": [
+    "Vulture Droid"
    ]
   },
   {
@@ -37644,6 +37732,10 @@
     "hv": [
      1,
      2
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -37666,6 +37758,10 @@
     ],
     "hv": [
      1,
+     1
+    ],
+    "fl": [
+     0,
      1
     ]
    },
@@ -37718,6 +37814,9 @@
     "General Grievous",
     "Improvised Orders",
     "Squadron Leader"
+   ],
+   "fliers_en": [
+    "Vulture Droid"
    ]
   },
   {
@@ -37784,6 +37883,10 @@
     "hv": [
      0,
      2
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -37805,6 +37908,10 @@
      2
     ],
     "hv": [
+     0,
+     1
+    ],
+    "fl": [
      0,
      1
     ]
@@ -37884,6 +37991,9 @@
     "The Darksaber (Gideon)",
     "The Darksaber (Maul)",
     "Trusted Agent"
+   ],
+   "fliers_en": [
+    "Fang Fighter"
    ]
   },
   {
@@ -37949,6 +38059,10 @@
     "hv": [
      0,
      2
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -37973,6 +38087,10 @@
      2
     ],
     "hv": [
+     0,
+     1
+    ],
+    "fl": [
      0,
      1
     ]
@@ -38039,6 +38157,9 @@
     "Platoon Commander",
     "Tip of the Spear",
     "Trusted Agent"
+   ],
+   "fliers_en": [
+    "TIE/ln Fighter"
    ]
   },
   {
@@ -38095,6 +38216,10 @@
     "hv": [
      0,
      3
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -38118,6 +38243,10 @@
     "hv": [
      0,
      2
+    ],
+    "fl": [
+     0,
+     1
     ]
    },
    "rules_fr": "Véhicules gagnent Éclaireur 2. Unités à >3 d'un commandant allié et sans amélioration (icône) retirent 1 Suppression de moins en Phase Finale. Mise en place: mettre de côté 1 unité N ou R alliée sans pion Atout avec pion Avantage; première fois qu'elle devrait s'activer, la déployer en cohésion >2 de tout ennemi (si possible), activée, ordre face cachée, perd l'Avantage.",
@@ -38169,6 +38298,9 @@
     "Platoon Commander",
     "Squadron Leader",
     "Tip of the Spear"
+   ],
+   "fliers_en": [
+    "TIE/ln Fighter"
    ]
   },
   {
@@ -38234,6 +38366,10 @@
     "op": [
      0,
      2
+    ],
+    "fl": [
+     0,
+     2
     ]
    },
    "ranks_skirmish": {
@@ -38259,6 +38395,10 @@
      2
     ],
     "op": [
+     0,
+     1
+    ],
+    "fl": [
      0,
      1
     ]
@@ -38328,6 +38468,9 @@
     "Jedi Guardian",
     "Jedi Negotiator",
     "Strike Team Leader"
+   ],
+   "fliers_en": [
+    "V-Wing"
    ]
   },
   {
@@ -38458,7 +38601,10 @@
     ]
    },
    "rules_fr": "Custom Clone Battalion Battle Force: facción República. Fase de Mando: si tu carta de mando revelada es Ambush, Push o Assault, tu ejército está At the Ready hasta el fin de la Ronda (fuente: legion.takras.net v12.01.2026; texto de At the Ready no hallado).",
-   "notes": "Flier (V-Wing / TIE/ln Fighter): sin unidades Flier en los datos; se añadirán con la reglas Flying Vehicles."
+   "notes": "Flier (V-Wing / TIE/ln Fighter): sin unidades Flier en los datos; se añadirán con la reglas Flying Vehicles.",
+   "fliers_en": [
+    "V-Wing"
+   ]
   },
   {
    "id": "a224",
@@ -38597,7 +38743,10 @@
     ]
    },
    "rules_fr": "224th Armored Division: parte de la facción Imperio. 1 copia adicional de Academy Trained, Defend in Depth, Platoon Commander y Tip of the Spear. Trincheras: en Resolve Setup Effects coloca 2 fichas Trench (Advantage) en territorio aliado; Troopers completamente a Range ½ de una Trench tienen cobertura pesada. Prepared Positions: tras colocarlas, elige hasta 2 Troopers aliados; al desplegarse, si ya tienen Prepared Positions ganan 1 Aim, si no la ganan. Esas unidades deben desplegarse completamente a Range ½ de una Trench en territorio aliado, si pueden. (fuente: legion.takras.net)",
-   "notes": "Flier (V-Wing / TIE/ln Fighter): sin unidades Flier en los datos; se añadirán con la reglas Flying Vehicles."
+   "notes": "Flier (V-Wing / TIE/ln Fighter): sin unidades Flier en los datos; se añadirán con la reglas Flying Vehicles.",
+   "fliers_en": [
+    "TIE/ln Fighter"
+   ]
   },
   {
    "id": "irreg",
@@ -38721,7 +38870,11 @@
     ]
    },
    "rules_fr": "Irregulars (BattleForces.pdf nov 2026): Rebel Alliance; cualquier número de Unseen Saboteur; Operative gana Field Commander; sin Coraje ajeno para Pánico; Órdenes solo a Range 1 de un Operative; TX-225/WLO-5/LAAT/le (0-1) cambian su Facción a Rebel; Undisciplined al inicio de la Fase de Activación.",
-   "notes": "Fliers (T-65 X-Wing, Stolen TIE/ln Fighter): sin unidades Flier en los datos."
+   "notes": "Fliers (T-65 X-Wing, Stolen TIE/ln Fighter): sin unidades Flier en los datos.",
+   "fliers_en": [
+    "T-65 X-Wing",
+    "Stolen TIE/ln Fighter"
+   ]
   }
  ],
  "tours": {

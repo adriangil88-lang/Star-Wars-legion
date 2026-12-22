@@ -6,7 +6,7 @@ const FORMATS={
  skirmish:{label:'Escaramuza',max:500,default:500,ranks:{Commander:[1,1],Operative:[0,1],Corps:[2,4],'Special Forces':[0,2],Support:[0,2],Heavy:[0,1]}},
  recon:{label:'Recon',max:600,default:600,ranks:{Commander:[1,1],Operative:[0,1],Corps:[2,4],'Special Forces':[0,2],Support:[0,2],Heavy:[0,1]}}
 };
-const BFRANK={cmd:'Commander',op:'Operative',corps:'Corps',sf:'Special Forces',sup:'Support',hv:'Heavy'};
+const BFRANK={cmd:'Commander',op:'Operative',corps:'Corps',sf:'Special Forces',sup:'Support',hv:'Heavy',fl:'Flier'};
 const ALIAS={'Jedi Knight Genral':'Jedi Knight General','AA5 Speeder Truck':'A-A5 Speeder Truck','WLO-5 Speeder Truck':'WLO-5 Speeder Tank','Din Djarin (CoTW)':'Din Djarin (CotW)','Imperial Royal Guards':'Royal Guards'};
 const norm=s=>(s||'').trim();
 const facOf=u=>FAC[u.faction]||u.faction;
