@@ -134,8 +134,24 @@ for(const [tag,nm,want] of [['Trooper','Rebel Troopers',1],['no Trooper (vehícu
 {cases++;const S=game('Rebel',['Rebel Troopers','Rebel Troopers'],'Hiding in Plain Sight',['Stormtroopers']);const u=ids(S);place(S,u[0],10,10);place(S,u[1],20,10);S.players[1].played=so;CC.onReveal(D,S,{rnd:Math.random},[]);issue(S,[u[0]]);
   const has=i=>At.ukw(D,S.units[i]).some(k=>/^Inconspicuous$/i.test(k));if(!has(u[0]))V('Hiding in Plain Sight','la unidad con la Orden debe ganar Inconspicuous');if(has(u[1]))V('Hiding in Plain Sight','una unidad sin la Orden no debe tener Inconspicuous')}
 
+
+// ====== LOTE 7 ======
+const CORPSTR=D.units.find(x=>x.faction==='REBEL'&&x.rank==='Corps'&&/Trooper/.test(x.type||'')&&!x.dup_of&&x.weapons&&x.weapons.length).name;
+const hasK=(S,i,re)=>At.ukw(D,S.units[i]).some(k=>re.test(k));
+// 20) texto «gains X»: la unidad con la Orden gana exactamente eso
+for(const [card,fn] of [
+ ['We Need Reinforcements',(S,a)=>hasK(S,a,/^Disengage$/i)],['I Care Not for your Struggles',(S,a)=>hasK(S,a,/^Dauntless$/i)],
+ ['For the Cause',(S,a)=>tk(S,a,'surge')===1],['Moment of Consideration',(S,a)=>tk(S,a,'standby')===1],['AI Coordination',(S,a)=>tk(S,a,'standby')===1]]){cases++;
+  const S=game('Rebel',['Rebel Troopers','Rebel Troopers'],card,['Stormtroopers']);const u=ids(S);place(S,u[0],10,10);place(S,u[1],20,10);S.players[1].played=so;CC.onReveal(D,S,{rnd:Math.random},[]);issue(S,[u[0]]);
+  if(!fn(S,u[0]))V(card,'la unidad con la Orden no recibe lo que dice el texto'+(card==='AI Coordination'?' (ver DATO de AI Coordination: units:null)':''));
+  if(fn(S,u[1])&&card!=='Moment of Consideration'&&card!=='AI Coordination'&&card!=='For the Cause')V(card,'una unidad SIN la Orden recibe el efecto');
+  if(['For the Cause','Moment of Consideration','AI Coordination'].includes(card)&&(tk(S,u[1],'surge')+tk(S,u[1],'standby'))>0)V(card,'una unidad SIN la Orden recibe fichas')}
+// 21) Debark for Ground Assault: solo una unidad Corps Trooper gana Spur y sus armas Suppressive hasta fin de Ronda
+for(const [tag,nm,want] of [['Corps Trooper',CORPSTR,true],['no Corps (Heavy/vehículo)',VEHN,false]]){cases++;const S=game('Rebel',[nm],'Debark for Ground Assault',['Stormtroopers']);const u=ids(S);place(S,u[0],10,10);issue(S,[u[0]]);
+  const spur=hasK(S,u[0],/^Spur$/i),wk=(S.units[u[0]].wkRound||[]).includes('Suppressive');if(spur!==want||wk!==want)V('Debark for Ground Assault',tag+' → Spur/arma Suppressive esperado '+want+' y el motor '+spur+'/'+wk)}
+
 // ====== Registro de cobertura: cartas de mando con efecto propio y caso escrito ======
-const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire','Bring It Down!','Constantly Alert','Hold at Any Cost','Hiding in Plain Sight'];
+const COVERED=['General Kenobi','Crush Them!','Supreme Commander',"We're Not Programmed",'I Am No Jedi','Full of Surprises','Rule with Respect','Unexpected, but not Unwelcome','The Jedi Shall Fall','Duel of the Fates','Fear And Dead Men','Ruthless Tactics','Relentless Resistance','Pinned Down','Covering Fire','Bring It Down!','Constantly Alert','Hold at Any Cost','Hiding in Plain Sight','We Need Reinforcements','I Care Not for your Struggles','For the Cause','Moment of Consideration','AI Coordination','Debark for Ground Assault'];
 const OWN=D.commands.filter(c=>CC.SPEC[c.name]&&!/^When a unit is issued an Order with this card, (?:it|that unit) gains (\d|an?|one) (Aim|Dodge|Surge|Standby) tokens?\.$/.test((c.txt||'').trim()));
 const PEND=OWN.filter(c=>!COVERED.includes(c.name)).map(c=>c.name);
 console.log('cartas de mando con efecto propio:',OWN.length,'| con caso escrito:',COVERED.length,'| SIN caso escrito (pendientes de añadir):',PEND.length);
