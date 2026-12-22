@@ -372,3 +372,13 @@ Motor corregido gracias a él:
 - Deflect/Guardian que eliminaba al último atacante anulaba el tope de LOS y las heridas del defensor: ahora se usa la LOS de las minis atacantes al empezar la resolución (`amStart`).
 Pruebas de mutación detectadas: cover heavy, Low Profile, Sharpshooter, cover por supresión, Spray+1, Immune, Guardian X+1, Guardian con surge como herida.
 Sin cubrir: Backup (se evita en los escenarios), efectos de cartas de mejora/mando concretas, Fliers (sin cartas en ninguna fuente).
+
+### Ampliación 2 del Oráculo 2 (Backup, Pierce+Guardian, cartas)
+- **Backup** (rulebook p. «BACKUP»): defensor Commander/Operative, ataque a distancia con líder atacante a más de Range 2, proveedor Corps/Guardian/Retinue activo (Supresión < Valor): cancela hasta 2 impactos antes que Guardian. Verificado en `attack_oracle2.js` (también que NO ocurre sin requisitos).
+- **Pierce sobre los dados de Guardian** (texto de Guardian X: «Pierce X can be used to cancel block results on defense dice rolled by a unit using Guardian X»): faltaba en el motor; añadido (`gpierce`, el atacante elige cuántos; el resto de Pierce sigue contra el defensor). El cálculo de Pierce se movió antes del bloque Guardian.
+- **Guardian suprimido** no actúa; heridas al guardián solo por Blank (texto literal).
+- `card_oracle.js` (mejoras): «This unit gains …», Cache X, Surge, defensa roja, Valor +N comparados con la unidad equipada. Fallo real: el patrón `This unit gains` no reconocía la 2ª frase tras otra frase que empieza igual («gains 1 Training upgrade slot. This unit gains Demoralize 1, Marksman…» → Seek and Destroy) y KWOK no incluía Vicious, Self-Destruct ni Mandalorians Are Stronger Together (Thirst for Power, Mechanical Carnage, Clan Kryze). Corregido en `state.js`.
+- `card_weapons_oracle.js`: las 214 armas de mejora (alcance, keywords, dados de la carta, ataque real y reserva tirada); se omiten las que alteran la reserva por keyword/texto (Anti-Personnel, High Velocity, Assault, Saber Throw…).
+- `card_cmd_spec_oracle.js`: la tabla SPEC de 163 cartas de mando contra su texto (fichas, cantidades, keywords).
+- `card_coverage.js`: informe de cobertura. **Cartas de mando sin automatizar (efecto aún no implementado): Vader's Might, The Best of Us, Enemy Down!, Objective Complete!, Not Out of it Yet.** Cartas Flier: sin datos en ninguna fuente.
+- Límite: las cartas con efecto propio solo se verifican por nombre (referenciadas en el motor) y por su tabla; no hay prueba diferencial por carta del efecto de juego completo.

@@ -1,0 +1,33 @@
+{
+ "up": {
+  "gen": 276,
+  "named": 234,
+  "miss": []
+ },
+ "cmd": {
+  "gen": 0,
+  "named": 196,
+  "miss": [
+   [
+    "Vader's Might",
+    "This Round, Darth Vader gains the following free action. [free action] Choose another Trooper unit within Range 1. Place the chosen unit's unit leader on the battlefield "
+   ],
+   [
+    "The Best of Us",
+    "Choose and resolve 2 of the following: Your Paragon gains 2 Aim tokens. Your Paragon gains 2 Dodge tokens. This Round, your Paragon has Relentless. This Round, your Parag"
+   ],
+   [
+    "Enemy Down!",
+    "When a unit is issued an Order with this card, it gains 2 Aim tokens. This Round, when a unit issued an Order with this card defeats an enemy unit, after the effect is re"
+   ],
+   [
+    "Objective Complete!",
+    "When a unit is issued an Order with this card, it gains 1 Aim token, 1 Dodge token, or 1 Surge token. When a token is placed on an allied Agenda this Round, after the eff"
+   ],
+   [
+    "Not Out of it Yet",
+    "Han Solo and Luke Skywalker may each make a Speed-1 Move. This Round, when Luke Skywalker begins his Activation while within Range 2 of Han Solo, he gains 1 Aim token and"
+   ]
+  ]
+ }
+}

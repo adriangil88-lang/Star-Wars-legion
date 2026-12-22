@@ -37,7 +37,7 @@ for(let t=0;t<N;t++){
   if(ua.__proto__&&D.units.indexOf(ua)<0)D.units.push(ua);
   if((ua.kw||[]).some(k=>ATKAFF.test(k))||(ub.kw||[]).some(k=>DEFAFF.test(k))){skip('s0');continue}
   let ug=null,gX=0;
-  if(/Trooper$/.test((ub.type||'').trim())&&!/^(commander|operative)/i.test(ub.rank||'')&&!(ub.kw||[]).some(k=>/^(Armor|Guardian)/.test(k))&&rnd0()<.3){ug=JSON.parse(JSON.stringify(pick(CD.filter(u=>u.size==='small'&&u.nmini&&!(/^(commander|operative)/i.test(ub.rank||'')&&u.rank==='Corps')&&!(u.kw||[]).some(k=>/^(Deflect|Armor|Cover|Immune|Backup)/.test(k)))) ));gX=1+Math.floor(rnd0()*3);ug.kw=(ug.kw||[]).concat('Guardian '+gX);D.units.push(ug);synth.push('guardián X='+gX+' '+ug.name)}
+  if(/Trooper$/.test((ub.type||'').trim())&&!(ub.kw||[]).some(k=>/^(Armor|Guardian)/.test(k))&&rnd0()<.3){ug=JSON.parse(JSON.stringify(pick(CD.filter(u=>u.size==='small'&&u.nmini&&/Trooper$/.test((u.type||'').trim())&&!(u.kw||[]).some(k=>/^(Deflect|Armor|Cover|Immune|Backup)/.test(k)))) ));gX=1+Math.floor(rnd0()*3);ug.kw=(ug.kw||[]).concat('Guardian '+gX);D.units.push(ug);synth.push('guardián X='+gX+' '+ug.name)}
   const S=E.newGame(D,[{faction:'Empire',units:[{id:D.units.indexOf(ua)}],hand:[]},{faction:'Rebel',units:[{id:D.units.indexOf(ub)}].concat(ug?[{id:D.units.indexOf(ug)}]:[]),hand:[]}],1+t);
   const [a,b]=Object.keys(S.units);S.units[a].deployed=S.units[b].deployed=true;
   const gap=rnd0()<.25?0.0:3+Math.floor(rnd0()*8);
@@ -45,6 +45,11 @@ for(let t=0;t<N;t++){
   S.units[a].minis.forEach((m,i)=>{m.x=10+(i%4)*1.1;m.y=10+Math.floor(i/4)*1.1});
   const bx0=14+gap;if(ug){const gid=Object.keys(S.units)[2];S.units[gid].deployed=true;S.units[gid].minis.forEach((m,i)=>{m.x=bx0+(i%4)*1.1;m.y=7.9-Math.floor(i/4)*1.1})}
   S.units[b].minis.forEach((m,i)=>{m.x=bx0+(i%4)*spB;m.y=10+Math.floor(i/4)*spB});
+  let ugSup=0,farShift=0;if(ug){const gid=Object.keys(S.units)[2];if(typeof ug.courage==='number'&&rnd0()<.25){ugSup=ug.courage;S.units[gid].tokens.suppression=ugSup}
+    if(rnd0()<.5){farShift=6+Math.floor(rnd0()*8);S.units[a].minis.forEach(m=>{m.x-=farShift})}}
+  // distancia entre centros de los líderes (mini 0): decisivo >16.5 (Range 2 = 12 + radios); ambiguo 12..16.5 se descarta
+  const cdL=Math.hypot(S.units[a].minis[0].x-S.units[b].minis[0].x,S.units[a].minis[0].y-S.units[b].minis[0].y);
+  if(ug&&cdL>12&&cdL<=16.5){skip('sBk');continue}
   const nB=S.units[b].minis.length;let obsN=0,terr=null;
   if(spB===8&&rnd0()<.8){const k=1+Math.floor(rnd0()*4);const kk=Math.min(k,Math.min(4,nB));const xr=bx0+(kk-0.5)*spB;const cov=rnd0()<.5?'light':'heavy';
     terr={id:'T',poly:[[bx0-1.3,0],[xr,0],[xr,60],[bx0-3,60]],h:0.5,type:'area',mv:'open',cover:cov};
@@ -129,11 +134,18 @@ for(let t=0;t<N;t++){
   const immP=(ub.kw||[]).some(k=>/^Immune: Pierce/.test(k)||(!rangedA&&/^Immune: Melee Pierce/.test(k)));
   const arm=(ub.kw||[]).map(k=>X(k,/^Armor (\d+)/)).filter(x=>x!==null).reduce((q,x)=>q+x,0);
   let hAfter=Math.max(0,hits-dodgeUsed),cAfter=c;let nG=0;const gEv=ev.find(e=>e.t==='guardian');
-  if(ug&&rangedA){const gid=Object.keys(S.units)[2];const gmin=S.units[gid].minis.length;const wantG=Math.min(gX,hAfter);
+  let nBk=0,gPierceUsed=0;const bkEv=ev.find(e=>e.t==='backup');const ugOn=ug&&!(typeof ug.courage==='number'&&ugSup>=ug.courage);
+  const bkWant=ug&&rangedA&&ugOn&&/^(commander|operative)/i.test(ub.rank||'')&&cdL>16.5&&!(ub.kw||[]).some(k=>/^Guardian/.test(k))&&hAfter>0;
+  if(bkWant){const w=Math.min(2,hAfter);if(!bkEv)V('BACKUP','falta Backup (cancelaría '+w+')',tag);else{nBk=bkEv.n;if(bkEv.n!==w)V('BACKUP','cancela '+bkEv.n+' libro '+w,tag);CV.backup=(CV.backup||0)+1;hAfter-=nBk}}
+  else if(bkEv)V('BACKUP','Backup sin cumplir requisitos (rango '+ub.rank+', dist '+cdL.toFixed(1)+', prov. activo '+ugOn+')',tag);
+  if(ug&&rangedA){const gid=Object.keys(S.units)[2];const gmin=S.units[gid].minis.length;const wantG=ugOn?Math.min(gX,hAfter):0;
     if(wantG>0){if(!gEv)V('GUARDIAN','no actúa el Guardian X (cancelaría '+wantG+')',tag);else{nG=gEv.n;if(gEv.n!==wantG)V('GUARDIAN','cancela '+gEv.n+' libro '+wantG,tag);
       const gd=defLog.slice(expCoverDice,expCoverDice+gEv.n);if(gd.length!==gEv.n)V('GUARDIAN','dados del guardián '+gd.length+' ≠ '+gEv.n,tag);
       gd.forEach(x=>{if(x.c!==ug.defense)V('GUARDIAN','color de dado del guardián '+x.c+' ≠ '+ug.defense,tag)});
-      const blG=gd.filter(x=>x.f==='blank').length;const gW=S.units[gid].minis.reduce((q,m)=>q+(m.wounds||0),0);const gcap=gmin*(ug.w||1);
+      const gpE=ev.find(e=>e.t==='gpierce');const kP=gpE?gpE.n:0;const PG=immP?0:pier;const rawBl=gd.filter(x=>x.f==='block'||(x.f==='surge'&&ug.surge_def==='block')).length;
+      if(kP>Math.min(PG,rawBl))V('GPIERCE','Pierce sobre dados de Guardian '+kP+' > min(Pierce '+PG+', bloqueos '+rawBl+')',tag);
+      if(!gpE&&Math.min(PG,rawBl)>0&&false)V('GPIERCE','no usa Pierce',tag);gPierceUsed=kP;if(kP)CV.gp=(CV.gp||0)+1;
+      const blG=gd.filter(x=>x.f==='blank').length+kP;const gW=S.units[gid].minis.reduce((q,m)=>q+(m.wounds||0),0);const gcap=gmin*(ug.w||1);
       if(gW!==Math.min(blG,gcap))V('GUARDIAN','heridas al guardián '+gW+' libro '+Math.min(blG,gcap)+' (blancos '+blG+')',tag);
       if(S.units[gid].defeated!==undefined&&!S.units[gid].defeated&&(S.units[gid].tokens.suppression||0)<1)V('GUARDIAN','el guardián no gana Supresión',tag);
       hAfter-=nG}}
@@ -149,7 +161,7 @@ for(let t=0;t<N;t++){
    const dl=defLog.slice(expCoverDice+nG);if(dl.length!==dd)V('DEFLOG','tiradas de defensa registradas '+dl.length+' ≠ '+dd,tag);
    let bl=0,sg=0;dl.forEach(x=>{let y=x.f;if(y==='surge'){sg++;y=(ub.surge_def==='block'||deflect)?'block':'blank'}if(y==='block')bl++});
    if(deflect&&sg>0)defl=1;
-   const blk=Math.max(0,bl-(immP?0:pier));
+   const blk=Math.max(0,bl-Math.max(0,(immP?0:pier)-gPierceUsed));
    capB_=wBefore.length*(ub.w||1)-wBefore.reduce((q,x)=>q+x,0);raw_=Math.max(0,dd-blk);const wantW=Math.min(raw_,capB_);
    const applied=S.units[b].minis.reduce((q,m)=>q+(m.wounds||0),0)-wBefore.reduce((q,x)=>q+x,0);
    if(applied!==wantW)V('APPLIED','heridas aplicadas '+applied+' libro '+wantW+' (dados def '+dd+', bloq '+bl+', pierce '+pier+', cap '+capB_+')',tag);

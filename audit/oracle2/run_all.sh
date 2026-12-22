@@ -8,3 +8,7 @@ node army_oracle.js 6000 5 | grep -A1 DISCREP
 node attack_oracle.js 3000 3 | tail -3
 node attack_oracle2.js 4000 4 | tail -3
 node attack_oracle2.js 4000 7 | tail -3
+node card_oracle.js | tail -3
+node card_weapons_oracle.js | tail -3
+node card_cmd_spec_oracle.js | tail -3
+node card_coverage.js | tail -2

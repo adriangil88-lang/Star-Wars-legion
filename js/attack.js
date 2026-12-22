@@ -374,6 +374,10 @@ val=Math.max(0,Math.min(2,val));
    const vl=liveMinis(D,V)[0];if(!vl||!bl)continue;if(Geo.gap(bl.shape,vl.shape)<=Geo.HALF+0.001&&Los.hasLOS(bl,vl,po.W)){prov=id;break}}
   if(prov){const n=Math.min(2,hits);hits-=n;ev.push({t:'backup',unit:defId,by:prov,n})}}
 // Guardian X (ataque a distancia): cada Guardian disponible cancela hasta X impactos y tira un dado de defensa por cada uno
+ let pierce=kwVal(kws,'Pierce')||0;if(po.melee&&aK.includes('Duelist')&&aimSpent>0)pierce+=1;
+ {const lx=kwVal(kws,'Lethal');if(lx!==null&&A.tokens.aim>0&&!upHas(D,A,'Defensive Stance')){const n=Math.min(lx||1,A.tokens.aim);A.tokens.aim-=n;pierce+=n;ev.push({t:'lethal',n})}}
+ if(!makashi&&hasK(D,B,/^Impervious$/))pierce=Math.max(0,pierce-1);
+ if(!makashi&&(hasK(D,B,/^Immune: Pierce$/)||(po.melee&&bK.includes('Duelist')&&dodged>0)||(po.melee&&hasK(D,B,/^Immune: Melee Pierce/))))pierce=0;
  const amStart=liveMinis(D,A).slice(); // minis atacantes al empezar la resolución: Deflect/Guardian simultáneos no anulan la LOS del ataque
  let guardWounds=0;
  if((ranged||po.melee)&&hits>0&&opts.guardian!==false){for(const g of guardians(D,S,defId,po,!ranged)){const G=S.units[g.id],dG=D.units[G.def];const protUp=crits>0&&upReady(D,G,'Protector'),prot=protUp||(crits>0&&g.div); // Protector: con Guardian X puede cancelar resultados de crítico como si fueran impactos (agota la carta)
@@ -385,15 +389,12 @@ val=Math.max(0,Math.min(2,val));
   const gcol=((G.defCol||dG.defense)==='red'||(req('./cardcmd.js')||root.CardCmd).smsPair(D,S,g.id))?'red':'white';const gd=Dice.rollPool(rnd,'def',Array(n).fill(gcol));const gK=ukw(D,G);const defl=gK.includes('Deflect')&&!onlyHV&&!hasK(D,A,/^Immune: Deflect$/);
   if(defl&&gd.some(d=>d.face==='surge')){ev.push({t:'deflect',unit:g.id});if(woundUnit(D,A,1,ev,atkId,askAtk,'d')){A.minis.forEach(m=>{})}}
   let st=G.tokens.surge;gd.forEach(d=>{if(d.face==='surge'){if(dG.surge_def==='block'||defl)d.face='block';else if(st>0){d.face='block';st--;G.tokens.surge--}}});
+  if(pierce>0){const nbG=gd.filter(d=>d.face==='block').length,mxp=Math.min(pierce,nbG);if(mxp>0){const LP=[];for(let k=mxp;k>=0;k--)LP.push(String(k));const kP=+askAtk('gpierce'+g.id+'_',LP,{pierce,blocks:nbG,guardian:g.id,txt:'Pierce X: ¿cuántos bloqueos de los dados de Guardian X cancelas? (el resto de Pierce sigue disponible contra el defensor)'});if(kP>0){let q=kP;gd.forEach(d=>{if(q>0&&d.face==='block'){d.face='blank';q--}});pierce-=kP;ev.push({t:'gpierce',unit:g.id,n:kP})}}}
   if(!upHas(D,G,'Boil'))G.tokens.suppression=(G.tokens.suppression||0)+1;else ev.push({t:'upfx',unit:g.id,up:'Boil',txt:'no gana Supresión por usar Guardian X'});G.tokens.standby=0;const bl=gd.filter(d=>d.face==='blank').length;
   ev.push({t:'guardian',unit:g.id,n,dice:gd.map(d=>d.face),wounds:bl});if(bl>0)woundUnit(D,G,bl,ev,g.id,askDef,'g'+g.id)}}
  // Shielded X: el defensor puede voltear fichas de Escudo activas para cancelar impactos/críticos (a distancia). Auto: las usa todas las que hagan falta
  if((ranged||(po.melee&&upHas(D,B,'Vibrosword')))&&!B.wheel&&shActive(D,B)>0&&hits+crits>0){const mxS=Math.min(B.sh,hits+crits);const LS=[];for(let k=mxS;k>=0;k--)LS.push(String(k));const n=+askDef('shield',LS,{hits,crits,tokens:B.sh});if(n>0){const cc=Math.min(crits,n);crits-=cc;hits-=Math.min(hits,n-cc);B.sh-=n;B.shUsed=true;ev.push({t:'shield',unit:defId,n})}}
  // Lethal X: Aim restantes dan Pierce 1 cada uno
- let pierce=kwVal(kws,'Pierce')||0;if(po.melee&&aK.includes('Duelist')&&aimSpent>0)pierce+=1;
- {const lx=kwVal(kws,'Lethal');if(lx!==null&&A.tokens.aim>0&&!upHas(D,A,'Defensive Stance')){const n=Math.min(lx||1,A.tokens.aim);A.tokens.aim-=n;pierce+=n;ev.push({t:'lethal',n})}}
- if(!makashi&&hasK(D,B,/^Impervious$/))pierce=Math.max(0,pierce-1);
- if(!makashi&&(hasK(D,B,/^Immune: Pierce$/)||(po.melee&&bK.includes('Duelist')&&dodged>0)||(po.melee&&hasK(D,B,/^Immune: Melee Pierce/))))pierce=0;
  // 7. defensa
  const defCol=((B.defCol||dB.defense)==='red'||(req('./cardcmd.js')||root.CardCmd).smsPair(D,S,defId))?'red':'white';let blocks=0;
  if(hits+crits>0&&dB.defense!=='none'&&dB.defense){let nd=hits+crits;const ds=kwVal(bK,'Danger Sense');if(ds!==null)nd+=Math.min(ds||99,B.tokens.suppression);
