@@ -424,3 +424,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 42: We Do What We Do, ISB Investigation (160 cartas con caso; 4 pendientes: Seize What Power We Can, Combined Arms, Size Matters Sometimes, They Too Will Suffer).
 - Lote 43: Size Matters Sometimes (3 pendientes: Seize What Power We Can, Combined Arms, They Too Will Suffer).
 - Lote 44: They Too Will Suffer. FALLO REAL CORREGIDO: la carta dice Operative, Special Forces, Support o Heavy (el motor usaba Corps en lugar de Operative); test actualizado. (2 pendientes: Seize What Power We Can, Combined Arms)
+- Lote 45: Seize What Power We Can (1 pendiente: Combined Arms).
