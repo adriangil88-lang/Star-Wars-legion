@@ -441,7 +441,7 @@ function CardFx_(){return require('./cardfx.js')}
 {const S=E.newGame(D,[{faction:'Separatist',units:[{id:ui('Kalani')},{id:ui('B1 Battle Droids')}],hand:[ci('They Too Will Suffer')]},{faction:'Rebel',units:[{id:ui('Rebel Troopers')},{id:ui('Rebel Commandos')}],hand:[ci('Standing Orders')]}]);
  const [ka]=S.players[0].units,[rt,rc]=S.players[1].units;for(const id of Object.keys(S.units))S.units[id].deployed=true;
  S.players[0].played=ci('They Too Will Suffer');S.cmdRound=[];CC.onReveal(D,S,{rnd:()=>0.5},[]);S.units[rt].order={rank:'Corps',faceup:true};S.units[rc].order={rank:'Special Forces',faceup:true};
- S.pend=[];const ev=[];CC.endCommand(D,S,ev);const pd=S.pend.find(q=>q.eff==='ttwReturn');ok(pd&&pd.p===1&&pd.cand.length===2&&pd.min===1,'They Too Will Suffer: el rival elige una unidad Corps/SF con Orden boca arriba');
+ S.pend=[];const ev=[];CC.endCommand(D,S,ev);const pd=S.pend.find(q=>q.eff==='ttwReturn');ok(pd&&pd.p===1&&pd.cand.length===1&&pd.cand[0]===rc&&pd.min===1,'They Too Will Suffer: el rival elige una unidad Operative/SF/Support/Heavy con Orden (no Corps) boca arriba');
  CF2().effects.ttwReturn(D,S,{rnd:()=>0.5},pd,{uids:[rc]},[]);ok(S.units[rc].order===null&&S.players[1].pool.includes('Special Forces'),'They Too Will Suffer: la Orden vuelve a la reserva');
  S.phase='activation';S.sub='choose';S.turn=1;S.pend=[];S.players[1].pool=['Corps','Special Forces','Corps'];S.units[rt].order=null;S.lastPass=[false,false];S.passed=[false,false];
  const r=E.apply(D,S,{t:'drawToken',p:1});const q=r.state&&r.state.pend&&r.state.pend[0];ok(q&&q.eff==='ttwRank'&&q.p===0&&q.opts.includes('Special Forces'),'They Too Will Suffer: al robar el rival, el jugador de la carta elige rango ('+(r.error||'')+')');
