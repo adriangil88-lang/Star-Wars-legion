@@ -440,3 +440,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 58: Insatiable Curiosity (48 mejoras pendientes).
 - Lote 59: Force Drain (47 mejoras pendientes).
 - Lote 60: Backworld Medic (BUG REAL corregido: es acción gratuita; el motor gastaba 1 acción) (46 mejoras pendientes).
+- Lote 61: Unstable Astromech + auditoría de coherencia texto↔UPACT (45 mejoras pendientes).
