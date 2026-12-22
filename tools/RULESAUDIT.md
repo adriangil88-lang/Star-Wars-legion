@@ -418,3 +418,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 36: Coordinated Bombardment, No Time For Sorrows, Volunteer Mission, Trust Goes Both Ways, Have I Ever Let You Down?, Hello There! (131 cartas con caso escrito; 33 pendientes).
 - Lote 37: General Skywalker, Knowledge and Defense, We Serve the Queen, We Make Weapons, I Am Fear (136 cartas con caso escrito; 28 pendientes).
 - Lote 38: You Disappoint Me, Fear Surprise Intimidation, Preservation Protocols, Aggressive Negotiations, Trained in Your Jedi Arts, The Sith Will Rule (142 cartas con caso; 22 pendientes). Fallo real corregido en attack.js: Versatile concedido por carta (wkRound: Fear Surprise Intimidation, Weapons Are Our Religion) no permitía atacar a distancia estando Engaged.
+- Lote 39: This is the Way, A New Beginning, Our Fate is in Your Hands, Somebody Has to Save Our Skins, Rebellions Are Built on Hope (147 cartas con caso; 17 pendientes).
