@@ -450,3 +450,4 @@ Lote 3: Ruthless Tactics y Relentless Resistance. Lote 4: Pinned Down y Covering
 - Lote 68: Seeker Droid, Portable Scanner, Electrobinoculars (38 mejoras pendientes).
 - Lote 69: Din's Amban Rifle (coste x2, Move vel.1 solo si no Engaged, dado rojo hit/crit → 1 Herida + 1 Supresión; 7/8 mutaciones; LOS sin verificar → UNVERIFIED). Pendientes por oráculo: 36.
 - Lote 70: Defend in Depth (Trooper aliado a Range 1 conserva 1 Aim; 6/6 mutaciones; portador como candidato y Aid/Prepared Position/Spotter → UNVERIFIED). Pendientes por oráculo: 35.
+- Lote 71: Turbo-Charge (Vel. 3 en un Move gastando la carta, expend permanente; 6/6 mutaciones). BUG REAL del motor corregido: la comprobación speed>maxSpeed de state.js (~707) estaba dentro de un comentario, así que cualquier unidad podía pedir Velocidad 3 sin la carta; ahora se valida. Pendientes por oráculo: 34.

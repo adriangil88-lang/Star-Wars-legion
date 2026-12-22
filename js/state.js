@@ -704,7 +704,8 @@ function doMove(D,S,a,ev,err){
  let agileUsed=false;let ryderUsed=false;if(a.ryder){if((a.ryder!==1&&a.ryder!==-1)||!Attack.upReady(D,u,'Ryder Azadi')||a.withdraw||a.jump||a.pivot||a.reverse||a.climb)return err('Ryder Azadi: no disponible para este Movimiento');maxSpeed+=a.ryder;if(maxSpeed<1)return err('Ryder Azadi: la Velocidad máxima quedaría en 0');ryderUsed=true}
  let wookClimb=false;let turboUsed=false;if(a.turbo){if(!Attack.upReady(D,u,'Turbo-Charge')||a.withdraw||a.jump||a.pivot||a.reverse||a.climb)return err('Turbo-Charge: no disponible para este Movimiento');maxSpeed=Math.max(maxSpeed,3-(u.tokens.immobilize||0));turboUsed=true}
  if(a.jump&&Attack.hasK(D,u,/^Weighed Down$/i)&&((S.objs||[]).some(o=>o.holder===a.uid)||(u.holds&&u.holds.length)))return err('Weighed Down: no puede usar Jump mientras lleva fichas de Objetivo');const jumpX=a.jump?Attack.kwVal(Attack.ukw(D,u),'Jump'):null;if(a.jump&&jumpX===null)return err('la unidad no tiene Jump X');if(a.jump&&(a.withdraw||engaged&&!a.free))return err('Jump no puede usarse para Withdraw');
- let speed=a.withdraw?1:((a.speed&&!(a.speed===def.speed&&maxSpeed>def.speed&&!a.reverse))?a.speed:maxSpeed); // con velocidad aumentada (Burst of Speed) la velocidad base pedida se sube al máximo if(speed<1||(speed>maxSpeed&&!a.free))return err('velocidad');
+ let speed=a.withdraw?1:((a.speed&&!(a.speed===def.speed&&maxSpeed>def.speed&&!a.reverse))?a.speed:maxSpeed); // con velocidad aumentada (Burst of Speed) la velocidad base pedida se sube al máximo
+ if(speed<1||(speed>maxSpeed&&!a.free))return err('velocidad');
  if(a.pos.length!==u.minis.length)return err('posiciones');
  const shapes=a.pos.map(p=>Geo.baseShape(key,p.x,p.y,p.ang||0));
  const live=u.minis.map((m,i)=>m.dead?-1:i).filter(i=>i>=0);const li=live[0];const leader=shapes[li];
