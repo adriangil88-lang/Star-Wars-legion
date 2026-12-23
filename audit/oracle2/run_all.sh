@@ -48,3 +48,4 @@ cd ../oracle30 && node movement_oracle.js | tail -3
 cd ../oracle31 && node melee_oracle.js | tail -3
 cd ../oracle32 && node supp_oracle.js | tail -3
 cd ../oracle33 && node data_oracle.js | tail -3
+cd ../oracle34 && NG=4 timeout 200 node robust_oracle.js | tail -3

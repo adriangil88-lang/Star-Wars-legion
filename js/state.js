@@ -143,7 +143,7 @@ const alive=(S,p)=>S.players[p].units.filter(id=>!S.units[id].defeated);
 const nomTier=(D,S,p)=>{const al=alive(S,p);let c=al.filter(id=>rankOf(D,S.units[id])==='Commander');if(c.length)return c;c=al.filter(id=>rankOf(D,S.units[id])==='Operative'||(Attack.hasK(D,S.units[id],/^Field Commander/)&&!(S.units[id].kwLost||[]).includes('Field Commander')));if(c.length)return c;return al.filter(id=>/Trooper/.test(D.units[S.units[id].def].type||''))};
 const hasCommander=(S,D,p)=>nomTier(D,S,p).length>0;
 // ---------- reductor ----------
-function apply(D,S0,a){Mission.setD(D);
+function apply(D,S0,a){if(!a||typeof a!=='object'||Array.isArray(a))return {error:'acción inválida'};if(a.p!==undefined&&a.p!==0&&a.p!==1)return {error:'jugador inválido'};Mission.setD(D);
  // respuesta a una elección del defensor dentro de un ataque: se repite la acción original con la respuesta anotada
  const p0=S0.pend&&S0.pend[0];
  if(a.t==='decide'&&p0&&p0.eff==='atkAsk'){if(a.p!==p0.p)return {error:'no te toca decidir'};if(!p0.opts.includes(a.choice))return {error:'opción no válida'};
@@ -504,7 +504,7 @@ function aiFeasible0(D,S){const u=S.units[S.cur.uid],L=S.cur.aiList||[];
  if(L.includes('attack')){for(const id of Object.keys(S.units)){const V=S.units[id];if(V.owner===u.owner||V.defeated||!V.deployed)continue;
    if(!unitWithin(D,S,S.cur.uid,id,40))continue; // más lejos que Range 6 (36") ningún arma alcanza (máx. Range 5 + Long Shot/Range+): ahorra el cálculo exacto de LOS
    let ch;try{ch=Attack.autoChoices(D,S,S.cur.uid,id)}catch(e){continue}
-   const S2=JSON.parse(JSON.stringify(S));S2.cur.needRally=false;S2.cur.aiList=null;S2.pend=[];const R=apply0(D,S2,{t:'attack',p:u.owner,uid:S.cur.uid,target:id,choices:ch});if(!R.error)return true}}
+   const S2=JSON.parse(JSON.stringify(S));S2.cur.needRally=false;S2.cur.aiList=null;S2.pend=[];let R;try{R=apply0(D,S2,{t:'attack',p:u.owner,uid:S.cur.uid,target:id,choices:ch})}catch(e_){if(e_&&e_.ask)return true;throw e_} /* un ataque que pregunta al defensor es factible */if(!R.error)return true}}
  return false}
 // "Within" a nivel de unidad (glosario p.12): basta 1 miniatura de cada unidad dentro del alcance
 function unitWithin(D,S,a,b,d){const A=S.units[a],B=S.units[b];return A.minis.some((m,i)=>!m.dead&&B.minis.some((n,j)=>!n.dead&&Geo.gap(Attack.miniShape(D,A,i).shape,Attack.miniShape(D,B,j).shape)<=d+0.001))}
@@ -711,7 +711,7 @@ function doMove(D,S,a,ev,err){
  if(a.jump&&Attack.hasK(D,u,/^Weighed Down$/i)&&((S.objs||[]).some(o=>o.holder===a.uid)||(u.holds&&u.holds.length)))return err('Weighed Down: no puede usar Jump mientras lleva fichas de Objetivo');const jumpX=a.jump?Attack.kwVal(Attack.ukw(D,u),'Jump'):null;if(a.jump&&jumpX===null)return err('la unidad no tiene Jump X');if(a.jump&&(a.withdraw||engaged&&!a.free))return err('Jump no puede usarse para Withdraw');
  let speed=a.withdraw?1:((a.speed&&!(a.speed===def.speed&&maxSpeed>def.speed&&!a.reverse))?a.speed:maxSpeed); // con velocidad aumentada (Burst of Speed) la velocidad base pedida se sube al máximo
  if(speed<1||(speed>maxSpeed&&!a.free))return err('velocidad');
- if(a.pos.length!==u.minis.length)return err('posiciones');
+ if(!Array.isArray(a.pos)||a.pos.length!==u.minis.length||a.pos.some(q=>!q||typeof q!=='object'))return err('posiciones');
  const shapes=a.pos.map(p=>Geo.baseShape(key,p.x,p.y,p.ang||0));
  const live=u.minis.map((m,i)=>m.dead?-1:i).filter(i=>i>=0);const li=live[0];const leader=shapes[li];
  if(!live.every(i=>Geo.inField(shapes[i],S.format)))return err('fuera del campo');
@@ -944,6 +944,7 @@ function doAction(D,S,a,ev,err){
   if(S.cur.done.includes('standby'))return err('no Attack + Standby');
   // p.33 Declarar defensor adicional: a.extra=[{target,choices}] forma reservas adicionales contra unidades distintas con armas/minis no usadas
   let pools=[{target:a.target,choices:a.choices||[]}].concat(Array.isArray(a.extra)?a.extra:[]);
+  {const W0=Attack.weaponsOf(D,u);if(pools.some(pl=>!pl||typeof pl!=='object'||(pl.choices!==undefined&&!Array.isArray(pl.choices))||(pl.choices||[]).some(c=>!c||!Number.isInteger(c.mini)||c.mini<0||c.mini>=u.minis.length||!Number.isInteger(c.weapon)||c.weapon<0||c.weapon>=W0.length)))return err('elección de arma o miniatura inexistente')}
   const carn=u.carnage==='live'&&!S.cur.carnageUsed;
   if(carn){ // Mechanical Carnage: la primera acción de Ataque de esta Activación = 1 ataque contra cada unidad enemiga a Range 2 y en LOS
    const L_=u.minis.findIndex(m=>!m.dead);const lsh=Attack.miniShape(D,u,Math.max(0,L_)).shape;const lst=[];

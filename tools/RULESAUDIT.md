@@ -545,3 +545,6 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 
 
 **Oráculo 33 — Integridad de datos de unidades y mejoras (anatomía de carta, rangos, tipos de unidad y mejora)**: 10325 comprobaciones sobre 190 unidades y 477 mejoras oficiales. Fallo real corregido: el tipo de «Clan Kryze Veterans» (y 2 registros más) tenía un espacio inicial (» Mandalorian Trooper»). 16/16 mutaciones de datos detectadas. No verificado: valores exactos de cada carta (imágenes), Counterpart/Flaw, efectos de palabras clave (oráculos 9-14).
+
+
+**Oráculo 34 — Robustez del motor (pureza, determinismo, fuzzing de acciones ilegales)**: 43.447 comprobaciones en 10 partidas IA vs IA con mutación de acciones. Fallos reales corregidos en `js/state.js`: (1) `apply(null)` lanzaba excepción; (2) jugador inválido (`p` ≠ 0/1) lanzaba excepción en varias acciones; (3) `move` con `pos` no array y `attack` con `choices` inexistentes lanzaban excepción; (4) la sonda `aiFeasible` (AI: Attack) dejaba escapar una pregunta al defensor y una acción no válida se convertía en un aviso de decisión pendiente en lugar de rechazarse. 7/7 mutaciones detectadas. No verificado: legalidad fina de cada acción (oráculos 2-32), muestreo de 1 de cada N pasos.
