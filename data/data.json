@@ -1058,7 +1058,7 @@
    "courage": null,
    "res": 6,
    "defense": "white",
-   "surge_def": null,
+   "surge_def": "block",
    "kw": [
     "Mercenary: 4 icons",
     "Armor 5",
@@ -2457,7 +2457,7 @@
     "Training": 1
    },
    "ncmd": 0,
-   "atk_surge": "crit",
+   "atk_surge": "hit",
    "nmini": 4,
    "cmds": [],
    "id": 39,
@@ -3318,7 +3318,7 @@
    "courage": 3,
    "res": null,
    "defense": "red",
-   "surge_def": null,
+   "surge_def": "block",
    "kw": [
     "Jump 1",
     "Mercenary: Rebel",
@@ -4714,7 +4714,7 @@
    "courage": null,
    "res": 6,
    "defense": "white",
-   "surge_def": null,
+   "surge_def": "block",
    "kw": [
     "Mercenary: 4 icons",
     "Armor 5",
@@ -5668,7 +5668,7 @@
    "w": 5,
    "courage": 3,
    "res": null,
-   "defense": "white",
+   "defense": "red",
    "surge_def": "block",
    "kw": [
     "Jump 2 (action)",
@@ -5979,7 +5979,7 @@
    "w": 6,
    "courage": 3,
    "res": null,
-   "defense": "red",
+   "defense": "white",
    "surge_def": null,
    "kw": [
     "Pulling the Strings: Imperial Trooper (action)",
@@ -7457,7 +7457,7 @@
     "Force": 2
    },
    "ncmd": 1,
-   "atk_surge": "crit",
+   "atk_surge": "hit",
    "nmini": 1,
    "cmds": [
     "I Don't Believe in Chance"
@@ -7711,7 +7711,7 @@
    "courage": null,
    "res": 6,
    "defense": "white",
-   "surge_def": null,
+   "surge_def": "block",
    "kw": [
     "Mercenary: 4 icons",
     "Armor 5",
@@ -10405,7 +10405,7 @@
    "courage": null,
    "res": 6,
    "defense": "white",
-   "surge_def": null,
+   "surge_def": "block",
    "kw": [
     "Mercenary: 4 icons",
     "Armor 5",
@@ -10467,7 +10467,7 @@
     "Armament": 1
    },
    "ncmd": 2,
-   "atk_surge": null,
+   "atk_surge": "hit",
    "nmini": 1,
    "cmds": [
     "Exterminate",
@@ -11468,7 +11468,7 @@
     "Training": 1
    },
    "ncmd": 6,
-   "atk_surge": "hit",
+   "atk_surge": "crit",
    "nmini": 1,
    "cmds": [
     "Trained In Your Jedi Arts",
@@ -11484,7 +11484,7 @@
    "courage": null,
    "res": "-",
    "defense": "red",
-   "surge_def": "block",
+   "surge_def": null,
    "kw": [
     "Armor 1",
     "Climbing Vehicle",
@@ -12794,7 +12794,7 @@
    "courage": null,
    "res": 6,
    "defense": "white",
-   "surge_def": null,
+   "surge_def": "block",
    "kw": [
     "Mercenary: 4 icons",
     "Armor 5",
@@ -13065,7 +13065,7 @@
     "Training": 1
    },
    "ncmd": 0,
-   "atk_surge": "crit",
+   "atk_surge": "hit",
    "nmini": 4,
    "cmds": [],
    "id": 213,
