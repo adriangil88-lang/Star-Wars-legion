@@ -4,7 +4,7 @@ function seq(a){let i=0;return()=>a[i++%a.length]}
 const U=n=>D.units.findIndex(u=>u.name===n&&!u.title);
 const cmd=D.units.findIndex(u=>u.rank==='Commander'&&!u.title&&u.faction==='EMPIRE'),c1=D.units.findIndex(u=>u.rank==='Corps'&&u.faction==='EMPIRE');
 const R=T.newRegister('Test','EMPIRE');assert.equal(R.cp,600);assert.equal(R.sp,5);
-assert(!T.addUnit(D,R,c1,'x').ok,'Paragon must be Commander');
+{const R0=T.newRegister('P0','EMPIRE');assert(T.addUnit(D,R0,c1).ok);const rc=T.addUnit(D,R0,cmd,'Jefe');assert(rc.ok&&T.paragon(R0)===rc.dossier,'el primer Commander añadido es el Paragon aunque haya otras unidades antes')}
 assert(!T.addUnit(D,R,D.units.findIndex(u=>u.title),'x').ok,'unique forbidden');
 assert(!T.addUnit(D,R,cmd).ok,'needs dossier name');
 let r=T.addUnit(D,R,cmd,'Capitán');assert(r.ok);assert(T.addUnit(D,R,c1).ok);assert(T.addUnit(D,R,c1).ok);

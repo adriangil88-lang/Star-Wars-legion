@@ -35,3 +35,4 @@ cd ../oracle17 && node force_upgrades_oracle.js | tail -3
 cd ../oracle18 && node gear_training_oracle.js | tail -3
 cd ../oracle19 && node upgrade_weapons_oracle.js | tail -3
 cd ../oracle20 && node battleforces_oracle.js | tail -3
+cd ../oracle21 && node tours_oracle.js | tail -3

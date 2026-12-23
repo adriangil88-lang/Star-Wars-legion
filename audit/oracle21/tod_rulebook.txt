@@ -1,0 +1,901 @@
+TOURS OF DUT Y
+TOURS O F DUTY
+Effective 4.21.2026
+
+REGISTER
+A player’s Register lists its Paragon, Combat Potential, SP, Agenda 
+Progress, Strategic Assets, and units that are available to them when 
+building an army for a Tours of Duty game. Te Register also tracks the 
+player’s progress in their current Story Arc and their army’s Reputation.
+PARTS OF A REGISTER
+Register Name: Te Register’s Name.
+Reputation: Te Register’s Reputation tracker.
+Combat Potential: Te Register’s Combat Potential.
+Combat Potential Spent: Te sum of all Unit Cards and Upgrade Cards 
+on that Register’s Dossiers. 
+Supply Points (SP): Te Register’s Supply Points.
+Strategic Assets: Te Register’s Strategic Assets.
+Story Arc: Te Register’s current Story Arc.
+Agenda Progress: Te Register’s Agenda Progress tracker.
+DOSSIERS
+Each time a player adds a unit to their Register, they ﬁll out a Dossier 
+for that unit. A Dossier lists a unit’s name, available upgrades, 
+Commendations, and Setbacks, as well as tracks their Experience and 
+Veteran Rank.
+PARTS OF A DOSSIER
+Dossier Name: Make a creative name for this speciﬁc unit.
+Unit Name: Te unit's name as shown on its Unit Card.
+Points Spent: Te sum of the points costs of all Unit Cards and Upgrade 
+Cards on this Dossier.
+Veteran Rank (VR): Te unit's Veteran Rank.
+Experience: Te unit's Experience.
+Setbacks: Te unit’s Setbacks.
+Commendations: Te unit's Commendations.
+Upgrades: Upgrade Cards purchased for the unit.
+GAME OVERVIEW
+KE Y CONCEPTS
+COMBAT POTENTIAL
+Each Register has a Combat Potential. Te sum of the points costs of 
+all the Unit Cards and Upgrade Cards on a Register cannot exceed its 
+Combat Potential. All Registers begin with a Combat Potential of 600. 
+A Register’s Combat Potential can be raised as players complete more 
+games by making Aid Requests.
+PARAGON
+A player’s Paragon is the main character of their army. Te ﬁrst p unit 
+that is added to a player’s Register becomes that player’s Paragon. Players 
+must always include their Paragon in their Tours of Duty games.
+Tours of Duty is a narrative campaign game mode for Star Wars™: Legion that lets players create their own sagas and story arc campaigns centered 
+around the heroes, villains, and soldiers. Players will clash their armies across multiple campaigns and countless struggles. Creating their own stories as 
+games play across the galaxy for their glorious victories and bewildering defeats. Tours of Duty follows the growth of a player’s forces from a group of 
+skirmishers to an elite army capable of taking on any challenge.
+Tours of Duty introduces several new concepts to Star Wars: Legion that are frequently referenced in its special rules. Tis section explains these key 
+concepts.
+2
+
+STORY ARCS
+A Story Arc is a collection of special rules and narrative hooks that work 
+as a framework to help players tell stories about their Paragon and their 
+troops. Each Story Arc provides the player with 3 diﬀerent Agendas that 
+they can use to modify their games, unique Commendations, Setbacks, 
+Deﬁning Traits, and a climactic Turning Point Mission. Afer a player 
+completes at least 2 of the 3 Agendas within their chosen Story Arc, they 
+may attempt to complete its Turning Point Mission. Te outcome of that 
+fateful battle leads to the ultimate success or failure of their goals. When 
+a Story Arc concludes, players may start the same Story Arc again, or 
+may choose another to be their next war story.
+Each Story Arc consists of:
+1.
+Teater of War Card: Tis card describes any special rules for the 
+Story Arc, including unique Commendations, Setbacks, and Deﬁning 
+Traits to use in your games.
+2. Turning Point Mission Card: Tis card provides the rules to play the 
+Story Arc’s climactic Turning Point Mission.
+3. Agenda Cards: Tese cards are used at the start of each Tours of 
+Duty game to determine what Agenda each player is attempting to  
+progress. When a player has completed at least 2 of their 3 Agendas, 
+they may play their Turning Point Mission.
+PARTS OF A THEATER OF WAR 
+CARD 
+1.
+Narrative Arc: A brief narrative to help players ﬂesh out their Tours 
+of Duty story.
+2. Story Arc Commendation: A special Commendation available to 
+players during that Story Arc.
+3. Story Arc Setback: A special Setback that can be applied to units 
+during that Story Arc.
+4. Story Arc Deﬁning Trait: A special Deﬁning Trait that a player’s 
+Paragon can gain during that Story Arc.
+PARTS OF A TURNING POINT 
+MISSION CARD
+1.
+Name: Te name of the Turning Point Mission.
+2. Mission Map: An image of the mission map to assist Setup.
+3. Brieﬁng: A description that sets the scene for that Turning Point 
+Mission. 
+4. Special Rules: Any rules for Setup and Scoring as well as Secondary 
+Objectives, Advantages, and Rewards.
+5. Story Arc: Te Story Arc this Turning Point Mission is a part of.
+AGENDAS
+Agendas are a new type of Battle Card in Tours of Duty. Agendas add 
+an additional layer of objectives to each game and can span across 1 or 
+multiple games. Each time a player progresses an Agenda, they mark 
+that Agenda’s progress on their Register. Agendas will list how many 
+points of progress are required to complete that Agenda. An Agenda 
+cannot be progressed further once it has been completed. Agendas will 
+also sometimes oﬀer beneﬁts at the end of games in which they are 
+progressed, such as extra SP or Experience. A player may only progress a 
+single Agenda during any 1 game.
+3
+1
+2
+4
+3
+1
+1
+2
+3
+4
+4
+4
+5
+5
+
+CAMPAIGN LENGTH
+CAMPAIGN LENGTH
+CAMPAIGN LENGTH
+For satisfying campaigns that have a distinct beginning, middle,
+For satisfying campaigns that have a distinct beginning, middle,
+For satisfying campaigns that have a distinct beginning, middle,
+and end, we generally suggest players create their own epic 
+and end, we generally suggest players create their own epic 
+and end, we generally suggest players create their own epic 
+Trilogy and maintain a Register over 3 Story Arcs. However,
+Trilogy and maintain a Register over 3 Story Arcs. However,
+Trilogy and maintain a Register over 3 Story Arcs. However,
+there is no minimum or maximum number of Story Arcs that a 
+there is no minimum or maximum number of Story Arcs that a 
+there is no minimum or maximum number of Story Arcs that a 
+Register can complete and players should feel free to continue
+Register can complete and players should feel free to continue
+Register can complete and players should feel free to continue
+y
+g
+y
+g
+y
+g
+y
+g
+y
+g
+y
+g
+their Tours of Duty for as long as they are having fun!
+their Tours of Duty for as long as they are having fun!
+their Tours of Duty for as long as they are having fun!
+p
+,
+y
+p
+,
+y
+p
+,
+y
+If a unit loses Experience, it does not lose any VR it has earned.
+If a unit loses Experience, it does not lose any VR it has earned.
+If a unit loses Experience, it does not lose any VR it has earned.
+PARTS OF AN AGENDA CARD 
+1.
+Name: Te Agenda’s name.
+2. Eﬀect: Special rules that describe how the Agenda is progressed 
+and completed.
+3. Reward: Te rewards earned when the Agenda is progressed 
+or completed.
+4. Story Arc: Te Story Arc this Agenda is a part of.
+EXPERIENCE
+Units gain Experience for each game they are played in and can use that 
+Experience between battles to unlock Commendations. When a unit is 
+ﬁrst added to a Register, it has 0 Experience.
+SETBACKS
+Setbacks are various injuries, accidents, and other pitfalls that can aﬀect 
+a unit. Each time a unit is defeated in a battle, it is at risk of gaining 
+a Setback. As a unit gains Setbacks, it is at greater risk of becoming 
+a casualty.
+DEFINING TRAITS
+Deﬁning Traits are narrative consequences that aﬀect Paragons in Tours 
+of Duty for suﬀering through the trials and tribulations of war. A player’s 
+Paragon can never be removed from a Register. When a player’s Paragon 
+would be removed from their Register as the result of a Casualty Check, 
+that Paragon instead gains a Deﬁning Trait. 
+TURNING POINT MISSIONS
+Turning Point Missions are special missions that are played at the end of 
+a player’s chosen Story Arc. Tese missions replace the normal mission 
+building rules found in the Core Rulebook, and provide narrative and 
+sometimes asymmetrical scenarios meant to evoke the same climactic 
+experiences as Star Wars ﬁlms and media.
+SUPPLY POINTS
+Supply Points (SP) are a resource connected to a player and their 
+Register. SP represent various ways that a commander advances 
+their plots and plans, from government support to raw materials and 
+everything in between. Players earn SP by playing games and other game 
+eﬀects. SP can be spent between battles on Aid Requests that provide 
+various improvements and adjustments to a player’s Register.
+VETERAN RANKED BY EXPERIENCE
+MAXIMUM VETERAN RANKS BY 
+UNIT RANK
+VETERAN RANK
+A unit’s Veteran Rank (VR) is directly linked to the amount of 
+Experience it has. Each unit has a maximum VR based on its Rank. 
+When a unit reaches its maximum VR, it no longer gains Experience. 
+Some Aid Requests may increase an individual unit’s maximum VR 
+above its initial value. A unit’s maximum VR can never exceed VR5. 
+When a unit reaches VR1, if it does not have a Dossier name, its 
+controlling player must give it one.
+EXPERIENCE GAINED
+UNIT RANK
+VETERAN RANK (VR)
+MAXIMUM VETERAN RANK
+0 – 4
+5 – 12
+13 – 24
+25 – 39
+40 – 49
+50
+p
+o
+m
+n
+r
+q
+VR 0
+VR 1
+VR 2
+VR 3
+VR 4
+VR 5
+VR 5
+VR 4
+VR 3
+VR 3
+VR 3
+VR3
+4
+COMMENDATIONS
+Commendations are unit improvements that are awarded to units when 
+they reach a new VR.
+1
+2
+3
+4
+4
+
+STARTING TOURS OF DUT Y
+BUILDING A REGISTER
+A player’s Register is the list of units that a player uses to build armies for 
+games of Tours of Duty. When a player builds a Register, it starts with a 
+Combat Potential of 600 points and 5 SP. When a player is building or 
+editing a Register, the following restrictions apply:
+EDITING A REGISTER
+A player may edit their Register at any time outside of a Game, or during 
+the Edit Register step of the Post-Game Sequence. When a player edits 
+their Register, they may add any number of units to their Register 
+provided their Register’s Combat Potential is large enough.
+Afer building their starting Register, a player may spend any of their SP 
+on Aid Requests. Ten they choose their initial Story Arc. Some Story 
+Arcs are intended for certain Factions or Aﬃliations, but players may 
+always choose any Story Arc to play. For more information on Story 
+Arcs, see pg. 3. Finally, they name their Register.  Tis name can vary 
+widely, from a strict military designation, to a cheeky nickname for a 
+particularly troublesome band of irregulars. Players are encouraged to 
+have fun and be creative when naming their Registers. 
+•All units on a Register that have a Faction must have the 
+same Faction.
+•A Register must always include at least 1 p unit, and at least 2 
+m units. If a player’s Register is reduced to fewer than 2 m units, 
+they must immediately add m to their Register with any remaining 
+Combat Potential their Register has until their Register has at least 2 
+m units.
+•A Register can never include unique units or unique Leader, 
+Personnel, Heavy Weapon, Crew, Pilot, or Armament upgrades.
+»Tese iconic characters and units can still be used by Tours 
+of Duty armies, but only when the appropriate Aid Request 
+is made.
+•When a p or o unit is added to a Register, that unit may add 2 
+upgrades to their Dossier and must be given a Dossier name by its 
+controlling player.
+»Additional upgrades can be added to these unit’s Dossiers by 
+awarding them the appropriate Commendation or by making 
+an Aid Request.
+»Units that have compulsory upgrade choices through the 
+E or P keyword may purchase those 
+upgrades for their Dossier to fulﬁll that requirement in 
+addition to any upgrades allowed when they are added to 
+your Register.
+»Te ﬁrst p unit that is added to a Register is that 
+Register’s Paragon.
+•When a non-p non-o Trooper unit is added to a Register, that 
+unit may add a single  upgrade and a single  upgrade to their 
+Dossier, and no other upgrades.
+»Additional upgrades can be added to these unit’s Dossiers by 
+awarding them the appropriate Commendation or by making 
+an Aid Request.
+»Units that have compulsory upgrade choices through the 
+E or P keyword may purchase those 
+upgrades for their Dossier to fulﬁll that requirement in 
+addition to any upgrades allowed when they are added to 
+your Register.
+•When a non-p non-o Vehicle unit is added to a Register, that unit 
+may add a single  upgrade to their Dossier, if able, in addition to 
+any other required upgrades.
+»Additional upgrades can be added to these unit’s Dossiers by 
+awarding them the appropriate Commendation or by making 
+an Aid Request.
+»Units that have compulsory upgrade choices through the 
+Equip or Programmed keyword may purchase those upgrades 
+for their Dossier to fulﬁll that requirement in addition to any 
+upgrades allowed when they are added to your Register.
+5
+
+PL AYING TOURS OF DUT Y GAMES
+DETERMINING GAME SIZE & TYPE
+Before Army Building, players should decide how many points their 
+armies will include. We suggest that games played at a value of 800 or 
+fewer points should be played using the Star Wars: Legion Recon rules 
+and that games played at 801 points or higher should use the standard 
+Star Wars: Legion ruleset.
+ARMY BUILDING
+Once players have determined the size of their armies, one or more 
+players may choose to build their armies using units from their Register. 
+When a player builds an army from their Register, they may choose 
+which Upgrade Cards from each unit’s Dossier that the unit will equip 
+this game. 
+A player that builds an army using units from their Tours of Duty 
+Register must include their Paragon in their army. 
+While building their armies, players choose any number of Strategic 
+Assets from their Registers to use this game. During the Edit Register 
+step of this game’s Post-Game Sequence, players remove any Strategic 
+Assets used in this game from their Registers.
+POST-BATTLE SEQUENCE
+At the end of each Tours of Duty game, players must complete the 
+following Post-Battle Sequence:
+1. PROGRESS AGENDAS
+Players reference their chosen Agendas and progress them as 
+appropriate, resolving any eﬀects as instructed by each Agenda.
+2. TURNING POINT REWARDS
+If the players played a Turning Point Mission, resolve its end of game 
+eﬀects and rewards. Each Turning Point Mission has separate rewards 
+based on whether the mission was won or lost.
+3. AWARD SUPPLY POINTS
+Players earn 2 SP for playing the game. Ten each player rolls a red 
+defense die. On a d result, that player earns 1 additional SP. On a e
+result, if that player won the game, that player earns 1 additional SP.
+4. DETERMINE CASUALTIES AND SETBACKS
+Units that were defeated during the game have a chance of becoming 
+a casualty. Make a Casualty Check for each defeated unit by rolling 1 
+black attack die plus 1 additional black attack die for each Setback it has 
+afer the ﬁrst. A unit always rolls a minimum of 1 black attack die when 
+making a Casualty Check. Resolve the following eﬀects in order:
+1.
+If there are 1 or more c results, the unit becomes a casualty and is 
+removed from their controlling player's Register. Do not resolve any 
+additional eﬀects.
+2.
+If a Paragon unit would become a casualty, they instead gain a 
+Deﬁning Trait. Roll on the Deﬁning Trait chart and apply the result 
+rolled to the unit. A Deﬁning Trait applies in all battles that Paragon 
+takes part in until the Deﬁning Trait has been resolved.
+3.
+If there are only b results, the unit gains 2 Experience and 1 
+Setback. Roll on the Setback chart and apply the Setback rolled to 
+the unit. A Setback applies to a unit until that unit no longer has that 
+Setback. Do not resolve any additional eﬀects.
+4.
+If there are 1 or more a results, the unit gains 1 Setback. Roll on 
+the Setback chart and apply the Setback rolled to the unit. A Setback 
+applies to a unit until that unit no longer has that Setback. Do not 
+resolve any additional eﬀects.
+5.
+If no other eﬀect was resolved, the unit has escaped long term 
+consequences and gains 1 Experience. Tere is no additional eﬀect.
+For more information on Setbacks and the Setback Chart, see pg. 8.
+5. AWARD EXPERIENCE
+Each unit that took part in the battle gains 1 Experience. Ten each 
+unit that was Contesting or holding 1 or more Objective tokens at the 
+end of the game gains 1 Experience. Ten each player chooses 1 of their 
+opponent’s units that was not a casualty that they felt had a particularly 
+meaningful impact on the battle, and names that unit their Most Feared 
+Rival. Each unit chosen in this way gains 3 Experience.
+6. AWARD COMMENDATIONS
+Each Unit that has reached a new VR is awarded a Commendation. For 
+more information on Commendations, see pg. 9.
+7. MAKE AID REQUESTS
+Each player may spend any number of SP to make Aid Requests. Players 
+may make any number of Aid Requests but may only make a single 
+request of each type per Post-Battle Sequence, unless otherwise speciﬁed. 
+For more information on Aid Requests, see pg. 7. 
+TURNING POINT MISSIONS
+If either player has completed 2 of the 3 Agendas for their Story Arc, they 
+may play their Turning Point Mission. If either player has completed all 3 
+Agendas for their Story Arc, they must play their Turning Point Mission. 
+If both players are eligible to play their Turning Point Missions, the 
+players should decide which Turning Point Mission to play. If the players 
+decide to play a Turning Point Mission, they do not complete the Build a 
+Mission step of Setup as normal. Instead, follow the instructions on the 
+Turning Point Mission Card to set up and play the game.
+USING AGENDAS
+Agendas are special Battle Cards that are used in addition to those found 
+in standard Star Wars: Legion missions. Agendas are tied to a player’s 
+Story Arc. At the end of the Build a Mission step of Setup, starting with 
+the Blue Player, each player that built their army from their Register may 
+choose 1 of their Agendas and add it to the game Mission Dashboard. 
+Te chosen Agendas will be in play during the game.
+If a player is playing their Turning Point Mission, they cannot add an 
+Agenda to the game.
+REPUTATION &
+REPUTATION &
+REPUTATION &
+REINFORCEMENTS
+REINFORCEMENTS
+REINFORCEMENTS
+Armies of immense renown, such as those who have completed
+Armies of immense renown, such as those who have completed
+Armies of immense renown, such as those who have completed
+a Tour of Duty, have a certain reputation for achieving results. 
+a Tour of Duty, have a certain reputation for achieving results. 
+a Tour of Duty, have a certain reputation for achieving results. 
+In response to such threats, reinforcements are ofen sent where
+In response to such threats, reinforcements are ofen sent where
+In response to such threats, reinforcements are ofen sent where
+their forces are active. During a Tour of Duty game, if your
+their forces are active. During a Tour of Duty game, if your
+their forces are active. During a Tour of Duty game, if your
+opponent’s Register has a higher Reputation than your own,
+opponent’s Register has a higher Reputation than your own,
+opponent’s Register has a higher Reputation than your own,
+you may include up to an extra 50 points of units and upgrades
+you may include up to an extra 50 points of units and upgrades
+you may include up to an extra 50 points of units and upgrades
+during Army Building for each point of Reputation they have 
+during Army Building for each point of Reputation they have 
+during Army Building for each point of Reputation they have 
+y
+above your own.
+above your own.
+above your own.
+6
+
+POST-BATTLE SEQUENCE (CONT.)
+8. EDIT REGISTER
+Each player may edit their Register if they wish.
+9. ADJUST REPUTATION
+If the players played a Turning Point Mission, adjust their Register’s 
+Reputation as needed. At the end of a Story Arc, a player increases 
+their Register’s Reputation by 1. Ten, if they completed all 3 of their 
+Agendas, they increase their Register’s Reputation by 1 and gain 3 SP.
+10. CHOOSE NEW STORY ARC
+If a player has completed their current Story Arc, they must choose 
+what new Story Arc they will begin. A player may choose a new Story 
+Arc, or they may choose to begin the same Story Arc again. Players
+are encouraged to create their own narrative tying Story Arcs
+together into an epic saga.
+AID REQUESTS
+Afer each Tours of Duty battle, players may make Aid Requests to their superiors. Military resources come at a premium and armies that consistently 
+produce positive results toward their objectives are more likely to receive additional support in their goals.
+During the Post-Battle Sequence, during the Make Aid Requests step, players may spend any number of their available SP to make Aid Requests. Players 
+may make any number of Aid Requests afer each game but may only make a single request of each type per Post-Battle Sequence, unless otherwise 
+speciﬁed. Te chart below details the various types of Aid Requests.
+A 
+R
+(1 SP)
+Increase your Register’s Combat Potential by 150.
+R M 
+S
+(1 SP per VR of 
+the chosen unit, 
+minimum 1 SP)
+Choose an allied unit and remove 1 Setback from it. Ten roll 1 red defense die for each Setback it still has. For each d
+result in the roll, remove 1 Setback from the chosen unit. Tis Aid Request can be made multiple times per Post-Battle 
+Sequence.
+R 
+S A
+(X SP)
+You may add 1 Strategic Asset from the Strategic Assets list to your Register, paying the required number of SP. Strategic 
+Assets are used during Army Building. A player may only have 1 of each Strategic Asset on their Register at a time. Tis 
+Aid Request can be made multiple times per Post-Battle Sequence, but each type of Strategic Asset may only be chosen 
+once unless otherwise speciﬁed.
+R 
+R
+(1 SP per VR of 
+the chosen unit, 
+minimum 1 SP)
+Choose an allied unit from your Register that has a  or  upgrade slot on its Unit Card. Add a  or  upgrade 
+that it is eligible to equip to the chosen unit’s Dossier. Tis Aid Request can be made multiple times per Post-Battle 
+Sequence.
+S T
+(1 SP)
+Choose an allied unit that has achieved its Maximum VR. Increase the chosen unit’s Maximum VR by 1 to a maximum 
+of VR5.
+S  
+P
+(1 SP)
+Choose 1 allied unit for each SP spent. Each chosen unit may add 1 non- or  upgrade that it is eligible to equip to 
+its Dossier. Tis Aid Request can be made multiple times per Post-Battle Sequence.
+R U
+(1 SP)
+Choose an allied unit. Remove the chosen unit from your Register. Tis Aid Request can be made multiple times per 
+Post-Battle Sequence.
+CONCESSIONS
+CONCESSIONS
+CONCESSIONS
+If a player decides to concede or end a game before its 
+If a player decides to concede or end a game before its 
+If a player decides to concede or end a game before its 
+conclusion, that player skips steps 2, 3, and 5 of the Post-Game
+conclusion, that player skips steps 2, 3, and 5 of the Post-Game
+conclusion, that player skips steps 2, 3, and 5 of the Post-Game
+q
+g
+q
+g
+q
+g
+Sequence for their Register. 
+Sequence for their Register. 
+Sequence for their Register. 
+REQUEST (SP COST)
+EFFECT
+7
+
+SETBACKS
+Afer each Tours of Duty battle, defeated units may gain a Setback. When a unit gains 
+a Setback, roll 1 black attack die and consult the chart below. If a unit cannot gain the 
+Setback rolled, reroll the attack die. Setbacks are permanent modiﬁcations to units,
+but they can be removed by certain Aid Requests and Agendas.
+DEFINING TRAITS
+A player’s Paragon is the main character of their Tour of Duty and cannot become a casualty. When a Paragon would be removed from a player’s 
+Register as the result of becoming a casualty, it instead gains a Deﬁning Trait. Deﬁning Traits are temporary eﬀects that change how your character 
+behaves in battle and are usually negative. Roll a black attack die and consult the Deﬁning Trait Chart below.
+A unit may only ever have 1 Deﬁning Trait at a time. If it would gain a second, the new Deﬁning Trait replaces the one it currently has.
+B-F 1 a
+When this unit attacks, afer the Convert 
+Attack Surges step, your opponent may 
+remove up to X dice showing a results from 
+this unit’s attack roll. 
+     
+A unit can have multiple instances of this 
+Setback.
+B-S
+Blank
+Afer this unit’s Rally step, if it has a number 
+of Suppression tokens greater than its ,
+it suﬀers 1 Wound. If this unit is a Vehicle 
+or started the game as a single miniature, 
+it suﬀers 1 Wound at the start of the ﬁrst 
+Activation Phase instead.
+D 1 c
+When this unit is added to your army during 
+army building, its point cost is increased by 
+15 points for each instance of this setback this 
+unit has. 
+A unit can have multiple instances of this 
+Setback.
+S A 
+S
+b
+Te unit gains 1 Experience. Ten reference 
+your Teater of War Card and apply the listed 
+Setback for your Story Arc. 
+C 
+C
+a
+At the end of the game, your opponent does not choose one of your units as a Most Feared Rival.
+Tis Deﬁning Trait is resolved afer 2 games.
+U
+Blank
+When this unit is nominated as your Commander during the Command Phase, roll 1 red defense die. 
+On a d result, when an allied unit is issued an Order with a Command Card this round, it gains 1 
+Suppression token.
+Tis Deﬁning Trait is resolved afer 2 games.
+T V
+c
+You do not gain SP from Agendas and your units cannot gain Experience from the eﬀects of an active 
+Agenda. During the Post-Battle Sequence, if you did not progress your active Agenda that game, your 
+Paragon must make a Casualty Check.
+Tis Deﬁning Trait is resolved afer 2 games.
+S A 
+D T
+b
+Tis unit gains 1 Experience. Ten reference your Teater of War Card and apply the listed Deﬁning 
+Trait.
+SETBACK
+DEFINING TRAIT
+DIE ROLL
+DIE ROLL
+EFFECT
+EFFECT
+8
+
+COMMENDATIONS
+Afer units gain Experience during the Post-Battle Sequence, any unit that has reached a new VR is awarded a Commendation. A unit cannot be 
+awarded the same Commendation twice. Commendations are permanent additions to units that change how they behave in the game. Te following 
+Commendations are always available, but each Story Arc oﬀers an additional narrative-speciﬁc Commendation. Players may choose to award a 
+Commendation from this chart or from their current Story Arc’s Teater of War Card.
+Some Commendations have certain requirements. To be awarded these Commendations, a unit must meet any listed requirements.
+R
+During the Post-Battle Sequence, if this unit would roll 2 or more black attack dice when making a 
+Casualty Check, it may reroll 1 of those dice.
+–
+V 
+L
+Tis unit gains I 2.
+–
+S 
+M
+Once per Game, when this unit makes an attack during its Activation, choose 1 of its Attack Pools 
+before rolling dice. Te chosen Attack Pool gains A-M 2 and I 1.
+–
+W-S
+Tis unit may use the eﬀect of its Special Munitions Commendation once per Round, instead of 
+once per Game.
+S 
+M, 
+VR 3
+O   
+M
+Once per Game, when this unit makes an attack during its Activation, choose 1 of its Attack Pools 
+before rolling dice. Upgrade 2 dice in the chosen Attack Pool.
+–
+S S
+Once per game, when this unit would remove its last miniature from the battleﬁeld afer suﬀering 
+Wounds from an attack, roll 1 black attack die. On a b or c result, do not remove that miniature.
+It survives with 1 Wound remaining. 
+VR 3
+S 
+E
+Tis unit gains P P. While this unit is completely within allied Territory, it rolls 
+red defense dice instead of white defense dice when rolling its Cover Pool.
+–
+M 
+B
+Tis unit gains P 1.
+–
+H 
+E 
+G
+Tis unit gains U.
+–
+A D
+Tis unit gains a  upgrade slot.
+Trooper Only
+F 
+P
+Tis unit gains a  upgrade slot.
+Trooper Only
+E 
+E
+Tis unit gains a  and  upgrade slot.
+Trooper Only
+F 
+M
+Tis unit increases its Wound Treshold by 1 and its  by 1, if it has .
+Vehicle Only
+COMMENDATION
+REQUIREMENTS
+EFFECT
+9
+
+F 
+R
+Tis unit gains a  upgrade slot and F R X, where X is the number of 
+upgrade slots this unit has.
+m Trooper Only,
+VR 2
+R B
+Tis unit gains S 1.
+VR 2
+A B
+Tis unit gains T 1.     
+VR 2
+P 
+S
+Tis unit gains R 1 and S 1.
+VR 2
+F  V
+Tis unit increases its  by 1.
+VR 2
+S-S
+Tis unit gains I: A 1  D 1. If this unit already had the I
+keyword, it may increase the X value of that keyword by 1 instead.
+VR 2
+F
+Tis unit gains D 1.
+Trooper Only,
+VR 2
+U A 
+E
+When this unit attacks an enemy unit that has Cover due to being Obscured by terrain, this unit has 
+S 1 until the end of that attack.
+VR 2
+E P
+Tis unit gains N and O.
+Units with 
+S X
+only, VR 2
+COMMENDATION
+COMMENDATIONS (CONT.)
+REQUIREMENTS
+EFFECT
+10
+
+D  
+ C
+During the Post-Game Sequence, when this unit would roll 2 or more black attack dice when 
+making a Casualty Check, it rerolls up to 2 of those dice.
+R,
+VR 3
+L S
+Tis unit may use the eﬀect of its O   M Commendation once per Round, instead of 
+once per Game.
+O   
+M, VR 3
+I
+Tis unit may use the eﬀect of its S S Commendation once per Round, instead of 
+once per Game.
+S 
+S, VR 3
+H
+Tis unit gains B.
+n Only, VR 2
+V 
+G
+Tis unit gains A 1.
+Vehicle Only, 
+VR 3
+B  L
+Tis unit gains O S A.
+Paragon Only, 
+VR 4
+COMMENDATION
+REQUIREMENTS
+EFFECT
+Some units receive rewards and honors for particularly heroic accomplishments. Tese special Commendations are known as High Commendations.
+To be awarded a High Commendation, a unit must have already been awarded any listed Commendations, have reached any requisite VR, and must 
+meet any other listed requirements. A unit may only ever be awarded a single High Commendation.
+HIGH COMMENDATIONS
+11
+
+STRATEGIC ASSETS
+Each time a player makes a Request Strategic Asset Aid Request, they may choose 1 of the Strategic Assets below and add it to their Register, paying the 
+corresponding SP. A player may have only 1 of each Strategic Asset on their Register at a time. During Army Building, players choose any number of 
+Strategic Assets from their Registers to use that Game. During the Edit Register step of the Post-Game Sequence, players remove any Strategic Assets 
+used in that game from their Registers.
+R 
+A
+(1 SP)
+You may include 1 unique non-p unit and any upgrades it could equip in your army this Game. Tis unit and its 
+upgrades do not need to be on your Register, but its total points cost still counts towards the total points allowed in your 
+army.
+Tis Strategic Asset may be chosen up to 2 times during the Post-Battle Sequence, instead of the normal once. 
+You may not use this Strategic Asset during your Turning Point Mission.
+H 
+I
+(2 SP)
+You may include 1 unique p unit in this game. Tis unit and its upgrades do not need to be on your Register, but its total 
+points cost still counts towards the total points allowed in your army.
+You may not use this Strategic Asset during your Turning Point Mission.
+R 
+S 
+E
+(1 SP)
+You may include 1 unique upgrade in your army in this Game. Tis upgrade does not need to be on your Register, but its 
+total points cost still counts towards the total points allowed in your army.
+Tis Strategic Asset may be chosen up to 2 times during the Post-Battle Sequence, instead of the normal once. 
+You may not use this Strategic Asset during your Turning Point Mission.
+M
+(1 SP)
+During the Determine Casualties and Setbacks step of the Post-Game Sequence, choose 1 unit in your army that was 
+defeated in this game. Te chosen unit does not make a Casualty Check.
+O 
+B
+(1 SP)
+Once this game, at the start of the Activation Phase, choose 1 POI on the battleﬁeld and roll 5 black attack dice. Each unit 
+within 1 of that POI gains 1 Suppression token for each a or b result rolled.
+C D
+(1 SP)
+ In this game, choose 1 allied unit at the start of the ﬁrst Activation Phase. Te chosen unit gains I this game.
+A 
+E 
+U
+(1 SP)
+In this game, choose 1 allied unit during Army Building. Te chosen unit doesn’t count against the maximum number of 
+units of its Rank that can be included in your army this game.
+C 
+P
+(1 SP)
+Once this game, at the start of any End Phase, you may choose one of your Agendas that you did not use this game. Your 
+Agenda in play is no longer in play, and the chosen Agenda is now your Agenda in play. 
+At the end of the game, if you did not switch your Agendas that game, do not remove this Strategic Asset from your 
+Register. 
+ASSET (SP COST)
+EFFECT
+12
+PARAGON COMMAND CARDS
+As players progress their campaigns, they can unlock Command Cards unique to Tours of Duty games. 
+Each time a player's Paragon reaches a new VR, they may select 1 Paragon Command Card. Note the chosen card in the Commendation space of that 
+Paragon's Dossier. When a player is building their Command Hand, they may include any unlocked Paragon Command Cards. 
+
+13
+DISGRACED
+Allied units may only use this unit’s  when checking for Panic if they 
+are within 2 instead of the normal 3.
+FAULTY EQUIPMENT
+At the start of the ﬁrst Command Phase, randomize the Order tokens 
+used by your army this game and draw 2 Order tokens. For each Order 
+token drawn in this way, choose an allied unit that matches that Order 
+token's Rank. Tat unit gains a F E token. 
+Units with F E tokens can only be issued Orders from 
+a Command Card.
+INSECURE
+During the Command Phase, if this unit would issue an Order to itself, 
+roll a red defense die. On a d result, this unit cannot issue an Order to 
+itself and must issue that Order to another unit instead, if able.
+4.21.26
+•
+Paragon Command Cards added. 
+•
+Clariﬁed Setbacks section. 
+10.22.25
+•
+Adjusted Concessions callout.
+•
+Adjusted Te Hammer Falls Victory Reward.
+09.29.25
+•
+Clariﬁed that all units on a Register that have a Faction must have 
+the same Faction
+•
+Clariﬁed Maximum Veteran Ranks table
+•
+Clariﬁed Story Arcs can be played by any Faction or Aﬃliation
+•
+Clariﬁed timing for selecting Agendas
+•
+Added Concessions callout
+•
+Clariﬁed Request Medical Supplies and Request Reinforcements Aid 
+Requests 
+•
+Adjusted Strategic Assistance Strategic Asset
+TOURS OF DUT Y 
+KE Y WORD GLOSSARY
+CHANGE LOG
+ATOMIC MASS GAMES
+Lead Game Developer: Andrew Dursum
+Game Development Director: Will Pagani
+Game Development Manager: Michael Plummer
+Game Development: Ben Ransom and William Rutan
+Game Development Intern: Liam Batstone
+Producer: Summer Ditona
+Studio Coordinator: Reid Christianson
+Editing: Scheherazade Anisi and Nathan Pullan
+Graphic Design: Ryan Furey, Dan Gerlach, Antonio Monge, Justus Morschauser,
+and Brianna Winters
+Photography: Leah Rosen
+Photography Manager: Matt Ferbrache
+Graphic Design Director: Jessy Stetson
+Rulebook Cover Art: Cristi Balanescu
+Rulebook Interior Art: Aurore Folny, Tony Foti, David Hovey, and Joel Hustak.
+Miniatures Hobby Specialist: Tony Konichek
+Concept Artist: Joshua Huy Nguyen
+Art Direction: Josh Colón and Preston Stone
+Sculpting Coordination: Mike Jones and Ron Kruzie
+Engineering: Bexley Andrajack, Alex Edinger, Bryan Pierce, and Chris Tiemeyer
+Engineering Manager: Kevin Kircus 
+Sculpting Direction: Evan Kang and Marco Segovia
+Marketing: William Hungerford, Aman Khusro, and Spencer Reeve
+Director of Marketing: Ross Tompson
+Events & Logistics Manager: Jeremy Button
+Product Line Manager: Brandon Anderson
+Director of Studio Operations: Andi Lowe
+Creative Director: Dallas Kemp
+VP Creative Development & Strategy: Will Shick
+Head of Studio: Simone Elliott
+ASMODEE NORTH AMERIC A
+Licensing Coordination: Kira Hartke and Emerald Tompson
+Licensing Approvals Manager: Kaitlin Souza
+Production Coordination: Estelle Gavin, Chris Jensen, Samuel McGrath,
+Ellen Pahr, and John Wilinski
+Production Engineer: Michael Blomberg
+Senior HR Business Partner: Colleen McGough
+Production Management: Justin Anger and Halley Feil
+Team Leader Publishing Services: Tomas Gallecier
+SVP Lifestyle Games: Bill Altig
+LUC ASFILM LIMITED
+Licensing Approvals: Brian Merten
+PL AY TESTERS
+Zachary Burley, Michal Koscielak, Austin Miller, Finn Peemüller,
+Ben Rasband, Eric Roos, Raul Rosado, Seth Rourk, Jordan Smith, and Jake Witt
+CREDITS
+© & TM Lucasfilm Ltd. Atomic Mass Games and logo are TM Atomic Mass Games. 
+Permission granted to print or photocopy for personal use only.

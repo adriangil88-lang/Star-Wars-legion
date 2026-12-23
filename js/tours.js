@@ -41,12 +41,17 @@ function canAddUpgrade(D,R,d,k,mode){const u=D.units[d.unit],up=D.upgrades[k];if
  return null}
 function addUpgrade(D,R,id,k,mode){const d=dossier(R,id);if(!d)return{ok:false,err:'sin Dossier'};const e=canAddUpgrade(D,R,d,k,mode);if(e)return{ok:false,err:e};d.upgrades.push(k);if(mode==='init'){d.init=d.init||[];d.init.push(D.upgrades[k].type)}return{ok:true}}
 function newRegister(name,faction){return{name:name||'Register',faction,cp:600,sp:5,rep:0,arc:{name:'',agendas:[{name:'',need:1,prog:0},{name:'',need:1,prog:0},{name:'',need:1,prog:0}]},assets:[],dossiers:[],games:0,nextId:1,log:[]}}
+// Contratiempos acumulables («Battle-Fatigue N», «Downtrodden N» son N instancias del mismo Contratiempo): cada instancia cuenta como un Contratiempo
+const SB_STACK=/^(Battle-Fatigue|Downtrodden) (\d+)$/;
+const sbN=x=>{const m=SB_STACK.exec(x);return m?+m[2]:1};
+const sbTotal=d=>d.setbacks.reduce((a,x)=>a+sbN(x),0);
+const sbDrop=(d,i)=>{const x=d.setbacks[i],m=SB_STACK.exec(x);if(m&&+m[2]>1){d.setbacks[i]=m[1]+' '+(+m[2]-1);return m[1]+' 1'}return d.setbacks.splice(i,1)[0]};
 const cost=(D,d)=>(D.units[d.unit].points||0)+(d.upgrades||[]).reduce((s,i)=>s+(D.upgrades[i]?D.upgrades[i].points||0:0),0);
 const spent=(D,R)=>R.dossiers.reduce((s,d)=>s+(d.free?0:cost(D,d)),0);
 const paragon=R=>R.dossiers[0]||null;
 const dossier=(R,id)=>R.dossiers.find(d=>d.id===id);
 const isUniqueUnit=u=>!!(u&&u.bul>=1);
-const isTrooper=u=>!/Vehicle|Emplacement/i.test(u.type||'');
+const isTrooper=u=>!/Vehicle/i.test(u.type||''); // «Emplacement Trooper», «Creature Trooper»… son Trooper (solo Ground/Repulsor Vehicle son Vehicle)
 const maxVR=(D,d)=>Math.min(5,(MAXVR[D.units[d.unit].rank]||3)+(d.vrBonus||0));
 function vrNow(D,d){return Math.min(maxVR(D,d),Math.max(d.vrEarned||0,vrOf(d.xp)))}
 
@@ -55,11 +60,11 @@ function addUnit(D,R,unitId,dossierName,opt){opt=opt||{};
  const u=D.units[unitId];if(!u)return{ok:false,err:'unidad inexistente'};
  if(isUniqueUnit(u))return{ok:false,err:'Un Register no puede incluir unidades únicas (solo con Activos Estratégicos)'};
  if(!opt.free&&spent(D,R)+(u.points||0)>R.cp)return{ok:false,err:'Combat Potential insuficiente'};
- const first=!R.dossiers.length;if(!opt.free&&u.faction&&u.faction!=='MERCENARY'&&R.faction){const rf=String(R.faction).toUpperCase();if(u.faction.toUpperCase()!==rf&&R.dossiers.some(x=>{const f=D.units[x.unit].faction;return f&&f!=='MERCENARY'&&f.toUpperCase()===rf}))return{ok:false,err:'Todas las unidades con Facción deben compartir Facción'}}
- if(first&&u.rank!=='Commander')return{ok:false,err:'La primera unidad del Register (Paragon) debe ser un Comandante'};
+ const first=u.rank==='Commander'&&!R.dossiers.some(x=>D.units[x.unit].rank==='Commander'); // el primer Commander que se añade es el Paragon (rulebook p.5), aunque haya otras unidades antes
+ if(!opt.free&&u.faction&&u.faction!=='MERCENARY'&&R.faction){const rf=String(R.faction).toUpperCase();if(u.faction.toUpperCase()!==rf&&R.dossiers.some(x=>{const f=D.units[x.unit].faction;return f&&f!=='MERCENARY'&&f.toUpperCase()===rf}))return{ok:false,err:'Todas las unidades con Facción deben compartir Facción'}}
  const d={id:R.nextId++,unit:unitId,name:dossierName||'',upgrades:[],xp:0,vrEarned:0,vrBonus:0,setbacks:[],comm:[],highComm:null,trait:null,traitGames:0,casualtyPending:false,slots:{upg:(u.rank==='Commander'||u.rank==='Operative')?2:(isTrooper(u)?2:1),used:0}};
  if((first||u.rank==='Commander'||u.rank==='Operative')&&!dossierName)return{ok:false,err:'Los Comandantes y Operativos necesitan nombre de Dossier'};
- if(opt.free)d.free=true;R.dossiers.push(d);return{ok:true,dossier:d};
+ if(opt.free)d.free=true;if(first)R.dossiers.unshift(d);else R.dossiers.push(d);return{ok:true,dossier:d};
 }
 // Validación del Register (reglamento: ≥1 Comandante, ≥2 Corps, sin únicos, CP)
 function validate(D,R){const e=[];const us=R.dossiers.map(d=>D.units[d.unit]);
@@ -71,7 +76,7 @@ function validate(D,R){const e=[];const us=R.dossiers.map(d=>D.units[d.unit]);
  {const fs=new Set(R.dossiers.filter(d=>!d.free).map(d=>D.units[d.unit].faction).filter(f=>f&&f!=='MERCENARY'));if(fs.size>1)e.push('Todas las unidades con Facción deben compartir Facción')}
  return{ok:!e.length,errors:e}}
 // Ejército desde el Register: Paragon obligatorio; Downtrodden suma +15 por instancia
-function armyCost(D,R,ids){return ids.reduce((s,id)=>{const d=dossier(R,id);return s+cost(D,d)+15*d.setbacks.filter(x=>x.startsWith('Downtrodden')).length},0)}
+function armyCost(D,R,ids){return ids.reduce((s,id)=>{const d=dossier(R,id);return s+cost(D,d)+15*d.setbacks.filter(x=>/^Downtrodden/.test(x)).reduce((a,x)=>a+sbN(x),0)},0)}
 function validateArmy(D,R,ids){const e=[];const p=paragon(R);if(p&&!ids.includes(p.id))e.push('El Paragon debe incluirse en el ejército');return{ok:!e.length,errors:e}}
 function reinforcementBonus(own,opp){return Math.max(0,(opp.rep||0)-(own.rep||0))*50}
 
@@ -79,7 +84,7 @@ function reinforcementBonus(own,opp){return Math.max(0,(opp.rep||0)-(own.rep||0)
 function awardSP(R,rnd,won){const r=rollRed(rnd);let g=2;if(r==='block')g++;else if(r==='surge'&&won)g++;const pg=R.dossiers[0];if(pg&&pg.trait==='Story Arc Defining Trait: Spread Thin')g=Math.max(0,g-1);R.sp+=g;return{gain:g,roll:r}}
 // Paso 4: Casualty Check de una unidad derrotada. opts: medevac, reroll (Resilient/Dedicated)
 function casualtyCheck(D,R,id,rnd,opts){opts=opts||{};const d=dossier(R,id);if(!d)return null;
- const n=Math.max(1,1+Math.max(0,d.setbacks.length-1));let dice=[];for(let i=0;i<n;i++)dice.push(rollBlack(rnd));
+ const n=Math.max(1,1+Math.max(0,sbTotal(d)-1));let dice=[];for(let i=0;i<n;i++)dice.push(rollBlack(rnd));
  // War Weary (Peacekeeping Mission): +1 dado negro, o si no, relanzar los resultados en blanco
  if(d.setbacks.includes('Story Arc Setback: War Weary')){if(opts.ww==='add'){dice.push(rollBlack(rnd))}else{for(let i=0;i<dice.length;i++)if(dice[i]==='blank')dice[i]=rollBlack(rnd)}}
  const hi=d.highComm==='Dedicated to the Cause'?2:(d.comm.includes('Resilient')?1:0);
@@ -128,7 +133,7 @@ const thresholdFor=vr=>[0,5,13,25,40,50][vr];
 // Condecoraciones disponibles
 function commOptions(D,R,d,high){const u=D.units[d.unit];const vr=vrNow(D,d);const trooper=isTrooper(u);const out=[];
  const has=n=>d.comm.includes(n);
- if(!high){const req={'Well-Stocked':()=>has('Special Munitions')&&vr>=3,'Sterner Stuff':()=>vr>=3,'Advanced Drill':()=>trooper,'Forward Patrol':()=>trooper,'Extra Equipment':()=>trooper,'Field Modifications':()=>!trooper,'Flexible Response':()=>trooper&&u.rank==='Corps'&&vr>=2,'Recon Badge':()=>vr>=2,'Assault Badge':()=>vr>=2,'Personal Shields':()=>vr>=2,'Feats of Valor':()=>vr>=2,'Self-Sufficient':()=>vr>=2,'Fearsome':()=>trooper&&vr>=2,'Urban Assault Experts':()=>vr>=2,'Expert Pilot':()=>vr>=2&&(u.keywords||[]).some(k=>/^Speeder/i.test(k.n||k))};
+ if(!high){const req={'Well-Stocked':()=>has('Special Munitions')&&vr>=3,'Sterner Stuff':()=>vr>=3,'Advanced Drill':()=>trooper,'Forward Patrol':()=>trooper,'Extra Equipment':()=>trooper,'Field Modifications':()=>!trooper,'Flexible Response':()=>trooper&&u.rank==='Corps'&&vr>=2,'Recon Badge':()=>vr>=2,'Assault Badge':()=>vr>=2,'Personal Shields':()=>vr>=2,'Feats of Valor':()=>vr>=2,'Self-Sufficient':()=>vr>=2,'Fearsome':()=>trooper&&vr>=2,'Urban Assault Experts':()=>vr>=2,'Expert Pilot':()=>vr>=2&&(u.kw||[]).some(k=>/^Speeder \d+$/i.test(k))};
   for(const n of COMM)if(!has(n)&&(!req[n]||req[n]()))out.push(n);
   const af=arcOf(R);if(af&&!has(af.comm)&&(!ARC_REQ[af.comm]||ARC_REQ[af.comm](D,u,vr,R.dossiers[0]===d)))out.push(af.comm)}
  else if(!d.highComm){const o={'Dedicated to the Cause':has('Resilient')&&vr>=3,'Lucky Shot':has('One in a Million')&&vr>=3,'Implacable':has('Sterner Stuff')&&vr>=3,'Headhunters':u.rank==='Special Forces'&&vr>=2,'Veteran Gunners':!trooper&&vr>=3,'Born to Lead':R.dossiers[0]===d&&vr>=4};for(const n in o)if(o[n])out.push(n)}
@@ -144,7 +149,7 @@ function aid(D,R,req,ctx,rnd,used){ctx=ctx||{};used=used||{};const d=ctx.id!=nul
  const pay=n=>{if(R.sp<n)return false;R.sp-=n;return true};
  switch(req){
  case'active_recruiting':if(!once(req)||!pay(ctx.free?0:1+((R.costPlus||{}).active_recruiting||0)))return{ok:false};used[req]=1;R.cp+=150;return{ok:true};
- case'medical_supplies':{if(!d||!d.setbacks.length)return{ok:false};const vr=Math.max(1,vrNow(D,d));if(!pay(vr))return{ok:false};const si=(ctx.setback!=null&&ctx.setback>=0&&ctx.setback<d.setbacks.length)?ctx.setback:d.setbacks.length-1;d.setbacks.splice(si,1);const k=d.setbacks.length;let rem=0;for(let i=0;i<k;i++)if(rollRed(rnd)==='block')rem++;for(let i=0;i<rem&&d.setbacks.length;i++)d.setbacks.pop();return{ok:true,removed:1+rem}}
+ case'medical_supplies':{if(!d||!d.setbacks.length)return{ok:false};const vr=Math.max(1,vrNow(D,d));if(!pay(vr))return{ok:false};const si=(ctx.setback!=null&&ctx.setback>=0&&ctx.setback<d.setbacks.length)?ctx.setback:d.setbacks.length-1;sbDrop(d,si);const k=sbTotal(d);let rem=0;for(let i=0;i<k;i++)if(rollRed(rnd)==='block')rem++;for(let i=0;i<rem&&d.setbacks.length;i++)sbDrop(d,d.setbacks.length-1);return{ok:true,removed:1+rem}}
  case'strategic_asset':{const n=ctx.asset;const dbl=/^(Request Assistance|Requisition Special Equipment)$/.test(n);if(!ASSETS[n]||R.assets.filter(x=>x===n).length>=(dbl?2:1)||(used['asset:'+n]>=(dbl?2:1)))return{ok:false};if(!pay(ASSETS[n]+((R.costPlus||{})[n]||0)))return{ok:false};used['asset:'+n]=(used['asset:'+n]||0)+1;R.assets.push(n);return{ok:true}}
  case'reinforcements':{if(!d)return{ok:false};const er=canAddUpgrade(D,R,d,ctx.upgrade,'reinf');if(er)return{ok:false,err:er};if(!pay(Math.max(1,vrNow(D,d))))return{ok:false};d.upgrades.push(ctx.upgrade);return{ok:true}}
  case'special_training':{if(!d||!once(req)||vrNow(D,d)<maxVR(D,d)||maxVR(D,d)>=5||!pay(1))return{ok:false};used[req]=1;d.vrBonus=(d.vrBonus||0)+1;return{ok:true}}
@@ -186,8 +191,8 @@ function agProg(ag,inp,done){inp=inp||{};const t=+inp.tokens||0,e=inp.ex||{},m=i
   if(id==='against_all_odds'&&n>=1&&e.won&&e.fewer)n++}
  return Math.max(0,Math.min(n,ag.need-(done||0)))}
 const rankOf=(D,d)=>D.units[d.unit].rank;
-function removeAllSetbacks(d){const n=d.setbacks.length;d.setbacks=[];return n}
-function removeOneSetback(d,i){if(!d.setbacks.length)return null;const k=(i!=null&&i>=0&&i<d.setbacks.length)?i:d.setbacks.length-1;return d.setbacks.splice(k,1)[0]}
+function removeAllSetbacks(d){const n=sbTotal(d);d.setbacks=[];return n}
+function removeOneSetback(d,i){if(!d.setbacks.length)return null;const k=(i!=null&&i>=0&&i<d.setbacks.length)?i:d.setbacks.length-1;return sbDrop(d,k)}
 // Ficha de Orden al azar: «randomize the Order tokens used by your army … draw 1» → rangos al azar sin repetición de las unidades que participaron
 function drawOrderRanks(D,R,partIds,k,rnd){const pool=partIds.map(id=>dossier(R,id)).filter(Boolean).map(d=>rankOf(D,d));const out=[];while(out.length<k&&pool.length){out.push(pool.splice(Math.min(pool.length-1,Math.floor(rnd()*pool.length)),1)[0])}return out}
 function agRed2(rnd){return[rollRed(rnd),rollRed(rnd)]}
