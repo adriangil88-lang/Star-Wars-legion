@@ -66,3 +66,4 @@ cd ../oracle48 && node errata_cards_oracle.js | tail -3
 cd ../oracle49 && node pdf_units_oracle.js | tail -3
 cd ../oracle50 && node cover_oracle.js | tail -3
 cd ../oracle51 && node cmd_img_oracle.js | tail -3
+cd ../oracle52 && node unit_cover_oracle.js | tail -3

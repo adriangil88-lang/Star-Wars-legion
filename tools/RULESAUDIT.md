@@ -596,3 +596,6 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 
 
 **Oráculo 51 — Imágenes de cartas de mando vs PDF 2026**: 334 comprobaciones; 141 mandos con imagen idéntica a la carta del PDF (correlación de píxeles >=0.97), sin imágenes repetidas entre mandos distintos. Fallos reales: Sorry About the Mess (Han Solo, Unorthodox General), Change of Plans y Aerial Assault tenían la carta antigua; sustituidas por la versión 2026. Límite (en el oráculo, `LIST=1`): 51 mandos sin carta equivalente en los PDF 2026 (versiones anteriores o de otros PDF). Mutaciones 4/4.
+
+
+**Oráculo 52 — Caras de unidad de los PDF 2026 vs unidades del proyecto**: 80 comprobaciones sobre 113 cartas de unidad (OCR de nombre, título y línea de tipo): todas tienen unidad o contrapartida propia en los datos (incluidas Grogu the Child e Iden's ID10 Seeker Droid como contrapartidas), con título coincidente; 33 nombres ilegibles por OCR identificados a ojo y comprobados por existencia. Sin fallos nuevos de datos. Límites (en el oráculo, `LIST=1`): puntos impresos (anteriores a la tabla vigente, p. ej. Fifth Brother 105 vs 82) y caras sin nombre legible. Mutaciones 8/8.
