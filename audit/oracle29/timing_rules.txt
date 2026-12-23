@@ -1,0 +1,170 @@
+APPENDIX E: TIMING
+SETUP
+Te process of getting ready to play a game of Star 
+Wars: Legion is called Setup. Setup consists of the 
+following steps: 
+1.
+Army Building
+2.
+Establish the Battlefield and Gather Components
+3.
+Declare Terrain
+4.
+Place Terrain
+5.
+Determine Blue Player
+6.
+Build a Mission
+7.
+Resolve Setup Effects
+8.
+Deploy in Prepared Positions
+PARTS OF A ROUND
+Each of the five rounds in a game of Star Wars: Legion is 
+divided into the following phases: 
+1.
+Te Command Phase
+2. Te Activation Phase
+3. Te End Phase
+PARTS OF THE 
+COMMAND PHASE
+1.
+Select and Play Command Cards
+2. Resolve Command Cards
+3. Determine Priority
+4. Nominate Commanders and Issue Orders
+5. Create the Order Pool
+6. Create the Pass Pool
+RESOLVING 
+COMMAND CARD 
+EFFECTS
+1.
+Command Card effects that occur when the 
+Command Card is revealed, starting with the Blue 
+Player
+2. Command Card effects that do not have a specific 
+timing, starting with the Blue Player
+3. Command Card effects that occur when a unit issues 
+orders, starting with the player with priority.
+4. Command Card effects that occur at the start 
+of the Activation Phase, starting with the player 
+with priority.
+5. Command Card effects that occur during 
+the Activation Phase, starting with the player 
+with priority.
+PARTS OF THE 
+ACTIVATION PHASE
+1.
+Resolve Abilities or Effects at Start of Activation Phase
+2. Choose a Unit to Activate or Pass
+3. Activate Unit
+•
+Resolve Any Abilities or Effects at the Start of a 
+Unit's Activation
+•
+Rally Step
+•
+Make Actions
+•
+Resolve Any Abilities or Effects at the End of a 
+Unit's Activation
+•
+Place Order Token
+4. Resolve Abilities or Effects at End of Activation Phase
+
+45
+LEGION
+RULEBOOK
+PARTS OF THE END 
+PHASE
+1.
+Resolve any Abilities or Effects at the Start of the End 
+Phase
+2. Score Victory Points
+3. Discard Command Cards
+4. Remove Tokens
+5. Update Order Pool 
+6. Resolve any Abilities or Effects at of the End Phase
+7. Advance Round Counter 
+ATTACK TIMING
+1.
+Declare Defender
+2. Form Attack Pool
+a.
+Determine Eligible Miniatures
+b.
+Choose Weapons and Gather Dice
+3.
+Declare Additional Defender
+4. Roll Attack Dice
+a.
+Upgrade or Downgrade Attack Dice
+I. Attacker downgrades attack dice
+II. Defender downgrades attack dice
+III. Attacker upgrades attack dice
+IV. Defender upgrades attack dice
+b.
+Roll Dice
+c.
+Reroll Dice
+d.
+Convert Attack Surges
+5. Apply Dodge and Cover
+a.
+Determine Number of Obscured Miniatures
+b.
+Determine Cover
+c.
+Roll Cover Pool
+d.
+Apply Cover
+e.
+Apply Dodge
+6. Modify Attack Dice
+7. Roll Defense Dice
+a.
+Gather Defense Dice
+b.
+Upgrade or Downgrade Defense Dice
+I. Attacker downgrades defense dice
+II. Defender downgrades defense dice
+III. Attacker upgrades defense dice
+IV. Defender upgrades defense dice
+c.
+Roll Dice
+d.
+Reroll Dice
+e.
+Convert Defense Surges
+8. Modify Defense Dice
+9. Compare Results
+10. Assign Suppression Token to Defender
+11.
+Choose Additional Attack Pool
+PARTS OF A 
+UNIT’S ACTIVATION
+1.
+Resolve Abilities or Effects at the Start of a Unit’s 
+Activation
+2. Rally Step
+3. Make Actions
+4. Resolve Any Abilities or Effects at the End of a Unit's 
+Activation
+5. Place Order Token
+
+LEGION
+RULEBOOK
+46
+PARTS OF A FLYING
+VEHICLE STAND
+1.
+Stem: Te part of the stand that attaches to the miniature 
+and the base.
+2.
+Base: Te circular part of the stand that connects the stem 
+to the prongs.
+3.
+Prongs: Te parts of the stand that protrude from the base 
+and can rotate.
+4.
+Arcs: Markings on the base that break it into quarters.
