@@ -3,7 +3,7 @@
 const J=require('path').resolve(__dirname,'../../js');const fs=require('fs');
 const D=JSON.parse(fs.readFileSync(J+'/../data/data.json'));
 const E=require(J+'/testprio.js')(require(J+'/state.js')),At=require(J+'/attack.js');
-const ui=(n,t)=>D.units.findIndex(u=>u.name===n&&(t===undefined||u.title===t)&&!u.dup_of&&u.img);const upi=n=>D.upgrades.findIndex(x=>x.name===n&&!x.retired);
+const ui=(n,t)=>D.units.findIndex(u=>u.name===n&&(t===undefined||u.title===t)&&!u.dup_of&&u.img);const upi=n=>{let i=D.upgrades.findIndex(x=>x.name===n&&!x.retired);if(i<0){i=D.upgrades.findIndex(x=>x.name===n);if(i>=0)D.upgrades[i].retired=false} /* cartas retiradas por la Errata 12.2026 (oráculo 27): se prueba su efecto histórico */return i};
 const so=D.commands.find(c=>c.name==='Standing Orders').i;
 const viol=[];const V=(c,m)=>viol.push('«'+c+'»: '+m);let cases=0;
 // Partida: unidad 0 del jugador 0 con la mejora; objetivos del jugador 1 colocados a la distancia pedida (centro a centro en pulgadas, y=10)
