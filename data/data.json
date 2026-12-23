@@ -39146,12 +39146,12 @@
    {
     "name": "Request Assistance",
     "cost": 1,
-    "effect": "Incluir 1 Commander único (icono comandante) y sus mejoras en el ejército esta partida, sin estar en el Register (cuenta para puntos). Hasta 2 veces por secuencia. No en Turning Point."
+    "effect": "Incluir 1 unidad única que no sea Commander (y las mejoras que pueda equipar) en el ejército esta partida, sin estar en el Register (su coste cuenta para los puntos). Hasta 2 veces por secuencia. No en Turning Point."
    },
    {
     "name": "Heroic Intervention",
     "cost": 2,
-    "effect": "Incluir 1 Operative único (icono operativo) esta partida, sin estar en el Register. No en Turning Point."
+    "effect": "Incluir 1 Commander único (y sus mejoras) en el ejército esta partida, sin estar en el Register (su coste cuenta para los puntos). No en Turning Point."
    },
    {
     "name": "Requisition Special Equipment",
@@ -39186,10 +39186,11 @@
   ],
   "corrections_to_rules_spec": [
    "Active Recruiting = +150 CP, 1 SP",
-   "Setback: dado negro CRIT=Battle-Fatigue (quita dados CRIT), blank=Battle-Shaken, hit=Downtrodden (+15 pts), surge=Story Arc",
-   "Defining Trait: crit=Captious Command, blank=Unsure, hit=Tunnel Vision, surge=Story Arc",
+   "Setback: dado negro HIT=Battle-Fatigue (quita dados HIT), blank=Battle-Shaken, surge=Downtrodden (+15 pts), crit=Story Arc",
+   "Defining Trait: hit=Captious Command, blank=Unsure, surge=Tunnel Vision, crit=Story Arc",
    "Medevac, Combat Drop (Infiltrate), Authorized Extraordinary Use, Contingency Plan: nombres exactos arriba",
-   "Orbital Bombardment daña con CRIT o SURGE (no Hit)"
+   "Orbital Bombardment: cada unidad gana 1 Supresión por cada resultado HIT o CRIT (a o b)",
+   "Request Assistance = unidad única que NO es Commander; Heroic Intervention = Commander único (reglamento 21.4.2026, p.12)"
   ],
   "dice_icon_mapping": {
    "hit": "explosión sólida",

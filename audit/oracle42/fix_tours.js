@@ -1,0 +1,7 @@
+// Correcciones de D.tours según el reglamento Tours of Duty 21.4.2026 (p.7, p.8, p.12)
+const fs=require('fs'),p=require('path').join(__dirname,'../../data/data.json');const D=JSON.parse(fs.readFileSync(p,'utf8'));const T=D.tours;
+const sa=n=>T.strategic_assets.find(a=>a.name===n);
+sa('Request Assistance').effect='Incluir 1 unidad única que no sea Commander (y las mejoras que pueda equipar) en el ejército esta partida, sin estar en el Register (su coste cuenta para los puntos). Hasta 2 veces por secuencia. No en Turning Point.';
+sa('Heroic Intervention').effect='Incluir 1 Commander único (y sus mejoras) en el ejército esta partida, sin estar en el Register (su coste cuenta para los puntos). No en Turning Point.';
+T.corrections_to_rules_spec=['Active Recruiting = +150 CP, 1 SP','Setback: dado negro HIT=Battle-Fatigue (quita dados HIT), blank=Battle-Shaken, surge=Downtrodden (+15 pts), crit=Story Arc','Defining Trait: hit=Captious Command, blank=Unsure, surge=Tunnel Vision, crit=Story Arc','Medevac, Combat Drop (Infiltrate), Authorized Extraordinary Use, Contingency Plan: nombres exactos arriba','Orbital Bombardment: cada unidad gana 1 Supresión por cada resultado HIT o CRIT (a o b)','Request Assistance = unidad única que NO es Commander; Heroic Intervention = Commander único (reglamento 21.4.2026, p.12)'];
+fs.writeFileSync(p,JSON.stringify(D,null,1));console.log('tours corregido');
