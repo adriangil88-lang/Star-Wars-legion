@@ -32,3 +32,4 @@ cd ../oracle14 && node attack_patterns_oracle.js | tail -3
 cd ../oracle15 && node cover_dice_oracle.js | tail -3
 cd ../oracle16 && node unit_actions_oracle.js | tail -3
 cd ../oracle17 && node force_upgrades_oracle.js | tail -3
+cd ../oracle18 && node gear_training_oracle.js | tail -3
