@@ -1,0 +1,748 @@
+SPECIAL OPERATIONS
+VERSION 1.1               Effective 7.19.2024
+
+GAMEPLAY
+Star Wars: Legion Special Operations uses prebuilt Squads with 
+customizable Loadouts and is played over four game rounds 
+using the rules for Star Wars: Legion (which can be found at 
+AtomicMassGames.com/swlegion/) with a few exceptions, found 
+below. Each player is attempting to complete narrative missions while 
+clashing with their opponent over various objectives. 
+Star Wars: Legion Special Operations does not use Star Wars: Legion 
+unit, command, or upgrade cards. It uses unique versions of these 
+cards that are for Star Wars: Legion Special Operations.
+GAME MECHANICS
+Star Wars: Legion Special Operations uses the majority of the core 
+rules of Star Wars: Legion. The exceptions are found below: 
+SETUP
+The process of getting ready to play a game of Star 
+Wars: Legion Special Operations is modified from the 
+steps found in the Core Rulebook. Star Wars: Legion 
+Special Operations uses the following steps: 
+1.	
+Establish the Battlefield and Gather Components
+2.	
+Declare Terrain
+3.	
+Place Terrain
+4.	
+Select Player Color and Sides
+5.	
+Place Objective Tokens
+6.	
+Deploy Units
+SQUAD CONSTRUCTION
+Players do not select units to make up their armies like a standard 
+game of Star Wars: Legion—instead they pick a predetermined Squad 
+to use during the game. These Squads are found at the end of this 
+document. Each Squad also lists available Loadouts, but these are not 
+chosen before players reach the table. Loadouts are selected for your 
+Squad after the mission has been determined but before any units 
+are deployed.
+THE BATTLEFIELD
+Star Wars: Legion Special Operations is played on a 36” x 36” 
+battlefield.
+BUILDING A COMMAND HAND
+Players do not build a command hand in Star Wars: Legion Special 
+Operations. Instead, a player’s command hand consists of three 
+faction-specific Command Cards, two Squad-specific Command 
+Cards, and Standing Orders. All the faction and Squad Command 
+Cards for Star Wars: Legion: Special Operations can be found at the 
+end of this document.
+SELECTING PLAYER COLOR
+Each player rolls 3 red attack dice. The player who rolled the most 
+Critical (󲉡) results is the red player. If there is a tie, the player who 
+rolled the most Attack Surge (󲉢) results is the red player. If there is 
+still a tie, the player who rolled the most Hit (󲉠) results is the red 
+player. If there is still a tie, the players reroll until the red player 
+is determined.
+MISSIONS
+Star Wars: Legion Special Operations does not use Battle Decks. 
+Instead, after determining player color, players can select a mission 
+they agree upon or may randomly choose a mission to play.
+DEPLOYING UNITS
+Starting with the blue player, players alternate, placing one unit from 
+their army within their respective deployment zones as shown on the 
+chosen mission’s map. Players continue taking turns placing units 
+until all units have been deployed. 
+During deployment, a unit may not be placed in base contact with an 
+enemy unit, nor may it move into base contact with an enemy unit. 
+After deployment is complete, one player takes the round counter 
+and sets it to “1.” The game of Star Wars: Legion Special Operations is 
+ready to begin!
+WINNING THE GAME
+Each mission is unique and gives its own victory conditions.
+MEASURING AND RANGE
+Star Wars: Legion Special Operations uses the standard movement 
+tools for unit movement but does not use the range tools. Instead, 
+use a measuring tape to measure the distances listed for weapons and 
+special rules. When measuring the range for rules with standard Star 
+Wars: Legion ranges, each numbered range increment is equal to 6 
+inches (6”).
+ 
+Star Wars™: Legion Special Operations is a game mode for Star Wars: Legion that 
+focuses on small squad-level skirmishes. The game utilizes miniatures and core rules 
+from Star Wars: Legion but introduces new gameplay mechanics, Squads, and missions.
+game overview
+special forces transmission
+
+ 
+ 
+OBJECTIVE TOKENS
+Units in Star Wars: Legion Special Operations frequently 
+capture objective tokens to score victory tokens and win 
+the mission. Some objective tokens can be interacted 
+with, usually through card actions listed in that 
+mission’s rules.
+All objective tokens are placed with their unclaimed 
+side faceup unless otherwise specified. When placing 
+objective tokens on the battlefield during Setup, an 
+objective token cannot be placed overlapping another 
+objective token or only partially overlapping a piece of 
+terrain. If an objective token would be placed partially 
+overlapping terrain, players should adjust terrain 
+placement in a mutually agreeable manner so that the 
+token is no longer partially overlapping terrain. If a 
+mission states that an objective is placed in base contact 
+with a unit during Setup, that objective token is claimed 
+by that unit.
+A unit may not be in base contact with an unclaimed 
+objective token at the end of Setup.
+Some missions allow units to claim objective tokens 
+thorugh various special rules. A trooper unit must be 
+in base contact with an unclaimed objective token in 
+order to claim that objective token. When a unit claims 
+an objective token, flip the objective token to its claimed 
+side and place it back on the battlefield in the same 
+position. 
+The token will remain in base contact with the unit as it 
+moves around the battlefield. After the unit performs any 
+movement, that unit’s controlling player may pick up any 
+claimed objective tokens and place them in base contact 
+with the unit.
+When a is defeated, before removing the unit, or when 
+it panics, flip any claimed objective tokens to their 
+unclaimed side, then place them back on the battlefield 
+in the same position. These tokens may be claimed again 
+as normal.
+ 
+COMMAND CARDS, ORDERS, AND THE 
+COMMAND PHASE
+When selecting and playing Command Cards players do not 
+nominate a commander. Instead, Command Cards issue orders to any 
+eligible unit on the battlefield.
+LOADOUTS
+Each Squad has three double-sided Loadout cards. Loadout cards 
+are unique to each Squad. Before deploying any units, each player 
+secretly selects which side (A or B) they will use for each of their 
+Loadout cards. Players reveal their chosen Loadouts simultaneously 
+and apply the rules on each chosen Loadout card.
+ACTIONS
+Units in Star Wars: Legion Special Operations cannot perform the 
+same action twice—including the move action. Star Wars: Legion 
+Special Operations adds a new action: Dash. When a unit makes a 
+dash action, it may make a speed-1 move but may not climb.
+COURAGE
+Units may not use the courage value of 󲉴 units in place of their own.
+RALLYING
+At the start of a unit’s activation, it rallies as normal. 
+
+BACKUP
+Units cannot benefit from backup. 
+SUPPRESSION
+Unlike standard games of Star Wars: Legion, a unit with suppression 
+tokens equal to its courage value after rallying does not lose any 
+actions. Instead, when a suppressed unit attacks, before rolling dice, 
+remove one red attack die from the roll. If the attack does not contain 
+any red attack dice, remove a black attack die. If it does not contain 
+any black attack dice, remove a white attack die. 
+Additionally, units do not remove suppression tokens during the 
+End Phase.
+Droid Troopers cannot be suppressed! However, 
+they still gain suppression tokens and can panic.
+PANIC
+Panic plays a very different role in Star Wars: Legion Special 
+Operations. Instead of using the normal Panic rules, any time a 
+unit gains suppression tokens that would cause it to have more 
+suppression tokens than its courage value, the unit Panics. When a 
+unit Panics, roll a black attack die for each suppression token it has 
+exceeding its courage stat. For each Critical (󲉡) and/or Hit (󲉠) result 
+the unit suffers 1 wound. Then remove suppression tokens from the 
+unit until it has suppression tokens equal to its courage stat.
+TERRAIN
+Remove the Difficult Terrain type from the game. Terrain is either 
+open or impassable.
+COVER
+Instead of canceling results, during the Roll Defense Dice step, a unit 
+that has light cover may change 1 of its Defense Surge (󲉥) results to 
+a Block (󲉣) result and a unit with heavy cover may change 2 of its 
+Defense Surge (󲉥) results to a Block (󲉣) result.
+SPECIAL RULES
+Each unit card has the full special rules for each of its keywords listed 
+on the cards itself (there is no need to reference the Star Wars: 
+Legion Core Rulebook) and some of these keywords have had 
+updates or changes to their functionality for Star Wars: Legion 
+Special Operations, all of which can be found on the unit cards. 
+Weapon Keywords are not listed on the unit cards. Instead, they can 
+be found below:
+CRITICAL X
+When attacking, change up to X Surge (󲉢) results in the attack pool 
+to Critical (󲉡) results.
+IMPACT X
+When attacking a unit with the Armor or Armor X keyword, change 
+up to X Hit (󲉠) results to Critical (󲉡) results.
+FIXED X
+To add a weapon that has the Fixed: X keyword to an attack pool, the 
+defending unit must be partially inside the specified firing arc of the 
+attacking miniature.
+PIERCE X
+When attacking, cancel up to X of the defender’s Block (󲉣) results.
+SUPPRESSIVE X
+After the attack is resolved, the defending unit gains X 
+suppression tokens.
+VERSATILE
+Some ranged weapons have the Versatile keyword. Units can perform 
+ranged attacks using a weapon with the Versatile keyword even while 
+engaged. A weapon with the Versatile can be used to perform either a 
+ranged attack or a melee attack. 
+COVERT DEPLOY
+Some Loadouts allow certain units in a Squad to Covert Deploy. 
+Units with the Covert Deploy rule are not deployed normally. When 
+a unit that Covert Deploys would normally be deployed, their 
+controlling player places an order token with the corresponding rank 
+face down instead of deploying a unit. This unit cannot be issued 
+orders until its miniature is on the battlefield. During any End Step 
+of the game, a player who controls a unit with Covert Deploy may 
+reveal its order token and deploy a unit of the corresponding Rank at 
+10” of the revealed order token. Then remove the order token from 
+the battlefield.
+
+12”
+16”
+16”
+8”
+8”
+SETUP
+Place 3 Consoles with the claimed sides faceup and 1 
+Transmitter with the unclaimed side faceup as shown.
+The blue player is the defender and deploys their 󲉱,  󲉴, and 
+󲉲 units in the shown deployment zone. Their remaining units 
+deploy during the game. The red player is the attacker and 
+deploys their entire force in the shown deployment zone. 
+WINNING THE GAME
+• If the attacker has 3 or more VPs at any time, they win the 
+game immediately. 
+• At the end of the 4th round the defender wins the game.
+SCENARIO RULES
+ATTACKER: 
+All of the Attacker’s units gain the following actions:
+Console Action (󲊃): Roll 3 black attack dice. If the unit making this action is a 󲊅 unit, you may reroll one of the dice. If any 
+of the results rolled match an uncovered slot on the Transmitter card, you may put an advantage token on that slot. 
+Transmitter Action (󲊂): If the Transmitter card has 6 or more slots filled, remove all advantage tokens from the 
+Transmitter card. The Attacker then scores 1 VP. 
+ 
+DEFENDER: 
+All of the Defender’s units gain the following action:
+Console Action (󲊃): Choose one of the following effects: 
+	
+Call for Backup: Add a black attack die to the reinforcements pool. 
+	
+Suppression Webs: Choose an enemy unit and roll 3 black attack dice. The chosen unit gains 1 suppression token for 		
+	
+each Critical (󲉡) or Hit (󲉠) result rolled.
+	
+Encrypt: Roll 1 black attack die. If the unit making this action is a 󲊅 unit, you may roll one additional die. If any of 	 	
+	
+the results rolled match a covered slot on the Transmitter card, you may remove an advantage token from that slot. 
+ 
+Reinforcements 
+At the start of each End Step, roll all dice in the Reinforcements pool, if any. Deploy one unit not deployed at the start of the 
+game in your deployment zone, then for each Critical (󲉡) and Surge (󲉢) result rolled deploy an additional unit, 
+or remove one suppression token from a friendly unit. At the start of the 4th round, if there are still units that have not been 
+deployed, deploy those units in your territory.
+BRING DOWN THE SHIELDS (MISSION)
+The attacking squad must infiltrate the defender’s base and shut down the shield generator allowing the full assault to begin. 
+Without the success of this operation, the battle is lost!
+
+12”
+12”
+12”
+9”
+9”
+3”
+3”
+6”
+6”
+8”
+8”
+SETUP
+Place 3 Transmitters with the claimed side faceup as shown. The 
+red player is the Crack Squad. The blue player is the defender. 
+When deploying, after they deploy their first unit, the defender 
+must alternate deploying the rest of their units between their 
+two deployment zones, starting with either zone.
+WINNING THE GAME
+• If the unit leader with the Codes is in base contact with any 
+Transmitter with the claimed side faceup at the start of the End 
+Phase, it may reveal the Codes token. The Crack Squad wins 
+the game.
+• At the end of the 4th round the defender wins the game.
+SCENARIO RULES
+GENERAL: 
+Under Pressure: Units that panic do not drop advantage tokens. When a unit holding an advantage token panics, the 
+defender may look at the hidden side of that advantage token.
+󲊅 Units: When a 󲊅 unit in the Crack Squad with an advantage token makes a dash action, it may make a speed-2 move 
+instead. While a 󲊅 unit in the defending squad is in base contact with a transmitter, flip that transmitter to the unclaimed 
+side.  
+ 
+CRACK SQUAD: 
+The Codes: After deploying, assign 3 unit leaders the 1, 2, and 3 advantage tokens. Keep these advantage tokens face down 
+so that no pips are showing. These are treated as claimed objective tokens. A player may look at any of their units’ advantage 
+tokens at any time. The 1 token is the Codes, 2 and 3 are Decoys. When a unit drops an advantage token, do not flip it over. 
+If a unit would drop an advantage token, before it is removed, another friendly unit at 3” may claim that advantage token. A 
+unit may never have more than one advantage token at a time.
+Secure the Package (󲊃): Claim an advantage token as if it was an unclaimed objective token. 
+Objective Action (󲊃): A unit leader with an advantage token may choose one or more other unit leaders at 3” of itself. 
+Remove all advantage tokens from this unit and each chosen unit. You must then assign one of those advantage tokens to 
+each unit leader.
+Focus on the Mission: Units in the Crack Squad gain Disengage (This unit may make move actions while it is engaged with 
+enemy units). 
+ 
+DEFENDING SQUAD: 
+Stop Right There!: Units in this Squad gain the following action:
+	
+Halt! (󲊂): Choose an enemy unit at 3” with an advantage token. You may look at the advantage token. 
+TRANSMIT THE CODES! (MISSION)
+A Crack Squad has stolen the codes to the vault and is attempting to get them back to command. They must make it to a 
+transmitter with the codes—but they have set up clever decoys! The defending team must find the correct codes and prevent 
+their transmission.
+
+3”
+3”
+3”
+3”
+3”
+3”
+3”
+3”
+3”
+3”
+3”
+3”
+DEPLOYMENT
+The blue player is the defender. Place the Immobilized Vehicle 
+for the corresponding faction in the center of the battlefield 
+on the unclaimed objective token. Place 4 Ambush Networks 
+on the battlefield claimed side faceup. The defender deploys 
+all their units in base contact with their Immobilized Vehicle. 
+The red player is the ambusher. When deploying units, the red 
+player may choose to deploy them in their deployment zone or 
+begin the game in the Ambush Network.
+WINNING THE GAME
+• If the Immobilized Vehicle is destroyed the ambushing player 
+wins the game.
+• At the end of the 4th round the defender wins the game.
+SCENARIO RULES
+Ambush Network: A unit in the Ambush Network is not on the battlefield and may never be measured to or from. A unit in 
+the Ambush Network may be issued orders. At the start of a unit’s activation, if it is in the Ambush Network it is placed in 
+base contact with an Ambush point and it gains one Detonator token. A unit that is placed in this way cannot make a move 
+action during its activation but may dash.
+Detonator Tokens: Set aside advantage tokens to use as Detonator tokens.
+AMBUSHING SQUAD
+Ambush Point 󲊂: Remove this unit from the battlefield and place it in the Ambush Network. A unit may not perform this 
+action during the same activation that it enters the battlefield.
+Detonator (󲊂): A unit may only use this action if it has a Detonator token. A unit may not have more than one Detonator 
+token at any time. A unit may throw its Detonator at the Immobilized Vehicle if it is in LOS. Measure the distance from 
+the unit to the Immobilized Vehicle. The unit rolls 10 white attack dice, removing one die from the roll for each full inch 
+the unit leader is away from the Immobilized Vehicle. The Immobilized Vehicle suffers one damage for each Critical (󲉡), 
+Hit (󲉠), and Surge (󲉢) result in the roll. Then remove the Detonator token from this unit. A unit cannot make a Detonator 
+action if it has already made an attack action this activation and cannot make an attack action if it has already made a 
+Detonator action this activation.
+󲊅 Units: While a friendly unit is at 3” of another friendly 󲊅 unit, it gains the following action: 
+	
+Rearm: (󲊂): This unit gains 1 Detonator token. 
+DEFENDING SQUAD
+Defensive Position: Units in base contact with the Immobilized Vehicle have heavy cover. 
+󲊅 Units: While in base contact with the Immobilized Vehicle, 󲊅 units in the defending squad gain the following action:
+	
+Repair Vehicle: (󲊂): Remove 1 wound from the Immobilized Vehicle.
+DISABLED VEHICLE (MISSION)
+An enemy vehicle has triggered an ambush and must defend itself until air support can arrive. The ambushing squad must 
+destroy the tank before the air support arrives and obliterates the ambushers.
+
+15”
+3”
+3”
+15”
+󲉡
+󲉠
+󲉢
+SPECIAL RULES
+Place 3 objective tokens unclaimed side up on the battlefield as 
+shown. At the start of the second Command Phase and each 
+subsequent Command Phase, the blue player rolls a black attack 
+die. If the result is a Critical (󲉡), the right-most objective is the 
+priority objective this round. If the result is a Surge (󲉢), the 
+left-most objective is the priority objective this round. If the 
+result is a Hit (󲉠), the center objective is the priority objective 
+this round. If the result is a blank, there is no priority objective 
+this round.
+During the End Phase of each round, each player scores 1 VP 
+for each objective token they control and one additional VP if 
+they control the priority objective. The player with the most unit 
+leaders at 3” of an objective controls that objective token. When 
+determining which player controls an objective token, count 
+each 󲊅 unit as two units. 
+SHIFTING PRIORITIES (MISSION)
+CONDITION CHART
+WINNING THE GAME
+A player immediately wins when they score 7 or more VPs. If both players score 7 or more VPs simultaneously, the player 
+with more VPs wins. If they are tied, neither player wins. Instead, the game continues until one player has scored more VPs 
+than their opponent, at which point they immediately win.
+If neither player has won by the end of the 4th round, the player with the most VPs is the winner. If both players are tied at 
+this point, the game continues for one more final round. If at the end of this round the players are still tied, the game ends 
+in a tie.
+After the mission is decided, players may choose to use an optional Condition effect. If they do, roll a white attack die and 
+a red defense die. The effect corresponding to the result of the white die is applied to two rounds of the game. If the red 
+defense die is a Block (󲉣), the effect applies to the first two rounds of the game. If the red defense die is a blank or Surge 
+(󲉢), the effect applies to the last two rounds of the game.
+When attacking, increase the target unit’s cover by 1 unless the 
+attacking unit has made an aim action this activation.
+Reduce the range of ranged weapons by 4” to a minimum of 6”.
+During the Command Phase players issue 1 less order. 
+After assigning orders, draw an order from the order pool 
+and assign it to a corresponding unit.
+No effects.
+Inclement Weather
+Cover of Darkness
+Comms Disruption
+Clear
+Roll Result 
+(White Die)
+Weather Type
+Effect
+Blank
+󲉡
+󲉠
+󲉢
+
+REBEL TROOPERS SQUAD
+•	
+Rebel Trooper Captain
+•	
+4x Rebel Troopers
+•	
+Rebel Trooper, DLT-20A
+•	
+2x Rebel Pathfinders
+•	
+Astromech
+LOADOUTS
+•	
+Agility Training // Calm and Collected
+•	
+Fire on my Target! // Keep them Back
+•	
+Dug In // Desperation
+REBEL COMMANDOS SQUAD
+•	
+Rebel Commando Captain
+•	
+3x Rebel Commandos
+•	
+Rebel Commando, Saboteur
+•	
+Rebel Commando, DH-447 Sniper Rifle
+•	
+Wookiee Warrior, Bowcaster
+LOADOUTS
+•	
+Flexible Training // Vigilant
+•	
+Agility Training // Improved Comms
+•	
+Extra Muscle // Withering Fire
+BRIGHT TREE ALLIES SQUAD
+•	
+Ewok Hunting Leader
+•	
+Ewok Trapper
+•	
+Ewok Hunter, Stone Axe
+•	
+2x Ewok Hunter, Sling
+•	
+3x Ewok Hunter, Spear
+LOADOUTS
+•	
+Dug In // Avengers
+•	
+There’s so Many // Tricky
+•	
+Unorthodox Tactics // Home Territory
+LEGION SPECIAL OPERATIONS SQUAD INFO
+REBEL ALLIANCE
+
+GALACTIC REPUBLIC
+ARC TROOPERS SQUAD
+•	
+ARC Trooper, Captain
+•	
+2x ARC Trooper
+•	
+2x ARC Trooper, Jet Pack
+•	
+ARC Trooper, DC-15x Long Rifle
+LOADOUTS
+•	
+Flexible Training // Complete the Mission
+•	
+Low-Vis Equipment // Just Like the Simulations
+•	
+Covert Deployment // Cross Training
+CLONE TROOPERS SQUAD
+•	
+Clone Commander
+•	
+3x Clone Trooper
+•	
+Clone Trooper, Z6 Rotary Blaster Cannon
+•	
+Clone Trooper, Medic
+•	
+Astromech Droid
+LOADOUTS
+•	
+I’m with you Brother // Part of Something Larger
+•	
+Backpack Power Supply // Advanced Medical Training
+•	
+Environmental Gear // High Alert
+SEPARATIST ALLIANCE
+INVASION FORCE SQUAD
+•	
+Tactical Droid
+•	
+5x B1 Battle Droid
+•	
+B1 Battle Droid, E-5C
+•	
+2x B2 Super Battle Droid
+•	
+Worker Droid
+LOADOUTS
+•	
+Networked Calculations // Linked Learned
+•	
+Sentry Mode // Mobility Programming
+•	
+Advanced AI // Enhanced Durasteel Framework
+DROID COMMANDOS SQUAD
+•	
+BX-Series Droid Commando, Command Droid
+•	
+2x BX-Series Droid Commando, Deflector Shield
+•	
+2x BX-Series Droid Commando, Vibrosword
+•	
+2x IG-100 MagnaGuard
+LOADOUTS
+•	
+Networked Calculations // Pack Hunters
+•	
+Sniper Droid // Electrowhip MagnaGuard
+•	
+Mobility Calibration // Offensive Calibration
+LEGION SPECIAL OPERATIONS SQUAD INFO
+
+MERCENARIES
+MANDALORIAN SUPER COMMANDOS SQUAD
+•	
+Mandalorian Super Commando, Captain
+•	
+Mandalorian Super Commando, Gunslinger
+•	
+2x Mandalorian Super Commando, Marksman
+•	
+2x Mandalorian Super Commando
+LOADOUTS
+•	
+HE Grenades // Wrist Flamers
+•	
+Combat Shields // Improved Comms
+•	
+Aggressive Strategy // Low-Vis Equipment
+GALACTIC EMPIRE
+INFANTRY SQUAD
+•	
+Imperial Officer
+•	
+3x Stormtrooper
+•	
+Stormtrooper, DLT-19 Heavy Blaster Rifle
+•	
+2x Death Trooper
+•	
+FX-9 Medical Droid
+LOADOUTS
+•	
+Push them Back! // Mission Tactics
+•	
+Inspiring Oration // Portable Scanner
+•	
+Guard Duty // Interrogation Protocols
+IMPERIAL SPECIAL FORCES SQUAD
+•	
+Imperial Special Forces, Captain
+•	
+2x Imperial Special Forces, Trooper
+•	
+3x Scout Trooper
+•	
+Scout Trooper, DLT-19x Sniper Rifle
+•	
+ID10 Seeker Droid
+LOADOUTS
+•	
+Fan Out // Surgical Strike
+•	
+Follow my Lead // Priority Target
+•	
+Ambush // Low-Vis Equipment
+
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+© & TM Lucasfilm Ltd. No part of this product may be used without specific 
+written permission. Atomic Mass Games and logo are TM of Atomic Mass 
+Games. Atomic Mass Games, 1995 West County Road B2, Roseville, MN 
+55113, USA, 1-651-639-1905. Actual components may vary from those shown.
+ATOMIC MASS GAMES
+Lead Game Development: Will Pagani 
+Game Development Manager: Michael Plummer
+Game Development: Andrew Dursum, Ben Ransom, and William Rutan
+Managing Producer: Andi Lowe
+Associate Producer: Summer Ditona
+Editing & Proofreading: Scheherazade Anisi
+Graphic Design: Ryan Furey, Dan Gerlach, Antonio Monge, Justus Morchauser, 
+and Brianna Winters
+Photography: Leah Rosen
+Photography Manager: Matt Ferbrache
+Graphic Design Director: Jessy Stetson
+Art: Jacob Atienza, Cristi Balanescu, Mauro Dal Bo, Grzegorz Bobrowski, Matt Bradbury, 
+Chris Bjors, JB Casacop, Calvin Chua, Christina Davis, Emile Denis, Dave Dorman, 
+Tony Foti, Mariusz Gandzel, Michele Giorgi, Sergey Glushakov, Jorge Gonzalez, 
+Alex Kim, Adam Lane, Lius Lasahido, Ignacio Bazan Lazcano, Javier Charro Martinez, 
+Viko Menezes, Mark Molnar, Jacob Murray, Ameen Naksewee, MikeNash, Claudio Pozas, 
+Vlad Ricean, Francisco Rico, Martin Diego Sadaba, Adam Schumpert, Colin Searle, 
+Cynthia Sheppard, Preston Stone, Darren Tan, Halil Ural, Ryan Valle, Magali Villeneuve, 
+Ben Wootten, and Andreas Zafiratos
+Miniatures Hobby Specialist: Tony Konichek
+Concept Artist: Joshua Huy Nguyen
+Art Direction: Josh Colón and Preston Stone
+Sculpting Coordinator: Mike Jones
+Engineering: Bexley Andrajack, Alex Edinger, Bryan Pierce, 
+Nicholas Smith, and Chris Tiemeyer
+Engineering Manager: Kevin Kircus 
+Sculpting Direction: Evan Kang and Marco Segovia
+Organized Play & Event Project Manager: Andrea Wallace
+Marketing: Jessa Dressel and Anne Richmond
+Director of Marketing: Ross Thompson
+Office Manager: Jeremy Button
+Product Line Manager: Brandon Anderson
+Creative Director: Dallas Kemp
+VP Creative Development & Strategy: Will Shick
+Head of Studio: Simone Elliott
+ASMODEE NORTH AMERIC A
+Licensing Coordination: Kira Hartke and Emerald Thompson-Jereczek
+Licensing Approvals Manager: Kaitlin Souza
+Production Coordination: Emily Frenchik, Estelle Gavin, John Hannasch, 
+Chris Jensen, and Samuel McGrath 
+Production Engineer: Michael Blomberg 
+Production Management: Justin Anger and Austin Litzler
+Team Leader Publishing Services: Thomas Gallecier
+SVP Lifestyle Games: Bill Altig
+EVP Publishing: Steve Horvath
+PL AY TESTERS
+Thank you to all in the Legion community who provided testing and feedback!
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+Transmitter Card
+© LFL  © AMG
+© LFL  © AMG
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1
+
+SPECIAL OPERATIONS
+© & ™ Lucasfilm Ltd. Permission granted to print or photocopy for personal use.
+VERSION 1.1

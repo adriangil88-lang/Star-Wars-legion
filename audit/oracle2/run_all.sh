@@ -39,3 +39,4 @@ cd ../oracle21 && node tours_oracle.js | tail -3
 cd ../oracle22 && node advantage_oracle.js | tail -3
 cd ../oracle23 && node secondary_oracle.js | tail -3
 cd ../oracle24 && node calamity_oracle.js | tail -3
+cd ../oracle25 && node specops_oracle.js | tail -3

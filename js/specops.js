@@ -259,7 +259,7 @@ R.coverOf=(S,u)=>{let c='none';if(S.mission==='vehicle'&&S.vehicleId&&u.owner===
 R.coverLevel=(S,u,atk)=>{let n={none:0,light:1,heavy:2}[R.coverOf(S,u)];const ss=atk&&atk.ckw&&atk.ckw.Sharpshooter;if(R.condActive(S,'inclement')&&!(atk&&(atk.aimedNow||R.ign(S,atk.owner,'inclement'))))n=Math.min(2,n+1);if(u&&u.ckw&&u.ckw['Stealth Armor']!==undefined)n=Math.min(2,n+1);if(ss)n=Math.max(0,n-ss);return n};
 R.setupMission=S=>{S.mission='shifting';S.obj=R.OBJ.map(o=>Object.assign({},o));S.prio=null;S.extra=false;return S};
 R.rollPriority=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','black').face;S.prio=f==='crit'?2:f==='surge'?0:f==='hit'?1:null;return f};
-R.control=(S,o)=>{const c=[0,0];for(const u of Object.values(S.units))if(!u.dead&&R.dist(u,{x:o.x,y:o.y,rad:0})<=3)c[u.owner]++;return c[0]>c[1]?0:c[1]>c[0]?1:null};
+R.control=(S,o)=>{const c=[0,0];for(const u of Object.values(S.units))if(!u.dead&&!u.net&&!u.res&&R.dist(u,{x:o.x,y:o.y,rad:0})<=3)c[u.owner]+=(R.mic(S,u)===2?2:1);return c[0]>c[1]?0:c[1]>c[0]?1:null};
 R.scoreEnd=S=>{if(!S.obj)return;S.obj.forEach((o,i)=>{const c=R.control(S,o);if(c!==null)S.score[c]+=1+(S.prio===i?1:0)})};
 R.winner=S=>{const[a,b]=S.score;if(a>=7||b>=7)return a>b?0:b>a?1:null;return undefined}; // undefined = sigue
 R.endRound=(D,S,rnd)=>{const _sbHad=Object.values(S.units).filter(u=>!u.dead&&u.sb).map(u=>u.id),_keep=[];
