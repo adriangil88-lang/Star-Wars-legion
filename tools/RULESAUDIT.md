@@ -619,3 +619,6 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 
 
 **Oráculo 61 — palabras clave, armas y tipo de las 246 unidades vs OCR de su propia carta (recall con tolerancia de edición, cifras de palabras clave, precisión: palabras clave impresas que el dato no tiene).** REAL: #236 Stormtrooper Riot Squad (Trench Busters) no tenía «Special Issue: 224th Armored Division» (ahora solo se puede construir en esa Battle Force). Las 36 unidades con OCR ilegible se revisaron a ojo con hojas de contacto (known61.json; listadas con LIST=1). No verifica los dados de las armas (iconos). Mutaciones 10/10.
+
+
+**Oráculo 62 — Heridas, Coraje y Resistencia de las 246 unidades vs los dígitos de color impresos en su propia carta (segmentación por color HSV + OCR y clasificador de glifos por plantillas etiquetadas por consenso de OCR/a ojo).** Cobertura: heridas 203/243, coraje 157/203, resistencia 18/27; el resto (dígitos fundidos con el icono, vehículos de 2 cifras) sale como UNVERIFIED con LIST=1. Sin correcciones: los datos coinciden. Excepciones: Weequay Pirates (1 leído como 3) y Hondo Ohnaka (Coraje X: base 1 + My Mood Is Based On Profit). Mutaciones 8/8. No cubre Velocidad ni Defensa.
