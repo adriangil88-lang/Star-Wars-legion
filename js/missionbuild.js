@@ -18,6 +18,11 @@ function act(B0,p,choice){const B=JSON.parse(JSON.stringify(B0));if(B.step==='do
  if(choice==='obj'||choice==='sec')put(B,p,choice);else if(choice==='adv')put(B,p,'adv',p);else if(choice==='advOpp')put(B,1-p,'adv',1-p);else if(choice==='blue'){B.blue=p;B.log.push({p,type:'blue'})}else B.log.push({p,type:'pass'});
  B.mods[p]++;if(B.mods[0]>=2&&B.mods[1]>=2)B.step='done';else{B.turn=1-p;if(B.mods[B.turn]>=2)B.turn=p}return {state:B}}
 function result(B){return {mission:B.slot.obj.name,secondary:B.slot.sec.name,advantage:[B.slot.adv[0].name,B.slot.adv[1].name],blue:B.blue}}
-const API={start,act,options,result,rollBlue};
+// Recon (DOC13, Setup 5-6): un jugador tira 1 dado rojo de defensa (Block => ese jugador es el Azul; si no, es el Rojo). Después el Azul roba al azar 1 Objetivo y 1 Secundario
+// del mazo fijo de Recon y cada jugador roba al azar su carta de Ventaja de su mazo. Sin modificaciones ni elecciones. r() = aleatorio en [0,1).
+function reconBuild(r,obj,sec,adv0,adv1){const die=['block','block','block','surge','blank','blank'][Math.floor(r()*6)];const blue=die==='block'?0:1;
+ const pick=a=>a[Math.floor(r()*a.length)];const o=pick(obj),s=pick(sec),a0=pick(adv0),a1=pick(adv1);
+ return {die,blue,mission:o,secondary:s,advantage:[a0,a1]}}
+const API={start,act,options,result,rollBlue,reconBuild};
 if(typeof module!=='undefined')module.exports=API;else root.MissionBuild=API;
 })(this);

@@ -131,7 +131,8 @@ function newGame(D,specs,seed,opts){opts=opts||{};
   for(const id in S.units){const u=S.units[id],nm=D.units[u.def].name;for(const f in FL)if(FL[f].includes(nm)){const up=D.upgrades.findIndex(x=>x&&x.name===f);if(up>=0)(S.players[1-u.owner].flaws=S.players[1-u.owner].flaws||[]).push({id:up,name:f,src:id,used:false})}}}
  if(opts.mission&&/^tp:/.test(String(opts.mission))&&opts.blue===undefined){opts=Object.assign({},opts,{blue:opts.tpOwner||0});S.blue=opts.blue} // Turning Point: el dueño del Story Arc es el jugador Azul
  if(opts.mission){ // Determinar azul: 4 dados de ataque negros (más Crits, luego Hits, luego Surges; repetir si empata)
-  if(opts.blue===undefined){const roll=()=>{let h=0,c=0,su=0;for(let i=0;i<4;i++){const r=Math.floor(rnd(S)*8);if(r<3)h++;else if(r===3)c++;else if(r===4)su++}return [c,h,su]};
+  if(opts.blue===undefined&&S.format==='recon'){const d=rollRedDef(S);S.blueRoll=d;S.blue=d==='block'?0:1} // Recon (DOC13, Setup 5): un jugador tira 1 dado rojo de defensa; con Block es el Azul, si no es el Rojo (el otro es el Azul)
+  else if(opts.blue===undefined){const roll=()=>{let h=0,c=0,su=0;for(let i=0;i<4;i++){const r=Math.floor(rnd(S)*8);if(r<3)h++;else if(r===3)c++;else if(r===4)su++}return [c,h,su]};
    let a,b;do{a=roll();b=roll()}while(a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]);S.blue=(a[0]!==b[0]?a[0]>b[0]:a[1]!==b[1]?a[1]>b[1]:a[2]>b[2])?0:1}
   S.mission=Mission.setup(D,S,()=>rnd(S),opts.mission);
   if(opts.calamity&&Calamity.init(S,opts.calamity))opts=Object.assign({},opts,{advantage:[null,null]}); // Entornos Peligrosos: sin Advantage Cards
