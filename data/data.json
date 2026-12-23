@@ -3040,7 +3040,7 @@
    },
    "ncmd": 1,
    "atk_surge": null,
-   "nmini": 1,
+   "nmini": 0,
    "cmds": [
     "We Do What We Do"
    ],
@@ -7769,7 +7769,7 @@
    },
    "ncmd": 1,
    "atk_surge": null,
-   "nmini": 1,
+   "nmini": 0,
    "cmds": [
     "We Do What We Do"
    ],
