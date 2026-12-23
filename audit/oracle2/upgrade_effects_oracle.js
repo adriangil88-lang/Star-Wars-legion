@@ -470,7 +470,7 @@ const upStartPend=R=>R.state&&(R.state.pend||[]).find(p=>p.eff==='upStart'&&p.da
 
 // ====== LOTE 25: Turbo-Charge (al hacer un Move puede gastar la carta: Velocidad 3 durante ese Move) ======
 {const NM='Turbo-Charge';
- const mv=(up,turbo,dx,pre,extra)=>{const [S,h]=mk('Separatist','TSMEU-6 Wheel Bikes',up,[['Stormtroopers',60,0]]);const u=S.units[h];if(pre)pre(u);const a0=S.cur.actions;const r=E.apply(D,S,Object.assign({t:'move',p:0,uid:h,speed:turbo?3:2,turbo:turbo||undefined,pos:u.minis.map(m=>({x:m.x+dx,y:m.y,ang:0}))},extra||{}));return {r,S,h,a0}};
+ const mv=(up,turbo,dx,pre,extra)=>{const [S,h]=mk('Separatist','TSMEU-6 Wheel Bikes',up,[['Stormtroopers',60,0]]);const u=S.units[h];if(NM==='Turbo-Charge'){const y0=u.minis[0].y;u.minis.forEach((m,j)=>{m.y=y0+j*3.6})}if(pre)pre(u);const a0=S.cur.actions;const r=E.apply(D,S,Object.assign({t:'move',p:0,uid:h,speed:turbo?3:2,turbo:turbo||undefined,pos:u.minis.map(m=>({x:m.x+dx,y:m.y,ang:0}))},extra||{}));return {r,S,h,a0}};
  const base=mv(NM,false,8);if(!base.r.error)V(NM,'control: sin la carta, un Move de 8 pulgadas con Velocidad 2 no es posible');
  const ok=mv(NM,true,8);if(ok.r.error)V(NM,'gastando la carta el Move llega a Velocidad 3: '+ok.r.error);
  else{const u=ok.r.state.units[ok.h];if(u.upx&&u.upx[NM]!=='X')V(NM,'se gasta (expend, permanente) la carta ('+JSON.stringify(u.upx)+')');if(!u.upx||!u.upx[NM])V(NM,'la carta queda gastada');if(ok.r.state.cur.actions!==ok.a0-1)V(NM,'el Move gasta 1 acción ('+ok.a0+' → '+ok.r.state.cur.actions+')')}
