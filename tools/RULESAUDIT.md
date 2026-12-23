@@ -606,3 +606,5 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 **Oráculo 54 — armas de mejoras (nombre, palabras clave y número) vs tarjetas PDF 2026**: 188 comprobaciones sobre 73 mejoras con carta PDF; sin fallos reales. UNVERIFIED: palabras clave en filas de iconos no legibles por OCR, alcance/dados, 138 mejoras sin carta PDF localizada. 10/10 mutaciones.
 
 **Oráculo 55 — imágenes de mejoras (OCR de la propia imagen) vs carta PDF 2026 y texto del dato**: 727 comprobaciones, 195 imágenes inglesas verificadas; sin fallos reales (6 imágenes con OCR ruidoso verificadas a ojo en known55.json). UNVERIFIED: 177 imágenes en español y 252 mejoras sin carta PDF. 7/7 mutaciones.
+
+**Oráculo 56 — coherencia ES↔EN de textos de mejoras y cartas de mando**: 3752 comprobaciones (números, fichas/palabras clave por concepto, «Solo», frases en inglés, longitud); sin fallos reales (elipsis legítimas del ES documentadas). UNVERIFIED: sentido fino de la traducción. 8/8 mutaciones.
