@@ -57,6 +57,7 @@ function matchesFilter(def,f){if(!f)return true;
   if(/GALACTIC EMPIRE/.test(part)){known=true;ok=ok&&def.faction==='EMPIRE'}
   for(const [re,t] of [[/MANDALORIAN/,/Mandalorian/],[/DROID/,/Droid/],[/CLONE/,/Clone/],[/WOOKIEE/,/Wookiee/]])if(re.test(part)){known=true;ok=ok&&t.test(ty+' '+(def.name||''))}
   if(/EWOK/.test(part)){known=true;ok=ok&&/Trooper$/.test(ty)&&def.aff==='Bright Tree'}
+  for(const [re,a] of [[/CLAN KRYZE/,'Clan Kryze'],[/CLAN WREN/,'Clan Wren'],[/CLAN SAXON/,'Clan Saxon'],[/CHILDREN OF THE WATCH/,'Children of the Watch']])if(re.test(part)){known=true;ok=ok&&def.aff===a}
   if(/\bAI\b/.test(part)){known=true;ok=ok&&(def.kw||[]).some(k=>/^AI(:|$)/.test(k))}
   return known?ok:true})}
 // ---------- mejoras equipadas ----------

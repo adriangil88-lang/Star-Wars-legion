@@ -1,0 +1,172 @@
+[
+ {
+  "name": "Close Formation",
+  "pip": 2,
+  "faction": "Mercenary",
+  "units": "2 CLAN KRYZE UNITS",
+  "words": [
+   "Precise 1",
+   "Outmaneuver",
+   "Range 1",
+   "another allied"
+  ],
+  "unverified": [
+   "icono de afiliación (círculo con yelmo) = Clan Kryze deducido por la carta de unidad; rangos del pie de carta sin leer"
+  ],
+  "md5": "c09551f3d336b4d059114f1373bf3ca9",
+  "not": []
+ },
+ {
+  "name": "No One Threatens Our Family",
+  "pip": 1,
+  "faction": "Mercenary",
+  "units": "1 CLAN WREN UNIT",
+  "words": [
+   "Guardian 1",
+   "Guardian X",
+   "1 Aim token",
+   "Range 1"
+  ],
+  "unverified": [
+   "iconos de rango del pie de carta (▲) sin leer"
+  ],
+  "md5": "c84482e03e4f0b032c2023693eaf8f68",
+  "not": []
+ },
+ {
+  "name": "Out of the Shadows",
+  "pip": 2,
+  "faction": "Mercenary",
+  "units": "2 CHILDREN OF THE WATCH UNITS",
+  "words": [
+   "Order Pool",
+   "1 Suppression token",
+   "Divulge",
+   "Infiltrate",
+   "up to 2"
+  ],
+  "unverified": [
+   "icono de martillos = Children of the Watch deducido por la carta de unidad"
+  ],
+  "md5": "ba7ba66a42d7ed7aeeaddc6d53bca024",
+  "not": []
+ },
+ {
+  "name": "We Protect Our Own",
+  "pip": 3,
+  "faction": "Mercenary",
+  "units": "3 CLAN WREN UNITS",
+  "words": [
+   "1 Aim token or 1 Dodge token",
+   "Range 2",
+   "same type"
+  ],
+  "unverified": [
+   "parte reactiva (gastar Aim/Dodge → aliado gana la misma ficha) no automatizada"
+  ],
+  "md5": "958e988af0ffd80b250de0708e6ac637",
+  "not": []
+ },
+ {
+  "name": "Death Before Defeat",
+  "pip": 3,
+  "faction": "Mercenary",
+  "units": "3 CLAN SAXON UNITS",
+  "words": [
+   "1 Aim token or 1 Surge token",
+   "Melee attack",
+   "Ram 1"
+  ],
+  "unverified": [
+   "Ram 1 a la Reserva de Ataque de unidades [Clan Saxon] en cuerpo a cuerpo no automatizado"
+  ],
+  "md5": "8e78eee0043e53e5d525c4ccb40aaa15",
+  "not": []
+ },
+ {
+  "name": "Make the Impossible Possible",
+  "pip": 2,
+  "faction": "Mercenary",
+  "units": "SABINE WREN & 1 CLAN WREN UNIT",
+  "words": [
+   "Steady",
+   "Graffiti",
+   "non-area terrain",
+   "Range 1"
+  ],
+  "unverified": [
+   "acción gratuita de colocar Graffiti no automatizada"
+  ],
+  "md5": "5ae4dc7f27ee85cb1495f552d95ad935",
+  "not": []
+ },
+ {
+  "name": "Vengeful Strike",
+  "pip": 2,
+  "faction": "Mercenary",
+  "units": "ROOK KAST & 1 CLAN SAXON UNIT",
+  "words": [
+   "Standby token",
+   "Range 2",
+   "1 Aim token and 1 Dodge token",
+   "Activation Phase"
+  ],
+  "unverified": [
+   "elección de la segunda unidad y ganar Aim+Dodge al gastar/retirar Standby no automatizados"
+  ],
+  "md5": "798f1379128895a9eda10a8a470fab22",
+  "not": []
+ },
+ {
+  "name": "Close Call",
+  "pip": 1,
+  "faction": "Rebel",
+  "units": "WICKET",
+  "words": [
+   "1 Dodge token",
+   "maximum Speed to 3",
+   "Outmaneuver",
+   "cannot make attacks"
+  ],
+  "unverified": [
+   "Dodge al inicio de la próxima Fase de Activación, Velocidad máx. 3 y prohibición de atacar no automatizados (solo Outmaneuver)"
+  ],
+  "md5": "edee15386221d773669cd215f8707b27",
+  "not": []
+ },
+ {
+  "name": "Sneaky Scouting",
+  "pip": 2,
+  "faction": "Rebel",
+  "units": "WICKET",
+  "words": [
+   "up to 2 enemy units",
+   "Range 2",
+   "2 Observation tokens",
+   "spend 1 Observation token",
+   "Surge"
+  ],
+  "unverified": [
+   "fichas de Observación y conversión Surge→Hit del Attack Pool no automatizadas"
+  ],
+  "md5": "c08349645a2bd43022c8449ebcb08b44",
+  "not": []
+ },
+ {
+  "name": "Courageous Counterattack",
+  "pip": 3,
+  "faction": "Rebel",
+  "units": "WICKET & 2 UNITS",
+  "words": [
+   "faceup Order token",
+   "Courage",
+   "Form Attack Pool",
+   "1 white attack die"
+  ],
+  "unverified": [
+   "Valor «-» y dados blancos por heridas/miniaturas derrotadas no automatizados"
+  ],
+  "md5": "956e87985002e05aa4750e2ff2dd16d7",
+  "not": []
+ }
+]
