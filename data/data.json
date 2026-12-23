@@ -15171,7 +15171,7 @@
      ]
     }
    },
-   "txt": "Weequay Pirates Only. Add 3 Weequay Pirate miniatures. This unit gains Indomitable. This unit has this keyword even if these miniatures are defeated. This unit is in cohesion if all miniatures are within Range 1 of the unit leader instead of within Range 1/2 (sic: 'within [1] ... instead of within [1/2]'). This unit has this rule even if these miniatures are defeated. This unit cannot be Deployed or issued Orders using the Transport keyword unless the unit with Transport has the same Affiliation as this unit.",
+   "txt": "Weequay Pirates Only. Add 3 Weequay Pirate miniatures. This unit gains Indomitable. This unit has this keyword even if these miniatures are defeated. This unit is in cohesion if all miniatures are within Range 1 of the unit leader instead of within Range 1/2. This unit has this rule even if these miniatures are defeated. This unit cannot be Deployed or issued Orders using the Transport keyword unless the unit with Transport has the same Affiliation as this unit.",
    "weapons": [],
    "ex": null,
    "note": null,
@@ -18672,7 +18672,7 @@
      ]
     }
    },
-   "txt": "[Mandalorian Clan Kryze?/Armorer icon] Only. Add 1 The Armorer miniature. Leader. This unit increases its Courage value by 1 and gains Reliable 2.",
+   "txt": "[Armorer icon] Only. Add 1 The Armorer miniature. Leader. This unit increases its Courage value by 1 and gains Reliable 2.",
    "weapons": [
     [
      "Hammer and Tongs",
@@ -20739,7 +20739,7 @@
    "retired": false,
    "amg": true,
    "amgSrc": "DOC51_Generic_Upgrades-16",
-   "txt_es": "Durante la Activación de esta unidad, puedes gastar esta carta. Si lo haces, esta unidad hace una acción gratuita de Smoke 1.",
+   "txt_es": "Durante la Activación de esta unidad, puedes gastar esta carta. Si lo haces, esta unidad hace una [acción gratuita] Smoke 1.",
    "imgEn": "img/g211.webp"
   },
   {
@@ -22935,7 +22935,7 @@
    "type": "Grenades",
    "points": 5,
    "restr": null,
-   "txt": "While this weapon is in the Attack Pool, this unit gains \"Surge: crit -> ... [surge icon : crit icon]\".",
+   "txt": "While this weapon is in the Attack Pool, this unit gains \"Surge: crit\" [surge icon : crit icon].",
    "weapons": [
     [
      "Frag Grenade",
@@ -25592,7 +25592,7 @@
      ]
     }
    },
-   "txt": "Agent Kallus only. Lethal 1 (While attacking, you may spend 1 aim token to gain Pierce 1.) Reconfigure (When you recover, you may flip this card.)  [LEGACY card, 25 pts; index says 5]",
+   "txt": "Agent Kallus only. Lethal 1 (While attacking, you may spend 1 aim token to gain Pierce 1.) Reconfigure (When you recover, you may flip this card.)  [LEGACY card, 25 pts]",
    "weapons": [
     [
      "(legacy)",
@@ -25879,7 +25879,7 @@
      ]
     }
    },
-   "txt": "[Droid Trooper? icon] Only: Corps, Special Forces, or Support Only. Add 1 Imperial Probe Droid miniature. If this unit is a Corps unit, it gains 1 Heavy Weapon upgrade icon. When this unit declares an attack against an enemy unit that has 1 or more Observation tokens, during the Declare Defender step, you may spend 1 of those Observation tokens and exhaust this card. If you do, this unit gains 1 Aim token. [free action] Observe 1. At the start of each End Phase, ready this card. Noncombatant.",
+   "txt": "[Empire icon] Only. Corps, Special Forces, or Support Only. Add 1 Imperial Probe Droid miniature. If this unit is a Corps unit, it gains 1 Heavy Weapon upgrade icon. When this unit declares an attack against an enemy unit that has 1 or more Observation tokens, during the Declare Defender step, you may spend 1 of those Observation tokens and exhaust this card. If you do, this unit gains 1 Aim token. [free action] Observe 1. At the start of each End Phase, ready this card. Noncombatant.",
    "weapons": [],
    "ex": "exhaust",
    "note": "icono de ranura verificado (23-nov): Heavy Weapon=silueta en círculo, Training=V, Gear=dispositivo; takras/FFG",
@@ -25887,7 +25887,7 @@
    "retired": false,
    "amg": true,
    "amgSrc": "DOC51_UpgradeCards-4",
-   "txt_es": "Solo [icono de Droid Trooper?]: Corps, Special Forces o Support. Añade 1 miniatura de Imperial Probe Droid. Si esta unidad es una unidad Corps, gana 1 icono de mejora de Heavy Weapon. Cuando esta unidad declara un ataque contra una unidad enemiga que tiene 1 o más fichas de Observation, durante el paso de Declarar defensor, puedes gastar 1 de esas fichas de Observation y agotar esta carta. Si lo haces, esta unidad gana 1 ficha de Aim. [acción gratuita] Observe 1. Al inicio de cada Fase de Final, prepara esta carta. Noncombatant."
+   "txt_es": "Solo [icono del Imperio]. Solo Corps, Special Forces o Support. Añade 1 miniatura de Imperial Probe Droid. Si esta unidad es una unidad Corps, gana 1 icono de mejora de Heavy Weapon. Cuando esta unidad declara un ataque contra una unidad enemiga que tiene 1 o más fichas de Observation, durante el paso de Declarar defensor, puedes gastar 1 de esas fichas de Observation y agotar esta carta. Si lo haces, esta unidad gana 1 ficha de Aim. [acción gratuita] Observe 1. Al inicio de cada Fase de Final, prepara esta carta. Noncombatant."
   },
   {
    "i": 404,
