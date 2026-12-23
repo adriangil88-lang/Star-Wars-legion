@@ -1,0 +1,172 @@
+RECON RULEBOOK
+S KIRMI S H RU LEBOOK
+Effective 4.30.2025
+
+1
+legion rulebook
+CREDITS
+© & TM Lucasfilm Ltd. No part of this product may be used without specific 
+written permission. Atomic Mass Games and logo are TM of Atomic 
+Mass Games. Atomic Mass Games, 1995 West County Road B2, Roseville, 
+MN 55113, USA, 1-651-639-1905. Actual components may vary from 
+those shown.
+ATOMIC MASS GAMES
+Lead Game Developer: Andrew Dursum
+Game Development Director: Will Pagani
+Game Development Manager: Michael Plummer
+Game Development: Ben Ransom and William Rutan
+Managing Producer: Andi Lowe
+Producer: Summer Ditona
+Editing: Scheherazade Anisi and Stacey Janssen
+Proofreading: Seth Rourk
+Graphic Design: Ryan Furey, Dan Gerlach, Antonio Monge,
+Justus Morchauser, and Brianna Winters
+Photography: Leah Rosen
+Photography Manager: Matt Ferbrache
+Graphic Design Director: Jessy Stetson
+Cover Art: Mariusz Gandzel
+Interior Art: Carlos Justino, Romain Kurdi, and Blake Rottinger
+Miniatures Hobby Specialist: Tony Konichek
+Concept Artist: Joshua Huy Nguyen
+Art Direction: Josh Colón and Preston Stone
+Sculpting: Bexley Andrajack, Cory DeVore, David Ferreira, Mike Jones,
+Evan Kang, Dave Kidd, and Kevin Kircus 
+Sculpting Coordination: Mike Jones and Ron Kruzie
+Engineering: Bexley Andrajack, Alex Edinger, Bryan Pierce,
+and Chris Tiemeyer
+Engineering Manager: Kevin Kircus
+Sculpting Direction: Evan Kang and Marco Segovia
+Marketing: Jessa Dressel, Aman Khusro, and Spencer Reeve
+Director of Marketing: Ross Thompson
+Events & Logistics Manager: Jeremy Button
+Product Line Management: Brandon Anderson
+Creative Director: Dallas Kemp
+VP Creative Development & Strategy: Will Shick
+Head of Studio: Simone Elliott
+ASMODEE NORTH AMERIC A
+Licensing Coordination: Kira Hartke and Emerald Thompson
+Licensing Approvals Manager: Kaitlin Souza
+Production Coordination: Estelle Gavin, Chris Jensen, Samuel McGrath,
+Ellen Pahr and John Wilinski
+Production Engineer: Michael Blomberg
+Production Management: Justin Anger and Austin Litzler
+Team Leader Publishing Services: Thomas Gallecier
+SVP, Lifestyle Games: Bill Altig
+LUC ASFILM LIMITED
+Licensing Approvals: Brian Merten
+LEAD PL AY TESTERS
+Andrew Burns, Zachary Burley, Nick Coleman, Charlie Dahlberg,
+Michal Koscielak, Austin Miller, Finn Peemüller, Ben Rasband, Eric Roos, 
+Raul Rosado, Seth Rourk, Dennis Schadt, and Jake Witt
+
+SETUP
+To setup a game of Star Wars: Legion: Recon, perform the 
+following steps:
+1.	 Army Building: Each player builds an army and Command 
+Hand from their collection.
+2.	 Establish Battlefield and Gather Components: Establish 
+a 3’ x 3’ battlefield on a flat surface. The players place their 
+units, cards, Order tokens, Movement Tools, and other game 
+components outside the play area.
+3.	 Declare Terrain: It is important to determine what the 
+terrain effects will be before the game begins. Players should 
+briefly discuss each piece of terrain that is available for the 
+battle and come to a consensus on its Cover type and other 
+characteristics. 
+4.	 Place Terrain: Players cooperate to set up terrain in a 
+mutually agreeable fashion. 
+5.	 Determine Blue Player: One player rolls a red defense die. 
+If the result is a D, the player that rolled is the blue player. 
+Otherwise, the player that rolled is the red player. Then the 
+blue player chooses one of the table edges and sets their 
+army near that edge. The red player takes the opposite 
+table edge.
+6.	 Build a Mission: The players shuffle the Objective Cards, 
+Secondary Objective Cards, and Advantage Cards decks 
+separately. Then the blue player randomly draws 1 Objective 
+Card and 1 Secondary Objective Card that will be used this 
+game. Finally, each player randomly draws their Advantage 
+card from the deck. Resolve any setup instructions on the 
+Objective Card, then the Secondary Objective Cards, and 
+finally the Advantage cards, starting with the blue player’s 
+Advantage Card.
+7.	 Resolve Setup Effects: Starting with the blue player, players 
+resolve any abilities and effects that occur during Setup. 
+8.	 Deploy in Prepared Positions: Starting with the blue 
+player, players alternate placing units with the Prepared 
+Position keyword on the battlefield.
+LEGION: RECON
+This document provides players with the rules and resources 
+they need to play games of Star Wars™: Legion: Recon. In Recon 
+games, players take control of the forces that are first on the 
+scene for a rapidly developing engagement. They follow all 
+the rules of a standard game of Star Wars: Legion, with the 
+following exceptions:
+BATTLEFIELD
+A skirmish game is played on a 3’ by 3’.
+RECON BATTLE CARDS
+Recon games use one set deck of Battle Cards. Recon Battle 
+Cards cannot be used in standard games of Star Wars: Legion. 
+These cards can be found at the end of this document and 
+contain the below symbol: 
+ARMY BUILDING
+When playing a Recon game, each player brings their own 
+custom army, using the following rules:
+POINTS AND RANKS
+The total point value of a Recon army cannot exceed 600. Each 
+army must include the following units:
+Commander: Each army must include exactly 1 
+Commander unit.
+Operative: Each army may include up to 1 
+Operative unit.
+Corps: Each army must include 2-4 Corps units. 
+Special Forces: Each army may include up to 2 Special 
+Forces units.
+Support: Each army may include up to 2 Support units.
+Heavy: Each army may include up to 1 Heavy unit.
+P
+O
+M
+N
+R
+Q
+2
+legion rulebook
+
+E VENT GUIDANCE
+The Recon format provides new opportunities for event 
+organizers, as each game requires less time and physical 
+space to play. Organizers who wish to run a skirmish event 
+should use the Galactic Conquest Event rules, with the 
+following amendments:
+EVENT SETUP
+Before the tournament begins, the EO must set up suitable 
+tables. Each table must contain a 3’ by 3’ square play area with 
+clearly delineated edges and appropriate terrain.
+SWISS ROUND TIMES
+Each Swiss Round of Star Wars: Legion: Recon is a variable length, 
+giving players a certain amount of time to complete their games. 
+The EO should start the timer for a Swiss Round after most players 
+have found their table and begun to set up. The EO should never 
+tell players the remaining time in the round. The base round time 
+is 90 minutes. To create a variable game length, roll 5 red defense 
+dice. Add one minute to the round for each D and E result. If a 
+game has not concluded when the time for a Swiss Round runs 
+out, the players finish the current game round and calculate 
+their scores.
+An EO may extend the base round time as long as they announce 
+the new base round time prior to their event. This is advisable 
+if the event organizer prefers a relaxed pace or anticipates that a 
+number of the attendees will be new players.
+3
+legion rulebook
+
+v2.1
+© & ™ Lucasfilm Ltd. Atomic Mass Games and logo is TM Atomic Mass Games. Permission granted to print or photocopy for personal use only.
+Recon Battle Cards
+© & ™ Lucasfilm Ltd. Atomic Mass Games and logo is TM Atomic Mass Games. Permission granted to print or photocopy for personal use only.
+
+v2.1
+© & ™ Lucasfilm Ltd. Atomic Mass Games and logo is TM Atomic Mass Games. Permission granted to print or photocopy for personal use only.
+Recon Battle Cards
+© & ™ Lucasfilm Ltd. Atomic Mass Games and logo is TM Atomic Mass Games. Permission granted to print or photocopy for personal use only.

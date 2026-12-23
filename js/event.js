@@ -1,9 +1,9 @@
 // Evento Conquista Galáctica (DOC28, vigente 2-feb-2026): emparejamiento suizo, Puntos de Evento (Victoria 3 / Empate 1 / Derrota 0), bye = victoria + 900 Puntos Derrotados,
 // desempates (Strength of Schedule → Points Defeated → Victory Tokens → aleatorio), corte a Top 8 y eliminación directa sembrada.
 (function(root){
-const ROUNDS_CUT=[[4,16,4,0],[17,32,4,8],[33,64,5,8],[65,128,6,8]];        // jugadores: [min,max,rondas suizas,corte]
+const ROUNDS_CUT=[[4,16,4,0],[17,32,4,8],[33,64,5,8],[65,128,6,8],[129,256,7,16],[257,1e9,8,16]];        // jugadores: [min,max,rondas suizas,corte]
 const ROUNDS_FULL=[[4,16,5],[17,32,5],[33,64,6],[65,128,7],[129,256,8],[257,1e9,9]];
-function swissRounds(n,cut){if(cut!==false){const r=ROUNDS_CUT.find(x=>n>=x[0]&&n<=x[1]);if(r)return {rounds:r[2],cut:r[3]};return {rounds:6,cut:8}}const r=ROUNDS_FULL.find(x=>n>=x[0]&&n<=x[1]);return {rounds:r?r[2]:9,cut:0}}
+function swissRounds(n,cut){if(cut!==false){const r=ROUNDS_CUT.find(x=>n>=x[0]&&n<=x[1]);if(r)return {rounds:r[2],cut:r[3]};return {rounds:4,cut:0}}const r=ROUNDS_FULL.find(x=>n>=x[0]&&n<=x[1]);return {rounds:r?r[2]:9,cut:0}}
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 function create(names,seed,opt){opt=opt||{};const n=names.length,sw=swissRounds(n,opt.cut);
  return {v:1,seed:seed>>>0,rngN:0,round:0,rounds:opt.rounds||sw.rounds,cut:opt.cut===false?0:sw.cut,stage:'swiss',
@@ -12,7 +12,8 @@ function R(E){E.rngN=(E.rngN||0)+1;let s=(E.seed+E.rngN*2654435761)>>>0;s^=s<<13
 function shuffle(E,a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R(E)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // Emparejamiento suizo: ronda 1 aleatorio; después, grupos por Puntos de Evento y al azar dentro del grupo, sin repetir rival cuando es posible; bye al azar en el grupo más bajo sin bye previo
 function pair(E){if(E.stage!=='swiss')throw new Error('fase');const act=E.players.filter(p=>!p.dropped);E.round++;let pool=act.slice();let bye=null;
- if(pool.length%2){const minEp=Math.min(...pool.map(p=>p.ep));let c=pool.filter(p=>p.ep===minEp&&!p.bye);if(!c.length)c=pool.filter(p=>!p.bye);if(!c.length)c=pool.filter(p=>p.ep===minEp);bye=shuffle(E,c)[0];pool=pool.filter(p=>p!==bye)}
+ if(pool.length%2){if(E.round===1)bye=shuffle(E,pool)[0];else{const rk=standings(E).filter(s=>pool.some(p=>p.id===s.id)).reverse().map(s=>E.players[s.id]); // del último al primero de la clasificación (EP, SoS, PD, VT, azar)
+  bye=rk.find(p=>!p.bye)||rk[0]}pool=pool.filter(p=>p!==bye)}
  const order=E.round===1?shuffle(E,pool):shuffle(E,pool).sort((a,b)=>b.ep-a.ep);
  const out=[];const used=new Set();
  const solve=(arr)=>{ // backtracking: orden por EP, evita repeticiones
@@ -40,8 +41,15 @@ function finishSwiss(E){const st=standings(E);if(!E.cut||E.players.length<=E.cut
 function seedBracket(ids){ // sembrado estándar 1v8, 4v5, 2v7, 3v6
  const n=ids.length;let rounds=[];let order=[0];while(order.length<n){const m=order.length*2;order=order.flatMap(i=>[i,m-1-i])}
  const first=[];for(let i=0;i<n;i+=2)first.push({a:ids[order[i]],b:ids[order[i+1]],w:null});return [first]}
-function bracketReport(E,matchIdx,winner){const r=E.bracket[E.bracket.length-1];r[matchIdx].w=winner;
+function bracketReport(E,matchIdx,winner){const r=E.bracket[E.bracket.length-1];if(winner===null||winner===undefined){const m=r[matchIdx];winner=R(E)<.5?m.a:m.b} // empate en eliminatoria: Tirada de Prioridad (azar)
+ r[matchIdx].w=winner;
  if(r.every(m=>m.w!==null)){if(r.length===1){E.stage='done';E.champion=winner;return}const nxt=[];for(let i=0;i<r.length;i+=2)nxt.push({a:r[i].w,b:r[i+1].w,w:null});E.bracket.push(nxt)}}
-const API={swissRounds,create,pair,report,simulate,pending,standings,sos,finishSwiss,bracketReport,seedBracket};
+// Fin de partida por Tiempo: tras la Fase Final gana quien tenga más fichas de VP; empate → más puntos derrotados (solo unidades completamente derrotadas, con mejoras); empate → ejército de más puntos; si no, Empate
+function timeWinner(m){if(m.vpA!==m.vpB)return m.vpA>m.vpB?'A':'B';if(m.pdA!==m.pdB)return m.pdA>m.pdB?'A':'B';if(m.ptsA!==m.ptsB)return m.ptsA>m.ptsB?'A':'B';return null}
+// Concesión: el que concede pierde; el ganador recibe 900 Puntos Derrotados o su total actual, el mayor
+function concedeResult(conceder,pdWinner){return {pdWinner:Math.max(900,pdWinner||0),loser:conceder}}
+// Duración variable de la ronda suiza: base 150 min (Recon 90) + 1 minuto por cada Block (D) y Surge (E) en 5 dados rojos de defensa
+function roundMinutes(faces,recon){return (recon?90:150)+faces.filter(f=>f==='block'||f==='surge').length}
+const API={timeWinner,concedeResult,roundMinutes,swissRounds,create,pair,report,simulate,pending,standings,sos,finishSwiss,bracketReport,seedBracket};
 if(typeof module!=='undefined')module.exports=API;else root.GCEvent=API;
 })(typeof window!=='undefined'?window:globalThis);
