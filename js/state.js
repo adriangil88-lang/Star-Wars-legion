@@ -748,7 +748,8 @@ function doMove(D,S,a,ev,err){
  // sin solapes con otras unidades
  for(const id in S.units){if(id===a.uid)continue;const o=S.units[id];if(!o.deployed)continue;const ok=D.units[o.def];
   for(const m of o.minis){if(m.dead)continue;const sh=Geo.baseShape(Geo.baseKey(ok),m.x,m.y,m.ang);if(live.some(i=>Geo.overlap(shapes[i],sh)))return err('solape con '+id);
-   if(a.withdraw&&o.owner!==u.owner&&live.some(i=>Geo.inContact(shapes[i],sh)))return err('Withdraw: no puede terminar en Melee')}}
+   if(a.withdraw&&o.owner!==u.owner&&live.some(i=>Geo.inContact(shapes[i],sh)))return err('Withdraw: no puede terminar en Melee');
+   if(o.owner!==u.owner&&!a.withdraw&&!Attack.weaponsOf(D,u).some(w=>w.rng==='melee'||/^melee-/.test(w.rng))&&live.some(i=>Geo.inContact(shapes[i],sh)))return err('Mover a Melee (p.29): solo una unidad con un arma de Melee puede acabar en contacto con una miniatura enemiga')}}
  // p.20: las miniaturas no pueden solapar un POI
  if(S.mission&&S.mission.poi)for(const q of S.mission.poi){if(q.destroyed)continue;if(live.some(i=>Geo.overlap(shapes[i],{t:'c',x:q.x,y:q.y,r:1})))return err('no puede terminar sobre un Punto de Interés')}
  if(/Trooper$/.test((def.type||'').trim()))for(const t of S.terrain||[])if(t.barricade&&!(a.jump&&jumpX>=(t.h||1))&&live.some(i=>Geo.gap(shapes[i],{t:'p',pts:t.poly,x:t.cx,y:t.cy})<=0.001))return err('una miniatura Trooper no puede terminar sobre una barricada')

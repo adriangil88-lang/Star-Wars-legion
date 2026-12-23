@@ -1,0 +1,322 @@
+MOVEMENT
+When a unit makes a Move action, it makes a Standard Move 
+or Climb. Miniatures have one of two types of bases—notched 
+or unnotched. What kind of base a miniature has determines 
+how that unit makes Moves. Creature Troopers, Emplacement 
+Troopers, and Vehicles all have notched bases. For more 
+information on unit types, see pg. 39.
+LEAVING THE 
+BATTLEFIELD
+Units may not voluntarily end a movement with 
+any of its miniature’s bases partially or fully outside 
+the battlefield. A miniature may leave the battlefield 
+temporarily if it ends its movement with its base fully 
+inside the battlefield, such as when a unit with a notched 
+base moves along the Movement Tool. If this is not 
+possible, the miniature stops its movement when it 
+contacts the edge of the battlefield, then it loses any 
+remaining actions and may not make any free actions. 
+STANDARD MOVE
+To make a Standard Move, take a Movement Tool of lower 
+or equal Speed of the moving unit and place it ﬂat on the 
+battlefield so that one end wholly touches the base of the 
+unit’s unit leader. Ten, the player may adjust the joint of the 
+Movement Tool as they wish. Afer the Movement Tool has 
+been adjusted, pick up the unit leader miniature and place it 
+on the battlefield in contact with any portion of the Movement 
+Tool. A unit may choose to use a Movement Tool of a lower 
+Speed when making a Move unless otherwise specified.
+Afer placing the unit leader miniature, pick up any other 
+miniatures in the unit and place them in Cohesion. If for any 
+reason a miniature cannot be placed in Cohesion at the end of a 
+Move, place it as close as possible to the unit leader.
+When moving the unit leader of a unit with multiple 
+miniatures, the player moving the unit may temporarily put 
+non-unit leader miniatures in that unit out of the way to make 
+room for the unit leader, placing these miniatures in Cohesion 
+as normal afer the unit leader is placed.
+MAKE ACTIONS
+During the Make Actions step, a unit may make up to 2 of the 
+actions below. A unit may only make each action once per 
+Activation, except for the Move action.
+•
+Aim: A unit that makes an Aim action gains 1 Aim token 
+which it can use to reroll dice during attacks. 
+•
+Attack: Te unit makes an attack with its weapons.
+•
+Card Action i: Te unit makes an action listed on its Unit 
+Card one of its Upgrade Cards, a Command Card, or a 
+Battle Card. A unit may make more than one Card action, as 
+long as they are different. A Card action with ii requires 
+2 actions to make.
+•
+Dodge: A unit that makes a Dodge action gains 1 Dodge 
+token. Units may spend Dodge tokens to cancel a results 
+during attacks. 
+•
+Free Card Actionh: Te unit makes an action listed on  its 
+Unit Card, one of its Upgrade Cards, a Command Card, or 
+a Battle Card. Free Card actions do not cost the unit any 
+actions to make. Free Card actions have this symbol h. A 
+unit may make more than one Free Card action, as long as 
+they are different. A unit may only make free actions during 
+its Make Actions step and may only make each instance of 
+a free action once per Activation. Free actions do not allow 
+a unit to make a non-Move action more than once during 
+its Activation.
+•
+Move: When a unit makes a Move action, it makes a 
+Standard Move or Climb.
+•
+Recover: A unit that makes a Recover action removes any 
+number of Suppression tokens from the unit and readies any 
+number of the unit’s exhausted Upgrade Cards.
+•
+Standby: Te unit gains 1 Standby token, which it can use to 
+make actions in response to enemy actions. Only Trooper 
+units and Ground Vehicles can make the Standby action.
+DEPLOYING UNITS
+When an undeployed unit makes a Move, it Deploys. 
+When a unit Deploys in this way, measure the start of the 
+Move with both prongs of one end of the Movement Tool 
+touching the portion of the edge of the battlefield within 
+allied Territory. When a unit Deploys, the unit leader 
+measures the vertical distance changed during that Move 
+starting from the portion of the edge of the battlefield the 
+Movement Tool is touching. When an undeployed unit 
+activates, it must Deploy and may not make any action 
+that is not a Move until it Deploys. Only undeployed 
+units can Deploy.
+
+LEGION
+RULEBOOK
+26
+NOTCHED BASE MOVEMENT
+Units on notched bases follow all the above rules for movement. 
+Additionally, a unit on a notched base must execute the 
+following steps to make a Standard Move: 
+1.
+Te player may rotate the unit leader’s base up to 90° to the 
+lef or right, keeping the center of the base in the same place.
+2. Te player takes a Movement Tool less than or equal to the 
+unit’s Speed characteristic and places it ﬂat on the battlefield 
+so that one end is wholly inside the front notch of the unit 
+leader’s base.
+3. Te player may adjust the Movement Tool at its joint as 
+they wish.
+4. Te player decides to make either a full Move and proceeds 
+step 6 or a partial Move and proceeds to step 5. Unlike 
+normal bases, notched bases cannot be placed anywhere 
+along the Movement Tool and instead Move along the Tool 
+with different requirements based on this decision.
+5. To execute a partial Move, pick up the unit leader miniature 
+and move it along the Movement Tool, taking care to keep 
+the Movement Tool lined up with the front and rear notches 
+on the base. Te player may choose to stop this movement 
+anywhere along the path created by the Movement Tool, 
+moving the Movement Tool out of the way and placing the 
+miniature on the battlefield. Te miniature must be placed 
+in such a way so that the line of the front and back notches 
+on its base are parallel to the section of the Movement Tool 
+the miniature reached at the farthest part of its Move. 
+6. To execute a full Move, pick up the unit leader miniature 
+and move it along the Movement Tool, taking care to keep 
+the Movement Tool lined up with the front and rear notches 
+on the base. Te player places the miniature so that the 
+other end of the Movement Tool is inserted in the back 
+notch of the miniature’s base. 
+7. When a miniature makes a full or partial Move, if the base 
+of the miniature is impeded by an object while moving, it 
+must stop its movement prematurely unless it can legally 
+Move through, over, or on top of the obstructing object. 
+Move the Movement Tool out of the way and place the 
+miniature on the battlefield accordingly.
+EXAMPLE: MAKING STANDARD 
+MOVES
+Marco is activating an undeployed unit of B1 Battle Droids. He 
+declares a Move action to Deploy them by making a Standard 
+Move. As the Battle Droids are Speed-2, he may choose either the 
+Speed-1 or Speed-2 movement Tool. Marco chooses the Speed-2 
+Movement Tool and places it ﬂat on the battlefield so that both 
+prongs of one end of the Movement Tool touch the edge of the 
+battlefield within allied Territory. Ten, he may adjust the 
+Movement Tool at its joint as he wishes. Afer he is content with 
+the placement and position of the Movement Tool, Marco picks 
+up the Battle Droid’s unit leader and places it back down on the 
+battlefield in contact with any portion of the Movement Tool. 
+Ten he picks up the rest of the miniatures in the Battle Droid 
+unit and places them so that they are all within 7 of their unit 
+leader. 
+With their first action complete, Marco declares the second action 
+of the B1 Battle Droids will be another Move action. Because 
+the Battle Droids are now Deployed, he places the Movement 
+Tool on the battlefield so that one end wholly touches the unit 
+leader’s base. He then adjusts the Movement Tool and places his 
+unit leader in contact with it. Finally, he picks up the rest of the 
+miniatures in the Battle Droid unit and places them so that they 
+are all within 7 of their unit leader.
+
+27
+LEGION
+RULEBOOK
+If Simone wishes to make a partial Move instead, she simply 
+stops the miniature’s movement along the Movement Tool at the 
+desired point and places it on the battlefield in such a way so that 
+the front and rear notches on its base are parallel to the section of 
+the Movement Tool the miniature reached at the farthest part of 
+its Move.
+If terrain impedes a full or partial movement, the miniature must 
+stop prematurely. Because the tower is stopping the Swoop Bike 
+Riders movement, it ends its movement even though it has not 
+traveled the full distance of the Movement Tool. 
+MINIATURES 
+PHYSICALLY 
+INTERFERING WITH 
+MOVEMENT
+While moving a miniature, treat the non-base portion 
+of all miniatures as if they do not exist. A miniature’s 
+movement cannot be impeded by the non-base parts of 
+itself or another miniature. 
+8. Afer placing the unit leader miniature, pick up any 
+other miniatures in the unit and place them in Cohesion. 
+Miniatures with notched bases must be placed in the exact 
+same directional orientation as their unit leader’s base. If for 
+any reason a miniature cannot be placed in Cohesion at the 
+end of a Move, place it as close to the unit leader as possible.
+NON-STANDARD 
+MOVES
+Climb and Pivot are not Standard Moves. Tese Moves 
+each have a separate rules entry describing how they 
+are made.
+EXAMPLE: MOVING WITH NOTCHED 
+BASES
+Simone chooses to make a Standard Move with her Swoop Bike 
+Riders. Since the Swoop Bike Riders have the Speeder X keyword, 
+she cannot rotate the unit leader’s base. She then chooses to use 
+the Speed-3 Movement Tool since the Swoop Bike Riders are 
+Speed-3. She places the movement Tool in the front notch of 
+the Swoop Bike Riders unit leader’s base. Next, she adjusts the 
+Movement Tool as she wishes, then decides if she wants to make 
+a full or partial Move. She decides to make a full Move and picks 
+up the miniature and moves it along the Movement Tool, making 
+sure to keep the Tool lined up with the front and rear notches on 
+the miniature’s base. She then places the miniature so that the rear 
+notch is on the opposite end of the Movement Tool.
+
+LEGION
+RULEBOOK
+28
+EXAMPLE: MAKING A STANDARD 
+MOVE THROUGH TERRAIN
+Evan declares a Move action with his Clone Trooper unit and 
+chooses to make a Standard Move with them. As the clones are 
+Speed-2, he may choose either the Speed-1 or Speed-2 Movement 
+Tool. However, because the Clone Troopers are starting their Move 
+on diﬃcult terrain, their Speed is reduced by 1 to a minimum of 1, 
+meaning they cannot use the Speed-2 Movement Tool. 
+If Obi-Wan Kenobi wishes to Move into the same piece of diﬃcult 
+terrain as the Clone Troopers, he will reduce his Speed by 1 to a 
+minimum of 1 and must use the Speed-1 Movement Tool because 
+the Movement Tool will overlap the diﬃcult terrain. 
+CLIMBING
+Sometimes units maneuver onto or through tall pieces of 
+obstacle terrain. Tis is accomplished by making a Climb. 
+Miniatures on notched bases may not Climb.
+To make a Climb, a unit makes a Move as normal, except its 
+Speed becomes 1 during this Move and cannot be increased. 
+A miniature may Move a vertical distance up to height 1 when 
+making a Climb and may place the Movement Tool overlapping 
+obstacle terrain that is up to height 1 taller than the height of 
+any terrain the unit may be on.
+MOVING THROUGH 
+MINIATURES
+Miniatures can move through and overlap other 
+miniatures during a Move, but they cannot end a Move 
+overlapping other miniatures.
+ABILITIES THAT 
+PROVIDE MOVES
+Some abilities provide Standard Moves, ofen of certain 
+Speeds. A Move provided by an ability is not a Move 
+action unless specifically stated.
+MOVING THROUGH TERRAIN
+Battlefields in Star Wars: Legion are ofen covered with terrain 
+that impedes troops’ movements.
+When a unit makes a Standard Move, if it begins or ends a 
+Move with any of its miniatures in diﬃcult terrain, or the 
+Movement Tool overlaps a piece of diﬃcult terrain, the unit 
+reduces its Speed by 1 to a minimum of 1 during that Move. 
+Tis may force the unit to use a Movement Tool of a lower 
+Speed than it originally intended.
+Miniatures can make Standard moves onto or through obstacle 
+terrain that is shorter than the height of the moving unit’s 
+Silhouette. When placing the Movement Tool, it may not 
+overlap an obstacle terrain feature that is taller than the moving 
+miniature’s Silhouette. When a unit is overlapping an obstacle 
+terrain feature, it may make a Standard Move if the vertical 
+distance changed is not greater than the height of the moving 
+unit’s Silhouette. If they wish to Move onto, off of, or through 
+obstacle terrain greater than the height of their Silhouette, they 
+must instead make a Climb. Miniatures on notched bases may 
+not Climb.
+Impassable terrain completely prevents movement. Miniatures 
+cannot Move or Climb onto or through impassable terrain 
+unless they have a special rule which allows them to do so. 
+
+29
+LEGION
+RULEBOOK
+MELEE
+Melee is close ranged, hand-to-hand combat between 
+two or more units. When two miniatures controlled 
+by opposing players are in base contact, those units are 
+in Melee.
+MOVING INTO MELEE
+Te only way a unit can Move or be placed into base contact 
+with an enemy miniature is to Move into Melee. While a unit 
+that has at least one weapon with a 9 is Moving or being 
+placed, it can Move into Melee by Moving or placing that unit’s 
+unit leader into base contact with an enemy miniature. When a 
+unit Moves into melee, the following steps must be performed:
+1.
+Afer the unit leader of the unit Moving into Melee is placed, 
+place the other miniatures in that unit into base contact with 
+enemy miniatures in the unit that their unit leader is now in 
+Melee with. 
+2. If the opponent’s unit leader is not in base contact with an 
+enemy miniature, that miniature’s controlling player places 
+it into base contact with a miniature in the unit that moved 
+into Melee.
+3. Te opposing player places the other miniatures in their 
+unit that are not currently in base contact with an enemy 
+miniature or are not in Cohesion into base contact with 
+miniatures from the enemy unit that Moved into Melee.
+EXAMPLE: MAKING A CLIMB
+Sarah wishes to Move her Clone Trooper unit on top of the 
+building. She measures the height of the building and determines 
+that it is taller than the Clone Trooper’s Silhouette, meaning that 
+the Clone Troopers cannot reach the top by making a Standard 
+Move. Instead, Sarah makes a Climb with the Clone Troopers. 
+Te Clone Troopers Move as normal, except they must use the 
+Speed-1 Movement Tool when Climbing, and they may Move up 
+to a vertical distance of height 1 when making a Climb. 
+
+LEGION
+RULEBOOK
+30
+applying effects that increase or reduce speed. A unit with 
+a Speed of 0 cannot Withdraw. A unit cannot Move into 
+Melee during an Activation that it Withdraws. A unit cannot 
+make a Standby action or an attack and Withdraw during the 
+same Activation.
+If any miniatures cannot be placed into base contact with 
+enemy miniatures during this process, they must still be placed 
+in Cohesion. Miniatures may never Move or be placed in 
+such a way that they would be in base contact with multiple 
+enemy units, though it is possible for a unit to be in Melee with 
+multiple enemy units if another unit joins the Melee later. 
+EXAMPLE: MOVING INTO MELEE
+Will decides that he wants to Move his Clone Trooper unit into 
+Melee with Tony’s Battle Droids. Because they have a Melee 
+weapon, the Clone Troopers may Move into base contact with 
+the Battle Droids. To do this
