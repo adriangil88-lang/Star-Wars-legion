@@ -15815,7 +15815,7 @@
     ]
    ],
    "ex": null,
-   "note": "restriction icons verify; Repair action cost verify | icono verificado con la imagen (23-nov)",
+   "note": "restricción y coste de Repair verificados con la imagen dev_27 (Dev Update nov-2026): Repair 2: Capacity 1",
    "img": "img/s27.webp",
    "retired": false,
    "official": true,
@@ -27645,7 +27645,7 @@
      ]
     }
    },
-   "txt": "Imperial Special Forces or Stormtroopers Only. Add 1 Gideon Hask miniature. This unit gains Coordinate: Trooper. Leader.",
+   "txt": "Imperial Special Forces or Stormtroopers Only. Add 1 Gideon Hask miniature. This unit increases its Courage by 1 and gains Coordinate: Trooper. Leader.",
    "weapons": [
     [
      "Gideon's E-11",
@@ -27655,14 +27655,14 @@
     ]
    ],
    "ex": null,
-   "note": "icons verify",
+   "note": "iconos verificados con la imagen dev_467 (Dev Update nov-2026)",
    "img": "img/s467.webp",
    "retired": false,
    "official": true,
    "amg": true,
    "amgSrc": "DOC61 1226_DevUpdateCards",
    "bul": 1,
-   "txt_es": "Solo Imperial Special Forces o Stormtroopers. Añade 1 miniatura de Gideon Hask. Esta unidad gana Coordinate: Trooper. Leader.",
+   "txt_es": "Solo Imperial Special Forces o Stormtroopers. Añade 1 miniatura de Gideon Hask. Esta unidad aumenta su Coraje en 1 y gana Coordinate: Trooper. Leader.",
    "imgEn": "img/dev_467.webp"
   },
   {

@@ -59,3 +59,4 @@ cd ../oracle41 && node battle_oracle.js | tail -3
 cd ../oracle42 && node tours_oracle.js | tail -3
 cd ../oracle43 && node tod_oracle.js | tail -3
 cd ../oracle44 && node recon_oracle.js | tail -3
+cd ../oracle45 && node dev_oracle.js | tail -3
