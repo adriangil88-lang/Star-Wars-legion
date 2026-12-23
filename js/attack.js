@@ -35,10 +35,11 @@ function poolOptions(D,S,atkId,defId,ls,ov,beam){ // beam: ataque adicional de B
  const leader=am[0]; // el líder es la mini 0 mientras viva (simplificación: reemplazo de líder pendiente)
  const losD=dm.filter(m=>Los.hasLOS(leader,m,W));if(!ov&&!losD.length)return {ok:false,reason:'sin LOS'};
  if(!ov&&losD.every(m=>m.small))return {ok:false,reason:'Small: el líder solo tiene LOS a la Counterpart Small'}; // keyword Small (core.txt)
- const gapMin=Math.min(...dm.map(m=>Geo.gap(leader.shape,m.shape)));const band=A.token?Math.max(1,Geo.rangeBand(gapMin)):Geo.rangeBand(gapMin);
+ const gapMin=Math.min(...dm.map(m=>Geo.gap(leader.shape,m.shape)));let band=A.token?Math.max(1,Geo.rangeBand(gapMin)):Geo.rangeBand(gapMin);
  if(S.cal&&!ov&&!beam){const CL=req('./calamity.js')||root.Calamity;if(CL&&CL.attackBlocked(D,S,atkId,gapMin))return {ok:false,reason:'Reduced Visibility: solo puede declarar defensores a Range 2 de su líder',band}}
  if(!ov&&band>1&&!B.incogLost&&((D.units[B.def].kw||[]).concat(B.kwAdd||[])).some(k=>/^Incognito$/.test(k)))return {ok:false,reason:'Incognito: solo se puede atacar a Range 1',band};
  const bKi=ukw(D,B),immMelee=bKi.includes('Immune: Melee'),imm1=bKi.includes('Immune: 1 Weapons'); // Immune: Melee: no puede ser objetivo de ataques Melee (se pueden añadir armas a distancia aunque el atacante esté en Melee); Immune: 1 Weapons: la reserva no puede contener armas de alcance máximo 1
+ if(immMelee&&band===0)band=1; // Immune: Melee: las armas a distancia pueden añadirse aunque haya contacto (Range 1 incluye la distancia 0) y el ataque es a distancia
  const melee=A.token||immMelee?false:am.some(a=>dm.some(b=>Geo.inContact(a.shape,b.shape)));
  const engaged=isEngaged(D,S,A),defEng=isEngaged(D,S,B);
  const elig=[];
@@ -51,9 +52,9 @@ function poolOptions(D,S,atkId,defId,ls,ov,beam){ // beam: ataque adicional de B
    const isOv=(w.kw||[]).some(k=>/^Overrun/.test(k));if(ov){if(isOv&&idx===liveMinis(D,A)[0].id.split(':')[1]*1)ws.push(wi);return}if(isOv)return;const r=parseRange(w.rng);if(imm1&&r.max===1)return;if(ls&&(w.kw||[]).includes('Long Shot')&&r.max>0)r.max++;{const cp=A.rngPlus?4:(A.rngRd&&A.rngRd.r===S.round?A.rngRd.cap:0);if(cp&&r.max>0&&r.max<cp&&!/melee/.test(w.rng))r.max=Math.min(r.max+1,cp)}const isMelee=r.max===0||/melee/.test(w.rng);
    if(beam&&!(w.kw||[]).some(k=>/^Beam \d+$/.test(k)))return;const okRange=band>=r.min&&(band<=r.max||!!beam);
    if(r.max===0){if(!melee)return}else if(melee&&!/melee/.test(w.rng))return; // arma a distancia no si hay Melee
-   if(engaged&&r.max>0&&!/melee/.test(w.rng)&&!(w.kw||[]).includes('Versatile')&&!(A.wkRound||[]).includes('Versatile'))return;
+   if(engaged&&!immMelee&&r.max>0&&!/melee/.test(w.rng)&&!(w.kw||[]).includes('Versatile')&&!(A.wkRound||[]).includes('Versatile'))return;
    if(!ov&&r.max>0&&!/melee/.test(w.rng)&&(S.noRangedAt||[]).includes(defId))return; // Sacrifice
-   if(defEng&&!A.token&&!melee&&r.max>0&&!/melee/.test(w.rng))return; // una unidad Engaged no es objetivo de ataques a distancia
+   if(defEng&&!immMelee&&!A.token&&!melee&&r.max>0&&!/melee/.test(w.rng))return; // una unidad Engaged no es objetivo de ataques a distancia
    if(!okRange&&!(melee&&/melee/.test(w.rng)))return;if(!fixedOk(w,mi,dm,A))return;ws.push(wi)});
   if(ws.length)elig.push({mini:idx,weapons:ws})});
  return {ok:elig.length>0,band,melee,engaged,eligible:elig,W,leader,dm,gapLeader:gapMin,reason:elig.length?null:'ningún arma en alcance'}}
