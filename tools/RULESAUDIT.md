@@ -608,3 +608,5 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 **Oráculo 55 — imágenes de mejoras (OCR de la propia imagen) vs carta PDF 2026 y texto del dato**: 727 comprobaciones, 195 imágenes inglesas verificadas; sin fallos reales (6 imágenes con OCR ruidoso verificadas a ojo en known55.json). UNVERIFIED: 177 imágenes en español y 252 mejoras sin carta PDF. 7/7 mutaciones.
 
 **Oráculo 56 — coherencia ES↔EN de textos de mejoras y cartas de mando**: 3752 comprobaciones (números, fichas/palabras clave por concepto, «Solo», frases en inglés, longitud); sin fallos reales (elipsis legítimas del ES documentadas). UNVERIFIED: sentido fino de la traducción. 8/8 mutaciones.
+
+**Oráculo 57 — imagen de cada unidad vs su carta**: OCR de la cabecera impresa (nombre y título) de las 246 imágenes de unidad y detección de imágenes compartidas entre unidades de distinto nombre. Fallo real: #50 Rebel Officer (Fighting for Freedom) tenía la imagen de Rebel Commandos; sustituida por su carta oficial (catálogo AMG). UNVERIFIED: 8 cabeceras verificadas a ojo, Din Djarin/CotW comparten imagen Battle Force. 8/8 mutaciones.
