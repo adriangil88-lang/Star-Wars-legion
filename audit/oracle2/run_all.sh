@@ -42,3 +42,4 @@ cd ../oracle24 && node calamity_oracle.js | tail -3
 cd ../oracle25 && node specops_oracle.js | tail -3
 cd ../oracle26 && node event_oracle.js | tail -3
 cd ../oracle27 && node errata_oracle.js | tail -3
+cd ../oracle28 && node unit_types_oracle.js | tail -3
