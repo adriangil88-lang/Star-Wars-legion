@@ -6212,7 +6212,7 @@
    "courage": 2,
    "res": null,
    "defense": "white",
-   "surge_def": null,
+   "surge_def": "block",
    "kw": [
     "Mercenary: 2 icons",
     "Bounty",
@@ -11732,7 +11732,7 @@
    "courage": 2,
    "res": null,
    "defense": "white",
-   "surge_def": null,
+   "surge_def": "block",
    "kw": [
     "Mercenary: 2 icons",
     "Bounty",
@@ -13637,7 +13637,7 @@
    "courage": 2,
    "res": null,
    "defense": "white",
-   "surge_def": null,
+   "surge_def": "block",
    "kw": [
     "Mercenary: 2 icons",
     "Bounty",
