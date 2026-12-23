@@ -111,6 +111,7 @@ for(let t=0;t<N;t++){
     let tl=0;if(terr&&!veh&&obsN*2>=nB&&obsN>0)tl=terr.cover==='heavy'?2:1;
     coverVal=tl;if(typeof ub.courage==='number'&&sup0>=ub.courage&&coverVal<2)coverVal++;
     coverVal+=(ub.kw||[]).map(k=>X(k,/^Cover (\d+)/)).filter(x=>x!==null).reduce((q,x)=>q+x,0);
+    coverVal=Math.min(2,coverVal); // p.12: las mejoras se resuelven antes que las reducciones y el valor no pasa de 2
     coverVal-=(ua.kw||[]).map(k=>X(k,/^Sharpshooter (\d+)/)).filter(x=>x!==null).reduce((q,x)=>q+x,0);
     coverVal=Math.max(0,Math.min(2,coverVal));
     const names=['none','light','heavy'];
@@ -145,7 +146,7 @@ for(let t=0;t<N;t++){
       const gpE=ev.find(e=>e.t==='gpierce');const kP=gpE?gpE.n:0;const PG=immP?0:pier;const rawBl=gd.filter(x=>x.f==='block'||(x.f==='surge'&&ug.surge_def==='block')).length;
       if(kP>Math.min(PG,rawBl))V('GPIERCE','Pierce sobre dados de Guardian '+kP+' > min(Pierce '+PG+', bloqueos '+rawBl+')',tag);
       if(!gpE&&Math.min(PG,rawBl)>0&&false)V('GPIERCE','no usa Pierce',tag);gPierceUsed=kP;if(kP)CV.gp=(CV.gp||0)+1;
-      const blG=gd.filter(x=>x.f==='blank').length+kP;const gW=S.units[gid].minis.reduce((q,m)=>q+(m.wounds||0),0);const gcap=gmin*(ug.w||1);
+      const blG=gd.filter(x=>x.f==='blank'||(x.f==='surge'&&ug.surge_def!=='block')).length+kP;/* p.34: un surge sin conversión es Blank */const gW=S.units[gid].minis.reduce((q,m)=>q+(m.wounds||0),0);const gcap=gmin*(ug.w||1);
       if(gW!==Math.min(blG,gcap))V('GUARDIAN','heridas al guardián '+gW+' libro '+Math.min(blG,gcap)+' (blancos '+blG+')',tag);
       if(S.units[gid].defeated!==undefined&&!S.units[gid].defeated&&(S.units[gid].tokens.suppression||0)<1)V('GUARDIAN','el guardián no gana Supresión',tag);
       hAfter-=nG}}

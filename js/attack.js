@@ -316,13 +316,13 @@ function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.s
   const Wc=/^(Creature|Heavy)/.test(dty)?{terrain:(po.W.terrain||[]).filter(t=>!t.barricade),blockers:po.W.blockers}:po.W;const cv=/Vehicle$/.test(dty)?{cover:'none'}:Los.coverOf(po.leader,po.dm,Wc);let val=cv.cover==='heavy'?2:cv.cover==='light'?1:0;if(/Trooper$/.test(dty)&&S.players[B.owner].bf==='a224'&&(req('./cardfx.js')||root.CardFx).trenchCover(D,S,B)){val=2;ev.push({t:'upfx',unit:defId,up:'Trench',txt:'cobertura pesada por ficha Trench'})}
   const cou=courOf(D,B);if(cou!==null&&cou!==undefined&&cou!==''&&cou!=='-'&&B.tokens.suppression>=cou+(B.cbonus||0)&&val<2)val++;
   if(S.cal){const CL=req('./calamity.js')||root.Calamity;const cb=CL?CL.coverBonus(D,S,atkId,defId):0;if(cb){val+=cb;ev.push({t:'cmdfx',card:'In the Clouds',unit:defId,txt:'Cobertura +'+cb+' (Flying Base)'})}}
-  val+=(kwVal(bK,'Cover')||0);val-=(kwVal(aK,'Sharpshooter')||0);if(A.tours&&(A.tours.comm||[]).includes('Urban Assault Experts')&&cv.cover&&cv.cover!=='none'){val-=1;ev.push({t:'upfx',unit:atkId,up:'Urban Assault Experts',txt:'Sharpshooter 1 contra Cobertura por terreno'})}
+  val+=(kwVal(bK,'Cover')||0);let cvRed=(kwVal(aK,'Sharpshooter')||0);if(A.tours&&(A.tours.comm||[]).includes('Urban Assault Experts')&&cv.cover&&cv.cover!=='none'){cvRed+=1;ev.push({t:'upfx',unit:atkId,up:'Urban Assault Experts',txt:'Sharpshooter 1 contra Cobertura por terreno'})}
   if(!/Vehicle$/.test(dty)&&(S.smoke||[]).length){const near=(sh,q)=>Geo.gap(sh,{t:'c',x:q.x,y:q.y,r:q.r||0.5})<=6.001;const used=new Set();
    if(/Trooper$/.test(dty))(S.smoke||[]).forEach((q,qi)=>{if(near(po.dm[0].shape,q)){used.add(qi)}});
    if(/Trooper$/.test(dA.type.trim()))(S.smoke||[]).forEach((q,qi)=>{if(near(po.leader.shape,q))used.add(qi)});
    if(used.size){val+=used.size;ev.push({t:'upfx',unit:defId,up:'Smoke',txt:'Cobertura +'+used.size+' por fichas de Humo'})}}
 if(val>0&&tfx(B,'Rock Hound')){val+=1;ev.push({t:'upfx',unit:defId,up:'Rock Hound',txt:'Cobertura +1'})}
-val=Math.max(0,Math.min(2,val));
+val=Math.max(0,Math.min(2,val)-cvRed); // p.12: los efectos que mejoran la Cobertura se resuelven antes que los que la reducen y el valor no pasa de 2 antes de reducir
   if(val>0&&hasK(D,A,/^Death From Above$/i)){const Tn=(typeof require!=='undefined')?require('./terrain.js'):root.Terrain;const hA=Math.max(0,...Tn.overlapHeights({terrain:S.terrain},po.leader.shape)),hD=Math.max(0,...Tn.overlapHeights({terrain:S.terrain},po.dm[0].shape));if(hA>0&&hA>hD){val=0;ev.push({t:'upfx',unit:atkId,up:'Death From Above',txt:'el defensor no puede usar Cobertura (el líder atacante está en terreno más alto)'})}}
   ev.push({t:'cover',cover:val===2?'heavy':val===1?'light':'none'});
   // Jink: al defender contra un ataque a distancia, antes de tirar la reserva de Cobertura, puede ganar 1 ficha de Jink (máx. 1); con ficha tira dados ROJOS en la reserva de Cobertura
@@ -388,12 +388,12 @@ val=Math.max(0,Math.min(2,val));
   if(!n)continue;
   const gcol=((G.defCol||dG.defense)==='red'||(req('./cardcmd.js')||root.CardCmd).smsPair(D,S,g.id))?'red':'white';const gd=Dice.rollPool(rnd,'def',Array(n).fill(gcol));const gK=ukw(D,G);const defl=gK.includes('Deflect')&&!onlyHV&&!hasK(D,A,/^Immune: Deflect$/);
   if(defl&&gd.some(d=>d.face==='surge')){ev.push({t:'deflect',unit:g.id});if(woundUnit(D,A,1,ev,atkId,askAtk,'d')){A.minis.forEach(m=>{})}}
-  let st=G.tokens.surge;gd.forEach(d=>{if(d.face==='surge'){if(dG.surge_def==='block'||defl)d.face='block';else if(st>0){d.face='block';st--;G.tokens.surge--}}});
+  let st=G.tokens.surge;gd.forEach(d=>{if(d.face==='surge'){if(dG.surge_def==='block'||defl)d.face='block';else if(st>0){d.face='block';st--;G.tokens.surge--}else d.face='blank'}});
   if(pierce>0){const nbG=gd.filter(d=>d.face==='block').length,mxp=Math.min(pierce,nbG);if(mxp>0){const LP=[];for(let k=mxp;k>=0;k--)LP.push(String(k));const kP=+askAtk('gpierce'+g.id+'_',LP,{pierce,blocks:nbG,guardian:g.id,txt:'Pierce X: ¿cuántos bloqueos de los dados de Guardian X cancelas? (el resto de Pierce sigue disponible contra el defensor)'});if(kP>0){let q=kP;gd.forEach(d=>{if(q>0&&d.face==='block'){d.face='blank';q--}});pierce-=kP;ev.push({t:'gpierce',unit:g.id,n:kP})}}}
   if(!upHas(D,G,'Boil'))G.tokens.suppression=(G.tokens.suppression||0)+1;else ev.push({t:'upfx',unit:g.id,up:'Boil',txt:'no gana Supresión por usar Guardian X'});G.tokens.standby=0;const bl=gd.filter(d=>d.face==='blank').length;
   ev.push({t:'guardian',unit:g.id,n,dice:gd.map(d=>d.face),wounds:bl});if(bl>0)woundUnit(D,G,bl,ev,g.id,askDef,'g'+g.id)}}
  // Shielded X: el defensor puede voltear fichas de Escudo activas para cancelar impactos/críticos (a distancia). Auto: las usa todas las que hagan falta
- if((ranged||(po.melee&&upHas(D,B,'Vibrosword')))&&!B.wheel&&shActive(D,B)>0&&hits+crits>0){const mxS=Math.min(B.sh,hits+crits);const LS=[];for(let k=mxS;k>=0;k--)LS.push(String(k));const n=+askDef('shield',LS,{hits,crits,tokens:B.sh});if(n>0){const cc=Math.min(crits,n);crits-=cc;hits-=Math.min(hits,n-cc);B.sh-=n;B.shUsed=true;ev.push({t:'shield',unit:defId,n})}}
+ if((ranged||(po.melee&&upHas(D,B,'Vibrosword')))&&!B.wheel&&shActive(D,B)>0&&hits+crits>0){const mxS=Math.min(B.sh,hits+crits);const LS=[];for(let k=mxS;k>=0;k--)LS.push(String(k));const n=+askDef('shield',LS,{hits,crits,tokens:B.sh});if(n>0){let cc=Math.min(crits,n);if(crits>0&&hits>0&&n<hits+crits){const LC=[],optc={};for(let c=Math.min(crits,n);c>=Math.max(0,n-hits);c--){const k='c'+c;LC.push(k);optc[k]=c+' crítico(s) y '+(n-c)+' impacto(s)'}if(LC.length>1){const pc=askDef('shieldsplit',LC,{hits,crits,n,optl:optc,txt:'Shielded X: cancelas '+n+' resultado(s); ¿cuántos son críticos?'});cc=+String(pc).slice(1)}}crits-=cc;hits-=Math.min(hits,n-cc);B.sh-=n;B.shUsed=true;ev.push({t:'shield',unit:defId,n})}}
  // Lethal X: Aim restantes dan Pierce 1 cada uno
  // 7. defensa
  const defCol=((B.defCol||dB.defense)==='red'||(req('./cardcmd.js')||root.CardCmd).smsPair(D,S,defId))?'red':'white';let blocks=0;
