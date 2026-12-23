@@ -1,0 +1,786 @@
+[
+ {
+  "page": 2,
+  "sect": null,
+  "name": "1.4 FD Laser Cannon Team",
+  "old": 65,
+  "new": 59,
+  "y": 169.83590698242188
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "A-A5 Speeder Truck",
+  "old": 65,
+  "new": 75,
+  "y": 189.83590698242188
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Heavy Laser",
+  "old": 12,
+  "new": 7,
+  "y": 209.96790313720703
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Quad Laser",
+  "old": 20,
+  "new": 10,
+  "y": 229.96790313720703
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Unstable Astromech",
+  "old": 6,
+  "new": 16,
+  "y": 249.96790313720703
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Ahsoka Tano, Fulcrum",
+  "old": 115,
+  "new": 110,
+  "y": 269.8359069824219
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "AT-RT",
+  "old": 50,
+  "new": 54,
+  "y": 289.8359069824219
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "AT-RT Flame Thrower",
+  "old": 15,
+  "new": 13,
+  "y": 309.96791076660156
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "AT-RT Laser Cannon",
+  "old": 10,
+  "new": 15,
+  "y": 329.9943115234375
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "AT-RT Rotary Blaster",
+  "old": 15,
+  "new": 10,
+  "y": 349.96791076660156
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "The Bad Batch, Clone Force 99",
+  "old": 140,
+  "new": 150,
+  "y": 369.8359069824219
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Cassian Andor, Capable Intelligence Agent",
+  "old": 90,
+  "new": 86,
+  "y": 389.8359069824219
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Chewbacca, Walking Carpet",
+  "old": 90,
+  "new": 75,
+  "y": 409.8359069824219
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Fleet Trooper Squad",
+  "old": 45,
+  "new": 40,
+  "y": 449.9943115234375
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Han Solo, Reluctant Hero",
+  "old": 90,
+  "new": 96,
+  "y": 469.8359069824219
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Lando Calrissian, Canny General",
+  "old": 105,
+  "new": 100,
+  "y": 489.8359069824219
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Leia Organa, Fearless and Inventive",
+  "old": 75,
+  "new": 68,
+  "y": 509.8359069824219
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Mark II Medium Blaster",
+  "old": 38,
+  "new": 40,
+  "y": 529.8358764648438
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Combat Armor",
+  "old": 15,
+  "new": 11,
+  "y": 569.9414916992188
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Heavy Blaster Pistol",
+  "old": 8,
+  "new": 12,
+  "y": 589.9678955078125
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Thermal Detonator",
+  "old": 3,
+  "new": 5,
+  "y": 609.9414916992188
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Vibro Axe",
+  "old": 8,
+  "new": 3,
+  "y": 629.9414916992188
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "errata Rebel Commandos",
+  "old": 48,
+  "new": 42,
+  "y": 649.8098266601562
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "CM-O/93 Trooper",
+  "old": 26,
+  "new": 22,
+  "y": 689.9678955078125
+ },
+ {
+  "page": 2,
+  "sect": null,
+  "name": "Rebel Veterans Squad",
+  "old": 63,
+  "new": 50,
+  "y": 709.9942993164062
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "E-Web Heavy Blaster Team",
+  "old": 60,
+  "new": 57,
+  "y": 92.1557846069336
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "CR-24 Flame Rifle",
+  "old": 10,
+  "new": 14,
+  "y": 132.3141876220703
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Fifth Brother, The Kill Is Mine",
+  "old": 97,
+  "new": 82,
+  "y": 152.15579223632812
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "General Veers, Master Tactician",
+  "old": 75,
+  "new": 66,
+  "y": 172.15579223632812
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Iden Versio, Inferno Squad Leader",
+  "old": 115,
+  "new": 110,
+  "y": 192.15579223632812
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Iden's ID10 Seeker Droid",
+  "old": 15,
+  "new": 0,
+  "y": 212.331787109375
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Combat Armor",
+  "old": 15,
+  "new": 11,
+  "y": 252.26138916015626
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Command and Control Uplink",
+  "old": 8,
+  "new": 13,
+  "y": 272.30665370396207
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Defend In Depth",
+  "old": 10,
+  "new": 5,
+  "y": 292.2877960205078
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Heavy Blaster Pistol",
+  "old": 5,
+  "new": 8,
+  "y": 312.2877960205078
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Seeker Droid",
+  "old": 8,
+  "new": 4,
+  "y": 332.2613952636719
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Stun Baton",
+  "old": 8,
+  "new": 3,
+  "y": 352.2613952636719
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Z-6 Riot Baton",
+  "old": 5,
+  "new": 0,
+  "y": 372.2877960205078
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Imperial Dark Trooper",
+  "old": 32,
+  "new": 28,
+  "y": 412.31419677734374
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Mertalizer Dark Trooper",
+  "old": 36,
+  "new": 30,
+  "y": 432.31419677734374
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "SM-9 Frag Launcher Dark Trooper",
+  "old": 45,
+  "new": 40,
+  "y": 452.3443690708705
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "XS-IV Assault Cannon Dark Trooper",
+  "old": 55,
+  "new": 49,
+  "y": 472.3443690708705
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Imperial Death Troopers",
+  "old": 72,
+  "new": 66,
+  "y": 492.1557922363281
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "DLT-19D Trooper",
+  "old": 30,
+  "new": 28,
+  "y": 512.2877807617188
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Imperial Special Forces",
+  "old": 62,
+  "new": 54,
+  "y": 532.15576171875
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "reference T-21 Special Forces Trooper",
+  "old": 24,
+  "new": 20,
+  "y": 552.4034946986607
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "LAAT/le Patrol Transport",
+  "old": 100,
+  "new": 90,
+  "y": 572.15576171875
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Moff Gideon, Long Live The Empire",
+  "old": 100,
+  "new": 80,
+  "y": 592.15576171875
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "The Darksaber",
+  "old": 15,
+  "new": 5,
+  "y": 612.261376953125
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Range Troopers",
+  "old": 70,
+  "new": 60,
+  "y": 632.15576171875
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "errata Seventh Sister, Compelled to Inflict Pain",
+  "old": 102,
+  "new": 87,
+  "y": 651.9107482910156
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Shoretroopers",
+  "old": 52,
+  "new": 46,
+  "y": 672.15576171875
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "T-21B Shore Trooper",
+  "old": 32,
+  "new": 28,
+  "y": 692.3141845703125
+ },
+ {
+  "page": 4,
+  "sect": "GALACTIC EMPIRE",
+  "name": "Shoretrooper Squad",
+  "old": 52,
+  "new": 48,
+  "y": 712.261376953125
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Anakin Skywalker, The Chosen One",
+  "old": 170,
+  "new": 162,
+  "y": 92.1557846069336
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "ARC Troopers",
+  "old": 64,
+  "new": 70,
+  "y": 112.1557846069336
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Echo, ARC Marksman",
+  "old": 52,
+  "new": 46,
+  "y": 132.3141876220703
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "ARF Trooper Duo",
+  "old": 26,
+  "new": 20,
+  "y": 172.3141876220703
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "RPS-6 ARF Trooper",
+  "old": 24,
+  "new": 16,
+  "y": 192.28778839111328
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "AT-RT Flamethrower",
+  "old": 15,
+  "new": 13,
+  "y": 232.26138916015626
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "AT-RT Laser Cannon",
+  "old": 10,
+  "new": 15,
+  "y": 252.3141876220703
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "AT-RT Rotary Blaster",
+  "old": 15,
+  "new": 10,
+  "y": 272.2877960205078
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "The Bad Batch",
+  "old": 160,
+  "new": 170,
+  "y": 292.1557922363281
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "BARC Speeder",
+  "old": 65,
+  "new": 59,
+  "y": 312.1557922363281
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "BARC Ion Gunner",
+  "old": 21,
+  "new": 8,
+  "y": 332.2877960205078
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "BARC RPS-6 Gunner",
+  "old": 14,
+  "new": 5,
+  "y": 352.2877960205078
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "BARC Twin Laser Gunner",
+  "old": 12,
+  "new": 3,
+  "y": 372.30665370396207
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Chewbacca, Hero of Kashyyyk",
+  "old": 90,
+  "new": 75,
+  "y": 392.1557922363281
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Clone Commander Cody, Leader of the 212th",
+  "old": 105,
+  "new": 95,
+  "y": 412.1557922363281
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Clone Commander, Trained for Leadership",
+  "old": 60,
+  "new": 53,
+  "y": 432.1557922363281
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Clone Commandos",
+  "old": 90,
+  "new": 85,
+  "y": 452.1557922363281
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Clone Commandos, Delta Squad",
+  "old": 105,
+  "new": 100,
+  "y": 472.1557922363281
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Clone Infantry Squad",
+  "old": 56,
+  "new": 53,
+  "y": 512.3141845703125
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "DP-23 Clone Trooper",
+  "old": 22,
+  "new": 24,
+  "y": 532.2877807617188
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "reference RPS-6 Clone Trooper",
+  "old": 23,
+  "new": 16,
+  "y": 552.3657749720982
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Z-6 Clone Trooper",
+  "old": 22,
+  "new": 19,
+  "y": 572.2877807617188
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Clone Trooper Marksmen",
+  "old": 58,
+  "new": 50,
+  "y": 592.15576171875
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Clone Trooper Marksmen Squad",
+  "old": 73,
+  "new": 53,
+  "y": 612.331787109375
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "errata Twin Beam Cannons",
+  "old": 30,
+  "new": 25,
+  "y": 651.9189017159598
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Twin Blaster Cannons",
+  "old": 25,
+  "new": 20,
+  "y": 672.2877807617188
+ },
+ {
+  "page": 6,
+  "sect": "GALACTIC REPUBLIC",
+  "name": "Twin Missle Pods",
+  "old": 25,
+  "new": 20,
+  "y": 692.2877807617188
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "AAT Battle Tank",
+  "old": 165,
+  "new": 150,
+  "y": 93.6557846069336
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Asajj Ventress, Seperatist Assassin",
+  "old": 130,
+  "new": 115,
+  "y": 113.6557846069336
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "E-5s B1 Battle Droid",
+  "old": 18,
+  "new": 20,
+  "y": 153.806644984654
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "E-60R B1 Battle Droid",
+  "old": 18,
+  "new": 14,
+  "y": 173.806644984654
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Raditation Cannon B1 Battle Droid",
+  "old": 16,
+  "new": 12,
+  "y": 193.82078742980957
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Geonosian Warrior",
+  "old": 11,
+  "new": 13,
+  "y": 233.76138916015626
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Sonic Cannon Warrior",
+  "old": 25,
+  "new": 23,
+  "y": 253.78778839111328
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "RPS-6 MagnaGuard",
+  "old": 40,
+  "new": 32,
+  "y": 293.7877960205078
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Kraken, Super Tactical Droid",
+  "old": 80,
+  "new": 76,
+  "y": 313.6557922363281
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Maul, Impatient Apprentice",
+  "old": 130,
+  "new": 115,
+  "y": 333.6557922363281
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Poggle the Lesser, Public Leader of the Geonosians",
+  "old": 80,
+  "new": 55,
+  "y": 354.4749816894531
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "STAP Riders",
+  "old": 80,
+  "new": 70,
+  "y": 373.6557922363281
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Sun Fac, Ruthless Lieutenant",
+  "old": 80,
+  "new": 55,
+  "y": 393.6557922363281
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Limiter Override",
+  "old": 5,
+  "new": 10,
+  "y": 433.7613952636719
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Overclock",
+  "old": 5,
+  "new": 10,
+  "y": 453.72179412841797
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Sliced Comms",
+  "old": 8,
+  "new": 16,
+  "y": 473.7613952636719
+ },
+ {
+  "page": 8,
+  "sect": "SEPARATIST ALLIANCE",
+  "name": "Tyrannical Taskmaster",
+  "old": 8,
+  "new": 14,
+  "y": 493.7613952636719
+ }
+]
