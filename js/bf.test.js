@@ -16,7 +16,7 @@ ok(A.validate(D,{format:'standard',battleForce:'blizzard',faction:'Empire',units
 // Mejoras únicas autorizadas por Battle Force
 for(const bf of D.battleforces){ok(Array.isArray(bf.unique_upgrades_en)&&bf.unique_upgrades_en.length>0,bf.id+' sin mejoras únicas en inglés');
  for(const n of bf.unique_upgrades_en){const nn=x=>String(x).replace(/\s*\([^)]*\)$/,'');const up=D.upgrades.find(x=>nn(x.name)===nn(n)&&!x.retired&&x.bul);ok(up,bf.id+' mejora única sin • '+n)}
- for(const up of D.upgrades){if(up.retired)continue;ok(A.bfUpAllowed(D,bf.id,up)===(!up.bul||bf.unique_upgrades_en.includes(up.name)),bf.id+' filtro '+up.name)}}
+ for(const up of D.upgrades){if(up.retired)continue;ok(A.bfUpAllowed(D,bf.id,up)===(!up.bul||bf.unique_upgrades_en.includes(up.name)||bf.unique_upgrades_en.includes(up.name.replace(/\s*\([^)]*\)\s*$/,''))),bf.id+' filtro '+up.name)}}
 {const up=n=>D.upgrades.findIndex(x=>x.name===n&&!x.retired);const bfv=(bf,fac,uname,ups)=>A.validate(D,{format:'standard',battleForce:bf,faction:fac,units:[{id:D.units.findIndex(u=>u.name===uname&&u.img&&u.dup_of==null),upgrades:ups.map(up)}]}).errors.some(e=>/mejora única autorizada/.test(e));
  ok(bfv('echo','Rebel','Rebel Troopers',['Unseen Saboteur'])===false,'Echo Base: Unseen Saboteur permitido');
  ok(bfv('echo','Rebel','Rebel Troopers',['Wedge Antilles'])===false,'Echo Base: Wedge permitido');

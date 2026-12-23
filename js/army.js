@@ -68,7 +68,7 @@ function validate(D,army,opts){
   const u=D.units[e.id];if(!u){errs.push('Unidad inexistente '+e.id);continue}
   if(u.retired)errs.push(u.name+': carta retirada');
   if(u.old&&!warns.includes(u.name+(u.title?' «'+u.title+'»':'')+': versión retirada, ya no existe en Legion 2.0'))warns.push(u.name+(u.title?' «'+u.title+'»':'')+': versión retirada, ya no existe en Legion 2.0');
-  pts+=u.points||0;ranks[(bf&&bf.id==='remnant'&&u.rank==='Special Forces'&&/^(Scout Troopers|Imperial Death Troopers)$/.test(u.name))?'Corps':u.rank]=(ranks[(bf&&bf.id==='remnant'&&u.rank==='Special Forces'&&/^(Scout Troopers|Imperial Death Troopers)$/.test(u.name))?'Corps':u.rank]||0)+1;seen[u.name]=(seen[u.name]||0)+1;
+  pts+=u.points||0;{const rk_=bfRankOf(bf,u);ranks[rk_]=(ranks[rk_]||0)+1};seen[u.name]=(seen[u.name]||0)+1;
   const merc=isMerc(u);
   if(merc){mercCount[u.rank]=(mercCount[u.rank]||0)+1;if(faction&&!mercAllows(u,faction)&&!bfMerc)errs.push(`${u.name}: mercenario no disponible para ${faction}`)}
   else if(faction&&facOf(irrF(bf&&bf.id,u))!==faction&&!facAllows(u,faction)&&!bfMerc)errs.push(`${u.name}: facción ${facOf(u)} ≠ ${faction}`);
@@ -155,9 +155,12 @@ function validate(D,army,opts){
  if(bf&&bf.id==='brighttree'){const L=army.units.map(e=>D.units[e.id]).filter(Boolean);const n=L.filter(u=>!/Ewok|^Wicket$|^Logray$/.test(u.name)&&u.faction!=='REBEL').length;if(n<2)errs.push('Bright Tree Village: al menos 2 unidades que no sean Ewok ni Rebel ('+n+')')}
  return {ok:!errs.length,points:pts,limit,errors:errs,warnings:warns,ranks};
 }
-function bfUpAllowed(D,bfid,up){const bf=(D.battleforces||[]).find(b=>b.id===bfid);if(!bf||!bf.unique_upgrades_en)return true;return !up.bul||bf.unique_upgrades_en.includes(up.name)}
+function bfRankOf(bf,u){ // Rango a efectos de construcción de ejército: algunas Battle Forces cuentan ciertas unidades Special Forces como Corps (hoja de reglas de la BF)
+ if(bf&&u.rank==='Special Forces'){if(bf.id==='remnant'&&/^(Scout Troopers|Imperial Death Troopers)$/.test(u.name))return 'Corps';if(bf.id==='expdroids'&&u.name==='IG-100 MagnaGuard'&&u.title==='Prototype Assassin Droids')return 'Corps';if(bf.id==='rrf'&&u.name==='BX-Series Droid Commandos')return 'Corps'}
+ return u.rank}
+function bfUpAllowed(D,bfid,up){const bf=(D.battleforces||[]).find(b=>b.id===bfid);if(!bf||!bf.unique_upgrades_en)return true;if(!up.bul)return true;const L=bf.unique_upgrades_en;return L.includes(up.name)||L.includes(String(up.name).replace(/\s*\([^)]*\)\s*$/,''))} // «Jedi Guardian (Doctrine)» / «Cassian Andor (Sniper Config)»: el paréntesis desambigua el tipo de carta, no forma parte del nombre de la lista de la BF
 function bfAllows(D,bfid,u,traits){const bf=(D.battleforces||[]).find(b=>b.id===bfid);if(!bf||!bf.units_en)return true;const base=n=>String(n).replace(/\s*\(CotW\)$/,'');if(bfid==='custclone'&&traitUnits(traits).some(n=>n.toLowerCase()===base(u.name).toLowerCase()))return true;for(const rk in bf.units_en)for(const x of bf.units_en[rk])if(base(u.name)===x.name&&(!x.title||x.title===u.title)&&!(x.noStrike&&u.title==='Strike Team'))return true;return (bf.id==='mando'&&u.name==='Grogu')||(u.kw||[]).includes('Special Issue: '+bf.name)}
 const CREEDLESS=['Veterans','Tools of the Trade','Rapid Deployment','Guns for Hire','Feats of Valor','Rule the Skies'];
-const API={facAllows,CLONE_TRAITS,CLONE_ADD,traitUnits,CREEDLESS,FORMATS,validate,upgradeAllowed,unitMatches,isMerc,mercAllows,facOf,bfAllows,bfUpAllowed};
+const API={bfRankOf,facAllows,CLONE_TRAITS,CLONE_ADD,traitUnits,CREEDLESS,FORMATS,validate,upgradeAllowed,unitMatches,isMerc,mercAllows,facOf,bfAllows,bfUpAllowed};
 if(typeof module!=='undefined')module.exports=API;else root.Army=API;
 })(this);

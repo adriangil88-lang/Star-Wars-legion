@@ -37030,7 +37030,8 @@
     ],
     "corps": [
      {
-      "name": "B1 Battle Droids"
+      "name": "B1 Battle Droids",
+      "max": 2
      },
      {
       "name": "B2 Super Battle Droids",
@@ -37055,7 +37056,8 @@
     ],
     "hv": [
      {
-      "name": "Persuader-Class Tank Droid"
+      "name": "Persuader-Class Tank Droid",
+      "title": "Prototype Tank Droid"
      }
     ]
    },
@@ -37640,7 +37642,8 @@
     ],
     "corps": [
      {
-      "name": "BX-Series Droid Commandos"
+      "name": "BX-Series Droid Commandos",
+      "noStrike": true
      },
      {
       "name": "Geonosian Warriors",
@@ -37925,7 +37928,8 @@
       "name": "Black Sun Vigo"
      },
      {
-      "name": "Gar Saxon"
+      "name": "Gar Saxon",
+      "title": "Militant Commander"
      },
      {
       "name": "Pyke Syndicate Capo"
@@ -37943,7 +37947,8 @@
       "title": "A Rival"
      },
      {
-      "name": "Savage Opress"
+      "name": "Savage Opress",
+      "title": "Maul's Enforcer"
      }
     ],
     "sf": [
@@ -38501,7 +38506,9 @@
    "units_en": {
     "cmd": [
      {
-      "name": "Jedi Knight General"
+      "name": "Jedi Knight General",
+      "min": 1,
+      "max": 1
      },
      {
       "name": "BARC Speeder"
@@ -38656,7 +38663,8 @@
     ],
     "sf": [
      {
-      "name": "Stormtrooper Riot Squad"
+      "name": "Stormtrooper Riot Squad",
+      "title": "Trench Busters"
      }
     ],
     "sup": [
