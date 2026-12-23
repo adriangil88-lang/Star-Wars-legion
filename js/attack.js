@@ -77,8 +77,8 @@ function woundsOn(u){return u.minis.reduce((s,m)=>s+(m.wounds||0),0)}
 function enraged(D,u){const x=kwVal(ukw(D,u),'Enrage');return x!==null&&x>0&&woundsOn(u)>=x}
 const UP={white:'black',black:'red',red:'red'},DOWN={red:'black',black:'white',white:'white'};
 function upgrade(cols,n,dir){// mejora (dir=1) o empeora (dir=-1) n dados; los que más ganan primero
- const order=dir>0?['white','black']:['red','black'];let left=n;
- for(const c of order){for(let i=0;i<cols.length&&left>0;i++)if(cols[i]===c){cols[i]=dir>0?UP[c]:DOWN[c];left--}}
+ const order=dir>0?['white','black']:['red','black'];let left=n;const snap=cols.slice(); // p.33: un dado no puede mejorarse/empeorarse más de una vez por el mismo efecto (se decide sobre la reserva original)
+ for(const c of order){for(let i=0;i<cols.length&&left>0;i++)if(snap[i]===c){cols[i]=dir>0?UP[c]:DOWN[c];left--}}
  return cols}
 // Reúne las armas de la reserva aplicando Spray, Cumbersome, Anti-Materiel/Personnel, Assault y Sniper Team
 function buildPool(D,S,atkId,defId,choices,po,ask){const A=S.units[atkId],B=S.units[defId],dA=D.units[A.def],dB=D.units[B.def];const colors=[],kws=[];
@@ -345,7 +345,7 @@ val=Math.max(0,Math.min(2,val));
   if(maxAll>0){const L=[];for(let k=maxD;k>=0;k--)L.push(String(k));for(let k=maxD+1;k<=maxAll;k++)L.push(String(k));let n=+askDef('dodge',L,{hits,crits,tokens:dTot});spend(B,defId,'dodge',n,dAl,'dsrc');dodgeSpentN=n;
    const nh=Math.min(n,hits);if(nh>0){hits-=nh;dodged+=nh;ev.push({t:'dodge',n:nh})}
    const nc=Math.min(n-nh,outm?crits:0);if(nc>0){crits-=nc;dodged+=nc;ev.push({t:'dodge',n:nc,outmaneuver:true})}}}
- if(dodged>0&&hasK(D,B,/^Nimble$/))B.tokens.dodge++;
+ if((dodged>0||dodgeSpentN>0)&&hasK(D,B,/^Nimble$/))B.tokens.dodge++;
  const blockSurge=dodged>0&&hasK(D,B,/^Block$/);
  // 6. modificar dados de ataque: Impact X (si el defensor tiene Armor), Primitive, Ram X, después Armor X
  if(ranged&&hits>0){const bm=liveMinis(D,B);for(const id in S.units){const V=S.units[id];if(id===defId||V.owner!==B.owner||V.defeated||!V.deployed||!upReady(D,V,'Force Absorb'))continue;if(!liveMinis(D,V).some(x=>bm.some(y=>Geo.gap(x.shape,y.shape)<=6.001)))continue;

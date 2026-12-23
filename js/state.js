@@ -646,7 +646,7 @@ function overrunTrigger(D,S,uid,ev,startL,speedUsed){const U=S.units[uid];if(!U|
 // Relentless / Steady: tras una acción Move, ataque gratuito (Steady: solo armas a distancia)
 function rangedOnly(D,S,uid,ch){const w=Attack.weaponsOf(D,S.units[uid]);const f=ch.filter(c=>!/melee/.test(w[c.weapon].rng)&&Attack.parseRange(w[c.weapon].rng).max>0);return f.length?f:null}
 function freeAtkTrigger(D,S,uid,ev){const U=S.units[uid];if(!U||U.defeated||!S.cur||S.cur.uid!==uid)return;const rel=Attack.hasK(D,U,/^Relentless$/),st=Attack.hasK(D,U,/^Steady$/);if(!rel&&!st)return;
- const opts=[];for(const id in S.units){const E=S.units[id];if(E.owner===U.owner||E.defeated||!E.deployed)continue;let ch=Attack.autoChoices(D,S,uid,id);if(ch&&!rel)ch=rangedOnly(D,S,uid,ch);if(ch)opts.push('atk:'+id);if(opts.length>=5)break}
+ const opts=[];for(const id in S.units){const E=S.units[id];if(E.owner===U.owner||E.defeated||!E.deployed)continue;let ch=Attack.autoChoices(D,S,uid,id);if(ch&&!rel)ch=rangedOnly(D,S,uid,ch);if(ch)opts.push('atk:'+id)}
  if(opts.length)CardFx.push(S,{k:'choice',p:U.owner,eff:'freeatk',opts:opts.concat('skip'),data:{uid,steady:!rel}})}
 // Charge: tras un Move que deja una mini en contacto de base con una mini enemiga, ataque cuerpo a cuerpo gratuito contra esa unidad
 function chargeTrigger(D,S,uid,ev){const U=S.units[uid];if(!U||U.defeated||!Attack.hasK(D,U,/^Charge$/))return;
