@@ -54,3 +54,4 @@ cd ../oracle36 && node rules_oracle.js | tail -3
 cd ../oracle37 && node cmd_oracle.js | tail -3
 cd ../oracle38 && NG=3 node persist_oracle.js | tail -3
 cd ../oracle39 && node upg_oracle.js | tail -3
+cd ../oracle40 && node brain_oracle.js | tail -3
