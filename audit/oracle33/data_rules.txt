@@ -1,0 +1,6 @@
+(Texto del reglamento DOC61_SWQ_Rulebook usado como fuente; extracto literal de las secciones usadas)
+UNIT CARDS (CONT.): 4. Unit Rank 5. Points Value 6. Number of Miniatures 7. Unit Type 8. Upgrade Bar 9. Unit Keywords 10. Wound Threshold 11. Courage Value 12. Speed: A unit's Speed indicates the longest Movement Tool the unit may use while moving. 13. Weapons 14. Defense 15. Surge Chart.
+RANKS: Commander 1 to 2; Operative up to 2; Corps 3 to 6; Special Forces up to 3; Support up to 3; Heavy up to 2; Flier up to 2.
+Unit types: All units are either Troopers or Vehicles. Trooper subtypes: Clone Trooper, Creature Trooper, Droid Trooper, Emplacement Trooper, Heavy Trooper, Heavy Droid Trooper, Mandalorian Trooper, Wookiee Trooper. Vehicle subtypes: Ground Vehicle, Repulsor Vehicle, Flying Vehicle (Appendix B).
+Upgrade types: Heavy Weapon, Personnel, Force, Command, Hardpoint, Gear, Grenades, Programming, Doctrine, Comms, Pilot, Training, Generator, Armament, Crew, Ordnance, Squad Leader, Clan, Starfighter Pilot, Astromech, Missile.
+Movement Tools: Speed-1, Speed-2, Speed-3.

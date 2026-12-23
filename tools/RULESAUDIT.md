@@ -542,3 +542,6 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 
 
 **Oráculo 32 — Supresión, Pánico y Rally (pp.23-24)**: 79 comprobaciones (acciones por Valor y Supresión, tirada de Rally, asignación de Supresión, Standby, Valor de Comandante). Sin violaciones; 7 mutaciones detectadas, 1 equivalente (vehículo: sin Valor). No verificado: radio 3" de Comandante, Self-Preservation/Dauntless/Droid (oráculos 11, 28).
+
+
+**Oráculo 33 — Integridad de datos de unidades y mejoras (anatomía de carta, rangos, tipos de unidad y mejora)**: 10325 comprobaciones sobre 190 unidades y 477 mejoras oficiales. Fallo real corregido: el tipo de «Clan Kryze Veterans» (y 2 registros más) tenía un espacio inicial (» Mandalorian Trooper»). 16/16 mutaciones de datos detectadas. No verificado: valores exactos de cada carta (imágenes), Counterpart/Flaw, efectos de palabras clave (oráculos 9-14).
