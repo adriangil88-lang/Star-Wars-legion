@@ -29132,7 +29132,7 @@
    "faction": "Republic",
    "pip": 2,
    "units": "2 SUPPORT OR SPECIAL FORCES UNITS",
-   "txt": "After a friendly Support or Special Forces unit performs an attack against a unit that has a faceup order token this round, shuffle that token back into its order pool.",
+   "txt": "This Round, each time an allied Support or Special Forces unit makes an attack against a unit that has a faceup Order token, after the attack is resolved, shuffle that token back into its controlling player's Order Pool.",
    "req": "501st Legion",
    "weapons": null,
    "note": "icon hex = Support? / Heavy?; verify",
@@ -29146,7 +29146,7 @@
    "amg": true,
    "amgSrc": "SWQ_GalacticRepublic_Commands-3",
    "amgChk": "imagen v1.2",
-   "txt_es": "Tras realizar un ataque una unidad amiga de Support o Special Forces contra una unidad que tenga una ficha de orden boca arriba esta ronda, baraja de nuevo esa ficha en su reserva de órdenes."
+   "txt_es": "Esta ronda, cada vez que una unidad aliada de Support o Special Forces realiza un ataque contra una unidad que tenga una ficha de Orden boca arriba, tras resolver el ataque, baraja de nuevo esa ficha en la reserva de órdenes de su jugador controlador."
   },
   {
    "i": 17,
