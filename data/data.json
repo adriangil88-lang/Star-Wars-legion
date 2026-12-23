@@ -39707,8 +39707,12 @@
      "xp": 1,
      "parxp": 1
     },
-    "page": 19,
-    "tl": "Fichas de Advantage (cada End Phase Contesting/Holding un Objetivo)"
+    "page": 18,
+    "tl": "Fichas de Advantage (cada End Phase Contesting/Holding un Objetivo)",
+    "pages": [
+     18,
+     19
+    ]
    },
    {
     "id": "protect_your_allies",

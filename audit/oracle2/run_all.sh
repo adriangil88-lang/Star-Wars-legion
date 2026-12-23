@@ -57,3 +57,4 @@ cd ../oracle39 && node upg_oracle.js | tail -3
 cd ../oracle40 && node brain_oracle.js | tail -3
 cd ../oracle41 && node battle_oracle.js | tail -3
 cd ../oracle42 && node tours_oracle.js | tail -3
+cd ../oracle43 && node tod_oracle.js | tail -3
