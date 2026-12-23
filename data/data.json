@@ -18527,18 +18527,18 @@
      ]
     }
    },
-   "txt": "Ewok Slingers Only. Add 4 Ewok Slinger miniatures. This unit gains Indomitable. This unit is in cohesion if all miniatures are at Range 1 of the unit leader instead of at Range 1/2. This unit cannot be deployed or issued orders using the Transport keyword.",
+   "txt": "Ewok Slingers Only. Add 4 Ewok Slinger miniatures. This unit gains Indomitable. This unit has this keyword even if these miniatures are defeated. This unit is in cohesion if all miniatures are within Range 1 of the unit leader instead of within Range 1/2. This unit has this rule even if these miniatures are defeated. This unit cannot be Deployed or issued Orders using the Transport keyword.",
    "weapons": [],
    "ex": null,
    "note": null,
-   "img": "img/s128.webp",
+   "img": "img/u2026_128.webp",
    "retired": false,
    "pointsPrinted": 23,
    "pointsErrata": 27,
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Ewoks-6",
-   "txt_es": "Solo Ewok Slingers. Añade 4 miniaturas de Ewok Slinger. Esta unidad gana Indomitable. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport.",
-   "imgEn": "img/g128.webp"
+   "txt_es": "Solo Ewok Slingers. Añade 4 miniaturas de Ewok Slinger. Esta unidad gana Indomitable. Esta unidad tiene esa palabra clave aunque estas miniaturas sean derrotadas. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad tiene esta regla aunque estas miniaturas sean derrotadas. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport.",
+   "imgEn": "img/u2026_128.webp"
   },
   {
    "i": 129,
@@ -20811,18 +20811,18 @@
      ]
     }
    },
-   "txt": "Shoretroopers Only. Add 5 Shoretrooper miniatures. This unit gains Indomitable. This unit is in cohesion if all miniatures are at Range 1 of the unit leader instead of at Range 1/2. This unit cannot be deployed or issued orders using the Transport keyword.",
+   "txt": "Shoretroopers Only. Add 5 Shoretrooper miniatures. This unit gains Indomitable. This unit has this keyword even if these miniatures are defeated. This unit is in cohesion if all miniatures are within Range 1 of the unit leader instead of within Range 1/2. This unit has this rule even if these miniatures are defeated. This unit cannot be Deployed or issued Orders using the Transport keyword.",
    "weapons": [],
    "ex": null,
    "note": null,
-   "img": "img/s214.webp",
+   "img": "img/u2026_214.webp",
    "retired": false,
    "pointsPrinted": 70,
    "pointsErrata": 52,
    "amg": true,
    "amgSrc": "DOC51_GalacticEmpire_Upgrades-09",
-   "txt_es": "Solo Shoretroopers. Añade 5 miniaturas de Shoretrooper. Esta unidad gana Indomitable. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport.",
-   "imgEn": "img/g214.webp",
+   "txt_es": "Solo Shoretroopers. Añade 5 miniaturas de Shoretrooper. Esta unidad gana Indomitable. Esta unidad tiene esa palabra clave aunque estas miniaturas sean derrotadas. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad tiene esta regla aunque estas miniaturas sean derrotadas. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport.",
+   "imgEn": "img/u2026_214.webp",
    "pts_card": 52
   },
   {
@@ -22823,17 +22823,17 @@
      ]
     }
    },
-   "txt": "Fleet Troopers Only. Add 5 Fleet Trooper miniatures. This unit gains Indomitable. This unit is in cohesion if all miniatures are at Range 1 of the unit leader instead of at Range 1/2. This unit cannot be deployed or issued orders using the Transport keyword.",
+   "txt": "Fleet Troopers Only. Add 5 Fleet Trooper miniatures. This unit gains Indomitable. This unit has this keyword even if these miniatures are defeated. This unit is in cohesion if all miniatures are within Range 1 of the unit leader instead of within Range 1/2. This unit has this rule even if these miniatures are defeated. This unit cannot be Deployed or issued Orders using the Transport keyword.",
    "weapons": [],
    "ex": null,
    "note": null,
-   "img": "img/g289.webp",
+   "img": "img/u2026_289.webp",
    "retired": false,
    "pointsPrinted": 45,
    "pointsErrata": 40,
    "amg": true,
    "amgSrc": "DOC51_RebelAlliance_Upgrades-08",
-   "txt_es": "Solo Fleet Troopers. Añade 5 miniaturas de Fleet Trooper. Esta unidad gana Indomitable. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport."
+   "txt_es": "Solo Fleet Troopers. Añade 5 miniaturas de Fleet Trooper. Esta unidad gana Indomitable. Esta unidad tiene esa palabra clave aunque estas miniaturas sean derrotadas. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad tiene esta regla aunque estas miniaturas sean derrotadas. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport."
   },
   {
    "i": 290,
@@ -23122,16 +23122,16 @@
      ]
     }
    },
-   "txt": "Ewok Skirmishers Only. Add 4 Ewok Skirmisher miniatures. This unit gains Indomitable. This unit is in cohesion if all miniatures are at Range 1 of the unit leader instead of at Range 1/2. This unit cannot be deployed or issued orders using the Transport keyword.",
+   "txt": "Ewok Skirmishers Only. Add 4 Ewok Skirmisher miniatures. This unit gains Indomitable. This unit has this keyword even if these miniatures are defeated. This unit is in cohesion if all miniatures are within Range 1 of the unit leader instead of within Range 1/2. This unit has this rule even if these miniatures are defeated. This unit cannot be Deployed or issued Orders using the Transport keyword.",
    "weapons": [],
    "ex": null,
    "note": null,
-   "img": "img/s300.webp",
+   "img": "img/u2026_300.webp",
    "retired": false,
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Ewoks-1.best.txt",
-   "txt_es": "Solo Ewok Skirmishers. Añade 4 miniaturas de Ewok Skirmisher. Esta unidad gana Indomitable. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport.",
-   "imgEn": "img/g300.webp"
+   "txt_es": "Solo Ewok Skirmishers. Añade 4 miniaturas de Ewok Skirmisher. Esta unidad gana Indomitable. Esta unidad tiene esa palabra clave aunque estas miniaturas sean derrotadas. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad tiene esta regla aunque estas miniaturas sean derrotadas. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport.",
+   "imgEn": "img/u2026_300.webp"
   },
   {
    "i": 301,
@@ -27732,17 +27732,17 @@
      ]
     }
    },
-   "txt": "Clone Trooper Infantry Only. Add 5 Clone Trooper Infantry miniatures. This unit gains Indomitable. This unit is in cohesion if all miniatures are at Range 1 of the unit leader instead of at Range 1/2. This unit cannot be deployed or issued orders using the Transport keyword.",
+   "txt": "Clone Trooper Infantry Only. Add 5 Clone Trooper Infantry miniatures. This unit gains Indomitable. This unit has this keyword even if these miniatures are defeated. This unit is in cohesion if all miniatures are within Range 1 of the unit leader instead of within Range 1/2. This unit has this rule even if these miniatures are defeated. This unit cannot be Deployed or issued Orders using the Transport keyword.",
    "weapons": [],
    "ex": null,
    "note": null,
-   "img": "img/g470.webp",
+   "img": "img/u2026_470.webp",
    "retired": false,
    "pointsPrinted": 56,
    "pointsErrata": 53,
    "amg": true,
    "amgSrc": "DOC51_GalacticRepublic_Units-1",
-   "txt_es": "Solo Clone Trooper Infantry. Añade 5 miniaturas de Clone Trooper Infantry. Esta unidad gana Indomitable. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport."
+   "txt_es": "Solo Clone Trooper Infantry. Añade 5 miniaturas de Clone Trooper Infantry. Esta unidad gana Indomitable. Esta unidad tiene esa palabra clave aunque estas miniaturas sean derrotadas. Esta unidad está en cohesión si todas las miniaturas están a alcance 1 del líder de la unidad en lugar de a alcance 1/2. Esta unidad tiene esta regla aunque estas miniaturas sean derrotadas. Esta unidad no puede ser desplegada ni recibir órdenes mediante la palabra clave Transport."
   },
   {
    "i": 471,

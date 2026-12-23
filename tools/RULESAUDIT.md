@@ -599,3 +599,6 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 
 
 **Oráculo 52 — Caras de unidad de los PDF 2026 vs unidades del proyecto**: 80 comprobaciones sobre 113 cartas de unidad (OCR de nombre, título y línea de tipo): todas tienen unidad o contrapartida propia en los datos (incluidas Grogu the Child e Iden's ID10 Seeker Droid como contrapartidas), con título coincidente; 33 nombres ilegibles por OCR identificados a ojo y comprobados por existencia. Sin fallos nuevos de datos. Límites (en el oráculo, `LIST=1`): puntos impresos (anteriores a la tabla vigente, p. ej. Fifth Brother 105 vs 82) y caras sin nombre legible. Mutaciones 8/8.
+
+
+**Oráculo 53 — mejoras-escuadrón vs tarjetas PDF 2026**: texto (OCR) e imagen (correlación de píxeles) de los escuadrones Indomitable. Fallo real: #128, #214, #289, #300 y #470 tenían el texto antiguo (sin «aunque estas miniaturas sean derrotadas», «at Range 1»); corregidos txt/txt_es e imágenes con las cartas PDF 2026. UNVERIFIED: mejoras sin carta PDF equivalente; cláusula de Afiliación de #3/#11. 8/8 mutaciones.
