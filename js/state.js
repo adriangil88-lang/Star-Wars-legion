@@ -746,10 +746,13 @@ function doMove(D,S,a,ev,err){
  for(let q1=0;q1<live.length;q1++)for(let q2=q1+1;q2<live.length;q2++)if(Geo.overlap(shapes[live[q1]],shapes[live[q2]]))return err('solape entre miniaturas de la misma unidad'); // las peanas no pueden quedar solapadas
  for(const o of S.objs||[])if(o.bane&&!o.revealed&&live.some(i=>Geo.overlap(shapes[i],{t:'c',x:o.x,y:o.y,r:o.r||0.5})))return err('no puede terminar solapando una ficha Bane')
  // sin solapes con otras unidades
+ const contactU=new Set(); // p.31: una miniatura nunca puede quedar en contacto de base con varias unidades enemigas
  for(const id in S.units){if(id===a.uid)continue;const o=S.units[id];if(!o.deployed)continue;const ok=D.units[o.def];
+  if(o.owner!==u.owner&&!o.defeated){const sh0=o.minis.filter(m=>!m.dead).map(m=>Geo.baseShape(Geo.baseKey(ok),m.x,m.y,m.ang));if(live.some(i=>sh0.some(x=>Geo.inContact(shapes[i],x))))contactU.add(id)}
   for(const m of o.minis){if(m.dead)continue;const sh=Geo.baseShape(Geo.baseKey(ok),m.x,m.y,m.ang);if(live.some(i=>Geo.overlap(shapes[i],sh)))return err('solape con '+id);
    if(a.withdraw&&o.owner!==u.owner&&live.some(i=>Geo.inContact(shapes[i],sh)))return err('Withdraw: no puede terminar en Melee');
    if(o.owner!==u.owner&&!a.withdraw&&!Attack.weaponsOf(D,u).some(w=>w.rng==='melee'||/^melee-/.test(w.rng))&&live.some(i=>Geo.inContact(shapes[i],sh)))return err('Mover a Melee (p.29): solo una unidad con un arma de Melee puede acabar en contacto con una miniatura enemiga')}}
+ if(contactU.size>1)return err('Melee (p.31): no puede acabar en contacto de base con varias unidades enemigas');
  // p.20: las miniaturas no pueden solapar un POI
  if(S.mission&&S.mission.poi)for(const q of S.mission.poi){if(q.destroyed)continue;if(live.some(i=>Geo.overlap(shapes[i],{t:'c',x:q.x,y:q.y,r:1})))return err('no puede terminar sobre un Punto de Interés')}
  if(/Trooper$/.test((def.type||'').trim()))for(const t of S.terrain||[])if(t.barricade&&!(a.jump&&jumpX>=(t.h||1))&&live.some(i=>Geo.gap(shapes[i],{t:'p',pts:t.poly,x:t.cx,y:t.cy})<=0.001))return err('una miniatura Trooper no puede terminar sobre una barricada')
@@ -762,6 +765,7 @@ function doMove(D,S,a,ev,err){
  if(!wasDep&&u.transport){const C=S.units[u.transport];if(C&&!C.deployed&&!C.defeated){C.transportFrom=a.uid;ev.push({t:'upfx',unit:a.uid,up:'Transport',txt:'la unidad transportada despliega con un Movimiento Speed-1 desde su peana'});CardFx.push(S,{k:'place',p:C.owner,eff:'cmdMove',uid:u.transport,r:0,optional:false,c:{},data:{speed:1,card:'Transport'}})}}
  if(!a.free&&wasDep)standbyTrigger(D,S,a.uid,ev);
  if(!a.free)chargeTrigger(D,S,a.uid,ev);
+ if(a.withdraw&&S.cur)S.cur.wdDone=true; // p.30: no puede hacer Standby ni atacar en la misma activación en que hace Withdraw (Creature/Heavy exentos)
  if(!a.withdraw)coldTrigger(D,S,a.uid,ev);
  if(!a.free&&!a.withdraw)freeAtkTrigger(D,S,a.uid,ev);
  if(!a.free&&startL&&!a.withdraw)overrunTrigger(D,S,a.uid,ev,startL,speed);if(calStart&&u.deployed)Calamity.moveEnd(D,S,a.uid,calStart,ev,CardFx.push,()=>rollRedDef(S));
@@ -925,6 +929,7 @@ function doAction(D,S,a,ev,err){
  if(S.cur.needRally)return err('espere a resolver el inicio de la activación');
  const u=S.units[a.uid],def=D.units[u.def];
  if(!u.deployed)return err('la unidad debe Desplegar con un Move antes de hacer otra acción');
+ if((a.t==='attack'||a.t==='standby')&&S.cur.wdDone&&!S.cur.retreatWd&&!/Creature|Heavy/.test(def.type||''))return err('no puede combinar Withdraw con ataque o Standby en la misma activación'); // p.30
  let cardInfo=null;if(a.t==='card'){if(!S.sec&&!/^m:/.test(a.name))return err('no hay carta de misión');cardInfo=CardFx.card(D,S,mkX(S),a);if(cardInfo.error)return err(cardInfo.error);if(S.cur.done.includes(cardInfo.key))return err('esa acción de carta ya se hizo esta activación');if(S.cur.actions<cardInfo.cost)return err('acciones insuficientes')}
  else if(S.cur.done.includes(a.t)&&!(a.t==='attack'&&(Attack.hasK(D,S.units[a.uid],/^(Double Attack|Ataru Mastery)$/i)||Attack.hasK(D,S.units[a.uid],/^Barrage$/i)&&!S.cur.arsenalUsed)&&S.cur.done.filter(x=>x==='attack').length<2&&!(a.choices||[]).some((c,i,arr)=>arr.findIndex(z=>z.mini===c.mini)!==i)))return err('esa acción ya se hizo esta activación');
  if(a.t==='card'){cardInfo.run(ev)}

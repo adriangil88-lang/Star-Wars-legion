@@ -145,7 +145,7 @@ function easy(D,S,p,r){
   for(const x of Engine.ucardActions(D,S,uid)){if(done.includes(x.key))continue;const a={t:'ucard',p,uid,name:x.name};if(tryApply(D,S,a)){opts.card=a;break}}
   const near=nearest(S,u,foes);
   if(near){const j=liveMini(S,near);const mv=moveToward(D,S,p,uid,near.minis[j],r,{stopAt:8});if(mv)opts.adv=mv}
-  if(!done.includes('standby')&&!done.includes('attack')&&/Trooper$|Ground Vehicle$/.test(D.units[u.def].type.trim()))opts.stby={t:'standby',p,uid};
+  if(!done.includes('standby')&&!done.includes('attack')&&!S.cur.wdDone&&/Trooper$|Ground Vehicle$/.test(D.units[u.def].type.trim()))opts.stby={t:'standby',p,uid};
   if(!done.includes('aim'))opts.aim={t:'aim',p,uid};
   if(!done.includes('dodge'))opts.dodge={t:'dodge',p,uid};
   if(!done.includes('recover')&&u.tokens.suppression>0)opts.rec={t:'recover',p,uid};
