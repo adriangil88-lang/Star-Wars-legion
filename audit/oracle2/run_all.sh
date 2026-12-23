@@ -69,3 +69,4 @@ cd ../oracle51 && node cmd_img_oracle.js | tail -3
 cd ../oracle52 && node unit_cover_oracle.js | tail -3
 cd ../oracle53 && node upgrade_oracle.js | tail -3
 cd ../oracle54 && node weapon_oracle.js | tail -3
+cd ../oracle55 && node img_oracle.js | tail -3
