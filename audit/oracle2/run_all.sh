@@ -24,3 +24,4 @@ cd ../oracle6 && node attack_flow_oracle.js | tail -3
 cd ../oracle7 && node mission_oracle.js | tail -3
 cd ../oracle8 && node standby_oracle.js | tail -3
 cd ../oracle9 && node keywords_oracle.js | tail -3
+cd ../oracle10 && node weapon_keywords_oracle.js | tail -3
