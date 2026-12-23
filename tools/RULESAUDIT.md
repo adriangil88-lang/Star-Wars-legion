@@ -602,3 +602,5 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 
 
 **Oráculo 53 — mejoras-escuadrón vs tarjetas PDF 2026**: texto (OCR) e imagen (correlación de píxeles) de los escuadrones Indomitable. Fallo real: #128, #214, #289, #300 y #470 tenían el texto antiguo (sin «aunque estas miniaturas sean derrotadas», «at Range 1»); corregidos txt/txt_es e imágenes con las cartas PDF 2026. UNVERIFIED: mejoras sin carta PDF equivalente; cláusula de Afiliación de #3/#11. 8/8 mutaciones.
+
+**Oráculo 54 — armas de mejoras (nombre, palabras clave y número) vs tarjetas PDF 2026**: 188 comprobaciones sobre 73 mejoras con carta PDF; sin fallos reales. UNVERIFIED: palabras clave en filas de iconos no legibles por OCR, alcance/dados, 138 mejoras sin carta PDF localizada. 10/10 mutaciones.
