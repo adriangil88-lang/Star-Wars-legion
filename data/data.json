@@ -11329,7 +11329,7 @@
     "Ordnance": 2
    },
    "ncmd": 0,
-   "atk_surge": "hit",
+   "atk_surge": null,
    "nmini": 1,
    "cmds": [],
    "id": 184,
@@ -11341,28 +11341,14 @@
    "surge_def": "block",
    "kw": [
     "Armor 5",
-    "Arsenal 2",
+    "Arsenal 3",
+    "Direct: Trooper Unit",
     "Programmed",
     "Reposition",
-    "Transport",
+    "Special Issue: Experimental Droids",
     "Weak Point 1: Sides"
    ],
    "weapons": [
-    {
-     "n": "Ion Cannons",
-     "rng": "1-2",
-     "dice": {
-      "red": 1,
-      "white": 1,
-      "black": 1
-     },
-     "kw": [
-      "Critical 1",
-      "Fixed: Front",
-      "Impact 1",
-      "Ion 1"
-     ]
-    },
     {
      "n": "Heavy Blasters",
      "rng": "1-4",
@@ -11375,13 +11361,26 @@
       "Critical 1",
       "Fixed: Front"
      ]
+    },
+    {
+     "n": "Prototype Ion Cannons",
+     "rng": "1-2",
+     "dice": {
+      "red": 1,
+      "black": 1
+     },
+     "kw": [
+      "Fixed: Front",
+      "Impact 1",
+      "Ion 1"
+     ]
     }
    ],
    "note": null,
-   "dup_of": 172,
+   "dup_of": null,
    "amg": true,
-   "amgSrc": "DOC51_SeparatistAlliance_Units_05-01_Update-6",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "amgSrc": "DOC61 SeparatistAllianceCards (2026) Prototype Tank Droid",
+   "amgChk": "carta nueva del PDF 2026 (Experimental Droids)",
    "sil": 3.323
   },
   {
