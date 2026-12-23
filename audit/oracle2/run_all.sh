@@ -73,3 +73,4 @@ cd ../oracle55 && node img_oracle.js | tail -3
 cd ../oracle56 && node es_oracle.js | tail -3
 cd ../oracle57 && node unit_img_oracle.js | tail -3
 cd ../oracle58 && node name_oracle.js | tail -3
+cd ../oracle59 && node txt_oracle.js | tail -3
