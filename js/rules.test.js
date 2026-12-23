@@ -697,8 +697,19 @@ console.log(fails?('rules(small) FALLOS '+fails):'rules(small) ok')
    if(pd){R=E.apply(D,R.state,{t:'decide',p:0,skip:true});const q=R.state.pend[0];ok(!R.error&&q&&q.eff==='upAct','Amban Rifle: tras el Move se elige un enemigo en LOS '+(R.error||''));
     if(q){const hp0=A.woundsOn(R.state.units[q.cand[0]]);R=E.apply(D,R.state,{t:'decide',p:0,uids:[q.cand[0]]});ok(!R.error&&R.events.some(e=>e.t==='upfx'&&/dado red/.test(e.txt||'')),'Amban Rifle: tira 1 dado rojo '+(R.error||''))}}}
   {const {S,a}=mk();S.cur.actions=1;const R=E.apply(D,S,{t:'ucard',p:0,uid:a.uid,name:"Din's Amban Rifle"});ok(!!R.error,'Amban Rifle: con 1 sola acción no se puede (requiere 2)')}}}
-// --- Onward to Victory / Herbal Medicine: [agotar][acción gratuita], cura a un Ewok Trooper aliado a Range 1 y en LOS ---
-for(const nm of['Onward to Victory','Herbal Medicine']){const x=D.upgrades.find(u=>u.name===nm&&!u.retired);const lg=ui('Logray'),sl=ui('Ewok Slingers');
+// --- Onward to Victory (carta PDF 2026 DOC61_BrightTreeVillageCards_3_30; NO es Herbal Medicine): agotar al inicio de la Activación; al derrotarse un enemigo un Ewok Trooper aliado hace Move 1; se descarta al inicio de la Fase Final ---
+{const x=D.upgrades.find(u=>u.name==='Onward to Victory'&&!u.retired);const lg=ui('Logray'),sl=ui('Ewok Slingers'),st=ui('Stormtroopers');
+ ok(x&&/Speed-1 Move/.test(x.txt)&&!/Remove 1 Wound/.test(x.txt),'Onward to Victory: texto de la carta 2026');
+ if(x&&lg>=0&&sl>=0){const S=E.newGame(D,[{faction:'Mercenary',units:[{id:lg,upgrades:[x.i]},{id:sl}],hand:[so]},{faction:'Imperial',units:[{id:st},{id:st}],hand:[so]}],5,{});const a=S.units[S.players[0].units[0]],b=S.units[S.players[0].units[1]],e1=S.units[S.players[1].units[0]];
+  const CF=require('./cardfx.js');const ev=[];a.deployed=true;b.deployed=true;
+  CF.effects.otvUse(D,S,null,{data:{uid:a.uid}},{choice:'skip'},ev);ok(!(a.upx&&a.upx['Onward to Victory']),'Onward: skip no agota');
+  CF.effects.otvUse(D,S,null,{data:{uid:a.uid}},{choice:'use'},ev);ok(a.upx['Onward to Victory']==='x','Onward: use agota la carta');
+  S.pend=[];e1.defeated=true;CF.onDefeated(null,D,S,e1.uid,null,ev);
+  const pd=(S.pend||[]).find(q=>q.eff==='otvPick');ok(!!pd&&pd.cand.includes(b.uid)&&pd.cand.includes(a.uid),'Onward: al derrotarse un enemigo, pend para elegir un Ewok Trooper aliado');
+  S.pend=[];const own=S.units[S.players[0].units[0]];own.defeated=true;CF.onDefeated(null,D,S,own.uid,null,ev);ok(!(S.pend||[]).some(q=>q.eff==='otvPick'),'Onward: no se activa al derrotarse una unidad propia');own.defeated=false;
+  S.units[S.players[1].units[1]].defeated=false;a.upx['Onward to Victory']='D';S.pend=[];const e2=S.units[S.players[1].units[1]];e2.defeated=true;CF.onDefeated(null,D,S,e2.uid,null,ev);ok(!(S.pend||[]).some(q=>q.eff==='otvPick'),'Onward: descartada no se activa')}}
+// --- Herbal Medicine: [agotar][acción gratuita], cura a un Ewok Trooper aliado a Range 1 y en LOS ---
+for(const nm of['Herbal Medicine']){const x=D.upgrades.find(u=>u.name===nm&&!u.retired);const lg=ui('Logray'),sl=ui('Ewok Slingers');
  if(x&&lg>=0&&sl>=0){const mk=(far)=>{const S=E.newGame(D,[{faction:'Mercenary',units:[{id:lg,upgrades:[x.i]},{id:sl}],hand:[so]},{faction:'Imperial',units:[{id:ui('Stormtroopers')}],hand:[so]}],5,{});const a=S.units[S.players[0].units[0]],b=S.units[S.players[0].units[1]];place(a,30,10);place(b,far?40:32,10);place(S.units[S.players[1].units[0]],30,30);b.minis[0].wounds=1;S.phase='activation';S.sub='acting';S.turn=0;S.cur={uid:a.uid,actions:2,done:[],moved:false};S.pend=[];S.lastPass=[false,false];S.passed=[false,false];return {S,a,b}};
   {const {S,a,b}=mk(false);const w0=A.woundsOn(b);let R=E.apply(D,S,{t:'ucard',p:0,uid:a.uid,name:nm});ok(!R.error&&R.state.cur.actions===S.cur.actions,nm+': acción gratuita con agotar (icono verificado) '+(R.error||''));
    let st=R.state;for(let i=0;i<4&&st.pend&&st.pend.length;i++){const pd=st.pend[0];const ans=pd.k==='units'?{uids:[b.uid]}:pd.k==='choice'?{choice:pd.opts[0]}:{skip:true};R=E.apply(D,st,Object.assign({t:'decide',p:0},ans));if(R.error){ok(false,nm+': '+R.error);break}st=R.state}

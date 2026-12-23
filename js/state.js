@@ -571,6 +571,7 @@ function checkEndActivation(S,D,ev){
 function endPhase(S,D,ev){ // Fase Final, paso 1: efectos de inicio (pueden generar decisiones); el resto lo ejecuta settle -> endPhase2
  for(const id in S.units){const u=S.units[id];if(u.defeated||!u.deployed||!Attack.upHas(D,u,'Focused on the Kill'))continue;const i=u.minis.findIndex(m=>!m.dead);if(i<0)continue;const m=u.minis[i];if((m.wounds||0)>=Attack.wThr(D,u,i)){m.dead=true;u.lastDown={x:m.x,y:m.y,ang:m.ang};ev.push({t:'down',unit:id,mini:i});if(u.minis.every(q=>q.dead)){u.defeated=true;u.order=null;ev.push({t:'defeated',unit:id},{t:'cmdfx',card:'Focused on the Kill',unit:id,txt:'ha alcanzado su umbral de Heridas: es derrotado al inicio de la Fase Final'})}}}
  S.phase='end';S.sub=null;S.cur=null;
+ for(const id in S.units){const U_=S.units[id];if(U_.upx&&U_.upx['Onward to Victory']==='x'){U_.upx['Onward to Victory']='D';ev.push({t:'upfx',unit:id,up:'Onward to Victory',txt:'se descarta al inicio de la Fase Final'})}} // Onward to Victory (carta PDF 2026): se descarta
  TFX.endAct(D,S,ev);CardCmd.endStart(D,S,ev);
  if(S.adv)CardFx.startEnd(D,S,mkX(S),ev)}
 function endPhase2(S,D,ev){CardCmd.focusEnd(D,S,ev); // Fase Final (1): puntuar VP del Objetivo y la Secundaria; recolocaciones (Shifting Priorities, Payload) e Intel
@@ -807,7 +808,6 @@ const UPACT={
  'Rebel Marksman':{exhaust:false,free:false,tgt:'foe',d:999,los:true,f:(D,V,S)=>trooper(D,V)&&!Attack.isEngaged(D,S,V),f0:(D,U,S)=>!Attack.isEngaged(D,S,U),max:1,ef:'die',die:'red',on:['crit','surge'],wound:1,supp:1},
  'Stormtrooper Marksman':{exhaust:false,free:false,tgt:'foe',d:999,los:true,f:(D,V,S)=>trooper(D,V)&&!Attack.isEngaged(D,S,V),f0:(D,U,S)=>!Attack.isEngaged(D,S,U),max:1,ef:'die',die:'red',on:['hit','surge'],wound:1,supp:1},
  'Whipcord Launcher':{expend:true,tgt:'foe',d:6,los:true,max:1,ef:'immob2supp2'},
- 'Onward to Victory':{tgt:'ally',d:6,los:true,f:(D,V)=>trooper(D,V)&&['Ewok Slingers','Ewok Skirmishers','Logray','Wicket'].includes(D.units[V.def].name),max:1,ef:'medic'},
  'Herbal Medicine':{tgt:'ally',d:6,los:true,f:(D,V)=>trooper(D,V)&&['Ewok Slingers','Ewok Skirmishers','Logray','Wicket'].includes(D.units[V.def].name),max:1,ef:'medic'},
  'Overclock':{tgt:'ally',d:12,f:(D,V)=>Attack.hasK(D,V,/^AI\b/),max:1,ef:'overclock'},
  'Limiter Override':{tgt:'ally',d:12,f:(D,V)=>Attack.hasK(D,V,/^AI\b/),max:1,ef:'limiter'},

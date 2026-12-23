@@ -16035,16 +16035,16 @@
      ]
     }
    },
-   "txt": "Logray Only. [exhaust][free action] Choose an allied Ewok Trooper unit within Range 1 and in LOS. Remove 1 Wound from or restore 1 defeated miniature to the chosen unit.",
+   "txt": "Logray Only. At the start of the Activation Phase, you may exhaust this card. If you do, at the start of the next End Phase, discard this card. While this card is exhausted, each time an enemy unit is defeated, after the effect is resolved, 1 allied Ewok Trooper unit may make a Speed-1 Move.",
    "weapons": [],
    "ex": "exhaust",
-   "note": "Ewok icon verify | icono de acción verificado con la imagen (23-nov)",
+   "note": "Carta distinta de Herbal Medicine (corregida en oráculo 58 con la carta PDF 2026 DOC61_BrightTreeVillageCards_3_30)",
    "img": "img/s35.webp",
    "retired": false,
    "amg": true,
    "amgSrc": "DOC13_Mercenary_Ewoks-3",
    "bul": 1,
-   "txt_es": "Solo Logray. [agotar][acción gratuita] Elige una unidad aliada de Ewok Trooper a alcance 1 y con LDV. Retira 1 Herida de la unidad elegida o restaura 1 miniatura derrotada de ella.",
+   "txt_es": "Solo Logray. Al inicio de la Fase de Activación, puedes agotar esta carta. Si lo haces, al inicio de la siguiente Fase Final, descarta esta carta. Mientras esta carta esté agotada, cada vez que una unidad enemiga sea derrotada, tras resolver el efecto, 1 unidad aliada de Ewok Trooper puede hacer un Movimiento de Velocidad 1.",
    "imgEn": "img/g35.webp"
   },
   {
