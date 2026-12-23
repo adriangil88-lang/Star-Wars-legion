@@ -37,3 +37,4 @@ cd ../oracle19 && node upgrade_weapons_oracle.js | tail -3
 cd ../oracle20 && node battleforces_oracle.js | tail -3
 cd ../oracle21 && node tours_oracle.js | tail -3
 cd ../oracle22 && node advantage_oracle.js | tail -3
+cd ../oracle23 && node secondary_oracle.js | tail -3

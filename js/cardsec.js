@@ -129,13 +129,13 @@ function endScore(D,S,X,ev){const nm=nameOf(S);if(!nm)return;const st=S.sec.st,p
   case 'FAILED NEGOTIATIONS':if(late){const ex=S.objs.find(o=>o.name==='Exchange');if(ex)for(const p of ps){let n=0;
    for(const id of alive(S,p)){const u=S.units[id];if(!holding(S,u,'Prisoner').length||!u.deployed)continue;const m=mini0(u);if(!m)continue;
     if(Geo.gap(Geo.baseShape(Geo.baseKey(D.units[u.def]),m.x,m.y,m.ang),{t:'c',x:ex.x,y:ex.y,r:ex.r})<=6+0.001)n++}vp(S,ev,p,n,nm)}}break;
-  case 'SURFACE SCAN':if(late){st.scanVp=st.scanVp||[0,0];
+  case 'SURFACE SCAN':{st.scanVp=st.scanVp||[0,0]; // el 1 VP de «2 Scanners» empieza en la 2ª Ronda; los 2 VP por Scanner enemigo sin reclamar puntúan en cualquier Fase Final (el texto no los limita)
    for(const p of ps){const sc=alive(S,p).filter(id=>{const u=S.units[id];if(!u.deployed||!holding(S,u,'Scanner').length)return false;const m=mini0(u);if(!m)return false;
      if(Mission.inAllied(S,p,m.x,m.y))return false;
      const sh=Geo.baseShape(Geo.baseKey(D.units[u.def]),m.x,m.y,m.ang);
      const poiAllied=(S.mission.poi||[]).filter(q=>!q.destroyed&&Mission.terrOfPoi(S,q,p)==='ally');
      return !poiAllied.some(q=>Geo.gap(sh,{t:'c',x:q.x,y:q.y,r:1})<=Geo.HALF+0.001&&!Mission.panicked(D,u,S)&&!hasIncog(D,u))});
-    if(sc.length>=2)vp(S,ev,p,1,nm);
+    if(late&&sc.length>=2)vp(S,ev,p,1,nm);
     if(st.scanVp[p]<2){const hit=alive(S,p).some(id=>{const u=S.units[id];if(!holding(S,u,'Scanner').length||!u.deployed)return false;return S.objs.some(o=>o.name==='Scanner'&&!o.holder&&o.x!==undefined&&o.owner!==p&&contestsObj(D,S,id,o))});
      if(hit){st.scanVp[p]=2;vp(S,ev,p,2,nm)}}}}break;
   case 'RETRIEVE THE DATA':if(late){const gone=[];for(const o of S.objs.filter(q=>q.name==='Data Core'&&!q.holder)){const w=secured(contest(D,S,o.x,o.y,o.r));if(w!==null&&(o.supp||0)>=2){vp(S,ev,w,1,nm);gone.push(o)}}
