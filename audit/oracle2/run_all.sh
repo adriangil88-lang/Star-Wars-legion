@@ -62,3 +62,4 @@ cd ../oracle44 && node recon_oracle.js | tail -3
 cd ../oracle45 && node dev_oracle.js | tail -3
 cd ../oracle46 && node dev2_oracle.js | tail -3
 cd ../oracle47 && node unit_oracle.js | tail -3
+cd ../oracle48 && node errata_cards_oracle.js | tail -3
