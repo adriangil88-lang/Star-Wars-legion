@@ -1,0 +1,95 @@
+SUPPRESSION
+Suppression represents the morale and combat effectiveness of 
+a unit—the more Suppression it has, the less effective it is on 
+the battlefield. Suppression is tracked during the game with 
+Suppression tokens. Vehicles do not suffer Suppression. 
+Suppression Tokens
+Trooper units have a Courage value  on their Unit Card. 
+When a unit has a number of Suppression tokens equal to or 
+greater than its , it is Suppressed. If a unit has a number of 
+Suppression tokens that is equal to or greater than double its 
+, it is Panicked. A Suppressed unit makes 1 less action each 
+Activation, while a Panicked unit suffers additional effects. For 
+more information on the effects of Suppression, see pg. 24.
+
+If a unit begins its Make Actions step while Panicked, it cannot 
+make any actions or free actions. Ten, if a unit did not make 
+any actions or free actions due to Panic, at the end of the unit’s 
+Activation, it removes Suppression tokens equal to its . 
+EXAMPLE: SUPPRESSED AND 
+PANICKED
+On Ryan’s turn, he chooses to activate a Rebel Trooper unit with 
+2 Suppression tokens. Afer resolving any effects at the start 
+of the Rebel Trooper unit’s Activation, he performs the unit’s 
+Rally step and rolls 2 white defense dice, 1 for each Suppression 
+token. Unfortunately, he rolls 2 Blanks and does not remove any 
+Suppression tokens from the unit. Because the Rebel Troopers 
+have a  of 1 and have a number of Suppression tokens equal to 
+or greater than their , they are still Suppressed and must make 
+1 fewer action during the Make Actions step of their Activation. 
+Additionally, because the Rebel Troopers have Suppression equal 
+to or greater than double their , they are still Panicked as well 
+as Suppressed. Terefore, they make no actions or free actions, 
+and at the end of their Activation, they remove Suppression tokens 
+equal to their . 
+COMMANDERS AND 
+CHECKING FOR 
+PANIC
+When a unit checks to see if it is Panicked, if there are 
+1 or more allied p units with higher  within 3, 
+it uses the highest of those  instead of its own. For 
+example, a unit with 3 Suppression tokens and  1 
+would not be Panicked if it there is an allied p within 
+3 that has a  of 2 or greater.
+NULL 
+Some units have a null , or “-.” Tese units can never 
+gain or be assigned Suppression tokens and cannot be 
+Suppressed or Panicked. If a unit gains a null  through 
+a special rule, it loses any Suppression tokens it has, 
+if any.
+If a p unit has a null , then allied units within 
+3 use that p unit’s  and, therefore, never Panic, 
+regardless of the number of Suppression tokens they 
+might have.
+ACTIVATING A UNIT
+When a unit is chosen to activate, it first attempts to Rally, and 
+then the unit may make actions. Afer the unit has completed its 
+actions, ﬂip the unit’s faceup Order token facedown or assign it 
+the drawn Order token facedown.
+
+RALLY STEP
+Each time a unit activates, it has a chance to Rally and remove 
+Suppression tokens. To Rally a unit, its controlling player rolls 1 
+white defense die for each Suppression token the unit has. Ten 
+its controlling player removes 1 Suppression token for each d
+ore result rolled.
+Afer a units Rally step, if a unit begins its Make Actions step 
+while Suppressed, it makes 1 fewer action during its Make 
+Actions step. 
+
+25
+LEGION
+RULEBOOK
+MOVEMENT
+When a unit makes a Move action, it makes a Standard Move 
+or Climb. Miniatures have one of two types of bases—notched 
+or unnotched. What kind of base a miniature has determines 
+how that unit makes Moves. Creature Troopers, Emplacement 
+Tr
+ASSIGN SUPPRESSION TOKEN TO 
+DEFENDER
+Afer resolving steps 1–9 of the attack sequence, if there were 
+any a or b results in the Attack Pool during the Roll Attack 
+Dice step of the attack sequence and the attack was a Ranged 
+attack, if the defending unit was not defeated, it gains 1 
+Suppression token. 
+CHOOSE ADDITIONAL ATTACK 
+POOL
+Afer resolving steps 1–10 of the attack sequence, if the 
+attacking unit still has Attack Pools to resolve, the attacking 
+player chooses another Attack Pool to re
+If a unit makes a Move, an attack, an action, or gains 1 or more 
+Suppression tokens, it removes any Standby tokens it has. 
+A Standby token is spent before any effects that trigger afer an 
+attack, Attack action, Move, or Move action is resolved. A unit 
+cannot spend a Standby token until all of an 
