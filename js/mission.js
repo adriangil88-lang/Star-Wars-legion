@@ -201,7 +201,7 @@ function actionRun(D,S,a,ev){const q=S.mission.poi.find(x=>x.id===a.obj);
  if(a.name==='m:claimCiv'){q.holder=a.uid;ev.push({t:'claimCiv',uid:a.uid,poi:q.id})}
  if(a.name==='m:claimBomb'){const M=S.mission;M.bombs=M.bombs.filter(b=>b.id!==a.obj);S.units[a.uid].bomb=1;ev.push({t:'claimBomb',uid:a.uid})}
  if(a.name==='m:protect'){const M=S.mission;S.units[a.uid].bomb=0;M.bombRm[S.round]=(M.bombRm[S.round]||0)+1;ev.push({t:'bombRemoved',uid:a.uid})}
- if(a.name==='m:escape'){const u=S.units[a.uid];u.escaped=true;u.tfxDefSeen=true;u.defeated=true;u.minis.forEach(mm=>{mm.dead=true});S.mission.escRound=S.round;ev.push({t:'escape',uid:a.uid})}
+ if(a.name==='m:escape'){const u=S.units[a.uid];u.escaped=true;u.tfxDefSeen=true;u.defeated=true;u.order=null;u.minis.forEach(mm=>{mm.dead=true});S.mission.escRound=S.round;ev.push({t:'escape',uid:a.uid})}
  if(a.name==='m:guide'){ev.push({t:'guide',uid:a.uid,poi:q.id});return {p:S.units[a.uid].owner,data:{poi:q.id,from:{x:q.x,y:q.y},max:6,goal:(()=>{const s=S.mission.poi.filter(z=>z.type==='Evacuation Site'&&!z.destroyed).sort((u,v)=>Math.hypot(u.x-q.x,u.y-q.y)-Math.hypot(v.x-q.x,v.y-q.y))[0];return s?{x:s.x,y:s.y}:null})(),txt:'Guide Evacuee: mueve el Evacuado hasta Range 1 de su posición actual'}}}
  if(a.name==='m:seize'){q.supp--;S.units[a.uid].treasure=(S.units[a.uid].treasure||0)+1;ev.push({t:'seize',uid:a.uid,poi:q.id,n:q.supp})}
  if(a.name==='m:stash'){q.supp=(q.supp||0)+1;S.units[a.uid].treasure--;ev.push({t:'stash',uid:a.uid,poi:q.id,n:q.supp})}

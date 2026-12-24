@@ -387,6 +387,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   TFX.actEnd(D,S,S.cur.uid,ev);CardFx.upEndAct(D,S,mkX(S),S.cur.uid,ev);
  if(S.sec||S.mission)CardFx.endActivation(D,S,mkX(S),S.cur.uid,ev);
   u.rngPlus=false;if(u.order){if(!(isUnst(D,u)&&S.cur.fromPool&&u.order.faceup&&(u.actN||0)<2))u.order.faceup=false;else u.activated=false}else{u.order={rank:rankOf(D,u),faceup:false};if(S.cur.sith&&!S.cur.sith.had){const PP=S.players[u.owner],ix=PP.pool.indexOf(u.order.rank);if(ix>=0)PP.pool.splice(ix,1);for(let i=PP.pool.length-1;i>0;i--){const j=Math.floor(rnd(S)*(i+1));[PP.pool[i],PP.pool[j]]=[PP.pool[j],PP.pool[i]]}ev.push({t:'cmdfx',card:'The Sith Will Rule',unit:S.cur.uid,txt:'recibe una Orden boca abajo de la reserva y se baraja la reserva'})}}
+  if(u.defeated)u.order=null; // una unidad derrotada durante su propio final de activación (Poison, Regenerate…) no recibe Orden boca abajo
   if(S.cur.panicked){u.tokens.suppression=Math.max(0,u.tokens.suppression-((u.courDash?'-':cbase(D,u))==='-'?0:((u.courDash?'-':cbase(D,u))||0)))}
   S.cur=null;S.sub='choose';S.turn=1-a.p;
   if(!hasPlay(S,D,S.turn)&&hasPlay(S,D,a.p))S.turn=a.p; // el rival no tiene nada: sigue el mismo jugador

@@ -462,7 +462,7 @@ const effects={
   ev.push({t:'cmdfx',card:n,unit:fl.src,txt:'Carta Flaw jugada: '+D.upgrades[fl.id].txt})},
  divulge:(D,S,X,pd,ans,ev)=>{if(ans.choice!=='divulge')return;const CC=CCx(),p=pd.p,P=S.players[p],n=pd.data.name,d=CC.DIV[n];(P.divd=P.divd||[]).push(n);
   if(d.perm){P.hand=P.hand.filter(x=>x!==pd.data.card);(P.perm=P.perm||[]).push(pd.data.card)}
-  if(d.who&&d.kw.length)for(const id of CC.byName(D,S,p,d.who)){(S.units[id].kwAdd=S.units[id].kwAdd||[]).push(...d.kw);ev.push({t:'cmdfx',card:n,unit:id,txt:'Divulge: gana '+d.kw.join(' y ')+' esta partida'})}
+  if(d.who&&(d.kw||[]).length)for(const id of CC.byName(D,S,p,d.who)){(S.units[id].kwAdd=S.units[id].kwAdd||[]).push(...d.kw);ev.push({t:'cmdfx',card:n,unit:id,txt:'Divulge: gana '+d.kw.join(' y ')+' esta partida'})}
   const al=alive(S,p);
   if(d.pend==='sneak'){const cl=al.filter(id=>/Clone Trooper/.test(D.units[S.units[id].def].type)&&rankOf(D,S.units[id])==='Corps'&&!hasKw(D,S.units[id],/^Infiltrate$/));if(cl.length)push(S,{k:'units',p,eff:'sneakA',cand:cl,min:0,max:Math.min(2,cl.length),data:{card:n,txt:'Sneak Attack: elige hasta 2 unidades Corps Clone Trooper; ganan Infiltrate esta partida'}})}
   if(d.pend==='bane')CC.baneDivulge(D,S,p);
@@ -507,7 +507,7 @@ const effects={
  upFlip:(D,S,X,pd,ans,ev)=>{if(ans.choice!=='flip')return;const u=S.units[pd.data.uid];if(!u||u.defeated)return;const n=X.flipUp(D,u,pd.data.up);if(n)ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.up,txt:'se voltea a «'+n+'»'})},
  upSetupKw:(D,S,X,pd,ans,ev)=>{(ans.uids||[]).forEach(id=>{const u=S.units[id];if(pd.data.kw)(u.kwAdd=u.kwAdd||[]).push(pd.data.kw);if(pd.data.stl)u.stl=pd.data.stl;if(ev)ev.push({t:'upfx',unit:id,up:pd.data.up,txt:pd.data.kw?'gana '+pd.data.kw:'es la unidad elegida'})})},
  transport:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const u=S.units[ans.choice],M=S.mission,red=1-S.blue;if(!u||u.defeated)return;let n=2;const rk=D.units[u.def].rank;if(rk==='Commander'||rk==='Operative')n+=S.round===3?1:S.round>=4?2:0;
-  u.escaped=true;u.tfxDefSeen=true;u.defeated=true;u.minis.forEach(mm=>{mm.dead=true});S.vp[red]+=n;M.secVp=M.secVp||[0,0];M.secVp[red]+=n;if(M.secVp[red]>=3){S.spBonus=S.spBonus||[0,0];S.spBonus[red]=2}ev.push({t:'transport',uid:ans.choice},{t:'vp',p:red,n,why:'WIPE THEM OUT (Get to Your Transports)'})},
+  u.escaped=true;u.tfxDefSeen=true;u.defeated=true;u.order=null;u.minis.forEach(mm=>{mm.dead=true});S.vp[red]+=n;M.secVp=M.secVp||[0,0];M.secVp[red]+=n;if(M.secVp[red]>=3){S.spBonus=S.spBonus||[0,0];S.spBonus[red]=2}ev.push({t:'transport',uid:ans.choice},{t:'vp',p:red,n,why:'WIPE THEM OUT (Get to Your Transports)'})},
  wtoMove:(D,S,X,pd,ans)=>{ans.uids.forEach(id=>push(S,{k:'place',p:pd.p,eff:'cmdMove',uid:id,r:0,optional:true,c:{},data:{speed:2,card:'Wipe Them Out'}}))},
  holoPick:(D,S,X,pd,ans)=>{const M=S.mission;ans.uids.forEach(id=>{M.holos.push({id:'h'+M.holos.length+'_'+pd.p,owner:pd.p,holder:id,x:null,y:null})})},
  bigOnePP:(D,S,X,pd,ans)=>{ans.uids.forEach(id=>{const u=S.units[id];(u.kwAdd=u.kwAdd||[]).push('Prepared Position');u.ppForced=true})},
@@ -774,6 +774,7 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
  if(pd.k==='choice'){const o=pd.opts.filter(x=>x!=='skip');return {choice:(r()<0.7&&o.length)?pickR(r,o):pd.opts[pd.opts.length-1]}}
  if(pd.k==='place'){
   if(pd.eff==='chgPlace'){return CCx().chgPick(D,S,r,pd)||{skip:true}}
+  if(pd.eff==='vmPlace'){const u=S.units[pd.uid],L=u&&u.minis.find(m=>!m.dead&&m.x!=null);if(!L)return {skip:true};for(let k=0;k<100;k++){const a=r()*6.2832,d=Math.sqrt(r())*3,q={x:Math.round((L.x+Math.cos(a)*d)*2)/2,y:Math.round((L.y+Math.sin(a)*d)*2)/2};if(!placeCheck(D,S,X,pd,q))return q}return {x:L.x,y:L.y}}
   if(pd.eff==='bnPlace'){return CCx().bnPick(D,S,r,pd)||{skip:true}}
   if(pd.eff==='trenchPlace'){const [W,H]=Geo.FIELD[S.format];for(let t=0;t<200;t++){const q={x:Math.round((2+r()*(W-4))*2)/2,y:Math.round((2+r()*(H-4))*2)/2};if(!placeCheck(D,S,X,pd,q))return q}return {x:W/2,y:pd.p===0?3:H-3}}
   if(pd.eff==='terrPlace'){const [W,H]=Geo.FIELD[S.format],T=Terr();for(let t=0;t<150;t++){const ang=Math.floor(r()*12)*Math.PI/6,q={x:Math.round((4+r()*(W-8))*2)/2,y:Math.round((4+r()*(H-8))*2)/2,ang};if(!T.checkPlace(S,pd.data.piece,q.x,q.y,ang,W,H,terrPois(S)))return q}return {skip:true}}
