@@ -5,6 +5,9 @@
 //  N4 acción suplantada: una acción legal del jugador 0 reenviada con p=1 (o viceversa) no cambia el estado de 0
 //  N5 fuzz del invitado: acciones mutadas (campos erróneos, NaN, tipos) -> sin excepción y sin alterar el estado si hay error
 //  N6 partida completa simulada por mensajes (anfitrión juega p0 con IA, invitado p1 sobre copia JSON): termina y coincide con la local
+//  N8 redacción: el estado que recibe el invitado (Engine.redact) no contiene la mano del anfitrión, su carta elegida sin revelar ni la semilla del azar
+//  N9 la redacción conserva todo lo demás (mano e historial del invitado, longitudes, descartes, unidades) y no muta el original; es idempotente
+//  N10 la carta elegida sin revelar no se filtra por S.log ni S.pend
 //  N7 reenvío duplicado: la misma acción del invitado enviada dos veces no se aplica dos veces con éxito salvo que sea legal de nuevo
 const fs=require('fs'),path=require('path');const J=path.join(__dirname,'../../js/');
 const D=JSON.parse(fs.readFileSync(J+'../data/data.json'));const E=require(J+'state.js'),AI=require(J+'ai.js'),B=require(J+'builder.js');const A2=require(J+'ai2.js');try{A2.importBrain(JSON.parse(fs.readFileSync(J+'../data/ai_brain.json','utf8')))}catch(e){}
@@ -46,8 +49,17 @@ for(let g=0;g<NG;g++){const seed=4200+g;let S=newG(seed,g);const rr=[AI.mk(seed+
   const msg=JSON.parse(js({t:'st',S}));if(js(msg.S)!==js(S))viol('N2','mensaje st difiere del estado host paso '+n);
   // N6 invitado aplica la misma acción sobre su espejo y debe llegar a lo mismo
   const rg2=E.apply(D,G,JSON.parse(js(a)));if(rg2.error){viol('N6','el espejo del invitado rechaza '+a.t+': '+rg2.error);break}G=rg2.state;if(js(G)!==js(S)){viol('N6','el espejo diverge del anfitrión en el paso '+n+' tras '+a.t);break}
-  if(S.players[0].hand&&S.players[0].hand.length){leak++}seen++;n++}
+  {const Rd=E.redact(S,1);const o=S.players[0];
+   if(!(Rd.players[0].hand||[]).every(x=>x===-1)||Rd.players[0].hand.length!==o.hand.length)viol('N8','la mano del anfitrión no queda oculta (paso '+n+')');
+   if(Rd.rng!==0)viol('N8','la semilla del azar viaja al invitado');
+   if(S.phase==='command'&&S.sub==='select'&&o.played!==null&&Rd.players[0].played===o.played&&o.played!==-1)viol('N8','la carta elegida sin revelar viaja al invitado');
+   if(js(Rd.players[1])!==js(S.players[1]))viol('N9','la redacción alteró al propio invitado');
+   const a1=JSON.parse(js(Rd));a1.players[0].hand=o.hand;a1.rng=S.rng;if(S.phase==='command'&&S.sub==='select')a1.players[0].played=o.played;if(js(a1)!==js(S))viol('N9','la redacción alteró otros campos distintos a mano/played/rng (paso '+n+')');
+   if(js(E.redact(Rd,1))!==js(Rd))viol('N9','redact no es idempotente');
+   if(S.phase==='command'&&S.sub==='select'&&o.played!==null&&o.played!==undefined){const nm=D.commands[o.played].name;const hay=js(Rd.log)+js(Rd.pend||[]);if(hay.includes('"'+nm+'"')||hay.includes(nm))viol('N10','el nombre de la carta elegida sin revelar ('+nm+') aparece en log/pend del estado redactado (paso '+n+')')}
+   if(o.hand.length)leak++;}
+  seen++;n++}
  if(S.phase!=='over'&&n>=500)viol('N6','partida '+seed+' no terminó en 3000 pasos')}
 console.log('ORÁCULO 81 (en línea): '+NG+' partidas, '+seen+' pasos espejados, código de conexión máx '+maxCode+' caracteres');
 const ks=Object.keys(V);if(!ks.length)console.log('SIN VIOLACIONES');else for(const k of ks.sort()){console.log('VIOLACIONES '+k+' '+V[k].n);V[k].ej.forEach(e=>console.log('   '+e))}
-console.log('UNVERIFIED: 4');if(process.env.LIST){console.log('  - El estado enviado al invitado contiene la mano y la información oculta del anfitrión ('+leak+' pasos con mano visible en el mensaje): el modo P2P confía en el cliente (limitación de diseño)');console.log('  - No se prueba WebRTC real (RTCPeerConnection/STUN/pérdida y reordenación de paquetes); solo el contenido de los mensajes');console.log('  - No se prueba la desconexión en mitad de una acción ni la reconexión');console.log('  - El invitado puede enviar acciones con p=1 en cualquier momento: la validación de turno depende solo del motor (aquí comprobada)')}
+console.log('UNVERIFIED: 4');if(process.env.LIST){console.log('  - Cartas ocultas: se redactan mano, carta elegida sin revelar y semilla ('+leak+' pasos con mano real en el anfitrión); no se auditan otros datos (p. ej. contenido de S.pend o log) por si filtran información del anfitrión');console.log('  - No se prueba WebRTC real (RTCPeerConnection/STUN/pérdida y reordenación de paquetes); solo el contenido de los mensajes');console.log('  - No se prueba la desconexión en mitad de una acción ni la reconexión');console.log('  - El invitado puede enviar acciones con p=1 en cualquier momento: la validación de turno depende solo del motor (aquí comprobada)')}

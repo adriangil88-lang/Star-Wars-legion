@@ -64,7 +64,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   if(snap&&midRival&&!R.error){REC.acts.push(JSON.parse(JSON.stringify(a)));HIST=[]}else if(snap){recOpen=false;if(R.state&&S&&R.state.rng!==S.rng){HIST=[];undoMsg='Esta acción usó el azar (tiradas): no se puede deshacer, ni lo anterior, para no repetir el resultado.';log('<i>⚠ '+undoMsg+'</i>')}else{HIST.push(snap);if(HIST.length>60)HIST.shift();undoMsg=''}}
   if(!NET&&root.AI2&&a.p===H)root.AI2.observe(D,S,a,H); // modelo del humano: la IA anticipa sus decisiones
   try{if(root.Haptic){const ts=R.events.map(e=>e.t);if(ts.includes('defeated'))root.Haptic.pulse('hard');else if(ts.includes('down'))root.Haptic.pulse('hit');else if(ts.includes('roll')||ts.includes('defense'))root.Haptic.pulse('tick')}}catch(e){}
-  S=R.state;const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log(t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});if(NET)NET.send({t:'st',S,ev:evs,tr:mkTrace(a,bfPos)});BD.draw();render();announce();learnCheck();saveGame();return true}
+  S=R.state;const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log(t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});if(NET)NET.send({t:'st',S:root.Engine.redact(S,1),ev:evs,tr:mkTrace(a,bfPos)});BD.draw();render();announce();learnCheck();saveGame();return true}
 
 
  // Elección de armas por el jugador: una ventana con las armas elegibles de cada miniatura (Arsenal X permite X por miniatura).
@@ -220,8 +220,8 @@ function NET_NOCONF(){return false}
    if(m.t==='init'&&NET.role==='guest'){H=1;A=0;S=m.S;if(!BD){BD=new root.BoardUI.Board(boardCanvas,D,()=>S,{onPick:onPick});addEventListener('resize',()=>BD.fit())}logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.hideMinis=false;BD.trace=null;BD.fit();log('Partida en línea: juegas con '+S.players[1].faction+' contra '+S.players[0].faction);render()}
    else if(m.t==='st'&&NET.role==='guest'){netFree();S=m.S;(m.ev||[]).forEach(e=>{log(e[0]);if(e[1])annQ.push(e[0])});if(m.tr&&m.tr.p!==H)showTrace(m.tr);BD.draw();render();announce()}
    else if(m.t==='act'&&NET.role==='host'){const a=m.a;if(!a||a.p!==1){NET.send({t:'err',e:'acción inválida'});return}
-     const bfPos=a.uid!==undefined?posOf(a.uid):null;const R=root.Engine.apply(D,S,a);if(R.error){NET.send({t:'err',e:R.error});NET.send({t:'st',S,ev:[]});return}
-     S=R.state;setTrace(a,bfPos);const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log('Rival: '+t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});NET.send({t:'st',S,ev:evs,tr:mkTrace(a,bfPos)});BD.draw();render();announce()}
+     const bfPos=a.uid!==undefined?posOf(a.uid):null;const R=root.Engine.apply(D,S,a);if(R.error){NET.send({t:'err',e:R.error});NET.send({t:'st',S:root.Engine.redact(S,1),ev:[]});return}
+     S=R.state;setTrace(a,bfPos);const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log('Rival: '+t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});NET.send({t:'st',S:root.Engine.redact(S,1),ev:evs,tr:mkTrace(a,bfPos)});BD.draw();render();announce()}
    else if(m.t==='cfg'&&NET.role==='guest'){guestCfg=m;guestSetup(m)}
    else if(m.t==='spec'&&NET.role==='host'){hostGotSpec(m)}
    else if(m.t==='err'){netFree();log('<i>⚠ '+m.e+'</i>');if(NET&&NET.role==='guest'&&!S&&guestCfg)guestSetup(guestCfg)}};
@@ -275,7 +275,7 @@ function NET_NOCONF(){return false}
   S=root.Engine.newGame(D,o._specs,(Math.random()*2**32)>>>0,
    {ground:GRD,terrain:GRD==='hangar'?[root.Terrain.make('pit',55.5,19.9,0,'t_pit_mod')]:[],terrainPreset:o.terr!=='declare',format:fmt||'standard',edgeChoice:true,mission:o.mission,calamity:o.cal||undefined,secondary:/^tp:/.test(o.mission)?false:o.secondary,advantage:/^tp:/.test(o.mission)?[null,null]:o.advantage,blue:o.blue,tpOwner:/^tp:/.test(o.mission)?H:undefined,terrainSetup:o.terr==='declare'});
   if(!BD){BD=new root.BoardUI.Board(boardCanvas,D,()=>S,{onPick:onPick});addEventListener('resize',()=>BD.fit())}
-  delete o._specs;logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.hideMinis=false;BD.trace=null;BD.fit();if(S.terrPreset){const m=S.terrain.length,t='Terreno predefinido del mapa: '+m+' piezas ya colocadas (distribución simétrica).';log(t);annQ.push(t)}log('Nueva partida: '+fs[0]+' (tú) contra '+fs[1]+(o.net?' (rival humano)':' (IA)'));if(S.sec)log('Secundaria: '+pretty(S.sec.name));[H,A].forEach(p=>{if(S.adv&&S.adv[p])log((p===H?'Tu':'Su')+' Ventaja: '+pretty(S.adv[p].name))});if(o.net&&NET)NET.send({t:'init',S});render()}
+  delete o._specs;logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.hideMinis=false;BD.trace=null;BD.fit();if(S.terrPreset){const m=S.terrain.length,t='Terreno predefinido del mapa: '+m+' piezas ya colocadas (distribución simétrica).';log(t);annQ.push(t)}log('Nueva partida: '+fs[0]+' (tú) contra '+fs[1]+(o.net?' (rival humano)':' (IA)'));if(S.sec)log('Secundaria: '+pretty(S.sec.name));[H,A].forEach(p=>{if(S.adv&&S.adv[p])log((p===H?'Tu':'Su')+' Ventaja: '+pretty(S.adv[p].name))});if(o.net&&NET)NET.send({t:'init',S:root.Engine.redact(S,1)});render()}
  // filtro de unidades elegibles según fase
  function eligible(){const P=S.players[H];const al=root.Engine.alive(S,H);
   if(S.pend&&S.pend.length){const pd=S.pend[0];return pd.p===H&&pd.k==='units'?pd.cand:[]}

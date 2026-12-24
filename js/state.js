@@ -1057,6 +1057,8 @@ function migrate(D,S){
  if(S.cur){if(!S.units[S.cur.uid])return 'la unidad activa no existe';if(!Array.isArray(S.cur.done))S.cur.done=[];if(typeof S.cur.actions!=='number')return 'faltan las acciones de la unidad activa'}
  if(S.mission){if(!Array.isArray(S.mission.poi))S.mission.poi=[];if(S.mission.t!==undefined&&!Array.isArray(S.mission.t))return 'mapa de misión inválido';if(S.mission.t===undefined&&/./.test(String(S.mission.name||'x')))return 'mapa de misión ausente'}
  return null}
-const API={migrate,wingmanScan,canSpur,coldTrigger,drawOk,independentStart,tourReport,grFree,grDelta,startCommand,acnCheck,endPhase3,lostUpgrades,freePos,newLeaderAsk,secretMissionGain,secretMissionScore,cmdReqOk,cardNeed,speedOf,ordersFor,nominees,namedUnits,cardKey,newGame,apply,Mission,testFree,meleeAdvance,meleeContacts,ucardActions,applyIndep:(U,t)=>applyIndep(U,t),rangedOnly,mkX,rankOf,hasCommander,parseOrders,matchesFilter,rnd,alive,RANKS};
+// Vista del estado para un jugador remoto (modo en línea): oculta la mano del rival (se conserva su longitud), su carta elegida sin revelar y la semilla del azar (si no, el invitado podría prever los dados)
+function redact(S,viewer){const R=JSON.parse(JSON.stringify(S));const o=1-viewer,P=R.players[o];if(P){if(Array.isArray(P.hand))P.hand=P.hand.map(()=>-1);if(R.phase==='command'&&R.sub==='select'&&P.played!==null&&P.played!==undefined)P.played=-1}R.rng=0;return R}
+const API={redact,migrate,wingmanScan,canSpur,coldTrigger,drawOk,independentStart,tourReport,grFree,grDelta,startCommand,acnCheck,endPhase3,lostUpgrades,freePos,newLeaderAsk,secretMissionGain,secretMissionScore,cmdReqOk,cardNeed,speedOf,ordersFor,nominees,namedUnits,cardKey,newGame,apply,Mission,testFree,meleeAdvance,meleeContacts,ucardActions,applyIndep:(U,t)=>applyIndep(U,t),rangedOnly,mkX,rankOf,hasCommander,parseOrders,matchesFilter,rnd,alive,RANKS};
 if(typeof module!=='undefined')module.exports=API;else root.Engine=API;
 })(this);
