@@ -103,3 +103,4 @@ cd ../oracle85 && node geometry_oracle.js | tail -3
 cd ../oracle86 && N=300 node los_meta_oracle.js | tail -3
 cd ../oracle87 && node arcs_move_oracle.js | tail -3
 cd ../oracle88 && GAMES=2 node frame_oracle.js | tail -3
+cd ../oracle89 && NSAMP=1500 STRIDE=6 node stat_oracle.js | tail -3
