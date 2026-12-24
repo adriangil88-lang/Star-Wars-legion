@@ -517,7 +517,9 @@ function aiFeasible0(D,S){const u=S.units[S.cur.uid],L=S.cur.aiList||[];
  return false}
 // "Within" a nivel de unidad (glosario p.12): basta 1 miniatura de cada unidad dentro del alcance
 function unitWithin(D,S,a,b,d){const A=S.units[a],B=S.units[b];return A.minis.some((m,i)=>!m.dead&&B.minis.some((n,j)=>!n.dead&&Geo.gap(Attack.miniShape(D,A,i).shape,Attack.miniShape(D,B,j).shape)<=d+0.001))}
-function withinFoes(D,S,uid,d){const u=S.units[uid];const li=u.minis.findIndex(m=>!m.dead);if(li<0)return [];const lm=Attack.miniShape(D,u,li).shape;
+function withinFoes(D,S,uid,d){const u=S.units[uid];const li=u.minis.findIndex(m=>!m.dead);if(li<0)return [];if(!u.deployed||u.minis[li].x===null||u.minis[li].x===undefined)return [];
+ // (una unidad aún fuera del campo, en reserva, no está a Range de nadie: antes se medía desde (0,0))
+ const lm=Attack.miniShape(D,u,li).shape;
  return Object.keys(S.units).filter(id=>{const V=S.units[id];return V.owner!==u.owner&&!V.defeated&&V.deployed&&V.minis.some((m,i)=>!m.dead&&Geo.gap(lm,Attack.miniShape(D,V,i).shape)<=d+0.001)})}
 // Unstoppable (Nov-2026, legion.takras.net/unstoppable): puede activarse con 1 o menos fichas de Orden, nunca más de 1 boca arriba, añade a la reserva una ficha extra de su Rango y cuenta como dos unidades para la Pass Pool
 const isUnst=(D,u)=>Attack.hasK(D,u,/^Unstoppable$/i);
