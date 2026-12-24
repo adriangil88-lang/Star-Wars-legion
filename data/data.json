@@ -6563,7 +6563,7 @@
    "title": "Nurse and Protect",
    "type": "Droid Trooper",
    "size": "small",
-   "points": 105,
+   "points": 93,
    "speed": 2,
    "rank": "Operative",
    "upgrades": {
@@ -11711,7 +11711,7 @@
    "title": "Trandoshan Terror",
    "type": "Trooper",
    "size": "small",
-   "points": 105,
+   "points": 96,
    "speed": 2,
    "rank": "Operative",
    "upgrades": {
