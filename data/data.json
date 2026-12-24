@@ -24315,9 +24315,6 @@
    "points": 10,
    "restr": {
     "include": {
-     "faction": [
-      "Rebel"
-     ],
      "unit": [
       "The Bad Batch"
      ]

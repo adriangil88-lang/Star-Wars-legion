@@ -87,3 +87,4 @@ cd ../oracle69 && node behav_oracle.js | tail -3
 cd ../oracle70 && node cards2_oracle.js | tail -3
 cd ../oracle71 && node cards3_oracle.js | tail -3
 cd ../oracle72 && SEEDS=1 node cardsmoke_oracle.js | tail -3
+cd ../oracle73 && PART=unit node upunit_oracle.js | tail -3
