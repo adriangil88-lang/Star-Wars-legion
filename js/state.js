@@ -24,7 +24,7 @@ function parseOrders(s){s=(s||'').replace(/\?/g,'').replace(/HAN\s*&\s*CHEWIE/ig
  if(m&&!/&|\?|\bAND\b/.test(s))return {n:+m[1],filter:m[2]?m[2].toUpperCase():null,named:[]};
  if(!s||/NO UNITS/i.test(s))return {n:0,filter:null,named:[]};
  if(/^EACH ELIGIBLE UNIT$/i.test(s))return {n:99,filter:null,named:[]};
- {const g=/^(\d+)\s+(.+?)(?:\s+UNITS?)?\s*(?:&|\bAND\b)\s*(\d+)\s+(?:(.+?)\s+)?UNITS?$/i.exec(s);if(g)return {n:+g[1]+ +g[3],filter:(g[2]+' OR '+(g[4]||'')).toUpperCase(),named:[],groups:[{n:+g[1],f:g[2].toUpperCase()},{n:+g[3],f:(g[4]||'').toUpperCase()}]}}
+ {const g=/^(\d+)\s+(.+?)(?:\s+UNITS?)?\s*(?:&|\bAND\b)\s*(\d+)\s+(?:(.+?)\s+)?UNITS?$/i.exec(s);if(g)return {n:+g[1]+ +g[3],filter:(g[4]?g[2]+' OR '+g[4]:'').toUpperCase(),named:[],groups:[{n:+g[1],f:g[2].toUpperCase()},{n:+g[3],f:(g[4]||'').toUpperCase()}]}}
  if(/\?/.test(s)||/^\d/.test(s)||/EACH/i.test(s))return {n:0,filter:null,named:[],unknown:true};
  const parts=s.split(/\s*&\s*/);let n=0,filter=null;const named=[];let any=false;
  for(const p of parts){const g=/^(\d+)\s*(.*?)\s*(UNITS?|TROOPERS)$/i.exec(p);

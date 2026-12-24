@@ -81,5 +81,8 @@ const clone=S=>JSON.parse(JSON.stringify(S));
 {let used=0,tot=0,imm=0,mx=0;for(let k=0;k<80;k++){const S=mk('Separatist',['B1 Battle Droids','General Grievous'],'Rebel',['Rebel Troopers'],'Tactical Download');CC.onReveal(D,S,X(),[]);const dd=U(S,0,0),at=U(S,1,0);place(dd,10,10);place(at,10,22);const ch=A.autoChoices(D,S,at.uid,dd.uid);if(!ch)break;const b=S.units['tdl0'].tokens.dodge;try{A.resolve(D,S,Math.random,at.uid,dd.uid,ch,{autoWound:true,noAsk:true})}catch(e){}
   const sp=b-S.units['tdl0'].tokens.dodge;tot++;if(sp>0){used++;mx=Math.max(mx,sp);imm+=(dd.tokens.immobilize||0)}}
  ok(used>0,'Tactical Download (defensa): el Droid Trooper gasta un Dodge de la carta ('+used+'/'+tot+')');ok(mx<=1,'Tactical Download (defensa): máx. 1 ficha por defensa ('+mx+')');ok(imm>=used,'Tactical Download (defensa): 1 Inmovilización por ficha gastada ('+imm+'/'+used+')')}
+
+// Battlefield Reconnaissance: "1 Special Forces & 1 unit" => la segunda orden es para CUALQUIER unidad (regresión: el filtro global «SPECIAL FORCES OR » rechazaba unidades normales)
+{const o=require(J+'state.js').parseOrders?require(J+'state.js').parseOrders(D.commands[ci('Battlefield Reconnaissance')].units):null;if(o){ok(o.groups&&o.groups.length===2&&o.n===2,'BR: dos grupos y 2 órdenes');ok(!o.filter,'BR: sin filtro global (cualquier unidad vale para el 2º grupo): "'+o.filter+'"')}else UNV.push('BR: parseOrders no exportado')}
 console.log('UNVERIFIED: '+UNV.length);if(process.env.LIST)UNV.forEach(x=>console.log('  - '+x));
 console.log('ORÁCULO 71 (cartas personales, 3ª pasada): '+n+' comprobaciones');console.log(bad?bad+' VIOLACIONES':'SIN VIOLACIONES');

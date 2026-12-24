@@ -107,7 +107,7 @@ function easy(D,S,p,r){
   if(S.sub==='issue'){if(S.turn!==p)return null;const o=Engine.ordersFor(D,S,p);
    let nm=Engine.namedUnits(D,S,p,o).filter(id=>!S.units[id].order&&CardFx.canBeIssued(D,S,id));if(o.any)nm=nm.slice(0,1);
    const sf=CardCmd.selfIssue(D,S,p,D.commands[P.played]).filter(id=>CardFx.canBeIssued(D,S,id)&&!nm.includes(id));
-   const elig=Engine.alive(S,p).filter(id=>!S.units[id].order&&!nm.includes(id)&&!sf.includes(id)&&Engine.matchesFilter(D.units[S.units[id].def],o.filter)&&CardFx.canBeIssued(D,S,id));
+   const elig=Engine.alive(S,p).filter(id=>!S.units[id].order&&!nm.includes(id)&&!sf.includes(id)&&(o.groups?o.groups.some(g=>Engine.matchesFilter(D.units[S.units[id].def],g.f)):Engine.matchesFilter(D.units[S.units[id].def],o.filter))&&CardFx.canBeIssued(D,S,id));
    if(o.groups){const ch=nm.slice();const used=new Set();o.groups.forEach(g=>{const c=elig.filter(id=>!used.has(id)&&Engine.matchesFilter(D.units[S.units[id].def],g.f));c.slice(0,g.n).forEach(id=>{used.add(id);ch.push(id)})});return {t:'issue',p,uids:ch.concat(sf)}}
    const n=Math.min(o.n,elig.length);const ch=nm.slice();const n2=n+nm.length;const pool=elig.slice();while(ch.length<n2){const q=A2g().itemPick(S,p,LV,r,'ord',pool,id=>lblU(D,S,id));pool.splice(pool.indexOf(q),1);ch.push(q)}return {t:'issue',p,uids:ch.concat(sf)}}
   return null}
