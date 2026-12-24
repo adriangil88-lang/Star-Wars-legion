@@ -14,12 +14,12 @@ function baseShape(size,x,y,ang){ // devuelve {type,...}
  const [w,h]=b,c=Math.cos(ang||0),s=Math.sin(ang||0),hw=w/2,hh=h/2;
  const pts=[[-hh,-hw],[hh,-hw],[hh,hw],[-hh,hw]].map(([px,py])=>[x+px*c-py*s,y+px*s+py*c]);
  return {t:'p',pts,x,y};}
-function segDist(a,b,c,d){ // distancia mínima entre segmentos ab y cd
- const dp=(p,q,r)=>{const vx=r[0]-q[0],vy=r[1]-q[1],L=vx*vx+vy*vy;let t=L?((p[0]-q[0])*vx+(p[1]-q[1])*vy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-(q[0]+t*vx),p[1]-(q[1]+t*vy))};
- const cr=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
- const o1=cr(a,b,c),o2=cr(a,b,d),o3=cr(c,d,a),o4=cr(c,d,b);
+const dp_=(p,q,r)=>{const vx=r[0]-q[0],vy=r[1]-q[1],L=vx*vx+vy*vy;let t=L?((p[0]-q[0])*vx+(p[1]-q[1])*vy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-(q[0]+t*vx),p[1]-(q[1]+t*vy))};
+const cr_=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+function segDist(a,b,c,d){ // distancia mínima entre segmentos ab y cd (funciones auxiliares fuera: no se crean closures en cada llamada, mismo resultado bit a bit)
+ const o1=cr_(a,b,c),o2=cr_(a,b,d),o3=cr_(c,d,a),o4=cr_(c,d,b);
  if(o1*o2<0&&o3*o4<0)return 0;
- return Math.min(dp(a,c,d),dp(b,c,d),dp(c,a,b),dp(d,a,b));}
+ return Math.min(dp_(a,c,d),dp_(b,c,d),dp_(c,a,b),dp_(d,a,b));}
 function inPoly(p,pts){let ins=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])ins=!ins}return ins}
 function polyDist(P,Q){let m=Infinity;for(let i=0;i<P.length;i++)for(let j=0;j<Q.length;j++)m=Math.min(m,segDist(P[i],P[(i+1)%P.length],Q[j],Q[(j+1)%Q.length]));
  if(inPoly(P[0],Q)||inPoly(Q[0],P))return 0;return m}
