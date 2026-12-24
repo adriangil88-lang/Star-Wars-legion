@@ -81,8 +81,8 @@ function rays(A,B,W,dense){const tr=W&&W.terrain;if(!RC||!tr||typeof tr!=='objec
  let r=c.m.get(k);if(r===undefined){r=rays0(A,B,W,dense);if(c.m.size>20000)c.m.clear();c.m.set(k,r)}return r}
 function rays0(A,B,W,dense){W=wp(W);const bl=relevantBlockers(A,B,W).filter(t=>nearSeg(t,A,B));const Tn=TER();const zA=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},A.shape):0,zB=Tn&&(W.terrain||[]).length?Tn.elev({terrain:W.terrain},B.shape):0;const SA=samples(A,zA,dense),SB=samples(B,zB,dense);const res=[];
  if(!bl.length){res.length=SA.length*SB.length;res.fill(null);return res}
- const memo=new Map();for(const a of SA)for(const b of SB){const hit=bl.find(t=>blockedBy(a,b,t,memo));res.push(hit||null)}
- return res}
+ const memo=new Map(),all=[];for(const a of SA)for(const b of SB){const hits=bl.filter(t=>blockedBy(a,b,t,memo));res.push(hits.find(t=>t.cover==='heavy')||hits[0]||null);all.push(hits)} // un rayo puede cruzar varias piezas: se guardan todas (Obscured/Cobertura no dependen del orden de las piezas; la pesada manda)
+ Object.defineProperty(res,'all',{value:all,enumerable:false});return res}
 // Bloqueo total EXACTO en la práctica: muestreo normal, denso y fino (64 puntos de borde x 8 alturas); un rayo libre en cualquiera de ellos = hay LOS (rendijas incluidas)
 function convex(P){let sg=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],c=P[(i+2)%P.length],z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(Math.abs(z)<1e-12)continue;if(sg&&Math.sign(z)!==sg)return false;sg=Math.sign(z)}return true}
 // Refinamiento fino solo cuando un bloqueo total podría ser una rendija: varias piezas distintas, pieza cóncava o pieza más baja que la silueta.
@@ -95,19 +95,19 @@ function fullyBlocked(A,B,W){ // con caché: mismo terreno (misma tabla), mismas
  const k=sg(A)+'|'+sg(B)+'|'+poisKey(W)+'|'+(W.blockers||[]).map(v=>v.shape?sg(v):(v.id+':'+JSON.stringify(v.poly))).map(x=>x).join(',');
  let r=c.m.get(k);if(r===undefined){r=fullyBlocked0(A,B,W);if(c.m.size>20000)c.m.clear();c.m.set(k,r)}return r}
 function fullyBlocked0(A,B,W){if(!rays(A,B,W).every(r=>r!==null))return false;const R=rays(A,B,W,true);if(R.some(r=>r===null))return false;
- const ids=new Set(R.map(t=>t.id));let risky=ids.size>1;if(!risky){const t=R[0];risky=!convex(t.poly)||t.h<=Math.max(silHeight(A),silHeight(B))+(TER()&&W&&(W.terrain||[]).length?Math.max(TER().elev({terrain:W.terrain},A.shape),TER().elev({terrain:W.terrain},B.shape)):0)}
- return risky?!fineFree(A,B,W):true}
+ const ids=new Set(R.map(t=>t.id));/* exacto: nunca se supone que una sola pieza alta y convexa no deja rendijas (el muestreo denso puede perder un rayo rasante justo por fuera de la pieza); siempre se comprueba el muestreo fino (en caché y con salida temprana) */ return !fineFree(A,B,W)}
 function hasLOS(A,B,W){return !fullyBlocked(A,B,W)}
 // Obscured (defensor B visto desde líder atacante A): bloqueo total, o algún rayo bloqueado por terreno que A no toca y que está a <= Half-Range de B
 function obscured(A,B,W){const R=rays(A,B,W,true);
  if(fullyBlocked(A,B,W))return true;
- return R.some(t=>t&&!t.veh&&!touches(A,t)&&distToTerrain(B,t)<=G.HALF)||(overlappingArea(B,W))}
+ return allHits(R).some(t=>!t.veh&&!touches(A,t)&&distToTerrain(B,t)<=G.HALF)||(overlappingArea(B,W))}
+function allHits(R){const o=[];const A_=R.all||R.map(t=>t?[t]:[]);for(const h of A_)for(const t of h)if(!o.includes(t))o.push(t);return o}
 function overlappingArea(B,W){return (W.terrain||[]).some(t=>t.type==='area'&&overlapsTerrain(B,t))}
 // Cobertura de una unidad defensora: obscured >= mitad -> cobertura; heavy si alguna obscured por terreno heavy; si no light
 function coverOf(leader,defMinis,W){let n=0,heavy=false;
  W=wp(W);
  for(const m of defMinis){const R=rays(leader,m,W,true);const blockedAll=fullyBlocked(leader,m,W);
-  const q=R.filter(t=>t&&!touches(leader,t)&&distToTerrain(m,t)<=G.HALF);
+  const q=allHits(R).filter(t=>!touches(leader,t)&&distToTerrain(m,t)<=G.HALF);
   const area=(W.terrain||[]).filter(t=>t.type==='area'&&overlapsTerrain(m,t));
   if(blockedAll||q.length||area.length){n++;const ts=q.concat(area);if(ts.some(t=>t.cover==='heavy'))heavy=true}}
  const half=n*2>=defMinis.length&&n>0;
