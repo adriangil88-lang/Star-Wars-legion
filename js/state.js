@@ -1033,6 +1033,29 @@ function cmdReqOk(D,card,defs){const r=card&&card.req;if(!r)return true;
 const m=/^Mercenary\s+(.+)$/i.exec(String(r).trim());if(!m)return true;
  const want=RANKS.filter(k=>new RegExp('\\b'+k+'\\b','i').test(m[1]));if(!want.length)return true;if(!defs)return false;
  return defs.some(i=>{const u=D.units[i];return u&&(u.faction==='MERCENARY'||(u.kw||[]).some(k=>/^Mercenary/i.test(k)))&&want.includes(u.rank)})}
-const API={wingmanScan,canSpur,coldTrigger,drawOk,independentStart,tourReport,grFree,grDelta,startCommand,acnCheck,endPhase3,lostUpgrades,freePos,newLeaderAsk,secretMissionGain,secretMissionScore,cmdReqOk,cardNeed,speedOf,ordersFor,nominees,namedUnits,cardKey,newGame,apply,Mission,testFree,meleeAdvance,meleeContacts,ucardActions,applyIndep:(U,t)=>applyIndep(U,t),rangedOnly,mkX,rankOf,hasCommander,parseOrders,matchesFilter,rnd,alive,RANKS};
+// Compatibilidad de partidas guardadas: rellena los campos básicos que una versión anterior pudo no guardar y devuelve null si el estado es utilizable,
+// o el motivo si no se puede reanudar (la interfaz descarta entonces esa partida guardada en vez de dejar la app rota).
+function migrate(D,S){
+ if(!S||typeof S!=='object'||Array.isArray(S))return 'estado no es un objeto';
+ if(!S.units||typeof S.units!=='object'||!Object.keys(S.units).length)return 'sin unidades';
+ if(!Array.isArray(S.players)||S.players.length!==2)return 'jugadores inválidos';
+ if(typeof S.phase!=='string'||typeof S.round!=='number')return 'fase o ronda inválidas';
+ if(S.format===undefined)S.format='standard';if(S.blue===undefined)S.blue=0;
+ if(!Array.isArray(S.passed))S.passed=[false,false];if(!Array.isArray(S.lastPass))S.lastPass=[false,false];if(!Array.isArray(S.vp))S.vp=[0,0];
+ if(!Array.isArray(S.log))S.log=[];if(!Array.isArray(S.terrain))S.terrain=[];if(!Array.isArray(S.pend))S.pend=[];if(!Array.isArray(S.objs))S.objs=[];
+ if(S.turn===undefined){if(S.phase==='activation')return 'falta el turno en activación';S.turn=null}
+ if(typeof S.sub!=='string')return 'falta la subfase';if(S.cur===undefined)S.cur=null;if(S.sub==='acting'&&!S.cur)return 'falta la unidad activa';if(S.drawn===undefined){if(S.sub==='drawn')return 'falta el token robado';S.drawn=null}
+ for(const id in S.units){const u=S.units[id];if(!u||typeof u!=='object')return 'unidad '+id+' inválida';
+  if(u.uid===undefined)u.uid=id;if(!D.units[u.def])return 'unidad '+id+': definición inexistente';if(u.owner!==0&&u.owner!==1)return 'unidad '+id+': dueño inválido';
+  if(!Array.isArray(u.minis)||!u.minis.length)return 'unidad '+id+': sin miniaturas';
+  for(const m of u.minis){if(!m||typeof m!=='object')return 'unidad '+id+': miniatura inválida';if(m.x===undefined)m.x=null;if(m.y===undefined)m.y=null;if(typeof m.ang!=='number')m.ang=0;if(typeof m.wounds!=='number')m.wounds=0}
+  if(!Array.isArray(u.upgrades))u.upgrades=[];if(typeof u.deployed!=='boolean')u.deployed=!!u.minis.some(m=>m.x!==null);if(typeof u.defeated!=='boolean')u.defeated=u.minis.every(m=>m.dead);if(u.deployed&&!u.defeated&&u.minis.some(m=>!m.dead&&(m.x===null||m.y===null)))return 'unidad '+id+': miniatura desplegada sin posición';if(typeof u.activated!=='boolean')u.activated=false;if(u.order===undefined)u.order=null;
+  u.tokens=Object.assign({suppression:0,aim:0,dodge:0,surge:0,standby:0},u.tokens&&typeof u.tokens==='object'?u.tokens:{})}
+ for(let i=0;i<2;i++){const P=S.players[i];if(!P||typeof P!=='object')return 'jugador inválido';if(!Array.isArray(P.hand)||!Array.isArray(P.discard))return 'jugador '+i+': mano o descartes ausentes';if(P.played===undefined)P.played=null;if(!Array.isArray(P.pool))P.pool=[];if(typeof P.pass!=='number')P.pass=0;if(!Array.isArray(P.orderedBy))P.orderedBy=[];if(P.commander===undefined)P.commander=null;if(!Array.isArray(P.assets))P.assets=[];
+  if(!Array.isArray(P.units))P.units=Object.keys(S.units).filter(id=>S.units[id].owner===i)}
+ if(S.cur){if(!S.units[S.cur.uid])return 'la unidad activa no existe';if(!Array.isArray(S.cur.done))S.cur.done=[];if(typeof S.cur.actions!=='number')return 'faltan las acciones de la unidad activa'}
+ if(S.mission){if(!Array.isArray(S.mission.poi))S.mission.poi=[];if(S.mission.t!==undefined&&!Array.isArray(S.mission.t))return 'mapa de misión inválido';if(S.mission.t===undefined&&/./.test(String(S.mission.name||'x')))return 'mapa de misión ausente'}
+ return null}
+const API={migrate,wingmanScan,canSpur,coldTrigger,drawOk,independentStart,tourReport,grFree,grDelta,startCommand,acnCheck,endPhase3,lostUpgrades,freePos,newLeaderAsk,secretMissionGain,secretMissionScore,cmdReqOk,cardNeed,speedOf,ordersFor,nominees,namedUnits,cardKey,newGame,apply,Mission,testFree,meleeAdvance,meleeContacts,ucardActions,applyIndep:(U,t)=>applyIndep(U,t),rangedOnly,mkX,rankOf,hasCommander,parseOrders,matchesFilter,rnd,alive,RANKS};
 if(typeof module!=='undefined')module.exports=API;else root.Engine=API;
 })(this);

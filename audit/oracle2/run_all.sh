@@ -94,3 +94,4 @@ cd ../oracle76 && node offline_oracle.js | tail -3
 cd ../oracle77 && node l10n_oracle.js | tail -3
 cd ../oracle78 && GAMES=3 node --expose-gc perf_oracle.js | tail -6
 cd ../oracle79 && GAMES=4 node brain_oracle.js | tail -3
+cd ../oracle80 && MODES=del GAMES=1 node save_oracle.js | tail -3
