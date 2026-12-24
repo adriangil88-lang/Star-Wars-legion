@@ -53,11 +53,22 @@ function canMoveTo(startShape,endShape,speed,mod,notched){const L=templateLen(Ma
 // Cohesión: cada miniatura a <= Half-Range del líder
 function cohesionOk(leader,others){return others.every(o=>withinHalf(leader,o))}
 // penetración real (>0.02"): el contacto de bases NO cuenta como solape
-function crossSeg(a,b,c,d){const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0}
+// Cruce de segmentos con la misma tolerancia de contacto que los círculos (0.02"): un extremo a menos de 0.02" de la recta del otro
+// segmento es contacto, no cruce (evita que el ruido de coma flotante rechace bases polígonales exactamente en contacto).
+function crossSeg(a,b,c,d){const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);const E=0.02;
+ const dd=(p,q,r)=>{const L=Math.hypot(q[0]-p[0],q[1]-p[1])||1;return o(p,q,r)/L};
+ const c1=dd(a,b,c),d1=dd(a,b,d),a1=dd(c,d,a),b1=dd(c,d,b);
+ return c1*d1<0&&a1*b1<0&&Math.min(Math.abs(c1),Math.abs(d1),Math.abs(a1),Math.abs(b1))>E}
+function convex(P){let sg=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],c=P[(i+2)%P.length];const z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(Math.abs(z)<1e-12)continue;const t=z>0?1:-1;if(sg&&t!==sg)return false;sg=t}return P.length>=3}
+// profundidad de solape de dos polígonos convexos (>0 solapan; <=0 separados o tocándose): mínimo sobre los ejes de las aristas del solape de proyecciones
+function satDepth(P,Q){let m=Infinity;for(const poly of [P,Q])for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];let nx=-(b[1]-a[1]),ny=b[0]-a[0];const L=Math.hypot(nx,ny);if(!L)continue;nx/=L;ny/=L;
+ let a1=Infinity,a2=-Infinity,b1=Infinity,b2=-Infinity;for(const p of P){const d=p[0]*nx+p[1]*ny;if(d<a1)a1=d;if(d>a2)a2=d}for(const p of Q){const d=p[0]*nx+p[1]*ny;if(d<b1)b1=d;if(d>b2)b2=d}
+ const o=Math.min(a2,b2)-Math.max(a1,b1);if(o<m)m=o}return m}
 function overlap(A,B){const E=0.02;
  if(A.t==='c'&&B.t==='c')return Math.hypot(A.x-B.x,A.y-B.y)<A.r+B.r-E;
  if(A.t==='c')return inPoly([A.x,A.y],B.pts)||pointPolyDist([A.x,A.y],B.pts)<A.r-E;
  if(B.t==='c')return overlap(B,A);
+ if(convex(A.pts)&&convex(B.pts))return satDepth(A.pts,B.pts)>E; // polígonos convexos (peanas): profundidad de penetración mínima por ejes separadores (cubre también bordes colineales y peanas idénticas)
  for(let i=0;i<A.pts.length;i++)for(let j=0;j<B.pts.length;j++)if(crossSeg(A.pts[i],A.pts[(i+1)%A.pts.length],B.pts[j],B.pts[(j+1)%B.pts.length]))return true;
  const deep=(P,Q)=>P.some(p=>inPoly(p,Q)&&pointPolyDist(p,Q)===0&&Math.min(...Q.map((q,k)=>segDist(p,p,q,Q[(k+1)%Q.length])))>E);
  return deep(A.pts,B.pts)||deep(B.pts,A.pts)}
