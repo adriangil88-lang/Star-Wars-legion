@@ -68,6 +68,18 @@ const clone=S=>JSON.parse(JSON.stringify(S));
  // al jugarla: Stationary, Standby 1, armas Versatile (permanentes)
  const S4=mk('Mercenary',['Paz Vizsla','Mandalorian Warriors'],'Rebel',['Rebel Troopers','Luke Skywalker'],'Go, There Are Too Many...');const pz=U(S4,0,0);place(pz,10,10);place(U(S4,1,0),10,14);place(U(S4,1,1),10,16);CC.onReveal(D,S4,X(),[]);
  ok(A.ukw(D,S4.units[pz.uid]).includes('Stationary'),'Go There Are Too Many: Paz gana Stationary');ok((S4.units[pz.uid].tokens.standby||0)>=1,'Go There Are Too Many: Paz gana 1 Standby');ok((S4.units[pz.uid].wkPerm||[]).includes('Versatile'),'Go There Are Too Many: sus armas ganan Versatile')}
-UNV.push('Tactical Download: el gasto de fichas de la carta durante el ataque/defensa y las fichas Immobilize no tienen escenario propio (las cubre la auditoría de ataque general)');
+
+// Tactical Download en ataque real: un Droid Trooper aliado puede gastar 1 ficha de la carta (Aim) como si fuese suya y gana 1 Inmovilización; otras unidades no
+{const mkT=(atkName,f0)=>{const S=mk(f0,[atkName,'General Grievous'],'Rebel',['Rebel Troopers'],'Tactical Download');CC.onReveal(D,S,X(),[]);const a=U(S,0,0),d=U(S,1,0);place(a,10,10);place(d,10,22);return {S,a,d}};
+ let used=0,tot=0,imm=0,spentMax=0,ctrlUsed=0;
+ for(let k=0;k<60;k++){const {S,a,d}=mkT('B1 Battle Droids','Separatist');const ch=A.autoChoices(D,S,a.uid,d.uid);if(!ch){ok(false,'TD: sin armas en alcance');break}const before=S.units['tdl0'].tokens.aim;let r;try{r=A.resolve(D,S,Math.random,a.uid,d.uid,ch,{autoWound:true,noAsk:true})}catch(e){r={events:[],error:'ask'}}
+  const spent=before-S.units['tdl0'].tokens.aim;tot++;if(spent>0){used++;imm+=(a.tokens.immobilize||0);spentMax=Math.max(spentMax,spent)}
+  const T2=mkT('Stormtroopers','Empire');const ch2=A.autoChoices(D,T2.S,T2.a.uid,T2.d.uid);if(ch2){const b2=T2.S.units['tdl0']?T2.S.units['tdl0'].tokens.aim:null;try{A.resolve(D,T2.S,Math.random,T2.a.uid,T2.d.uid,ch2,{autoWound:true,noAsk:true})}catch(e){}if(b2!==null&&T2.S.units['tdl0'].tokens.aim<b2)ctrlUsed++}}
+ ok(used>0,'Tactical Download: un Droid Trooper llega a gastar una ficha de la carta en el ataque ('+used+'/'+tot+')');ok(spentMax<=1,'Tactical Download: como mucho 1 ficha de la carta por ataque (máx. '+spentMax+')');ok(used===0||imm>=used,'Tactical Download: cada ficha gastada da 1 Inmovilización ('+imm+'/'+used+')');ok(ctrlUsed===0,'Tactical Download: unidad que no es Droid Trooper ni AI no puede usarla ('+ctrlUsed+')')}
+
+// Tactical Download en defensa: el Droid Trooper defensor gasta como mucho 1 Dodge de la carta y gana 1 Inmovilización
+{let used=0,tot=0,imm=0,mx=0;for(let k=0;k<80;k++){const S=mk('Separatist',['B1 Battle Droids','General Grievous'],'Rebel',['Rebel Troopers'],'Tactical Download');CC.onReveal(D,S,X(),[]);const dd=U(S,0,0),at=U(S,1,0);place(dd,10,10);place(at,10,22);const ch=A.autoChoices(D,S,at.uid,dd.uid);if(!ch)break;const b=S.units['tdl0'].tokens.dodge;try{A.resolve(D,S,Math.random,at.uid,dd.uid,ch,{autoWound:true,noAsk:true})}catch(e){}
+  const sp=b-S.units['tdl0'].tokens.dodge;tot++;if(sp>0){used++;mx=Math.max(mx,sp);imm+=(dd.tokens.immobilize||0)}}
+ ok(used>0,'Tactical Download (defensa): el Droid Trooper gasta un Dodge de la carta ('+used+'/'+tot+')');ok(mx<=1,'Tactical Download (defensa): máx. 1 ficha por defensa ('+mx+')');ok(imm>=used,'Tactical Download (defensa): 1 Inmovilización por ficha gastada ('+imm+'/'+used+')')}
 console.log('UNVERIFIED: '+UNV.length);if(process.env.LIST)UNV.forEach(x=>console.log('  - '+x));
 console.log('ORÁCULO 71 (cartas personales, 3ª pasada): '+n+' comprobaciones');console.log(bad?bad+' VIOLACIONES':'SIN VIOLACIONES');
