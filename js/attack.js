@@ -132,6 +132,7 @@ function woundUnit(D,U,n,ev,uid,ask,tag){let rem=n,step=0;const dead0=U.minis.fi
  if(U.minis.every(m=>m.dead)){U.defeated=true;U.order=null;ev.push({t:'defeated',unit:uid});return true}
  if(replaceLeader(U))ev.push({t:'newLeader',unit:uid});return false}
 // Guardian X: tropas aliadas a Range 1 y LOS del Guardian; devuelve los guardianes posibles (sin Suppression >= Coraje)
+const CC_={motActive:(D,S,p)=>{const C=req('./cardcmd.js')||root.CardCmd;return C.motActive(D,S,p)}};
 function guardians(D,S,defId,po,melee){const B=S.units[defId];if(!/Trooper$/.test(D.units[B.def].type.trim()))return [];const out=[];
  if(ukw(D,B).some(k=>/^Guardian/i.test(k))&&S.players[B.owner].armyAff!=='Clan Wren')return []; // una unidad no puede usar Guardian X si el defensor también tiene Guardian X (Mandalorian Clans, Wren: sí puede)
  const R1=(X,Y)=>{const xm=liveMinis(D,X),ym=liveMinis(D,Y);for(const a of xm)for(const b of ym)if(Geo.gap(a.shape,b.shape)<=6.001&&Los.hasLOS(a,b,po.W))return true;return false};
@@ -370,9 +371,10 @@ val=Math.max(0,Math.min(2,val)-cvRed); // p.12: los efectos que mejoran la Cober
   const cut=armor?Math.min(armor,hits):hits;hits-=cut;ev.push({t:'armor',cut,impact:imp})}
 // Backup (p.31): Trooper defensor de rango Commander/Operative, ataque a distancia cuyo líder atacante no está a Range 2: si está a media distancia y con LOS
 // del líder de una unidad aliada Corps Trooper no Suprimida (ni Incognito), puede anular hasta 2 impactos.
- if(ranged&&hits>0&&!(hasK(D,B,/^Guardian/i)&&S.players[B.owner].armyAff!=='Clan Wren')&&!hasK(D,B,/^We.re Not Regs$/i)&&!(S.players[B.owner].played!==null&&D.commands[S.players[B.owner].played].name==='Reckless Diversion'&&B.order&&B.order.faceup&&/Trooper$/.test(dB.type.trim()))&&/Trooper$/.test(dB.type.trim())&&['Commander','Operative'].includes(B.rank||dB.rank)&&po.gapLeader>12.001){
+ const motV=CC_.motActive(D,S,B.owner)&&/^Darth Vader$/.test(dB.name),motT=CC_.motActive(D,S,B.owner)&&/^Grand Moff Tarkin$/.test(dB.name);
+ if(ranged&&hits>0&&!(hasK(D,B,/^Guardian/i)&&!motV&&S.players[B.owner].armyAff!=='Clan Wren')&&!hasK(D,B,/^We.re Not Regs$/i)&&!(S.players[B.owner].played!==null&&D.commands[S.players[B.owner].played].name==='Reckless Diversion'&&B.order&&B.order.faceup&&/Trooper$/.test(dB.type.trim()))&&/Trooper$/.test(dB.type.trim())&&['Commander','Operative'].includes(B.rank||dB.rank)&&(po.gapLeader>12.001||motT)){
   const bl=liveMinis(D,B)[0];let prov=null;
-  for(const id in S.units){const V=S.units[id];if(id===defId||V.owner!==B.owner||V.defeated||!V.deployed||tfx(V,'Compromised'))continue;const dv=D.units[V.def];
+  for(const id in S.units){const V=S.units[id];if(id===defId||V.owner!==B.owner||V.defeated||!V.deployed||tfx(V,'Compromised'))continue;const dv=D.units[V.def];if(motT&&po.gapLeader<=12.001&&!/^Darth Vader$/.test(dv.name))continue;
    {const nmB=(dB.name||'').toLowerCase(),tB=dB.type.trim().toLowerCase();const ret=ukw(D,V).some(k=>{const m_=/^Retinue:\s*(.+)$/i.exec(k);if(!m_)return false;const x_=m_[1].trim().toLowerCase();return nmB===x_||nmB.includes(x_)||tB===x_||tB.endsWith(' '+x_)})||(V.stl===defId&&upHas(D,B,'Strike Team Leader'));
    if(!/Trooper$/.test(dv.type.trim())||((V.rank||dv.rank)!=='Corps'&&!ret&&!hasK(D,V,/^Guardian/i)))continue}if(hasK(D,V,/^Incognito$/)&&!V.incogLost)continue;
    const vc=courOf(D,V);if(vc!==null&&vc!==undefined&&vc!==''&&vc!=='-'&&V.tokens.suppression>=vc+(V.cbonus||0))continue;

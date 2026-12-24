@@ -84,3 +84,4 @@ cd ../oracle66 && node models_oracle.js | tail -3
 cd ../oracle67 && node xref_oracle.js | tail -3
 cd ../oracle68 && node personal_oracle.js | tail -3
 cd ../oracle69 && node behav_oracle.js | tail -3
+cd ../oracle70 && node cards2_oracle.js | tail -3
