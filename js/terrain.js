@@ -16,7 +16,9 @@ function distPoly(p,P){if(inPoly(p,P))return 0;let d=Infinity;for(let i=0;i<P.le
 // ¿la peana toca/solapa el polígono?
 function overlaps(s,P){const pts=samplePts(s);if(pts.some(p=>inPoly(p,P)))return true;if(s.t==='c')return distPoly([s.x,s.y],P)<=s.r+eps;
  for(let i=0;i<s.pts.length;i++)for(let j=0;j<P.length;j++)if(Geo.segDist(s.pts[i],s.pts[(i+1)%s.pts.length],P[j],P[(j+1)%P.length])<=eps)return true;return P.some(q=>inPoly(q,s.pts))}
-const inside=(s,P)=>samplePts(s).every(p=>inPoly(p,P)||distPoly(p,P)<=0.02);
+// ¿la peana está COMPLETAMENTE dentro del polígono (tolerancia de contacto 0.02")? Exacto: círculo = centro dentro y distancia al borde >= r-0.02; polígono convexo = vértices dentro y ningún vértice del terreno dentro de la peana
+const inside=(s,P)=>{if(s.t==='c')return (inPoly([s.x,s.y],P)||distPoly([s.x,s.y],P)<=0.02)&&(function(){let m=Infinity;for(let i=0;i<P.length;i++)m=Math.min(m,Geo.segDist([s.x,s.y],[s.x,s.y],P[i],P[(i+1)%P.length]));return m})()>=s.r-0.02-1e-9;
+ return s.pts.every(p=>inPoly(p,P)||distPoly(p,P)<=0.02)&&!P.some(q=>inPoly(q,s.pts)&&Geo.gap({t:'c',x:q[0],y:q[1],r:0},s)===0&&(function(){let m=Infinity;for(let i=0;i<s.pts.length;i++)m=Math.min(m,Geo.segDist(q,q,s.pts[i],s.pts[(i+1)%s.pts.length]));return m})()>0.02)};
 // ¿el corredor de la plantilla (segmento a-b con semiancho w) solapa el polígono?
 function hull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of P.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}lo.pop();up.pop();return lo.concat(up)}
 function toolHits(a,b,w,P){if(inPoly(a,P)||inPoly(b,P))return true;for(let i=0;i<P.length;i++)if(Geo.segDist(a,b,P[i],P[(i+1)%P.length])<=w+eps)return true;return false}

@@ -101,3 +101,4 @@ cd ../oracle83 && GAMES=1 node messages_oracle.js | tail -3
 cd ../oracle84 && GAMES=2 node symmetry_oracle.js | tail -4
 cd ../oracle85 && node geometry_oracle.js | tail -3
 cd ../oracle86 && N=300 node los_meta_oracle.js | tail -3
+cd ../oracle87 && node arcs_move_oracle.js | tail -3

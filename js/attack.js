@@ -18,8 +18,18 @@ function isEngaged(D,S,u){ // Trooper en contacto de base con unidad Trooper ene
 // Electro Gauntlets: Engaged puede Moverse con normalidad si alguna unidad con la que está Engaged tiene Immobilize
 function gauntMove(D,S,u){if(!upHas(D,u,'Electro Gauntlets'))return false;for(const id in S.units){const o=S.units[id];if(o.owner===u.owner||o.defeated||!o.deployed||!/Trooper$/.test(D.units[o.def].type.trim())||!(o.tokens.immobilize>0))continue;for(const x of liveMinis(D,u))for(const y of liveMinis(D,o))if(Geo.inContact(x.shape,y.shape))return true}return false}
 // Arcos de tiro fijos (Fixed: Front/Sides/Rear): el atacante mira hacia su ángulo `ang`; arco Front = ±45°, Sides = 45-135°, Rear = >135°. El defensor debe tener parte de la base dentro del arco.
-function inArc(am,dm,kind,ang){const pts=[];for(const m of dm){const sh=m.shape;if(sh.t==='c'){pts.push([sh.x,sh.y]);for(let k=0;k<8;k++)pts.push([sh.x+sh.r*Math.cos(k*Math.PI/4),sh.y+sh.r*Math.sin(k*Math.PI/4)])}else{pts.push([sh.x,sh.y]);sh.pts.forEach(p=>pts.push(p))}}
- return pts.some(p=>{let d=Math.atan2(p[1]-am.y,p[0]-am.x)-(ang||0);d=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)));return kind==='Front'?d<=Math.PI/4+1e-9:kind==='Sides'?(d>=Math.PI/4-1e-9&&d<=3*Math.PI/4+1e-9):d>=3*Math.PI/4-1e-9})}
+// Arcos Front (|θ|<=45°), Sides (45°-135°) y Rear (>=135°): «alguna parte» de la peana dentro del arco. EXACTO: disco contra cuña (círculos) y polígono contra cuña (peanas con muesca/rectangulares); antes se muestreaban 9 puntos del perímetro y se perdían solapes finos en peanas grandes
+function inArc(am,dm,kind,ang){const q=Math.PI/4,E=1e-9;const WG=kind==='Front'?[[-q,q]]:kind==='Sides'?[[q,3*q],[-3*q,-q]]:[[3*q,5*q]];const a0=ang||0;
+ const wr=a=>{a=(a+Math.PI)%(2*Math.PI);if(a<0)a+=2*Math.PI;return a-Math.PI};
+ const inW=(th,lo,hi)=>{const d=wr(th-(lo+a0));return d>=-E&&d<=(hi-lo)+E};
+ const ptIn=(x,y)=>{if(x===am.x&&y===am.y)return true;const th=Math.atan2(y-am.y,x-am.x);return WG.some(([lo,hi])=>inW(th,lo,hi))};
+ return dm.some(m=>{const sh=m.shape;
+  if(sh.t==='c'){const dx=sh.x-am.x,dy=sh.y-am.y;if(Math.hypot(dx,dy)<=sh.r+E||ptIn(sh.x,sh.y))return true;
+   for(const [lo,hi] of WG)for(const e of [lo+a0,hi+a0]){const ux=Math.cos(e),uy=Math.sin(e),t=dx*ux+dy*uy;if(t>=0&&Math.hypot(dx-t*ux,dy-t*uy)<=sh.r+E)return true}return false}
+  if(sh.pts.some(p=>ptIn(p[0],p[1]))||ptIn(sh.x,sh.y))return true;
+  // polígono: algún lado de la cuña lo cruza, o el vértice de la cuña (la peana atacante) está dentro del polígono
+  for(const [lo,hi] of WG)for(const e of [lo+a0,hi+a0]){const far=[am.x+Math.cos(e)*200,am.y+Math.sin(e)*200];for(let k=0;k<sh.pts.length;k++){if(Geo.segDist([am.x,am.y],far,sh.pts[k],sh.pts[(k+1)%sh.pts.length])<=E)return true}}
+  return false})}
 function fixedOk(w,mi,dm,A){const k=(w.kw||[]).find(x=>/^Fixed: (Front|Sides|Rear)$/.test(x));if(!k)return true;const idx=+mi.id.split(':')[1];return inArc(mi,dm,k.split(': ')[1],A.minis[idx].ang)}
 // Pasos 1-2: objetivos válidos y minis/armas elegibles
 function worldOf(D,S){const W={terrain:S.terrain,blockers:[],pois:((S.mission&&S.mission.poi)||[]).filter(q=>!q.destroyed).map(q=>({x:q.x,y:q.y,r:1}))};
