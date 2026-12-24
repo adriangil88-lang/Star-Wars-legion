@@ -156,7 +156,7 @@ function apply(D,S0,a){if(!a||typeof a!=='object'||Array.isArray(a))return {erro
  catch(e){if(!e||!e.ask)throw e;const q=e.ask;const S1=JSON.parse(JSON.stringify(S0));S1.pend=S1.pend||[];
   S1.pend.unshift({k:'choice',p:q.p,eff:'atkAsk',opts:q.opts,data:Object.assign({a,key:q.key,kind:q.kind},q.data)});
   return {state:S1,events:q.events.filter(x=>!x.seen).concat([{t:'atkAsk',kind:q.kind,unit:q.data.unit,p:q.p}])}}
- aidCheck(D,S0,r.state);teamCheck(D,S0,r.state,r.events);acnCheck(D,S0,r.state,r.events);Mission.afterAction(D,S0,r.state,r.events);CardFx.dropFx(D,r.state,mkX(r.state),r.events);CardFx.drAdvFx(D,r.state,mkX(r.state),r.events);CardCmd.questionCheck&&CardCmd.questionCheck(D,S0,r.state,r.events);
+ aidCheck(D,S0,r.state);teamCheck(D,S0,r.state,r.events);acnCheck(D,S0,r.state,r.events);Mission.afterAction(D,S0,r.state,r.events);CardFx.dropFx(D,r.state,mkX(r.state),r.events);CardFx.drAdvFx(D,r.state,mkX(r.state),r.events);CardCmd.tokWatch(D,S0,r.state,r.events);CardCmd.questionCheck&&CardCmd.questionCheck(D,S0,r.state,r.events);
  if(r.state.phase!=='over'&&r.state.phase!=='setup'&&r.state.phase!=='deploy'){const lf=r.state.players.map((_,i)=>alive(r.state,i).length);if(lf[0]===0||lf[1]===0){r.state.phase='over';r.state.sub=null;r.state.winner=lf[0]?0:(lf[1]?1:null);r.events.push({t:'gameOver',winner:r.state.winner})}} // p.5: si en cualquier momento solo un jugador tiene unidades sin derrotar, la partida termina
  delete r.state.atkAns;r.events=r.events.filter(x=>!x.seen);return r}
 
@@ -261,6 +261,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   {const o=parseOrders(D.commands[a.card].units);if(o.named.length&&!a.force){const ks=alive(S,a.p).map(id=>cardKey(D.units[S.units[id].def].name));const ok=o.any?o.named.some(k=>ks.includes(k)):o.named.every(k=>ks.includes(k));if(!ok)return err('esa carta pertenece a una unidad que no está en tu ejército o ha sido derrotada')}}
   if(S.round===1&&!a.force){const mu=P.hand.filter(c=>{const w=CardCmd.MUST1[D.commands[c].name];return w&&c!==a.card&&CardCmd.byName(D,S,a.p,w).length>0});if(mu.length)return err('«'+D.commands[mu[0]].name+'» debe elegirse en la Ronda 1')}
   if(S.round===1&&!a.force&&D.commands[a.card].name==='You Have Something I Want')return err('«You Have Something I Want» no puede elegirse en la Ronda 1');
+  {const sb=CardCmd.selectBlocked(D,S,a.p,a.card);if(sb&&!a.force)return err(sb)}
   if(D.commands[a.card].name==='The Hand Thing'&&!a.force)return err('«The Hand Thing» no puede elegirse en la Fase de Mando');
   if(P.noLando===S.round&&!a.force&&/LANDO CALRISSIAN/i.test(D.commands[a.card].units||''))return err("I've Altered The Deal: no puedes usar cartas de mando de Lando Calrissian esta Ronda");
   if((P.noSel||[]).includes(a.card)&&!a.force)return err('esa carta fue devuelta por Change of Plans y no puede elegirse ahora');
@@ -285,16 +286,17 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   const nmNeed=o.any?Math.min(1,nu.length):nu.length;const got=uids.filter(id=>nu.includes(id));
   if(new Set(uids).size<uids.length)return err('unidad repetida');
   if(got.length<nmNeed||(o.any&&got.length>1))return err('debe emitir la orden a la unidad nombrada por la carta');
-  const rest=uids.filter(id=>!got.includes(id));if(rest.length>o.n)return err('demasiadas órdenes');
+  const selfIds=CardCmd.selfIssue(D,S,a.p,card);const rest=uids.filter(id=>!got.includes(id)&&!selfIds.includes(id));if(rest.length>o.n)return err('demasiadas órdenes');
   for(const id of uids){const u=S.units[id];if(!u||u.owner!==a.p||u.defeated||u.order||!CardFx.canBeIssued(D,S,id))return err('unidad no elegible '+id)}
   for(const id of rest){if(!matchesFilter(D.units[S.units[id].def],o.filter))return err('tipo no válido '+id)}
   if(o.groups){const grp=id=>o.groups.findIndex(g=>matchesFilter(D.units[S.units[id].def],g.f));const pool=alive(S,a.p).filter(id=>!S.units[id].order&&!got.includes(id)&&CardFx.canBeIssued(D,S,id));
    for(let gi=0;gi<o.groups.length;gi++){const c=rest.filter(id=>grp(id)===gi).length,av=pool.filter(id=>grp(id)===gi).length;if(c>o.groups[gi].n)return err('demasiadas órdenes del tipo '+o.groups[gi].f);if(c<Math.min(o.groups[gi].n,av))return err('debe emitir todas las órdenes posibles ('+o.groups[gi].f+')')}}
   // el Commander debe emitir todas las que pueda
   const elig=alive(S,a.p).filter(id=>!S.units[id].order&&!got.includes(id)&&matchesFilter(D.units[S.units[id].def],o.filter)&&CardFx.canBeIssued(D,S,id));
-  if(!o.groups&&rest.length<Math.min(o.n,elig.length))return err('debe emitir todas las órdenes posibles');
+  if(!o.groups&&rest.length<Math.min(o.n,elig.length)-CardCmd.skipMax(card))return err('debe emitir todas las órdenes posibles');
   uids.forEach(id=>{S.units[id].order={rank:rankOf(D,S.units[id]),faceup:true};CardFx.orderFx(D,S,id,ev);CardFx.bfOrder(D,S,id,ev)});
   CardCmd.onIssue(D,S,mkX(S),a.p,card,uids,ev);TFX.onIssue(D,S,a.p,card,uids,ev);
+  if(CardCmd.skipMax(card)){const sk=Math.min(CardCmd.skipMax(card),Math.max(0,Math.min(o.n,elig.length)-rest.length));CardCmd.afterSkip(D,S,a.p,card,sk,ev)}
   P.issued=true;
   S.afterIssue={done:S.players.every(q=>q.issued||q.played===null),next:1-a.p};
   if(S.adv)uids.forEach(id=>CardFx.afterIssued(D,S,mkX(S),id,ev));
@@ -317,10 +319,12 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   if(S.phase!=='activation'||S.turn!==a.p)return err('turno');
   if(S.forced&&(S.forced.p!==a.p||S.forced.uid!==a.uid))return err('debe activarse la unidad indicada por la carta');
   const u=S.units[a.uid];if(!u||u.owner!==a.p||u.defeated||(u.activated&&!(S.sub==='drawn'&&isUnst(D,u)))||(isUnst(D,u)&&(u.actN||0)>=2))return err('no activable');
+  if(S.sub==='choose'){const ae=CardCmd.archCheck(D,S,a.p,a.uid);if(ae)return err(ae)}
   S.tseq=(S.tseq||0)+1; for(const k_ in S.units)S.units[k_].waxUsed=false; // contador de Turnos (para efectos "una vez por Turno")
   if(S.sub==='drawn'){if(!drawOk(D,S,a.uid,S.drawn))return err('rango del token');}
   else if(S.sub==='choose'){if(!(u.order&&u.order.faceup)&&!(S.forced&&S.forced.free&&S.forced.uid===a.uid))return err('sin orden boca arriba')}
   else return err('estado');
+  CardCmd.archNote(D,S,a.p,a.uid);
   S.smokeFree=null;const frcd=S.forced;S.forced=null;
   S.cur={uid:a.uid,actions:2+((Attack.hasK(D,S.units[a.uid],/^Juyo Mastery$/i)&&Attack.woundsOn(S.units[a.uid])>0)?1:0),done:[],suppressed:false,needRally:true,fromPool:S.sub==='drawn'};if(frcd&&frcd.sith)S.cur.sith={had:!!u.order};S.sub='acting';S.drawn=null;S.lastPass[a.p]=false;
   CardCmd.onAct(D,S,mkX(S),a.uid,'start',ev);TFX.actStart(D,S,a.uid,ev);if(S.cal)Calamity.actStart(D,S,a.uid,ev,CardFx.push);
@@ -452,7 +456,7 @@ function grDelta(D,S,uid){const u=S.units[uid];let al=false,en=false;const W={te
   for(let i=0;i<u.minis.length;i++){if(u.minis[i].dead)continue;const sh=Attack.miniShape(D,u,i);if(Geo.gap(sh.shape,{t:'c',x:o.x,y:o.y,r:0.01})>12.001)continue;if(!LosM.hasLOS(sh,{shape:{t:'c',x:o.x,y:o.y,r:o.r||0.5},id:o.id},W))continue;if(o.owner===u.owner)al=true;else en=true;break}}
  return (al?1:0)-(en?1:0)+Mission.rallyDelta(D,S,uid)}
 function doRally(D,S,ev){const u=S.units[S.cur.uid];
- if(CardCmd.eminence&&CardCmd.eminence(D,S,S.cur.uid,ev))S.cur.noSupp=true; // His Eminence: salta Rally y no puede ser Suprimida ni Entrar en Pánico
+ if((CardCmd.eminence&&CardCmd.eminence(D,S,S.cur.uid,ev))||CardCmd.noSuppAct(D,S,S.cur.uid))S.cur.noSupp=true; // His Eminence: salta Rally y no puede ser Suprimida ni Entrar en Pánico
  let ionLoss=0;if((u.tokens.ion||0)>0){let bl=false;for(let i=0;i<u.tokens.ion;i++)if(rollWhiteDef(S)==='blank')bl=true;if(bl){ionLoss=1;ev.push({t:'ion',unit:S.cur.uid})}}
 
  let rem=0;const rr=Attack.hasK(D,u,/^Indomitable$/i)?rollRedDef:rollWhiteDef;
@@ -469,7 +473,7 @@ function tranqAsk(D,S,ev){const rid=S.cur.uid,r=S.units[rid];let any=false;
  if(any)S.cur.rally2=true;return any}
 function doRally2(D,S,ev){const u=S.units[S.cur.uid],ionLoss=S.cur.ionLoss||0;delete S.cur.ionLoss;
  const cou=Attack.enraged(D,u)?null:(u.courDash?'-':cbase(D,u)),sup=u.tokens.suppression;
- if(!S.cur.noSupp&&cou!==null&&cou!==undefined&&cou!==''&&cou!=='-'){const cb=cou+(u.cbonus||0);const pc=Mission.panicCourage(D,u,S);if(sup>=2*pc){S.cur.actions=0;S.cur.panicked=true;if(S.sec)CardFx.onPanic(D,S,S.cur.uid,ev)}else if(sup>=cb&&!/Droid/.test(D.units[u.def].type))S.cur.actions=1} // p.39: los Droid Trooper no pierden acción por estar Suprimidos
+ if(!S.cur.noSupp&&cou!==null&&cou!==undefined&&cou!==''&&cou!=='-'){const cb=cou+(u.cbonus||0);const pc=Mission.panicCourage(D,u,S);if(sup>=2*pc){S.cur.actions=0;S.cur.panicked=true;CardCmd.onPanic(D,S,S.cur.uid,ev);if(S.sec)CardFx.onPanic(D,S,S.cur.uid,ev)}else if(sup>=cb&&!/Droid/.test(D.units[u.def].type))S.cur.actions=1} // p.39: los Droid Trooper no pierden acción por estar Suprimidos
  if(ionLoss)S.cur.actions=Math.max(0,S.cur.actions-1);
  // p.40 Resiliency: Vehículo (sin AI) con ficha de Daño de Vehículo tira 1 dado blanco de defensa; en blanco hace 1 acción menos
  if(u.tokens.vdmg&&/Vehicle$/.test(D.units[u.def].type.trim())&&!Attack.hasK(D,u,/^AI\b/))if(Attack.tfx(u,'Scrambled')){S.cur.actions=Math.max(0,S.cur.actions-1);ev.push({t:'upfx',unit:S.cur.uid,up:'Scrambled',txt:'Vehículo con ficha de Daño: no tira el dado blanco, hace 1 acción menos'})}else{const r=rollWhiteDef(S);ev.push({t:'vdmgRoll',unit:S.cur.uid,face:r});if(r==='blank')S.cur.actions=Math.max(0,S.cur.actions-1)}
@@ -520,7 +524,8 @@ function finishDraw(D,S,p,rank,ev){const cand=alive(S,p).filter(id=>drawOk(D,S,i
  if(!cand.length){S.sub='drawnNone'}else S.sub='drawn';CardFx.impOrdersAsk(D,S,p)}
 function createPools(S,D,ev){ // Order Pool y Pass Pool
  S.players.forEach((q,i)=>{q.pool=shuffle(S,alive(S,i).filter(id=>!S.units[id].order).map(id=>rankOf(D,S.units[id])).concat(alive(S,i).filter(id=>isUnst(D,S.units[id])).map(id=>rankOf(D,S.units[id]))));q.pass=0});
- const cnt=i=>alive(S,i).reduce((t,id)=>t+(isUnst(D,S.units[id])?2:1),0);const n0=cnt(0),n1=cnt(1);if(n0!==n1){const w=n0<n1?0:1;S.players[w].pass=Math.abs(n0-n1)} // Nov-2026: la diferencia completa de unidades sin derrotar
+ const cnt=i=>alive(S,i).reduce((t,id)=>t+(isUnst(D,S.units[id])?2:1),0);const n0=cnt(0),n1=cnt(1);if(n0!==n1){const w=n0<n1?0:1;S.players[w].pass=Math.abs(n0-n1)}
+ S.players.forEach(q=>{if(q.played!==null&&q.played!==undefined&&D.commands[q.played].name==='Battlefield Reconnaissance')q.pass+=(S.round||1)}); // Battlefield Reconnaissance: Advantage extra = nº de Ronda // Nov-2026: la diferencia completa de unidades sin derrotar
  for(const id in S.units){const U=S.units[id];if(U.defeated||!U.deployed)continue;const r=Attack.kwVal(Attack.ukw(D,U),'Reliable');if(r)U.tokens.surge+=r}
  independentStart(D,S,ev);CardFx.cardOrderTokens(D,S,mkX(S),ev);CardCmd.endCommand(D,S,ev);CardFx.cmdEndAdv(D,S,mkX(S),ev);
  S.phase='activation';S.sub='choose';S.turn=S.priority;S.passed=[false,false];S.lastPass=[false,false];S.cur=null;ev.push({t:'activationStart'});TFX.actPhase(D,S,ev);CardFx.actPhaseStart(D,S,mkX(S),ev);if(S.round===1)for(const id in S.units){const U=S.units[id];if(!U.tours||!U.tours.shaken||U.defeated||!U.deployed)continue;const dd=D.units[U.def];if(/Vehicle$/.test((dd.type||'').trim())||(dd.nmini||1)===1){ev.push({t:'upfx',unit:id,up:'Battle-Shaken',txt:'inicio de la 1ª Fase de Activación: sufre '+U.tours.shaken+' Herida(s)'});Attack.woundUnit(D,U,U.tours.shaken,ev,id,null,'bs0')}}

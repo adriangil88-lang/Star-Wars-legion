@@ -106,16 +106,17 @@ function easy(D,S,p,r){
   if(S.sub==='nominate'){if(P.commander)return null;const c=Engine.nominees(D,S,p);return c.length?{t:'nominate',p,uid:A2g().itemPick(S,p,LV,r,'nom',c,id=>lblU(D,S,id))}:null}
   if(S.sub==='issue'){if(S.turn!==p)return null;const o=Engine.ordersFor(D,S,p);
    let nm=Engine.namedUnits(D,S,p,o).filter(id=>!S.units[id].order&&CardFx.canBeIssued(D,S,id));if(o.any)nm=nm.slice(0,1);
-   const elig=Engine.alive(S,p).filter(id=>!S.units[id].order&&!nm.includes(id)&&Engine.matchesFilter(D.units[S.units[id].def],o.filter)&&CardFx.canBeIssued(D,S,id));
-   if(o.groups){const ch=nm.slice();const used=new Set();o.groups.forEach(g=>{const c=elig.filter(id=>!used.has(id)&&Engine.matchesFilter(D.units[S.units[id].def],g.f));c.slice(0,g.n).forEach(id=>{used.add(id);ch.push(id)})});return {t:'issue',p,uids:ch}}
-   const n=Math.min(o.n,elig.length);const ch=nm.slice();const n2=n+nm.length;const pool=elig.slice();while(ch.length<n2){const q=A2g().itemPick(S,p,LV,r,'ord',pool,id=>lblU(D,S,id));pool.splice(pool.indexOf(q),1);ch.push(q)}return {t:'issue',p,uids:ch}}
+   const sf=CardCmd.selfIssue(D,S,p,D.commands[P.played]).filter(id=>CardFx.canBeIssued(D,S,id)&&!nm.includes(id));
+   const elig=Engine.alive(S,p).filter(id=>!S.units[id].order&&!nm.includes(id)&&!sf.includes(id)&&Engine.matchesFilter(D.units[S.units[id].def],o.filter)&&CardFx.canBeIssued(D,S,id));
+   if(o.groups){const ch=nm.slice();const used=new Set();o.groups.forEach(g=>{const c=elig.filter(id=>!used.has(id)&&Engine.matchesFilter(D.units[S.units[id].def],g.f));c.slice(0,g.n).forEach(id=>{used.add(id);ch.push(id)})});return {t:'issue',p,uids:ch.concat(sf)}}
+   const n=Math.min(o.n,elig.length);const ch=nm.slice();const n2=n+nm.length;const pool=elig.slice();while(ch.length<n2){const q=A2g().itemPick(S,p,LV,r,'ord',pool,id=>lblU(D,S,id));pool.splice(pool.indexOf(q),1);ch.push(q)}return {t:'issue',p,uids:ch.concat(sf)}}
   return null}
  if(S.phase==='promote'){if(S.turn!==p)return null;const c=Engine.alive(S,p).filter(id=>/Trooper/.test(D.units[S.units[id].def].type)&&!['Commander','Operative'].includes(Engine.rankOf(D,S.units[id])));
   return c.length?{t:'promote',p,uid:A2g().itemPick(S,p,LV,r,'prom',c,id=>lblU(D,S,id)+'|'+((D.units[S.units[id].def].points||0)>=60?'caro':'barato'))}:null}
  if(S.phase!=='activation'||S.turn!==p)return null;
  if(S.sub==='choose'){
   if(S.forced&&S.forced.p===p)return {t:'activate',p,uid:S.forced.uid};
-  const withOrder=Engine.alive(S,p).filter(id=>{const u=S.units[id];return !u.activated&&u.order&&u.order.faceup});
+  const withOrder=Engine.alive(S,p).filter(id=>{const u=S.units[id];return !u.activated&&u.order&&u.order.faceup&&!CardCmd.archCheck(D,S,p,id)});
   const cls=[];if(withOrder.length)cls.push('act');if((P.ctok||[]).length)cls.push('ctok');if(P.pool.length)cls.push('pool');
   if(!cls.length)return {t:'pass',p};
   const c=A2g().clsPick(S,p,LV,r,'choose',cls);
@@ -157,7 +158,7 @@ function choose(D,S,p,level,r){const a0=choose0(D,S,p,level,r);return aiForce(D,
 // Candidatas sistemáticas para la IA aprendida (todas las clases de acción; el filtro lo hace el motor con tryApply)
 function enumerate(D,S,p,r){const out=[];const add=a=>{if(a&&tryApply(D,S,a))out.push(a)};
  if(S.phase==='activation'&&S.sub==='choose'){const P=S.players[p];if(S.smokeFree&&S.smokeFree.p===p){const u=S.units[S.smokeFree.uid],foes=S.units?Object.keys(S.units).filter(i=>S.units[i].owner!==p&&!S.units[i].defeated&&S.units[i].deployed):[];if(u&&foes.length&&u.minis[liveMini(S,u)]){const lm=u.minis[liveMini(S,u)],ne=nearest(S,u,foes.map(i=>S.units[i])),nm=ne.minis[liveMini(S,ne)],ang=Math.atan2(nm.y-lm.y,nm.x-lm.x);for(const rad of[0.9,0.6,1.2])out.push({t:'smoke',p,uid:u.uid,card:'Smoke Screen',pts:[{x:Math.round((lm.x+Math.cos(ang)*rad)*4)/4,y:Math.round((lm.y+Math.sin(ang)*rad)*4)/4}]})}}
-  if(P.pool.length)out.push({t:'drawToken',p});(P.ctok||[]).forEach((x,i)=>out.push({t:'drawToken',p,from:i}));for(const id of Engine.alive(S,p)){const u=S.units[id];if(!u.activated&&u.order&&u.order.faceup)out.push({t:'activate',p,uid:id})}out.push({t:'pass',p});return out}
+  if(P.pool.length)out.push({t:'drawToken',p});(P.ctok||[]).forEach((x,i)=>out.push({t:'drawToken',p,from:i}));for(const id of Engine.alive(S,p)){const u=S.units[id];if(!u.activated&&u.order&&u.order.faceup&&!CardCmd.archCheck(D,S,p,id))out.push({t:'activate',p,uid:id})}out.push({t:'pass',p});return out}
  if(S.phase==='activation'&&S.sub==='drawn'){for(const id of Engine.alive(S,p)){const u=S.units[id];if(Engine.drawOk(D,S,id,S.drawn))out.push({t:'activate',p,uid:id})}out.push({t:'pass',p});return out}
  if(S.phase==='command'&&S.sub==='select'){const P=S.players[p];if(P.played!==null||!Engine.hasCommander(S,D,p))return out;for(const c of P.hand){const a={t:'selectCard',p,card:c};if(tryApply(D,S,a))out.push(a)}return out}
  if(!(S.phase==='activation'&&S.sub==='acting'&&S.turn===p)||(S.cur.actions<=0&&!S.cur.freeGrant))return out;

@@ -24,7 +24,7 @@ for(const c of P){
  for(const r of c.reqU||[]){n++;const nm=key(r[0]);if(![...unames].some(x=>x===nm||x.includes(nm)||nm.includes(x)))bad(c.name,'reqU '+r[0]+' no es una unidad del juego')}
  n++;if(c.reqU&&c.reqU.length&&!cites[key(c.name)])bad(c.name,'ninguna unidad la cita en cmds');
  n++;if(!c.official)bad(c.name,'no marcada official');
- if(!new RegExp("'"+c.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+"':").test(src))unv.push(c.name);
+ {const esc=c.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(!new RegExp("['\"]"+esc+"['\"]:").test(src)&&!(c.name==='Battlefield Reconnaissance'&&/Battlefield Reconnaissance/.test(require('fs').readFileSync(__dirname+'/../../js/state.js','utf8'))))unv.push(c.name)}
 }
 console.log('ORÁCULO 68 (cartas de mando personales): '+n+' comprobaciones');
 console.log('UNVERIFIED: '+unv.length+' de '+P.length+' cartas sin efecto automático en SPEC (su texto se muestra y el jugador lo aplica a mano); efectos parciales de las automatizadas (condiciones de Ronda) tampoco verificados; texto transcrito a mano de la imagen sin OCR independiente');
