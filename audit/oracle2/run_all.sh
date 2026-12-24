@@ -97,3 +97,4 @@ cd ../oracle79 && GAMES=4 node brain_oracle.js | tail -3
 cd ../oracle80 && MODES=del GAMES=1 node save_oracle.js | tail -3
 cd ../oracle81 && GAMES=2 node net_oracle.js | tail -3
 cd ../oracle82 && GAMES=1 node human_oracle.js | tail -3
+cd ../oracle83 && GAMES=1 node messages_oracle.js | tail -3
