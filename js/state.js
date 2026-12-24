@@ -20,11 +20,11 @@ function shuffle(S,a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd(S)*(i
 // "3 TROOPER UNITS" -> {n:3, filter:'TROOPER'}
 const cardKey=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 // Línea de órdenes de la carta: "N [filtro] UNITS", "NOMBRE", "NOMBRE & NOMBRE", "NOMBRE OR NOMBRE", "NOMBRE & N [filtro] UNITS"
-function parseOrders(s){s=(s||'').replace(/\?/g,'').trim();const m=/^(\d+)\s*(.*?)\s*(?:UNITS?)?$/i.exec(s);
+function parseOrders(s){s=(s||'').replace(/\?/g,'').replace(/HAN\s*&\s*CHEWIE/ig,'HANCHEWIE').trim();const m=/^(\d+)\s*(.*?)\s*(?:UNITS?)?$/i.exec(s);
  if(m&&!/&|\?|\bAND\b/.test(s))return {n:+m[1],filter:m[2]?m[2].toUpperCase():null,named:[]};
  if(!s||/NO UNITS/i.test(s))return {n:0,filter:null,named:[]};
  if(/^EACH ELIGIBLE UNIT$/i.test(s))return {n:99,filter:null,named:[]};
- {const g=/^(\d+)\s+(.+?)(?:\s+UNITS?)?\s*(?:&|\bAND\b)\s*(\d+)\s+(.+?)\s+UNITS?$/i.exec(s);if(g)return {n:+g[1]+ +g[3],filter:(g[2]+' OR '+g[4]).toUpperCase(),named:[],groups:[{n:+g[1],f:g[2].toUpperCase()},{n:+g[3],f:g[4].toUpperCase()}]}}
+ {const g=/^(\d+)\s+(.+?)(?:\s+UNITS?)?\s*(?:&|\bAND\b)\s*(\d+)\s+(?:(.+?)\s+)?UNITS?$/i.exec(s);if(g)return {n:+g[1]+ +g[3],filter:(g[2]+' OR '+(g[4]||'')).toUpperCase(),named:[],groups:[{n:+g[1],f:g[2].toUpperCase()},{n:+g[3],f:(g[4]||'').toUpperCase()}]}}
  if(/\?/.test(s)||/^\d/.test(s)||/EACH/i.test(s))return {n:0,filter:null,named:[],unknown:true};
  const parts=s.split(/\s*&\s*/);let n=0,filter=null;const named=[];let any=false;
  for(const p of parts){const g=/^(\d+)\s*(.*?)\s*(UNITS?|TROOPERS)$/i.exec(p);
@@ -49,7 +49,7 @@ function ordersFor(D,S,p){const o=parseOrders(D.commands[S.players[p].played].un
 function namedUnits(D,S,p,o){if(!o.named||!o.named.length)return [];return alive(S,p).filter(id=>o.named.includes(cardKey(D.units[S.units[id].def].name))||(o.named.includes('PARAGON')&&S.units[id].tours&&S.units[id].tours.paragon))}
 function matchesFilter(def,f){if(!f)return true;
  // "A OR B": basta con cumplir una de las alternativas
- return f.split(/\s+OR\s+/).some(part=>{part=part.replace(/\bUNITS?\b/g,'').replace(/^\d+\s*/,'').trim();if(!part)return true;const ty=(def.type||'').trim();let ok=true,known=false;
+ return f.split(/,\s*(?:OR\s+)?|\s+OR\s+/).filter(x=>x.trim()).some(part=>{part=part.replace(/\bUNITS?\b/g,'').replace(/^\d+\s*/,'').trim();if(!part)return true;const ty=(def.type||'').trim();let ok=true,known=false;
   if(/COMMANDER/.test(part)){known=true;ok=ok&&def.rank==='Commander'} if(/OPERATIVE/.test(part)){known=true;ok=ok&&def.rank==='Operative'}
   if(/CORPS/.test(part)){known=true;ok=ok&&def.rank==='Corps'} if(/SPECIAL/.test(part)){known=true;ok=ok&&def.rank==='Special Forces'}
   if(/SUPPORT/.test(part)){known=true;ok=ok&&def.rank==='Support'} if(/HEAVY/.test(part)){known=true;ok=ok&&def.rank==='Heavy'}
@@ -1021,7 +1021,9 @@ function doAction(D,S,a,ev,err){
  if(left[0]===0||left[1]===0){S.phase='over';S.sub=null;S.winner=left[0]?0:(left[1]?1:null);ev.push({t:'gameOver',winner:S.winner})}
  return {state:S,events:ev}}
 // Requisito de la carta de mando para incluirla en la mano: «Mercenary <rango> or <rango>» exige una unidad mercenaria de esos rangos en el ejército
-function cmdReqOk(D,card,defs){const r=card&&card.req;if(!r)return true;const m=/^Mercenary\s+(.+)$/i.exec(String(r).trim());if(!m)return true;
+function cmdReqOk(D,card,defs){const r=card&&card.req;if(!r)return true;
+ if(card.reqU&&card.reqU.length){if(!defs)return false;const has=e=>defs.some(i=>{const u=D.units[i];return u&&cardKey(u.name)===cardKey(e[0])&&(!e[1]||cardKey(u.title||'')===cardKey(e[1]))});return card.reqMode==='all'?card.reqU.every(has):card.reqU.some(has)}
+const m=/^Mercenary\s+(.+)$/i.exec(String(r).trim());if(!m)return true;
  const want=RANKS.filter(k=>new RegExp('\\b'+k+'\\b','i').test(m[1]));if(!want.length)return true;if(!defs)return false;
  return defs.some(i=>{const u=D.units[i];return u&&(u.faction==='MERCENARY'||(u.kw||[]).some(k=>/^Mercenary/i.test(k)))&&want.includes(u.rank)})}
 const API={wingmanScan,canSpur,coldTrigger,drawOk,independentStart,tourReport,grFree,grDelta,startCommand,acnCheck,endPhase3,lostUpgrades,freePos,newLeaderAsk,secretMissionGain,secretMissionScore,cmdReqOk,cardNeed,speedOf,ordersFor,nominees,namedUnits,cardKey,newGame,apply,Mission,testFree,meleeAdvance,meleeContacts,ucardActions,applyIndep:(U,t)=>applyIndep(U,t),rangedOnly,mkX,rankOf,hasCommander,parseOrders,matchesFilter,rnd,alive,RANKS};

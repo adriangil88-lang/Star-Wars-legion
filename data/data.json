@@ -3306,11 +3306,8 @@
    "nmini": 1,
    "cmds": [
     "A Simple Man",
-    "Whipcord Launcher",
     "Making His Way in the Galaxy",
-    "ZX Flame Projector",
-    "Rule with Respect",
-    "Z-6 Jetpack Rocket"
+    "Rule with Respect"
    ],
    "id": 53,
    "img": "img/u53.webp",
@@ -33455,6 +33452,1205 @@
    "amg": true,
    "amgSrc": "DOC61_BrightTreeVillageCards",
    "txt_es": "Las unidades aliadas [Bright Tree] con ficha de Orden boca arriba tratan su Valor como «-» esta Ronda. Hasta el final de la Ronda, cada vez que una unidad aliada [Bright Tree] Trooper con ficha de Orden boca arriba ataca, durante el paso de formar la Reserva de Ataque, por cada ficha de Herida y miniatura de esa unidad derrotada anteriormente, añade 1 dado de ataque blanco a la Reserva de Ataque."
+  },
+  {
+   "i": 211,
+   "name": "A Higher Purpose",
+   "faction": "Mercenary",
+   "factions": [
+    "Mercenary",
+    "Rebel",
+    "Republic"
+   ],
+   "pip": 1,
+   "units": "BO-KATAN KRYZE",
+   "txt": "At the start of Bo-Katan Kryze's next Activation, she may make a Recover action. Bo-Katan Kryze gains BARRAGE and RELENTLESS this Round. Additionally, while Bo-Katan Kryze is Engaged this Round, her weapons gain PIERCE 1.",
+   "req": "BO-KATAN KRYZE",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_a_higher_purpose.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/cdef9b5167c6_a-higher-purpose.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Al inicio de la próxima Activación de Bo-Katan Kryze, puede hacer una acción de Recuperar. Bo-Katan Kryze gana BARRAGE y RELENTLESS esta Ronda. Además, mientras Bo-Katan Kryze esté Trabada esta Ronda, sus armas ganan PIERCE 1.",
+   "reqU": [
+    [
+     "Bo-Katan Kryze"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 212,
+   "name": "Affirmative, General!",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 3,
+   "units": "3 SPECIAL FORCES, CORPS, OR CLONE TROOPER UNITS",
+   "txt": "When issuing Orders with this card, you may choose to not issue up to 3 Orders. Then, for each Order not issued in this way, choose a different allied [Republic icon] Clone Trooper unit without a faceup Order token. Each chosen unit may make a Speed-1 Move and may remove up to 1 Suppression token.",
+   "req": "JEDI KNIGHT OR JEDI KNIGHT GENERAL",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_affirmative_general.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/9881c8c34ead_jedi-knight-affirmative-general.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Al emitir Órdenes con esta carta, puedes elegir no emitir hasta 3 Órdenes. Luego, por cada Orden no emitida de este modo, elige una unidad aliada distinta de [Republic icon] Clone Trooper sin ficha de Orden boca arriba. Cada unidad elegida puede hacer un Movimiento de Velocidad 1 y puede retirar hasta 1 ficha de Supresión.",
+   "reqU": [
+    [
+     "Jedi Knight"
+    ],
+    [
+     "Jedi Knight General"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 213,
+   "name": "Architects of Their Own Destruction",
+   "faction": "Empire",
+   "factions": [
+    "Empire"
+   ],
+   "pip": 1,
+   "units": "1 UNIT",
+   "txt": "At the start of the Activation Phase, choose an enemy unit. If the chosen unit does not have a faceup Order token, assign it a faceup Order token from your opponent's Order Pool, if able. The first time your opponent chooses to activate a unit this Round, they may choose to activate the chosen unit. If they do not, the chosen unit may not activate using a faceup Order token until your Opponent has no Order tokens in their Order Pool or on Command Cards, and has no other units with faceup Order tokens.",
+   "req": "GRAND ADMIRAL THRAWN",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_architects_of_their_own_destruction.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/2fac8335e15d_architects_of_their_own_destruction.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Al inicio de la Fase de Activación, elige una unidad enemiga. Si la unidad elegida no tiene una ficha de Orden boca arriba, asígnale una ficha de Orden boca arriba de la reserva de Órdenes de tu oponente, si puedes. La primera vez que tu oponente elija activar una unidad esta Ronda, puede elegir activar la unidad elegida. Si no lo hace, la unidad elegida no puede activarse usando una ficha de Orden boca arriba hasta que tu Oponente no tenga fichas de Orden en su reserva de Órdenes ni en Cartas de Mando, y no tenga otras unidades con fichas de Orden boca arriba.",
+   "reqU": [
+    [
+     "Grand Admiral Thrawn"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 214,
+   "name": "Boring Conversation Anyway",
+   "faction": "Rebel",
+   "factions": [
+    "Rebel"
+   ],
+   "pip": 3,
+   "units": "NO UNITS",
+   "txt": "Han & Chewie, Leia Organa, and Luke Skywalker may issue Orders to themselves. This Round, when Han & Chewie or an allied Leia Organa or Luke Skywalker within Range 2 and in LOS of Han & Chewie makes an attack, add 1 [Crit icon] result to the Attack Pool for each [Surge icon] result in the Attack Pool at the end of the Convert Attack Surges step.",
+   "req": "HAN & CHEWIE",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_boring_conversation_anyway.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/4d4f62f0c603_boring-conversation-anyway.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Han & Chewie, Leia Organa y Luke Skywalker pueden emitirse Órdenes a sí mismos. Esta Ronda, cuando Han & Chewie o una Leia Organa o un Luke Skywalker aliados a Alcance 2 y en LOS de Han & Chewie hacen un ataque, añade 1 resultado de [Crit icon] a la Reserva de Ataque por cada resultado de [Surge icon] en la Reserva de Ataque al final del paso de Convertir Surges de Ataque.",
+   "reqU": [
+    [
+     "Han & Chewie"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 215,
+   "name": "Both Hunter and Prey",
+   "faction": "Mercenary",
+   "factions": [
+    "Mercenary"
+   ],
+   "pip": 2,
+   "units": "THE ARMORER & 1 UNIT",
+   "txt": "At the end of The Armorer's first Activation this Round, she may suffer 1 Wound. If she does, shuffle her Order token into the Order Pool. During The Armorer's second Activation this Round, she makes 1 fewer action.",
+   "req": "THE ARMORER",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_both_hunter_and_prey.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/58d8cacdfde9_both-hunter-and-prey.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Al final de la primera Activación de The Armorer esta Ronda, puede sufrir 1 Herida. Si lo hace, baraja su ficha de Orden en la reserva de Órdenes. Durante la segunda Activación de The Armorer esta Ronda, hace 1 acción menos.",
+   "reqU": [
+    [
+     "The Armorer"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 216,
+   "name": "Diversionary Tactics",
+   "faction": "Rebel",
+   "factions": [
+    "Rebel"
+   ],
+   "pip": 3,
+   "units": "3 TROOPER UNITS",
+   "txt": "When a unit is issued an Order with this card, it gains 1 Dodge token and 1 Observation token.",
+   "req": "REBEL OFFICER",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_diversionary_tactics.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/a368d9103d20_diversionary_tactics.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando una unidad recibe una Orden con esta carta, gana 1 ficha de Esquivar y 1 ficha de Observación.",
+   "reqU": [
+    [
+     "Rebel Officer"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 217,
+   "name": "Exterminate",
+   "faction": "Separatist",
+   "factions": [
+    "Separatist"
+   ],
+   "pip": 1,
+   "units": "SUPER TACTICAL COMMAND DROID",
+   "txt": "When Super Tactical Command Droid is issued an Order with this card, it gains DEMORALIZE 2 this Round. Additionally, the first time this Round the Ordered Super Tactical Command Droid defeats an enemy unit, after the effect is resolved, that Super Tactical Command Droid may make a free Attack action, even if it has already made an Attack action during its Activation.",
+   "req": "SUPER TACTICAL COMMAND DROID",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_exterminate.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/6d7924729fd2_super_tactical_droid_exterminate.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando Super Tactical Command Droid recibe una Orden con esta carta, gana DEMORALIZE 2 esta Ronda. Además, la primera vez esta Ronda que el Super Tactical Command Droid con Orden derrote a una unidad enemiga, tras resolverse el efecto, ese Super Tactical Command Droid puede hacer una acción gratuita de Ataque, aunque ya haya hecho una acción de Ataque durante su Activación.",
+   "reqU": [
+    [
+     "Super Tactical Command Droid"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 218,
+   "name": "Fearsome Oration",
+   "faction": "Empire",
+   "factions": [
+    "Empire"
+   ],
+   "pip": 1,
+   "units": "IMPERIAL AGENT",
+   "txt": "When an Imperial Agent is issued an order with this card, it gains DEMORALIZE 2 and INSPIRE 2 until the end of the Round.",
+   "req": "IMPERIAL AGENT",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_fearsome_oration.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/67f4903634d6_fearsome_oration.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando un Imperial Agent recibe una orden con esta carta, gana DEMORALIZE 2 e INSPIRE 2 hasta el final de la Ronda.",
+   "reqU": [
+    [
+     "Imperial Agent"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 219,
+   "name": "Flow of the Force",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 1,
+   "units": "JEDI KNIGHT OR JEDI KNIGHT GENERAL",
+   "txt": "When a unit is issued an Order with this card, it may make a Recover action. Then it gains 1 Aim token, 1 Dodge token, and 1 Standby token.",
+   "req": "JEDI KNIGHT OR JEDI KNIGHT GENERAL",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_flow_of_the_force.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/8b32e68a48b1_jedi-knight-flow-of-the-force.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando una unidad recibe una Orden con esta carta, puede hacer una acción de Recuperar. Luego gana 1 ficha de Apuntar, 1 ficha de Esquivar y 1 ficha de Standby.",
+   "reqU": [
+    [
+     "Jedi Knight"
+    ],
+    [
+     "Jedi Knight General"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 220,
+   "name": "Force of Will",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 3,
+   "units": "3 UNITS",
+   "txt": "This Round, at the start of Ki-Adi-Mundi's Rally step, you may choose up to 3 allied units within Range 2 of him. Each chosen unit may remove up to 2 Suppression tokens. Then, for each Suppression token removed in this way, Ki-Adi-Mundi gains 1 Suppression token and may ready 1 of his exhausted [Force icon] upgrades. Additionally, each time Ki-Adi-Mundi uses a [Force icon] upgrade this Round, after the effect is resolved, he gains 1 Surge token.",
+   "req": "KI-ADI-MUNDI",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24) | imagen renderizada por legion.takras.net (marca de agua)",
+   "img": "img/cmdp_force_of_will.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/9fb889172071_force-of-will.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Esta Ronda, al inicio del paso de Reagrupar de Ki-Adi-Mundi, puedes elegir hasta 3 unidades aliadas a Alcance 2 de él. Cada unidad elegida puede retirar hasta 2 fichas de Supresión. Luego, por cada ficha de Supresión retirada de este modo, Ki-Adi-Mundi gana 1 ficha de Supresión y puede preparar 1 de sus mejoras agotadas de [Force icon]. Además, cada vez que Ki-Adi-Mundi use una mejora de [Force icon] esta Ronda, tras resolverse el efecto, gana 1 ficha de Surge.",
+   "reqU": [
+    [
+     "Ki-Adi-Mundi"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 221,
+   "name": "Full Throttle",
+   "faction": "Separatist",
+   "factions": [
+    "Separatist"
+   ],
+   "pip": 3,
+   "units": "GENERAL GRIEVOUS & 2 VEHICLE UNITS",
+   "txt": "When a unit is issued an Order with this card, it gains 1 Dodge token. This Round, when an allied Vehicle unit makes a Move, after the effect is resolved, it gains 1 Surge token.",
+   "req": "GENERAL GRIEVOUS",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_full_throttle.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/fcf2a2732115_full_throttle.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando una unidad recibe una Orden con esta carta, gana 1 ficha de Esquivar. Esta Ronda, cuando una unidad aliada de Vehicle hace un Movimiento, tras resolverse el efecto, gana 1 ficha de Surge.",
+   "reqU": [
+    [
+     "General Grievous"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 222,
+   "name": "Go, There Are Too Many...",
+   "faction": "Mercenary",
+   "factions": [
+    "Mercenary"
+   ],
+   "pip": 1,
+   "units": "PAZ VISZLA",
+   "txt": "PERMANENT. This card may only be selected if Paz Viszla is within Range 2 of 2 or more enemy units. Paz Viszla changes his [Speed icon] to \"-\", gains 1 Standby token, gains STATIONARY, and his weapons gain VERSATILE. Additionally, when Paz Viszla spends a Standby token, after the effect is resolved, he may suffer 1 Wound. If he does, he gains 1 Standby token.",
+   "req": "PAZ VISZLA",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_go_there_are_too_many.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/1c25449cb8f4_go-there-are-too-many.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "PERMANENTE. Esta carta solo puede seleccionarse si Paz Viszla está a Alcance 2 de 2 o más unidades enemigas. Paz Viszla cambia su [Speed icon] a \"-\", gana 1 ficha de Standby, gana STATIONARY y sus armas ganan VERSATILE. Además, cuando Paz Viszla gaste una ficha de Standby, tras resolverse el efecto, puede sufrir 1 Herida. Si lo hace, gana 1 ficha de Standby.",
+   "reqU": [
+    [
+     "Paz Vizsla"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 223,
+   "name": "Honor and Strength",
+   "faction": "Mercenary",
+   "factions": [
+    "Mercenary"
+   ],
+   "pip": 3,
+   "units": "3 UNITS",
+   "txt": "This Round, while the nominated Commander is not Suppressed or Panicked, other allied Mandalorian Trooper units within Range 2 of it may upgrade 2 of their attack dice when attacking. While the nominated Commander is not Suppressed or Panicked, enemy units within Range 1 of it downgrade 1 of their attack dice when attacking.",
+   "req": "MANDALORIAN LEADER",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24) | imagen renderizada por legion.takras.net (marca de agua)",
+   "img": "img/cmdp_honor_and_strength.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/4d89b28d5567_honor-and-strength.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Esta Ronda, mientras el Comandante nominado no esté Suprimido ni en Pánico, las otras unidades aliadas de Mandalorian Trooper a Alcance 2 de él pueden mejorar 2 de sus dados de ataque al atacar. Mientras el Comandante nominado no esté Suprimido ni en Pánico, las unidades enemigas a Alcance 1 de él empeoran 1 de sus dados de ataque al atacar.",
+   "reqU": [
+    [
+     "Mandalorian Leader"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 224,
+   "name": "I Don't Believe in Chance",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 2,
+   "units": "PLO KOON & 2 UNITS",
+   "txt": "When Plo Koon is issued an Order with this card, he may make 2 [card action] Distract free Actions. Until the end of the Round, when another allied unit issued an Order with this card starts its Activation within Range 2 of Plo Koon, Plo Koon may make a Speed-1 Move.",
+   "req": "PLO KOON",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24) | imagen renderizada por legion.takras.net (marca de agua)",
+   "img": "img/cmdp_i_don_t_believe_in_chance.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/a391c5771f51_i_dont_believe_in_chance.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando Plo Koon recibe una Orden con esta carta, puede hacer 2 Acciones gratuitas de [card action] Distract. Hasta el final de la Ronda, cuando otra unidad aliada que recibió una Orden con esta carta empiece su Activación a Alcance 2 de Plo Koon, Plo Koon puede hacer un Movimiento de Velocidad 1.",
+   "reqU": [
+    [
+     "Plo Koon"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 225,
+   "name": "I Go Where I'm Needed",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 3,
+   "units": "3 UNITS",
+   "txt": "Ahsoka Tano may make a Speed-3 Move. This Round, Ahsoka Tano gains GUARDIAN 3 and DISENGAGE, her [Speed icon] is increased by 1, she treats her maximum Speed as 1, and her maximum Speed cannot be increased.",
+   "req": "AHSOKA TANO, PADAWAN COMMANDER",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24) | imagen renderizada por legion.takras.net (marca de agua)",
+   "img": "img/cmdp_i_go_where_i_m_needed.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/58c453cec3e6_ahsoka_i_go_where_im_needed.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Ahsoka Tano puede hacer un Movimiento de Velocidad 3. Esta Ronda, Ahsoka Tano gana GUARDIAN 3 y DISENGAGE, su [Speed icon] aumenta en 1, trata su Velocidad máxima como 1 y su Velocidad máxima no puede aumentar.",
+   "reqU": [
+    [
+     "Ahsoka Tano",
+     "Padawan Commander"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 226,
+   "name": "I Have Graphs AND the Command",
+   "faction": "Empire",
+   "factions": [
+    "Empire"
+   ],
+   "pip": 1,
+   "units": "1 UNIT",
+   "txt": "General Tagge may remove any number of tokens from Logistical Prowess to gain the matching tokens. At the start of the Activation Phase, General Tagge may make a Speed-2 move.",
+   "req": "GENERAL TAGGE",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_i_have_graphs_and_the_command.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/7c2a1096fb9a_i_have_graphs_and_the_command.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "General Tagge puede retirar cualquier número de fichas de Logistical Prowess para ganar las fichas correspondientes. Al inicio de la Fase de Activación, General Tagge puede hacer un movimiento de Velocidad 2.",
+   "reqU": [
+    [
+     "General Tagge"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 227,
+   "name": "I Want You to Know Failure",
+   "faction": "Empire",
+   "factions": [
+    "Empire"
+   ],
+   "pip": 3,
+   "units": "3 UNITS",
+   "txt": "This Round, when an allied [Empire icon] unit attacks, during the Form Attack Pools step it gains 1 Aim token if the defending unit does not have 1 or more facedown Order tokens.",
+   "req": "GRAND ADMIRAL THRAWN",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_i_want_you_to_know_failure.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/1fcb8ba2073b_i_want_you_to_know_failure.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Esta Ronda, cuando una unidad aliada de [Empire icon] ataca, durante el paso de Formar Reservas de Ataque gana 1 ficha de Apuntar si la unidad defensora no tiene 1 o más fichas de Orden boca abajo.",
+   "reqU": [
+    [
+     "Grand Admiral Thrawn"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 228,
+   "name": "I'll Do it Myself!",
+   "faction": "Separatist",
+   "factions": [
+    "Separatist"
+   ],
+   "pip": 1,
+   "units": "GENERAL GRIEVOUS",
+   "txt": "You may choose an allied Droid Trooper unit within Range 1 of General Grievous. If you do, the chosen unit suffers 1 Wound and General Grievous gains TACTICAL 1 this Round. When General Grievous makes attacks this Round, remove all Aim tokens, Dodge tokens, Surge tokens, and Standby tokens from the defending unit during the Form Attack Pool step.",
+   "req": "GENERAL GRIEVOUS",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_i_ll_do_it_myself.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/06e4282c6a5b_ill_do_it_myself.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Puedes elegir una unidad aliada de Droid Trooper a Alcance 1 de General Grievous. Si lo haces, la unidad elegida sufre 1 Herida y General Grievous gana TACTICAL 1 esta Ronda. Cuando General Grievous haga ataques esta Ronda, retira todas las fichas de Apuntar, Esquivar, Surge y Standby de la unidad defensora durante el paso de Formar la Reserva de Ataque.",
+   "reqU": [
+    [
+     "General Grievous"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 229,
+   "name": "I'm Sorry Master, I Didn't Catch That",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 2,
+   "units": "ANAKIN SKYWALKER & 1 UNIT",
+   "txt": "Anakin Skywalker gains GUNSLINGER this Round and gains 2 Aim tokens or 2 Surge tokens. When Anakin Skywalker makes an attack this Round, after all Attack Pools are resolved, he may make a Speed-2 Move.",
+   "req": "ANAKIN SKYWALKER, MOUNTED JEDI GENERAL",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_i_m_sorry_master_i_didn_t_catch_that.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/abf3c4a9c362_im-sorry-master-i-didnt-catch-that.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Anakin Skywalker gana GUNSLINGER esta Ronda y gana 2 fichas de Apuntar o 2 fichas de Surge. Cuando Anakin Skywalker haga un ataque esta Ronda, tras resolverse todas las Reservas de Ataque, puede hacer un Movimiento de Velocidad 2.",
+   "reqU": [
+    [
+     "Anakin Skywalker",
+     "Mounted Jedi General"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 230,
+   "name": "Inexorable Advance",
+   "faction": "Empire",
+   "factions": [
+    "Empire"
+   ],
+   "pip": 3,
+   "units": "3 TROOPER UNITS",
+   "txt": "When a [Corps icon] Trooper unit is issued an Order with this card, its Ranged weapons gain SUPPRESSIVE until the end of the Round. Additionally, when an enemy unit Panics this Round, after the effect is resolved, an allied [Corps icon] unit may make a Speed-1 Move.",
+   "req": "IMPERIAL OFFICER",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_inexorable_advance.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/8bc14105ad5d_inexorable_advance.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando una unidad de Trooper [Corps icon] recibe una Orden con esta carta, sus armas a distancia ganan SUPPRESSIVE hasta el final de la Ronda. Además, cuando una unidad enemiga entre en Pánico esta Ronda, tras resolverse el efecto, una unidad aliada [Corps icon] puede hacer un Movimiento de Velocidad 1.",
+   "reqU": [
+    [
+     "Imperial Officer"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 231,
+   "name": "Into the Breach",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 1,
+   "units": "OBI-WAN KENOBI",
+   "txt": "This Round, when Obi-Wan Kenobi ends a Move Contesting a POI Objective token, he gains 1 Aim token and 1 Dodge token. Additionally, during his next Activation, Obi-Wan Kenobi gains the weapon below. Obi-Wan's Lightsaber: melee, red 2, white 2, black 2; Critical 2, Impact 2, Pierce 2.",
+   "req": "OBI-WAN KENOBI, MOUNTED JEDI GENERAL",
+   "weapons": [
+    [
+     "Obi-Wan's Lightsaber",
+     "melee",
+     "red2,white2,black2",
+     "Critical 2, Impact 2, Pierce 2"
+    ]
+   ],
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_into_the_breach.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/ccb30b699aae_into-the-breach.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Esta Ronda, cuando Obi-Wan Kenobi termine un Movimiento Disputando una ficha de Objetivo POI, gana 1 ficha de Apuntar y 1 ficha de Esquivar. Además, durante su próxima Activación, Obi-Wan Kenobi gana el arma indicada abajo. Obi-Wan's Lightsaber: cuerpo a cuerpo, rojo 2, blanco 2, negro 2; Critical 2, Impact 2, Pierce 2.",
+   "reqU": [
+    [
+     "Obi-Wan Kenobi",
+     "Mounted Jedi General"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 232,
+   "name": "Mandalore Will Survive",
+   "faction": "Mercenary",
+   "factions": [
+    "Mercenary",
+    "Rebel",
+    "Republic"
+   ],
+   "pip": 3,
+   "units": "BO-KATAN KRYZE & 2 UNITS",
+   "txt": "When a unit is issued an Order with this card, it may remove 1 Suppression token. This Round, when an allied [Mandalorian icon] unit that has a faceup Order token makes an Attack action during its Activation, after the effect is resolved, that unit may make a Speed-1 Move.",
+   "req": "BO-KATAN KRYZE",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_mandalore_will_survive.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/d87802c83533_mandalore-will-survive.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando una unidad recibe una Orden con esta carta, puede retirar 1 ficha de Supresión. Esta Ronda, cuando una unidad aliada [Mandalorian icon] que tenga una ficha de Orden boca arriba haga una acción de Ataque durante su Activación, tras resolverse el efecto, esa unidad puede hacer un Movimiento de Velocidad 1.",
+   "reqU": [
+    [
+     "Bo-Katan Kryze"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 233,
+   "name": "Moment of Triumph",
+   "faction": "Empire",
+   "factions": [
+    "Empire"
+   ],
+   "pip": 1,
+   "units": "NO UNITS",
+   "txt": "You must Divulge this card. DIVULGE: Resolve Setup Effects step. PERMANENT. Darth Vader gains GUARDIAN 4: Grand Moff Tarkin and can benefit from Backup. While defending, Grand Moff Tarkin can benefit from Backup provided by Darth Vader even if the attacking unit's unit leader is within Range 2 of Grand Moff Tarkin. While Grand Moff Tarkin is Contesting an Objective token that is not in allied Territory, allied Trooper units within Range 2 of him have DISCIPLINED 1.",
+   "req": "GRAND MOFF TARKIN",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_moment_of_triumph.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/abdf866bcb7c_moment_of_triumph.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Debes Divulgar esta carta. DIVULGE: paso de Resolver Efectos de Preparación. PERMANENTE. Darth Vader gana GUARDIAN 4: Grand Moff Tarkin y puede beneficiarse de Backup. Mientras defiende, Grand Moff Tarkin puede beneficiarse de Backup proporcionado por Darth Vader aunque el líder de la unidad atacante esté a Alcance 2 de Grand Moff Tarkin. Mientras Grand Moff Tarkin Dispute una ficha de Objetivo que no esté en Territorio aliado, las unidades aliadas de Trooper a Alcance 2 de él tienen DISCIPLINED 1.",
+   "reqU": [
+    [
+     "Grand Moff Tarkin"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 234,
+   "name": "Never Tell Me The Odds",
+   "faction": "Rebel",
+   "factions": [
+    "Rebel"
+   ],
+   "pip": 1,
+   "units": "NO UNITS",
+   "txt": "Han & Chewie may issue an Order to themselves. At the start of Han & Chewie's next Activation, if they are Holding or Contesting 1 or more Objective tokens, they gain 2 Aim tokens and MARKSMAN during that Activation. At the end of Han & Chewie's next Activation, if they are Holding or Contesting 1 or more Objective tokens, they gain 2 Dodge tokens and may remove all of their Suppression tokens.",
+   "req": "HAN & CHEWIE",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_never_tell_me_the_odds.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/e1ab4638b6dd_never-tell-me-the-odds.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Han & Chewie pueden emitirse una Orden a sí mismos. Al inicio de la próxima Activación de Han & Chewie, si Poseen o Disputan 1 o más fichas de Objetivo, ganan 2 fichas de Apuntar y MARKSMAN durante esa Activación. Al final de la próxima Activación de Han & Chewie, si Poseen o Disputan 1 o más fichas de Objetivo, ganan 2 fichas de Esquivar y pueden retirar todas sus fichas de Supresión.",
+   "reqU": [
+    [
+     "Han & Chewie"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 235,
+   "name": "No Escape",
+   "faction": "Generic",
+   "factions": [
+    "Rebel",
+    "Empire",
+    "Republic",
+    "Separatist",
+    "Mercenary"
+   ],
+   "pip": 1,
+   "units": "1 MANDALORIAN HUNTER",
+   "txt": "When a unit is issued an Order with this card attacks this Round, the defending unit may not spend any Dodge or Surge tokens during that attack. Additionally, while a unit that was issued an Order with this card is Engaged with an enemy unit this Round, that enemy unit cannot spend Aim tokens, Dodge tokens, or Surge tokens.",
+   "req": "MANDALORIAN HUNTER",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24) | imagen renderizada por legion.takras.net (marca de agua)",
+   "img": "img/cmdp_no_escape.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/25e817048c96_no-escape.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando una unidad que recibió una Orden con esta carta ataca esta Ronda, la unidad defensora no puede gastar fichas de Esquivar ni de Surge durante ese ataque. Además, mientras una unidad que recibió una Orden con esta carta esté Trabada con una unidad enemiga esta Ronda, esa unidad enemiga no puede gastar fichas de Apuntar, Esquivar ni Surge.",
+   "reqU": [
+    [
+     "Mandalorian Hunter"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 236,
+   "name": "On Patrol",
+   "faction": "Rebel",
+   "factions": [
+    "Rebel"
+   ],
+   "pip": 2,
+   "units": "LUKE SKYWALKER & 1 TROOPER UNIT",
+   "txt": "When a unit is issued an Order with this card, it may make a Speed-1 Move, then make an [card action] Observe 4 Action. Additionally, when an enemy unit ends it's Activation within Range 2 of an allied Creature Trooper unit this Round, the allied unit may gain 1 Dodge token.",
+   "req": "LUKE SKYWALKER, COMMANDER SKYWALKER",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_on_patrol.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/10a5840f9d97_on_patrol.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando una unidad recibe una Orden con esta carta, puede hacer un Movimiento de Velocidad 1 y luego una Acción de [card action] Observe 4. Además, cuando una unidad enemiga termine su Activación a Alcance 2 de una unidad aliada de Creature Trooper esta Ronda, la unidad aliada puede ganar 1 ficha de Esquivar.",
+   "reqU": [
+    [
+     "Luke Skywalker",
+     "Commander Skywalker"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 237,
+   "name": "Pincer Attack",
+   "faction": "Separatist",
+   "factions": [
+    "Separatist"
+   ],
+   "pip": 2,
+   "units": "2 VEHICLE UNITS",
+   "txt": "This Round, when an allied Vehicle unit attacks, the defending unit does not benefit from Cover if it is within Range 1 and in LOS of 1 or more other allied Vehicle units.",
+   "req": "GENERAL GRIEVOUS",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_pincer_attack.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/38fcdab40c84_pincer_attack.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Esta Ronda, cuando una unidad aliada de Vehicle ataca, la unidad defensora no se beneficia de Cobertura si está a Alcance 1 y en LOS de 1 o más otras unidades aliadas de Vehicle.",
+   "reqU": [
+    [
+     "General Grievous"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 238,
+   "name": "Revenge Is Not the Jedi Way",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 4,
+   "units": "2 UNITS",
+   "txt": "When building a Command Hand, treat this card as though it has 2 pips. Ahsoka Tano gains 3 Dodge tokens. Additionally, Ahsoka Tano gains JAR'KAI MASTERY and loses SHIEN MASTERY this Round.",
+   "req": "AHSOKA TANO, PADAWAN COMMANDER",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24) | imagen renderizada por legion.takras.net (marca de agua)",
+   "img": "img/cmdp_revenge_is_not_the_jedi_way.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/534755fa1f50_ahsoka_revenge_is_not_the_jedi_way.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Al construir una Mano de Mando, trata esta carta como si tuviera 2 pips. Ahsoka Tano gana 3 fichas de Esquivar. Además, Ahsoka Tano gana JAR'KAI MASTERY y pierde SHIEN MASTERY esta Ronda.",
+   "reqU": [
+    [
+     "Ahsoka Tano",
+     "Padawan Commander"
+    ]
+   ],
+   "reqMode": "any",
+   "handPip": 2
+  },
+  {
+   "i": 239,
+   "name": "See You In Hell",
+   "faction": "Rebel",
+   "factions": [
+    "Rebel"
+   ],
+   "pip": 1,
+   "units": "HAN SOLO",
+   "txt": "PERMANENT. Han Solo gains UNCONCERNED and UNSTOPPABLE. During the Round in which this card was played, Han Solo gains DISENGAGE and gains 1 Aim token, 1 Dodge token, and cannot be Suppressed or Panicked.",
+   "req": "HAN SOLO, RELUCTANT HERO",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_see_you_in_hell.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/d8c72b8ce03c_see_you_in_hell.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "PERMANENTE. Han Solo gana UNCONCERNED y UNSTOPPABLE. Durante la Ronda en que se jugó esta carta, Han Solo gana DISENGAGE y gana 1 ficha de Apuntar, 1 ficha de Esquivar, y no puede ser Suprimido ni entrar en Pánico.",
+   "reqU": [
+    [
+     "Han Solo",
+     "Reluctant Hero"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 240,
+   "name": "Stories, So Many of Them True",
+   "faction": "Generic",
+   "factions": [
+    "Rebel",
+    "Empire",
+    "Republic",
+    "Separatist",
+    "Mercenary"
+   ],
+   "pip": 3,
+   "units": "HONDO OHNAKA",
+   "txt": "This Round, when an allied unit begins its Activation on the battlefield and within Range 1 of Hondo Ohnaka, if he has a faceup Order token and if he is not Panicked, Hondo Ohnaka may gain 1 Suppression token. If he does, the activating unit gains 1 Aim token, 1 Dodge token, or 1 Surge token.",
+   "req": "HONDO OHNAKA",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_stories_so_many_of_them_true.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/1e5d4e66243c_hondo_stories_so_many_of_them_true.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Esta Ronda, cuando una unidad aliada empiece su Activación en el campo de batalla y a Alcance 1 de Hondo Ohnaka, si él tiene una ficha de Orden boca arriba y no está en Pánico, Hondo Ohnaka puede ganar 1 ficha de Supresión. Si lo hace, la unidad que se activa gana 1 ficha de Apuntar, 1 ficha de Esquivar o 1 ficha de Surge.",
+   "reqU": [
+    [
+     "Hondo Ohnaka"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 241,
+   "name": "Tactical Download",
+   "faction": "Separatist",
+   "factions": [
+    "Separatist"
+   ],
+   "pip": 3,
+   "units": "3 AI UNITS OR DROID TROOPER UNITS",
+   "txt": "Place 4 Aim tokens and 4 Dodge tokens on this card. Each time an allied Droid Trooper unit or allied unit with the AI keyword attacks or defends this Round, it may spend 1 token on this card as if that unit had that token. If it does, for each token an allied unit spends in this way, after the effect is resolved, that unit gains 1 Immobilize token.",
+   "req": "SUPER TACTICAL COMMAND DROID",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_tactical_download.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/d56759ca4a8d_super_tactical_droid_tactical_download.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Coloca 4 fichas de Apuntar y 4 fichas de Esquivar en esta carta. Cada vez que una unidad aliada de Droid Trooper o una unidad aliada con la palabra clave AI ataque o defienda esta Ronda, puede gastar 1 ficha de esta carta como si esa unidad tuviera esa ficha. Si lo hace, por cada ficha que una unidad aliada gaste de este modo, tras resolverse el efecto, esa unidad gana 1 ficha de Immobilize.",
+   "reqU": [
+    [
+     "Super Tactical Command Droid"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 242,
+   "name": "That's Just Good Business",
+   "faction": "Generic",
+   "factions": [
+    "Rebel",
+    "Empire",
+    "Republic",
+    "Separatist",
+    "Mercenary"
+   ],
+   "pip": 2,
+   "units": "HONDO OHNAKA & 1 UNIT",
+   "txt": "This Round, Hondo Ohnaka cannot be Suppressed or Panicked and may make a free Move Action during his Activation. The first time Hondo Ohnaka moves into melee with an enemy unit this Round, after the Move is resolved, Hondo Ohnaka removes all Suppression tokens on him, and that enemy unit gains the tokens removed. Then, that enemy unit removes all green tokens on them, and Hondo Ohnaka gains the tokens removed.",
+   "req": "HONDO OHNAKA",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_that_s_just_good_business.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/46920626df02_hondo_thats_just_good_business.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Esta Ronda, Hondo Ohnaka no puede ser Suprimido ni entrar en Pánico y puede hacer una Acción gratuita de Movimiento durante su Activación. La primera vez que Hondo Ohnaka se mueva a cuerpo a cuerpo con una unidad enemiga esta Ronda, tras resolverse el Movimiento, Hondo Ohnaka retira todas las fichas de Supresión que tenga, y esa unidad enemiga gana las fichas retiradas. Luego, esa unidad enemiga retira todas las fichas verdes que tenga, y Hondo Ohnaka gana las fichas retiradas.",
+   "reqU": [
+    [
+     "Hondo Ohnaka"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 243,
+   "name": "This Party's Over",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 1,
+   "units": "MACE WINDU",
+   "txt": "When Mace Windu is issued and Order with this card, he may suffer 1-3 Wounds. This Round, when Mace Windu would use the VAAPAD MASTERY keyword while he is Engaged, add red attack or defense dice instead of white attack or defense dice.",
+   "req": "MACE WINDU",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24) | imagen renderizada por legion.takras.net (marca de agua)",
+   "img": "img/cmdp_this_party_s_over.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/5527b7fd8e0b_this-partys-over.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Cuando Mace Windu recibe una Orden con esta carta, puede sufrir de 1 a 3 Heridas. Esta Ronda, cuando Mace Windu fuera a usar la palabra clave VAAPAD MASTERY mientras está Trabado, añade dados de ataque o defensa rojos en lugar de dados de ataque o defensa blancos.",
+   "reqU": [
+    [
+     "Mace Windu"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 244,
+   "name": "Unity Wins Wars",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 3,
+   "units": "SHAAK TI & 2 UNITS",
+   "txt": "This Round, once per Activation when an allied [Republic icon] unit gains 1 or more Aim tokens or 1 or more Dodge tokens, after the effect is resolved, you may choose an allied unit with the MERCENARY keyword within Range 2 of the allied [Republic icon] unit. The chosen unit gains 1 token of the same type.",
+   "req": "SHAAK TI",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24) | imagen renderizada por legion.takras.net (marca de agua)",
+   "img": "img/cmdp_unity_wins_wars.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/4987514d53d9_unity-wins-wars.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Esta Ronda, una vez por Activación, cuando una unidad aliada de [Republic icon] gane 1 o más fichas de Apuntar o 1 o más fichas de Esquivar, tras resolverse el efecto, puedes elegir una unidad aliada con la palabra clave MERCENARY a Alcance 2 de la unidad aliada de [Republic icon]. La unidad elegida gana 1 ficha del mismo tipo.",
+   "reqU": [
+    [
+     "Shaak Ti"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 245,
+   "name": "We Must Wait and Watch",
+   "faction": "Empire",
+   "factions": [
+    "Empire"
+   ],
+   "pip": 2,
+   "units": "NO UNITS",
+   "txt": "DIVULGE: Resolve Setup Effects step. PERMANENT. Choose 3 allied [Empire icon] units. The chosen units gain REINFORCEMENTS this Game. This card cannot be selected during the Command Phase. When an enemy unit ends its Activation, you may discard this card. If you do, choose a non-Suppressed or non-Panicked allied unit within Range 2 of the enemy unit. The chosen unit may make a free Move action or Attack action.",
+   "req": "GRAND ADMIRAL THRAWN",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_we_must_wait_and_watch.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/91c99f768bd6_we_must_wait_and_watch.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "DIVULGE: paso de Resolver Efectos de Preparación. PERMANENTE. Elige 3 unidades aliadas de [Empire icon]. Las unidades elegidas ganan REINFORCEMENTS esta Partida. Esta carta no puede seleccionarse durante la Fase de Mando. Cuando una unidad enemiga termine su Activación, puedes descartar esta carta. Si lo haces, elige una unidad aliada no Suprimida o no en Pánico a Alcance 2 de la unidad enemiga. La unidad elegida puede hacer una acción gratuita de Movimiento o de Ataque.",
+   "reqU": [
+    [
+     "Grand Admiral Thrawn"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 246,
+   "name": "We Shall Start With Revenge",
+   "faction": "Separatist",
+   "factions": [
+    "Separatist",
+    "Mercenary"
+   ],
+   "pip": 1,
+   "units": "MAUL & SAVAGE OPRESS",
+   "txt": "Savage Opress may suffer up to the current Round number in Wounds. Then, for each Wound token Savage Opress has, Savage Opress gains 1 Aim token. Finally, for each Wound token Maul has, Maul gains 1 Aim token. Choose 1 of Maul's Command Cards in your Discard pile, if able. Return the chosen Command Card to your Command Hand.",
+   "req": "SAVAGE OPRESS",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_we_shall_start_with_revenge.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/45efd2f38fec_we-shall-start-with-revenge.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Savage Opress puede sufrir hasta el número de la Ronda actual en Heridas. Luego, por cada ficha de Herida que tenga Savage Opress, Savage Opress gana 1 ficha de Apuntar. Por último, por cada ficha de Herida que tenga Maul, Maul gana 1 ficha de Apuntar. Elige 1 de las Cartas de Mando de Maul en tu pila de descarte, si puedes. Devuelve la Carta de Mando elegida a tu Mano de Mando.",
+   "reqU": [
+    [
+     "Savage Opress"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 247,
+   "name": "We Shape Ourselves",
+   "faction": "Mercenary",
+   "factions": [
+    "Mercenary"
+   ],
+   "pip": 3,
+   "units": "THE ARMORER & 2 UNITS",
+   "txt": "DIVULGE: Resolve Setup Effects step. Choose 1 of the following effects: 2 Allied [Mandalorian hammers icon] units gain CACHE: AIM 1 this Game. 2 Allied [Mandalorian hammers icon] units gain CACHE: DODGE 1 this Game. When a unit is issued an Order with this card, it may make a Recover action.",
+   "req": "THE ARMORER",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_we_shape_ourselves.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/c578a8826159_we-shape-ourselves.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "DIVULGE: paso de Resolver Efectos de Preparación. Elige 1 de los siguientes efectos: 2 unidades aliadas [Mandalorian hammers icon] ganan CACHE: AIM 1 esta Partida. 2 unidades aliadas [Mandalorian hammers icon] ganan CACHE: DODGE 1 esta Partida. Cuando una unidad recibe una Orden con esta carta, puede hacer una acción de Recuperar.",
+   "reqU": [
+    [
+     "The Armorer"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 248,
+   "name": "Wookiee Life Debt",
+   "faction": "Rebel",
+   "factions": [
+    "Rebel"
+   ],
+   "pip": 2,
+   "units": "HAN & CHEWIE",
+   "txt": "PERMANENT. If an allied Chewbacca miniature is on the battlefield, Han & Chewie or an allied Leia Organa or Luke Skywalker within Range 1 of Han & Chewie may gain 1 Suppression token each time they are targeted by an enemy attack during the Declare Defender step. If they do, they have ARMOR 1 and Han & Chewie have GUARDIAN 2 until that attack is resolved.",
+   "req": "HAN & CHEWIE",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_wookiee_life_debt.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/ea73973d409b_wookiee-life-debt.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "PERMANENTE. Si una miniatura aliada de Chewbacca está en el campo de batalla, Han & Chewie o una Leia Organa o un Luke Skywalker aliados a Alcance 1 de Han & Chewie pueden ganar 1 ficha de Supresión cada vez que sean objetivo de un ataque enemigo durante el paso de Declarar Defensor. Si lo hacen, tienen ARMOR 1 y Han & Chewie tienen GUARDIAN 2 hasta que ese ataque se resuelva.",
+   "reqU": [
+    [
+     "Han & Chewie"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 249,
+   "name": "You Are Beaten",
+   "faction": "Republic",
+   "factions": [
+    "Republic"
+   ],
+   "pip": 1,
+   "units": "1 UNIT",
+   "txt": "Ahsoka Tano gains CHARGE this Round. If she defeats 1 or more enemy units this Round, she can make up to 2 attack actions and may make a free Move action during her Activation this Round. When Ahsoka Tano attacks an enemy unit with a Melee attack this Round, after that attack is resolved, the defending unit may make a free Move action and can Withdraw with that action.",
+   "req": "AHSOKA TANO, PADAWAN COMMANDER",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24) | imagen renderizada por legion.takras.net (marca de agua)",
+   "img": "img/cmdp_you_are_beaten.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/0932f8e82f36_ahsoka_you_are_beaten.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Ahsoka Tano gana CHARGE esta Ronda. Si derrota a 1 o más unidades enemigas esta Ronda, puede hacer hasta 2 acciones de ataque y puede hacer una acción gratuita de Movimiento durante su Activación esta Ronda. Cuando Ahsoka Tano ataque a una unidad enemiga con un ataque Cuerpo a Cuerpo esta Ronda, tras resolverse ese ataque, la unidad defensora puede hacer una acción gratuita de Movimiento y puede Retirarse (Withdraw) con esa acción.",
+   "reqU": [
+    [
+     "Ahsoka Tano",
+     "Padawan Commander"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 250,
+   "name": "Battlefield Reconnaissance",
+   "faction": "Rebel",
+   "factions": [
+    "Rebel"
+   ],
+   "pip": 2,
+   "units": "1 SPECIAL FORCES UNIT & 1 UNIT",
+   "txt": "This Round, when creating your Pass Pool, add a number of additional Advantage tokens equal to the current Round number.",
+   "req": "REBEL AGENT",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_battlefield_reconnaissance.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/f23e62bb8c4d_battlefield_reconnaisance.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Esta Ronda, al crear tu Reserva de Pasar, añade un número de fichas de Ventaja adicionales igual al número de la Ronda actual.",
+   "reqU": [
+    [
+     "Rebel Agent"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 251,
+   "name": "Canny Adversary",
+   "faction": "Empire",
+   "factions": [
+    "Empire"
+   ],
+   "pip": 3,
+   "units": "3 UNITS",
+   "txt": "This Round, when an enemy unit within Range 4 of General Tagge spends 1 or more Aim tokens, Dodge tokens, or Surge tokens, add 1 Aim token, 1 Dodge token, or 1 Surge token to Logistical Prowess. Then, if the enemy unit is in LOS of General Tagge, that enemy unit gains 1 Observation token.",
+   "req": "GENERAL TAGGE",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_canny_adversary.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/ce95619eb388_canny_advesary.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Esta Ronda, cuando una unidad enemiga a Alcance 4 de General Tagge gaste 1 o más fichas de Apuntar, Esquivar o Surge, añade 1 ficha de Apuntar, 1 ficha de Esquivar o 1 ficha de Surge a Logistical Prowess. Luego, si la unidad enemiga está en LOS de General Tagge, esa unidad enemiga gana 1 ficha de Observación.",
+   "reqU": [
+    [
+     "General Tagge"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 252,
+   "name": "Fear Will Keep Them in Line",
+   "faction": "Empire",
+   "factions": [
+    "Empire"
+   ],
+   "pip": 3,
+   "units": "3 UNITS",
+   "txt": "DIVULGE: Resolve Setup Effects step. PERMANENT. When an allied [Empire icon] unit is issued an Order, it has DEMORALIZE 1 until the end of the Round. Allied [Empire icon] units have DEMORALIZE 1 this Round.",
+   "req": "GRAND MOFF TARKIN",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_fear_will_keep_them_in_line.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/0356149760da_fear_will_keep_them_alive.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "DIVULGE: paso de Resolver Efectos de Preparación. PERMANENTE. Cuando una unidad aliada de [Empire icon] recibe una Orden, tiene DEMORALIZE 1 hasta el final de la Ronda. Las unidades aliadas de [Empire icon] tienen DEMORALIZE 1 esta Ronda.",
+   "reqU": [
+    [
+     "Grand Moff Tarkin"
+    ]
+   ],
+   "reqMode": "any"
+  },
+  {
+   "i": 253,
+   "name": "I Smell Fear... and it Smells Good",
+   "faction": "Separatist",
+   "factions": [
+    "Separatist"
+   ],
+   "pip": 2,
+   "units": "2 UNITS",
+   "txt": "Choose up to 2 enemy units. Each chosen unit gains 1 Ploy token. This Round, at the start of each allied unit's Activation, you may choose an enemy unit that has 1 or more Ploy tokens. If you do, remove 1 of those Ploy tokens and resolve 1 of the effects below: The chosen unit loses 1 green token. The chosen unit gains 2 Suppression tokens. If the chosen unit has a faceup Order token, shuffle it into that Opponent's Order Pool.",
+   "req": "ADMIRAL TRENCH",
+   "weapons": null,
+   "note": "Carta de mando personal: imagen oficial del catálogo AMG leída a mano frase a frase (2026-12-24)",
+   "img": "img/cmdp_i_smell_fear_and_it_smells_good.webp",
+   "retired": false,
+   "official": true,
+   "amg": true,
+   "amgSrc": "Legion_2_0_Catalogo_e_Imagenes/9cbee19584e6_i-smell-fear.webp",
+   "amgChk": "texto leído a mano de la imagen",
+   "txt_es": "Elige hasta 2 unidades enemigas. Cada unidad elegida gana 1 ficha de Ploy. Esta Ronda, al inicio de la Activación de cada unidad aliada, puedes elegir una unidad enemiga que tenga 1 o más fichas de Ploy. Si lo haces, retira 1 de esas fichas de Ploy y resuelve 1 de los efectos siguientes: La unidad elegida pierde 1 ficha verde. La unidad elegida gana 2 fichas de Supresión. Si la unidad elegida tiene una ficha de Orden boca arriba, barájala en la reserva de Órdenes de ese Oponente.",
+   "reqU": [
+    [
+     "Admiral Trench"
+    ]
+   ],
+   "reqMode": "any"
   }
  ],
  "battle": [

@@ -637,3 +637,6 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 
 
 **Oráculo 67 — coherencia cruzada de data.json**: referencias unidad→órdenes/huecos/dup_of, armas (rango/dados), texto "X Only" vs restr, números ES vs EN, claves de models3d/map.json vs nombres que busca view3d. FALLO REAL corregido: tras renombrar la mejora #212 (oráculo 59) su modelo 3D dejó de encontrarse; añadida la clave ANTI-INFANTRY MISSILE POD ROCKET DROID en map.json. LAGUNA CONOCIDA (UNVERIFIED): 44 cartas de mando personales de comandante citadas en units[].cmds no existen en data.json. Mutaciones 7/7.
+
+
+**Oráculo 68 — cartas de mando personales (43 nuevas, #211-253)**: comprueba existencia/imagen/pips/handPip/orden/reqU frente a las unidades que las citan y ES vs EN; mutaciones count/pip/es detectadas. UNVERIFIED (LIST=1): 34 cartas sin efecto automático en SPEC y efectos parciales de las 9 automatizadas; texto transcrito a mano sin OCR independiente. Oráculo 67 ya no tiene laguna (0).

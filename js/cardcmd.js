@@ -20,6 +20,15 @@ const COND={issuerSFWookiee:(D,S,p,u)=>{const c=S.players[p].commander&&S.units[
 const TOK={observation:'Observation',aim:'Aim',dodge:'Dodge',surge:'Surge',standby:'Standby',suppression:'Supresión'};
 // issued: al recibir una Orden con la carta. reveal: al revelarse (fichas/keywords a la unidad nombrada). who: nombre de unidad.
 const SPEC={
+ 'Diversionary Tactics':{issued:[{tok:{dodge:1,observation:1}}]},
+ 'Fearsome Oration':{issued:[{who:'Imperial Agent',kw:['Demoralize 2','Inspire 2']}]},
+ 'Flow of the Force':{issued:[{recover:true,tok:{aim:1,dodge:1,standby:1}}]},
+ 'Exterminate':{issued:[{who:'Super Tactical Command Droid',kw:['Demoralize 2']}]},
+ 'Full Throttle':{issued:[{tok:{dodge:1}}]},
+ 'Mandalore Will Survive':{issued:[{choose:['unsupp','skip']}]},
+ 'A Higher Purpose':{reveal:[{who:'Bo-Katan Kryze',kw:['Barrage','Relentless']}]},
+ 'Revenge Is Not the Jedi Way':{reveal:[{who:'Ahsoka Tano',tok:{dodge:3},kw:["Jar'Kai Mastery"]}]},
+ 'You Are Beaten':{reveal:[{who:'Ahsoka Tano',kw:['Charge']}]},
  'Roger, Roger!':{issued:[{choose:['dodge','surge']}]},
  'My Ally Is the Force':{issued:[{tok:{dodge:1}}]},
  'Moment of Consideration':{issued:[{tok:{standby:1}}]},
