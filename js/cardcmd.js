@@ -12,7 +12,7 @@ const typeOf=(D,u)=>(D.units[u.def].type||'').trim();
 const FILT={geoWarrior:(D,u)=>key(D.units[u.def].name)===key('Geonosian Warriors'),smalltrooper:(D,u)=>/Trooper$/.test(typeOf(D,u))&&D.units[u.def].size==='small',trooper:(D,u)=>/Trooper$/.test(typeOf(D,u)),vehicle:(D,u)=>/Vehicle$/.test(typeOf(D,u)),
  supportHeavy:(D,u)=>['Support','Heavy'].includes(u.rank||D.units[u.def].rank),wookiee:(D,u)=>/Wookiee Trooper/.test(typeOf(D,u))};
 FILT.ewokTrapper=(D,u)=>/Trooper$/.test(typeOf(D,u))&&/^Ewok /.test(D.units[u.def].name)&&u.minis.some(m=>!m.dead&&m.up!=null&&D.upgrades[m.up]&&D.upgrades[m.up].name==='Ewok Trapper');FILT.jump=(D,u)=>Attack.ukw(D,u).some(k=>/^Jump \d/i.test(k));FILT.speederSfCorps=(D,u)=>['Special Forces','Corps'].includes(rankU(D,u))&&Attack.ukw(D,u).some(k=>/^Speeder \d/i.test(k));FILT.supportHeavyVeh=(D,u)=>/Vehicle$/.test(typeOf(D,u))&&['Support','Heavy'].includes(rankU(D,u));FILT.sf=(D,u)=>rankU(D,u)==='Special Forces';FILT.pirate=(D,u)=>/Pirate/i.test(D.units[u.def].name)||(u.aff||D.units[u.def].aff)==='Pirates';FILT.droidTrooper=(D,u)=>/Droid Trooper/.test(typeOf(D,u));FILT.cloneTrooper=(D,u)=>/Clone Trooper/.test(typeOf(D,u));
-FILT.corpsTrooper=(D,u)=>/Trooper$/.test(typeOf(D,u))&&(u.rank||D.units[u.def].rank)==='Corps';FILT.mandTrooper=(D,u)=>/Mandalorian Trooper/.test(typeOf(D,u));FILT.ewokTrooper=(D,u)=>/Trooper$/.test(typeOf(D,u))&&(u.aff||D.units[u.def].aff)==='Bright Tree';
+FILT.corpsTrooper=(D,u)=>/Trooper$/.test(typeOf(D,u))&&(u.rank||D.units[u.def].rank)==='Corps';FILT.empire=(D,u)=>(u.facOv||D.units[u.def].faction)==='EMPIRE';FILT.mandTrooper=(D,u)=>/Mandalorian Trooper/.test(typeOf(D,u));FILT.ewokTrooper=(D,u)=>/Trooper$/.test(typeOf(D,u))&&(u.aff||D.units[u.def].aff)==='Bright Tree';
 const rankU=(D,u)=>u.rank||D.units[u.def].rank;FILT.corpsDroid=(D,u)=>/Droid Trooper/.test(typeOf(D,u))&&(u.rank||D.units[u.def].rank)==='Corps';
 // condiciones de cláusula: quién emite la orden (Commander nominado) / estado de la unidad
 const COND={issuerSFWookiee:(D,S,p,u)=>{const c=S.players[p].commander&&S.units[S.players[p].commander];return !!c&&rankU(D,c)==='Commander'&&/Wookiee Trooper/.test(typeOf(D,c))},
@@ -29,6 +29,10 @@ const SPEC={
  'A Higher Purpose':{reveal:[{who:'Bo-Katan Kryze',kw:['Barrage','Relentless']}]},
  'Revenge Is Not the Jedi Way':{reveal:[{who:'Ahsoka Tano',tok:{dodge:3},kw:["Jar'Kai Mastery"]}]},
  'You Are Beaten':{reveal:[{who:'Ahsoka Tano',kw:['Charge']}]},
+ 'Inexorable Advance':{issued:[{only:'corpsTrooper',wkw:['Suppressive']}]},
+ 'Fear Will Keep Them in Line':{reveal:[{all:'empire',kw:['Demoralize 1']}]},
+ 'See You In Hell':{reveal:[{who:'Han Solo',tok:{aim:1,dodge:1},kw:['Disengage']}]},
+ "I Go Where I'm Needed":{reveal:[{who:'Ahsoka Tano',kw:['Guardian 3','Disengage'],moveNow:3}]},
  'Roger, Roger!':{issued:[{choose:['dodge','surge']}]},
  'My Ally Is the Force':{issued:[{tok:{dodge:1}}]},
  'Moment of Consideration':{issued:[{tok:{standby:1}}]},
@@ -507,7 +511,7 @@ const DIV={
  'Yes, My Master':{who:'Asajj Ventress',forced:true,perm:true,pend:'ventress'},
  'Do Not Underestimate Our Means':{pend:'dnuom'},
  'I Make the Rules Now':{who:'Cad Bane',kw:[],pend:'bane'}};
-const PERM_PLAY={'Darkness Descends':{who:'Darth Vader',kw:['Reliable 2']},'Diplomatic Cover':{who:'Padmé Amidala',kw:['Inspire 1']}};
+const PERM_PLAY={'See You In Hell':{who:'Han Solo',kw:['Unconcerned','Unstoppable']},'Darkness Descends':{who:'Darth Vader',kw:['Reliable 2']},'Diplomatic Cover':{who:'Padmé Amidala',kw:['Inspire 1']}};
 const MUST1={'Darkness Descends':'Darth Vader','Diplomatic Cover':'Padmé Amidala','I Make the Rules Now':'Cad Bane'};
 const isPerm=name=>!!(DIV[name]&&DIV[name].perm)||name==='Leaders of the 501st'||name==='You Would Question Me?'||name==='A Beautiful Friendship'||name==='Merciless Munitions'||name==='Explosions!'||name==='Independent Programming'||name==='Focused on the Kill';
 // cartas de la mano divulgables (unidad nombrada presente en el ejército)
