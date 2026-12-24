@@ -146,7 +146,8 @@ const nomTier=(D,S,p)=>{const al=alive(S,p);let c=al.filter(id=>rankOf(D,S.units
 const hasCommander=(S,D,p)=>nomTier(D,S,p).length>0;
 // ---------- reductor ----------
 function nonFinite(o,d){if(typeof o==='number')return !isFinite(o);if(typeof o==='function')return true;if(o&&typeof o==='object'&&d<12){for(const k in o)if(nonFinite(o[k],d+1))return true}return false}
-function apply(D,S0,a){if(!a||typeof a!=='object'||Array.isArray(a))return {error:'acción inválida'};if(nonFinite(a,0))return {error:'acción con número no finito'};if(a.p!==undefined&&a.p!==0&&a.p!==1)return {error:'jugador inválido'};Mission.setD(D);
+function apply(D,S0,a){try{return apply_(D,S0,a)}catch(e){return {error:'acción malformada: '+String(e&&e.message||e).slice(0,80)}}}
+function apply_(D,S0,a){if(!a||typeof a!=='object'||Array.isArray(a))return {error:'acción inválida'};if(nonFinite(a,0))return {error:'acción con número no finito'};if(a.p!==undefined&&a.p!==0&&a.p!==1)return {error:'jugador inválido'};Mission.setD(D);
  // respuesta a una elección del defensor dentro de un ataque: se repite la acción original con la respuesta anotada
  const p0=S0.pend&&S0.pend[0];
  if(a.t==='decide'&&p0&&p0.eff==='atkAsk'){if(a.p!==p0.p)return {error:'no te toca decidir'};if(!p0.opts.includes(a.choice))return {error:'opción no válida'};
