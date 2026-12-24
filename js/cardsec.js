@@ -111,7 +111,7 @@ function startActivation(D,S,X,uid,ev){const nm=nameOf(S);if(nm!=='SUPPLY RUN'||
  if(!holding(S,u,'Supply Cache').length)return;const m=mini0(u);if(!m||Mission.panicked(D,u,S)||hasIncog(D,u))return;
  const sh=Geo.baseShape(Geo.baseKey(D.units[u.def]),m.x,m.y,m.ang);
  if(poiList(S).some(q=>Geo.gap(sh,{t:'c',x:q.x,y:q.y,r:q.r})<=Geo.HALF+0.001))push(S,{k:'choice',p:u.owner,eff:'secSupply',opts:['use','skip'],data:{uid}})}
-function endActivation(D,S,X,uid,ev){if(nameOf(S)!=='RECON MISSION')return;const u=S.units[uid],p=u.owner;if(!holding(S,u,'Scanner').length||u.defeated||!mini0(u))return;
+function endActivation(D,S,X,uid,ev){if(nameOf(S)!=='RECON MISSION')return;const u=S.units[uid],p=u.owner;if(!holding(S,u,'Scanner').length||u.defeated||!u.deployed||!mini0(u))return;
  const seen=[];for(const id in S.units){const o=S.units[id];if(o.owner===p||o.defeated||!o.deployed)continue;const b=losBand(D,S,uid,id);if(b!==null&&b<=2)seen.push(id)}
  if(S.round>=2&&seen.length>=2&&S.sec.st.vpMax[p]!==S.round){S.sec.st.vpMax[p]=S.round;vp(S,ev,p,1,'RECON MISSION')}
  for(const id of seen){const o=S.units[id];o.tokens.observation=(o.tokens.observation||0)+1;ev.push({t:'observation',unit:id})}}
