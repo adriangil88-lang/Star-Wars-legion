@@ -634,3 +634,6 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 
 
 **Oráculo 66 — modelos 3D y mapas del paquete**: cada .glb/textura citado en models3d/map.json y cada mapa/mt/bespin/hangar existe en disco y en pack/ con bytes idénticos; cabecera glTF y longitud coherentes. Sin fallos. Mutaciones 3/3. Sin verificar: contenido interno de mallas y escalas.
+
+
+**Oráculo 67 — coherencia cruzada de data.json**: referencias unidad→órdenes/huecos/dup_of, armas (rango/dados), texto "X Only" vs restr, números ES vs EN, claves de models3d/map.json vs nombres que busca view3d. FALLO REAL corregido: tras renombrar la mejora #212 (oráculo 59) su modelo 3D dejó de encontrarse; añadida la clave ANTI-INFANTRY MISSILE POD ROCKET DROID en map.json. LAGUNA CONOCIDA (UNVERIFIED): 44 cartas de mando personales de comandante citadas en units[].cmds no existen en data.json. Mutaciones 7/7.
