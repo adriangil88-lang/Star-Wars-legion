@@ -307,7 +307,7 @@ function openKw(u){
   const x=document.createElement('button');x.textContent='✕';x.style.cssText='font-size:18px;padding:6px 12px;border-radius:10px;border:1px solid #33405c;background:#1d2434;color:#fff';x.onclick=()=>ov.remove();hd.append(x);
   const bd=document.createElement('div');bd.style.cssText='overflow:auto;padding:8px 14px 14px;-webkit-overflow-scrolling:touch';
   const seen={};let n=0;
-  (u.kw||[]).forEach(k=>{const b=kwBase(k);if(!b||seen[k])return;seen[k]=1;n++;const m=k.match(/ (\d+|X)\b/);const val=m?m[1]:null;let t=KWES[b];
+  (u.kw||[]).concat([].concat(...(u.weapons||[]).map(w=>(w.kw||[]).map(x=>x)))).forEach(k=>{const b=kwBase(k);if(!b||seen[k])return;seen[k]=1;n++;const m=k.match(/ (\d+|X)\b/);const val=m?m[1]:null;let t=KWES[b];
    if(!t){const al=Object.keys(KWES).find(z=>z.toLowerCase()===b.toLowerCase());t=al?KWES[al]:null}
    if(t&&val)t=t.replace(/\bX\b/g,val);if(t&&/^Immune: /i.test(k)){const z=k.replace(/^Immune: /i,'');t='Mientras defiende, ignora el efecto de «'+z+'».'}
    if(t)t=t.replace(/\b1 unidades\b/g,'1 unidad').replace(/\b1 fichas\b/g,'1 ficha').replace(/\b1 miniaturas\b/g,'1 miniatura');
