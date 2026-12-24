@@ -1,26 +1,26 @@
 {
  "perf": {
-  "n": 8858,
-  "sum": 372120,
+  "n": 1940,
+  "sum": 47489,
   "max": {
-   "ms": 5606,
+   "ms": 1743,
    "lv": "medium",
    "t": "attack",
    "sub": "acting",
-   "round": 2,
-   "units": 22
+   "round": 4,
+   "units": 26
   },
-  "over2s": 20
+  "over2s": 0
  },
- "partidas": 14,
- "completas": 14,
- "pasos": 8858,
+ "partidas": 3,
+ "completas": 3,
+ "pasos": 1940,
  "victorias": [
-  8,
-  6,
+  2,
+  1,
   0
  ],
- "seg": 390,
+ "seg": 52,
  "V": {},
  "RULE": {
   "ERRAI": "Contrato IA↔motor: toda acción elegida por la IA es legal para el motor (sin error ni excepción)",
@@ -35,6 +35,12 @@
   "WOUND": "Heridas: nº de miniaturas ≤ plantilla; unidad derrotada sin miniaturas activas; heridas ≥0",
   "COHES": "Cohesión (p.24): al acabar una acción cada miniatura está a ≤ Range 1 (6\") del líder (aprox. por distancia entre centros + peanas)",
   "PANIC": "Pánico (p.24): una unidad con Supresión ≥ doble de su Coraje no hace acciones",
+  "DICE": "Dados (p.6, componentes físicos): distribución de caras de los 3 dados de ataque (8 caras) y 2 de defensa (6 caras)",
+  "ATK": "Resolución de ataque (p.33-35): Heridas = max(0, Impactos+Críticos − Bloqueos), Bloqueos − Pierce, Cobertura/Esquiva/Armor sólo restan, Armor X ≤ X; las caras tiradas siguen la distribución del dado",
+  "END": "Fin de partida (p.39-40): termina al final de una ronda si un jugador tiene 12 o más PV y más que el rival, o tras la ronda 5; gana quien tenga más PV, y en empate quien haya perdido menos puntos de unidades; si no, empate",
+  "PRIO": "Prioridad (p.22): el jugador con menos pips elige quién tiene prioridad; si uno no pudo jugar carta, el otro tiene prioridad automática",
+  "MISSV": "Puntuación de misión (texto de la carta): las 10 misiones estándar y 7 Turning Points se recalculan de forma independiente desde las posiciones y se comparan con los PV que otorga el motor",
+  "VPSRC": "Todo PV ganado está anunciado por un evento vp (ningún PV oculto) y los PV se puntúan en la Fase Final de ronda ≥2 o por efectos de misión/carta",
   "DEAD": "Una unidad derrotada no actúa",
   "DEPLOY": "Tras el despliegue todas las unidades no derrotadas están desplegadas con posición finita",
   "NAN": "Posiciones y fichas finitas",

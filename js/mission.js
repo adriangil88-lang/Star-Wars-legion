@@ -40,7 +40,9 @@ function panicCourage(D,u,S){const c=(u.courDash?'-':cbase(D,u));if(c===null||c=
    if(!V.minis.some(x=>!x.dead&&Geo.gap(ls,Geo.baseShape(Geo.baseKey(dv),x.x,x.y,x.ang))<=rngC))continue;
    let vc=(V.courDash?'-':cbase(D,V));if(fc&&(V.rank||dv.rank)!=='Commander')vc=2;if(cvOk&&!fc&&(V.rank||dv.rank)!=='Commander')vc=+cvk[1];if(vc===null||vc===undefined||vc===''||vc==='-')return Infinity;if(vc>best)best=vc}}}
  return best}
-function panicked(D,u,S){const c=panicCourage(D,u,S);return c!==null&&u.tokens.suppression>=2*c}
+function panicked(D,u,S){ // atajo exacto: el Coraje efectivo solo sube respecto al base (o es Infinity/null), así que con supresión < 2×base no hay Pánico sin recorrer las unidades aliadas
+ const c0=(u.courDash?'-':cbase(D,u));if(c0===null||c0===undefined||c0===''||c0==='-')return false;if(u.tokens.suppression<2*(c0+(u.cbonus||0)))return false;
+ const c=panicCourage(D,u,S);return c!==null&&u.tokens.suppression>=2*c}
 function leaderShape(D,u){const i=u.minis.findIndex(m=>!m.dead);if(i<0)return null;const m=u.minis[i];return Geo.baseShape(Geo.baseKey(D.units[u.def]),m.x,m.y,m.ang)}
 // unidades que Contestan una POI (líder a <= Half-Range y no Panicked)
 function contesting(D,S,poi){const res=[[],[]];

@@ -16,14 +16,17 @@ function baseShape(size,x,y,ang){ // devuelve {type,...}
  return {t:'p',pts,x,y};}
 const dp_=(p,q,r)=>{const vx=r[0]-q[0],vy=r[1]-q[1],L=vx*vx+vy*vy;let t=L?((p[0]-q[0])*vx+(p[1]-q[1])*vy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-(q[0]+t*vx),p[1]-(q[1]+t*vy))};
 const cr_=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
-function segDist(a,b,c,d){ // distancia mínima entre segmentos ab y cd (funciones auxiliares fuera: no se crean closures en cada llamada, mismo resultado bit a bit)
+function segDist(a,b,c,d){if(a[0]===b[0]&&a[1]===b[1])return dp_(a,c,d); // punto contra segmento (mismo valor: el resto de términos nunca es menor)
+  // distancia mínima entre segmentos ab y cd (funciones auxiliares fuera: no se crean closures en cada llamada, mismo resultado bit a bit)
  const o1=cr_(a,b,c),o2=cr_(a,b,d),o3=cr_(c,d,a),o4=cr_(c,d,b);
  if(o1*o2<0&&o3*o4<0)return 0;
  return Math.min(dp_(a,c,d),dp_(b,c,d),dp_(c,a,b),dp_(d,a,b));}
 function inPoly(p,pts){let ins=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])ins=!ins}return ins}
-function polyDist(P,Q){let m=Infinity;for(let i=0;i<P.length;i++)for(let j=0;j<Q.length;j++)m=Math.min(m,segDist(P[i],P[(i+1)%P.length],Q[j],Q[(j+1)%Q.length]));
+function polyDist(P,Q){if(P.length===4&&Q.length===4&&convex(P)&&convex(Q)){ // rectángulos convexos: solape por ejes separadores o mínimo vértice-arista (equivalente al recorrido de los 16 pares de aristas)
+  if(satDepth(P,Q)>1e-12)return 0;let mm=Infinity;for(let i=0;i<4;i++){const a=P[i],b=P[(i+1)&3],c=Q[i],d=Q[(i+1)&3];for(let j=0;j<4;j++){const v=dp_(P[j],c,d),w=dp_(Q[j],a,b);if(v<mm)mm=v;if(w<mm)mm=w}}return mm}
+ let m=Infinity;for(let i=0;i<P.length;i++)for(let j=0;j<Q.length;j++)m=Math.min(m,segDist(P[i],P[(i+1)%P.length],Q[j],Q[(j+1)%Q.length]));
  if(inPoly(P[0],Q)||inPoly(Q[0],P))return 0;return m}
-function pointPolyDist(p,P){if(inPoly(p,P))return 0;let m=Infinity;for(let i=0;i<P.length;i++)m=Math.min(m,segDist(p,p,P[i],P[(i+1)%P.length]));return m}
+function pointPolyDist(p,P){if(inPoly(p,P))return 0;let m=Infinity;for(let i=0;i<P.length;i++)m=Math.min(m,dp_(p,P[i],P[(i+1)%P.length]));return m} // segDist(p,p,a,b) == dp_(p,a,b): sin recalcular 4 orientaciones inútiles
 // distancia borde a borde entre dos bases (0 = contacto/solape)
 function gap(A,B){
  if(A.t==='c'&&B.t==='c')return Math.max(0,Math.hypot(A.x-B.x,A.y-B.y)-A.r-B.r);
