@@ -90,3 +90,4 @@ cd ../oracle72 && SEEDS=1 node cardsmoke_oracle.js | tail -3
 cd ../oracle73 && PART=unit node upunit_oracle.js | tail -3
 cd ../oracle74 && GAMES=8 node robust_oracle.js | tail -3
 cd ../oracle75 && node data_integrity_oracle.js | tail -3
+cd ../oracle76 && node offline_oracle.js | tail -3
