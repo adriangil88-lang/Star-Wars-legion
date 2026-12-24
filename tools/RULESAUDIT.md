@@ -631,3 +631,6 @@ Verifica: Relentless y Steady (ataque gratuito tras Move, contra TODOS los enemi
 
 
 **Oráculo 65 — paquete offline**: toda imagen citada en data.json existe en img/, está en pack/idx2.json (completa y miniatura) y sus bytes son idénticos a img/ (436 imágenes faltaban o estaban desfasadas: 416 de Operaciones Especiales, 10 cartas de mando nuevas, 20 desfasadas; corregido con tools/pack_patch.py). Mutaciones 4/4. Sin verificar: modelos 3D/mapas del paquete.
+
+
+**Oráculo 66 — modelos 3D y mapas del paquete**: cada .glb/textura citado en models3d/map.json y cada mapa/mt/bespin/hangar existe en disco y en pack/ con bytes idénticos; cabecera glTF y longitud coherentes. Sin fallos. Mutaciones 3/3. Sin verificar: contenido interno de mallas y escalas.

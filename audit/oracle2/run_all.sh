@@ -80,3 +80,4 @@ cd ../oracle62 && node stat_oracle.js | tail -3
 cd ../oracle63 && node mini_oracle.js | tail -3
 cd ../oracle64 && node def_oracle.js | tail -3
 cd ../oracle65 && node pack_oracle.js | tail -3
+cd ../oracle66 && node models_oracle.js | tail -3
