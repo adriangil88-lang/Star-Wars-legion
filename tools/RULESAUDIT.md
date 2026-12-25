@@ -1115,3 +1115,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 210 — mejoras, imágenes y restricciones
 `audit/oracle210/upgrades_oracle.js` (~4300 comprobaciones): imágenes de unidades/mejoras existen, txt/txt_es, ranura existente, restr.include.unit/type válidos, texto "X Only" vs restr, armas y duplicados exactos. Sin violaciones. UNVERIFIED (LIST=1): cartas Flaw de Tours (sin ranura), 4 mejoras sin imagen en datos (Cold Blooded, I Make the Rules Now, Mechanical Carnage, Focused on the Kill; la UI de mejoras no usa imagen), restricciones por icono/afiliación o subconjunto, ortografía Guerilla/Guerrilla entre carta y unidad.
+
+## Oráculo 211 — restricciones de mejoras (modelo independiente)
+`audit/oracle211/restr_oracle.js` (80 376 comprobaciones): modelo propio de `restr` (include.unit/title/rank/def/kw, exclude.unit, override.unit, or) frente a `Army.upgradeAllowed` en 72 576 pares mejora×unidad y frente a `Army.validate` (7 483 casos). Sin violaciones. UNVERIFIED (LIST=1): 94 mejoras con restricciones por type/faction/alignment/aff/slot (las cubre army.test.js), mejoras retiradas (Pao, Bistan, A-300, Electrostaff Guard: sus unidades ya no existen/son old) y las de nombre de tipo (Command Control Array, Adaptive Combat Network).
