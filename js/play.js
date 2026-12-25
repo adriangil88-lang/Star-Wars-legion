@@ -66,7 +66,7 @@ function Play(D,boardCanvas,panel,logEl,infoEl){
   const snap=(!NET&&a.p===H)?JSON.stringify(S):null;
   const midRival=!!(recOpen&&a.p===H&&S&&S.pend&&S.pend.length);
   const R=root.Engine.apply(D,S,a);if(R.error){if(snap)S=JSON.parse(snap);log('<i>⚠ '+R.error+'</i>');if(a.p===H)toast('No se puede: '+R.error);return false}
-  if(snap&&midRival&&!R.error){REC.acts.push(JSON.parse(JSON.stringify(a)));HIST=[]}else if(snap){recOpen=false;if(R.state&&S&&R.state.rng!==S.rng){HIST=[];undoMsg='Esta acción usó el azar (tiradas): no se puede deshacer, ni lo anterior, para no repetir el resultado.';log('<i>⚠ '+undoMsg+'</i>')}else{HIST.push(snap);if(HIST.length>60)HIST.shift();undoMsg=''}}
+  if(snap&&midRival&&!R.error){REC.acts.push(JSON.parse(JSON.stringify(a)));HIST=[]}else if(snap){recOpen=false;if(R.state&&S&&root.Engine.usedChance(S,R)){HIST=[];undoMsg='Esta acción usó el azar (tiradas): no se puede deshacer, ni lo anterior, para no repetir el resultado.';log('<i>⚠ '+undoMsg+'</i>')}else{HIST.push(snap);if(HIST.length>60)HIST.shift();undoMsg=''}}
   if(!NET&&root.AI2&&a.p===H)root.AI2.observe(D,S,a,H); // modelo del humano: la IA anticipa sus decisiones
   try{if(root.Haptic){const ts=R.events.map(e=>e.t);if(ts.includes('defeated'))root.Haptic.pulse('hard');else if(ts.includes('down'))root.Haptic.pulse('hit');else if(ts.includes('roll')||ts.includes('defense'))root.Haptic.pulse('tick')}}catch(e){}
   S=R.state;const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log(t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});if(NET)NET.send({t:'st',S:root.Engine.redact(S,1),ev:evs,tr:mkTrace(a,bfPos)});BD.draw();render();announce();learnCheck();saveGame();return true}

@@ -1066,6 +1066,8 @@ function migrate(D,S){
  return null}
 // Vista del estado para un jugador remoto (modo en línea): oculta la mano del rival (se conserva su longitud), su carta elegida sin revelar y la semilla del azar (si no, el invitado podría prever los dados)
 function redact(S,viewer){const R=JSON.parse(JSON.stringify(S));const o=1-viewer,P=R.players[o];if(P){if(Array.isArray(P.hand))P.hand=P.hand.map(()=>-1);if(R.phase==='command'&&R.sub==='select'&&P.played!==null&&P.played!==undefined)P.played=-1}R.rng=0;return R}
-const API={redact,migrate,wingmanScan,canSpur,coldTrigger,drawOk,independentStart,tourReport,grFree,grDelta,startCommand,acnCheck,endPhase3,lostUpgrades,freePos,newLeaderAsk,secretMissionGain,secretMissionScore,cmdReqOk,cardNeed,speedOf,ordersFor,nominees,namedUnits,cardKey,newGame,apply,Mission,testFree,meleeAdvance,meleeContacts,ucardActions,applyIndep:(U,t)=>applyIndep(U,t),rangedOnly,mkX,rankOf,hasCommander,parseOrders,matchesFilter,rnd,alive,RANKS};
+// ¿La acción reveló o consumió azar? (deshacer queda bloqueado). Un ataque que se detiene en una pregunta (atkAsk) NO avanza S.rng pero ya mostró tiradas: contarlo también.
+function usedChance(S0,R){if(!R||R.error||!R.state)return false;if(R.state.rng!==S0.rng)return true;return (R.events||[]).some(e=>e&&(e.dice||e.t==='roll'||e.t==='defense'||e.t==='atkAsk'))}
+const API={usedChance,redact,migrate,wingmanScan,canSpur,coldTrigger,drawOk,independentStart,tourReport,grFree,grDelta,startCommand,acnCheck,endPhase3,lostUpgrades,freePos,newLeaderAsk,secretMissionGain,secretMissionScore,cmdReqOk,cardNeed,speedOf,ordersFor,nominees,namedUnits,cardKey,newGame,apply,Mission,testFree,meleeAdvance,meleeContacts,ucardActions,applyIndep:(U,t)=>applyIndep(U,t),rangedOnly,mkX,rankOf,hasCommander,parseOrders,matchesFilter,rnd,alive,RANKS};
 if(typeof module!=='undefined')module.exports=API;else root.Engine=API;
 })(this);

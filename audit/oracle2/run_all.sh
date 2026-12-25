@@ -202,3 +202,4 @@ cd ../oracle188 && node battle_oracle.js | tail -3
 cd ../oracle189 && node maps_oracle.js | tail -3
 cd ../oracle190 && node tours_oracle.js | tail -3
 cd ../oracle191 && G=2 node aivar_oracle.js | tail -3
+cd ../oracle192 && G=2 node undo_replay_oracle.js | tail -3
