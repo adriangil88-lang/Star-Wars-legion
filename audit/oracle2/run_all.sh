@@ -212,3 +212,4 @@ cd ../oracle198 && G=3 node conserve_oracle.js | tail -3
 cd ../oracle199 && G=3 node turn_oracle.js | tail -3
 cd ../oracle200 && node ui_static_oracle.js | tail -3
 cd ../oracle201 && node data_oracle.js | tail -3
+cd ../oracle202 && G=300 node army_cost_oracle.js | tail -3
