@@ -822,3 +822,6 @@ Unidad Clone Trooper sin Aim propio con otra unidad Clone Trooper aliada (Range 
 
 ## Oráculo 119 — Tactical Download (`audit/oracle119/tactical_download_oracle.js`)
 9 situaciones × 40 ataques con la carta (4 Aim, 4 Dodge, 4 Surge) del dueño: Droid Trooper, Heavy Droid Trooper y unidades con AI gastan exactamente ≤1 ficha por ataque (Aim al atacar, Dodge al defender) y ganan 1 Inmovilización por ficha; nunca se gasta Surge, y no sirve a Trooper sin AI, Clone Trooper ni con la carta del rival (0). SIN VIOLACIONES; `MUT=tdl` detectada. UNVERIFIED 2 (pares VCP con consumo medido; Block by Block y ventajas de misión en Rally).
+
+## Oráculo 120 — pareja Veteran Clone Pilot (`audit/oracle120/vcp_oracle.js`)
+7 situaciones × 40 ataques con consumo medido: el piloto («chew») gasta Aim y Surge (ataque) y Dodge y Surge (defensa) del aliado en contacto de peana (22–79 fichas), sin ser Clone Trooper; con 3″ de separación, en sentido inverso o sin pareja → 0. SIN VIOLACIONES; `MUT=vcp` detectada. UNVERIFIED 2 (VCP con We're Not Regs entre Clone Trooper, que el motor bloquea; Block by Block y ventajas de misión en Rally).
