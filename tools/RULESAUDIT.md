@@ -792,3 +792,6 @@ Con Marksman NO hay relanzamientos de Aim: tras convertir Surge, cada ficha de A
 
 ## Oráculo 109 — Rally con Strict Orders (`audit/oracle109/strict_orders_oracle.js`)
 Unidad con orden boca arriba y 1–4 fichas de Supresión, con una mejora Strict Orders aliada: el motor ofrece la decisión («strict»/«skip») y, al elegir «strict», el Rally quita exactamente min(1, fichas) sin tirar dados (1.200/1.200 activaciones exactas); al elegir «skip» el Rally normal sigue la Binomial(fichas, 1/3) (χ², p mín 0,14). SIN VIOLACIONES; `MUT=strict` y `MUT=rally` detectadas. Falso arranque del oráculo: la escena del 94 ya resolvía la decisión con «skip» (se desactiva `settle` durante la activación). UNVERIFIED 3 (Block by Block / ventajas de misión, Ion, Battle-Shaken; Squadron Leader necesita respuestas del jugador, no del azar).
+
+## Oráculo 110 — estadístico XIII, Ion en el Rally (`audit/oracle110/ion_oracle.js`)
+Unidad con 1–3 fichas de Ion: por cada ficha se tira un dado de defensa blanco en el Rally y, si alguno sale en blanco (4/6), la unidad pierde 1 acción: P(acciones=1) = 1 − (1/3)ⁿ. 600 activaciones reales por caso, p mín 0,26, SIN VIOLACIONES; `MUT=ion` detectada. UNVERIFIED 3 (Battle-Shaken —requiere el modo «tours»—, Block by Block / ventajas de misión, Squadron Leader por decisión del jugador).
