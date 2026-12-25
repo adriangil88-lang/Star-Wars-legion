@@ -105,3 +105,4 @@ cd ../oracle87 && node arcs_move_oracle.js | tail -3
 cd ../oracle88 && GAMES=2 node frame_oracle.js | tail -3
 cd ../oracle89 && NSAMP=1500 STRIDE=6 node stat_oracle.js | tail -3
 cd ../oracle90 && NCFG=120 NSAMP=1500 node keyword_stat_oracle.js | tail -3
+cd ../oracle91 && NCFG=100 NSAMP=1500 node aim_stat_oracle.js | tail -3
