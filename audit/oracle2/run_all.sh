@@ -126,3 +126,4 @@ cd ../oracle108 && NCFG=60 NSAMP=1500 node marksman_oracle.js | tail -3
 cd ../oracle109 && NSAMP=200 node strict_orders_oracle.js | tail -3
 cd ../oracle110 && NSAMP=400 node ion_oracle.js | tail -3
 cd ../oracle111 && node squadron_oracle.js | tail -3
+cd ../oracle112 && node squadron_die_oracle.js | tail -3

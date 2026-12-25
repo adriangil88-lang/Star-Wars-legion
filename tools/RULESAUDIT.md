@@ -798,3 +798,6 @@ Unidad con 1–3 fichas de Ion: por cada ficha se tira un dado de defensa blanco
 
 ## Oráculo 111 — Squadron Leader (`audit/oracle111/squadron_oracle.js`)
 Combinatorio con respuestas del jugador (`S.atkAns`): nº de relanzamientos de dados de ataque = Σ líderes aliados con la mejora (el atacante mismo o a ≤6″) × otras unidades Squadron aliadas a ≤6″ del atacante (tope = nº de dados). Intercepta `Dice.rollDie` y compara con y sin la mejora en 40 configuraciones (0–4 relanzamientos esperados; líder propio/ajeno, cercano/lejano, Squadron cercanas/lejanas). SIN VIOLACIONES; `MUT=sq` detectada. UNVERIFIED 3 (qué dado concreto se relanza, líder que además es Squadron, Aim de aliados).
+
+## Oráculo 112 — Squadron Leader, dado elegido (`audit/oracle112/squadron_die_oracle.js`)
+Cierra el límite del 111: con la reserva roja+negra+blanca+blanca y 7 permutaciones de respuestas del jugador (incluidas repetidas), los relanzamientos extra (`Dice.rollDie` interceptado) se llaman con los colores de los dados elegidos y en el orden respondido; una respuesta repetida (dado ya usado) no es válida y corta los relanzamientos. 28 casos, SIN VIOLACIONES; `MUT=die` detectada. UNVERIFIED 3 (Aim de aliados/clones, líder que además es Squadron, Battle-Shaken, Block by Block).
