@@ -200,3 +200,4 @@ cd ../oracle186 && node clan_oracle.js | tail -3
 cd ../oracle187 && node cmd_oracle.js | tail -3
 cd ../oracle188 && node battle_oracle.js | tail -3
 cd ../oracle189 && node maps_oracle.js | tail -3
+cd ../oracle190 && node tours_oracle.js | tail -3

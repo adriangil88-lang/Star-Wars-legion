@@ -1049,3 +1049,6 @@ Antes del arreglo el oráculo daba violaciones (Dark en Shadow/Ohnaka/Mando), ah
 
 ## Oráculo 189 (mapas de despliegue)
 `audit/oracle189/maps_oracle.js` (97 comprobaciones): cada despliegue estándar/Recon tiene mapa en `D.maps`, nº de POI = fichas POI de la carta, rejilla de celdas de 3" coherente con W/H (72×36 estándar, 36×36 Recon), POI dentro del tablero, solo B/R/. y cada mapa tiene carta. 0 violaciones; MUT=a detecta varias. UNVERIFIED 10: los mapas `tp:` de Tours of Duty no tienen carta de batalla en data (solo se pueden comprobar contra el PDF de Tours). Sin fallo real nuevo.
+
+## Oráculo 190 (coherencia de Tours of Duty)
+`audit/oracle190/tours_oracle.js` (117 comprobaciones): Register inicial 600 CP/5 SP, tablas de dado negro con los 4 resultados, Active Recruiting +150/1 SP, requisitos de High Commendation (commendations existentes y VR), arcos ↔ turning points ↔ mapas `tp:`, agendas ↔ arcos, imágenes tod_pNN. 0 violaciones; MUT=a detecta varias. UNVERIFIED 3: mapeo de iconos de dado «DEDUCIDO», mapeo icono→rango deducido en agendas, y los textos de efectos no comparados frase a frase con el PDF de Tours. Sin fallo real nuevo.
