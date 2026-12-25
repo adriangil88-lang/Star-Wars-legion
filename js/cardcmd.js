@@ -12,7 +12,7 @@ const typeOf=(D,u)=>(D.units[u.def].type||'').trim();
 const FILT={geoWarrior:(D,u)=>key(D.units[u.def].name)===key('Geonosian Warriors'),smalltrooper:(D,u)=>/Trooper$/.test(typeOf(D,u))&&D.units[u.def].size==='small',trooper:(D,u)=>/Trooper$/.test(typeOf(D,u)),vehicle:(D,u)=>/Vehicle$/.test(typeOf(D,u)),
  supportHeavy:(D,u)=>['Support','Heavy'].includes(u.rank||D.units[u.def].rank),wookiee:(D,u)=>/Wookiee Trooper/.test(typeOf(D,u))};
 FILT.ewokTrapper=(D,u)=>/Trooper$/.test(typeOf(D,u))&&/^Ewok /.test(D.units[u.def].name)&&u.minis.some(m=>!m.dead&&m.up!=null&&D.upgrades[m.up]&&D.upgrades[m.up].name==='Ewok Trapper');FILT.jump=(D,u)=>Attack.ukw(D,u).some(k=>/^Jump \d/i.test(k));FILT.speederSfCorps=(D,u)=>['Special Forces','Corps'].includes(rankU(D,u))&&Attack.ukw(D,u).some(k=>/^Speeder \d/i.test(k));FILT.supportHeavyVeh=(D,u)=>/Vehicle$/.test(typeOf(D,u))&&['Support','Heavy'].includes(rankU(D,u));FILT.sf=(D,u)=>rankU(D,u)==='Special Forces';FILT.pirate=(D,u)=>/Pirate/i.test(D.units[u.def].name)||(u.aff||D.units[u.def].aff)==='Pirates';FILT.droidTrooper=(D,u)=>/Droid Trooper/.test(typeOf(D,u));FILT.cloneTrooper=(D,u)=>/Clone Trooper/.test(typeOf(D,u));
-FILT.clanKryze=(D,u)=>(u.aff||D.units[u.def].aff)==='Clan Kryze';FILT.brightTree=(D,u)=>(u.aff||D.units[u.def].aff)==='Bright Tree';FILT.corpsTrooper=(D,u)=>/Trooper$/.test(typeOf(D,u))&&(u.rank||D.units[u.def].rank)==='Corps';FILT.empire=(D,u)=>(u.facOv||D.units[u.def].faction)==='EMPIRE';FILT.mandTrooper=(D,u)=>/Mandalorian Trooper/.test(typeOf(D,u));FILT.ewokTrooper=(D,u)=>/Trooper$/.test(typeOf(D,u))&&(u.aff||D.units[u.def].aff)==='Bright Tree';
+FILT.clanWren=(D,u)=>(u.aff||D.units[u.def].aff)==='Clan Wren';FILT.clanKryze=(D,u)=>(u.aff||D.units[u.def].aff)==='Clan Kryze';FILT.brightTree=(D,u)=>(u.aff||D.units[u.def].aff)==='Bright Tree';FILT.corpsTrooper=(D,u)=>/Trooper$/.test(typeOf(D,u))&&(u.rank||D.units[u.def].rank)==='Corps';FILT.empire=(D,u)=>(u.facOv||D.units[u.def].faction)==='EMPIRE';FILT.mandTrooper=(D,u)=>/Mandalorian Trooper/.test(typeOf(D,u));FILT.ewokTrooper=(D,u)=>/Trooper$/.test(typeOf(D,u))&&(u.aff||D.units[u.def].aff)==='Bright Tree';
 const rankU=(D,u)=>u.rank||D.units[u.def].rank;FILT.corpsDroid=(D,u)=>/Droid Trooper/.test(typeOf(D,u))&&(u.rank||D.units[u.def].rank)==='Corps';
 // condiciones de cláusula: quién emite la orden (Commander nominado) / estado de la unidad
 const COND={issuerSFWookiee:(D,S,p,u)=>{const c=S.players[p].commander&&S.units[S.players[p].commander];return !!c&&rankU(D,c)==='Commander'&&/Wookiee Trooper/.test(typeOf(D,c))},
@@ -159,6 +159,7 @@ const SPEC={
  'Insolence?! We are Pirates!':{},
  'Make the Impossible Possible':{reveal:[{who:'Sabine Wren',kw:['Steady']}]},
  'Out of the Shadows':{round:{ots:true}}, // falta (UNVERIFIED): DIVULGE Infiltrate a hasta 2 unidades [Children of the Watch]
+ 'No One Threatens Our Family':{dyn:[{scope:'all',only:'clanWren',anyOrder:true,kw:['Guardian 1: Clan Wren']}]}, // el Aim tras usar Guardian está en attack.js
  'Sneaky Scouting':{reveal:[{who:'Wicket',pickNear:{d:12,max:2,tok:{observation:2}}}]}, // el gasto de Observation (Surge→Hit) está en attack.js
  'Luminous Beings Are We':{reveal:[{who:'Yoda',tok:{aim:2,dodge:2,surge:2},noAtkRound:true}]}, // Yoda gana 2 Aim/2 Dodge/2 Surge y no ataca esta Ronda (gasto de fichas por aliados a Alcance 3 y retorno de Size Matters Not: sin automatizar)
  'Close Formation':{dyn:[{scope:'all',only:'clanKryze',nearOf:'clanKryze',nearD:6,anyOrder:true,kw:['Precise 1','Outmaneuver']}]},
@@ -565,7 +566,7 @@ const DIV={
  'We Must Wait and Watch':{perm:true,pend:'wmw',noPlay:true},
  'We Shape Ourselves':{pend:'wss'},
  'Fear Will Keep Them in Line':{perm:true}};
-const PERM_PLAY={'See You In Hell':{who:'Han Solo',kw:['Unconcerned','Unstoppable']},'Go, There Are Too Many...':{who:'Paz Vizsla',kw:['Stationary'],wkw:['Versatile'],tok:{standby:1}},'Darkness Descends':{who:'Darth Vader',kw:['Reliable 2']},'Diplomatic Cover':{who:'Padmé Amidala',kw:['Inspire 1']}};
+const PERM_PLAY={'See You In Hell':{who:'Han Solo',kw:['Unconcerned','Unstoppable']},'Go, There Are Too Many...':{who:'Paz Vizsla',kw:['Stationary'],wkw:['Versatile'],tok:{standby:1}},'Darkness Descends':{who:'Darth Vader',kw:['Reliable 2']},'Diplomatic Cover':{who:'Padmé Amidala',kw:['Inspire 1']},'A Beautiful Friendship':{who:'Wicket',kw:['Teamwork: Leia Organa']}};
 const MUST1={'Darkness Descends':'Darth Vader','Diplomatic Cover':'Padmé Amidala','I Make the Rules Now':'Cad Bane'};
 const isPerm=name=>!!(DIV[name]&&DIV[name].perm)||name==="Go, There Are Too Many..."||name==='See You In Hell'||name==='Wookiee Life Debt'||name==='Leaders of the 501st'||name==='You Would Question Me?'||name==='A Beautiful Friendship'||name==='Merciless Munitions'||name==='Explosions!'||name==='Independent Programming'||name==='Focused on the Kill';
 // cartas de la mano divulgables (unidad nombrada presente en el ejército)

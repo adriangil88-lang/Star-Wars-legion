@@ -962,3 +962,9 @@ Lee las 197 entradas SPEC de `cardcmd.js` como texto y comprueba, por carta, que
 
 ## Oráculo 164 (Explosions!: Thermal Charge de Sabine Wren)
 Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.js (`CHGC`: Dioxis Charge Arm 1 / Detonate 1 con Veneno; Thermal Charge Arm 2 / Detonate 2 sin Veneno, arma «Thermal Charge» de los datos de la carta). Arm X coloca X fichas (glosario) y la ventana de Detonate se abre al terminar la acción; Detonate X permite hasta X detonaciones seguidas (`openDet`). `audit/oracle156/exp_oracle.js` mide: flags al revelar, Arm 2 ofrecido, 2 colocaciones, ventana Detonate con left=2 y reapertura con left=1, sin Veneno, sin carta no hay Arm, y Bossk sigue en Arm 1/left 1. MUT=e. Pendiente: A Beautiful Friendship (TEAMWORK + Órdenes extra), No One Threatens Our Family, Vengeful Strike.
+
+## Oráculo 165 (No One Threatens Our Family + A Beautiful Friendship parcial)
+`audit/oracle156/wren_oracle.js`:
+- No One Threatens Our Family: las unidades [Clan Wren] aliadas ganan «Guardian 1: Clan Wren» (SPEC dyn) y ese calificador protege solo a unidades [Clan Wren] (attack.js, calificador de afiliación en `guardians`); tras usar Guardian, una unidad [Clan Wren] aliada a Range 1 del guardián gana 1 Aim (a elegir si hay varias; attack.js). Mide: kw, Guardian usado por un Clan Wren, no por una unidad de otra afiliación, Aim y sin la carta. MUT=n.
+- A Beautiful Friendship: Wicket gana Teamwork: Leia Organa de forma permanente (PERM_PLAY). MUT=b. Pendiente (UNVERIFIED): la parte de Órdenes adicionales (Comandante Ewok → unidad Rebel a Range 1 y al revés); requiere ampliar el diálogo de emisión de Órdenes y fijar qué unidades son «Ewok».
+- Sin automatizar de verdad ahora: Vengeful Strike y el DIVULGE Infiltrate de Out of the Shadows (Push y Ambush son genéricas sin texto).
