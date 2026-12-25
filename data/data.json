@@ -17049,6 +17049,9 @@
     "include": {
      "unit": [
       "Rebel Commandos"
+     ],
+     "title": [
+      "Strike Team"
      ]
     }
    },
@@ -17650,12 +17653,21 @@
    "type": "Gear",
    "points": 5,
    "restr": {
-    "include": {
-     "unit": [
-      "General Grievous",
-      "TSMEU-6 Wheel Bikes"
-     ]
-    }
+    "or": [
+     {
+      "unit": [
+       "General Grievous"
+      ],
+      "title": [
+       "Wheel Bike Warlord"
+      ]
+     },
+     {
+      "unit": [
+       "TSMEU-6 Wheel Bikes"
+      ]
+     }
+    ]
    },
    "txt": "General Grievous, Wheel Bike Warlord and TSMEU-6 Wheel Bikes Only. When this unit makes a Move action, it may expend this card. If it does, this unit increases its Speed to 3 during this Move action.",
    "weapons": [],
@@ -18427,6 +18439,9 @@
     "include": {
      "unit": [
       "Scout Troopers"
+     ],
+     "title": [
+      "Strike Team"
      ]
     }
    },
@@ -19630,6 +19645,9 @@
     "include": {
      "unit": [
       "ARC Troopers"
+     ],
+     "title": [
+      "Strike Team"
      ]
     }
    },
@@ -22123,6 +22141,9 @@
     "include": {
      "unit": [
       "BX-Series Droid Commandos"
+     ],
+     "title": [
+      "Strike Team"
      ]
     }
    },

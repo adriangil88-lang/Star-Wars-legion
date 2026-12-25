@@ -192,3 +192,4 @@ cd ../oracle178 && node kwbuild_oracle.js | tail -3
 cd ../oracle179 && node entourage_oracle.js | tail -3
 cd ../oracle180 && node traits_oracle.js | tail -3
 cd ../oracle181 && node restr_oracle.js | tail -3
+cd ../oracle182 && node title_oracle.js | tail -3
