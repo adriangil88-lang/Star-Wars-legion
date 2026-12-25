@@ -939,3 +939,6 @@ Lee las 197 entradas SPEC de `cardcmd.js` como texto y comprueba, por carta, que
 
 ## Oráculo 157 (Luminous Beings Are We)
 `audit/oracle156/yoda_oracle.js`: Yoda gana 2 Aim, 2 Dodge y 2 Surge y no puede atacar esta Ronda (SPEC reveal + noAtkRound). Sin automatizar (UNVERIFIED 2): gasto de las fichas de Yoda por aliados a Alcance 3 y retorno de Size Matters Not en la Fase Final. MUT=y. Quedan 43 cartas sin SPEC.
+
+## Oráculo 158 (Rule with Respect)
+`audit/oracle156/rwr_oracle.js`: ataque a distancia de un aliado a Alcance 1 y con LOS de Boba Fett (con Orden boca arriba) añade 1 dado negro (attack.js, buildPool). Mide distancia 0/1″ (sí), 9″ (no), sin Orden boca arriba (no) y sin la carta (no). MUT=r. Quedan 42 cartas sin SPEC.
