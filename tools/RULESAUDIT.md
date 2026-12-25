@@ -774,3 +774,6 @@ C-3PO (kw Divine Influence) atacado a distancia con una tropa aliada a Range 1 y
 
 ## Oráculo 103 — estadístico XI, dos Guardian con Protector (`audit/oracle103/two_protector_oracle.js`)
 Dos guardianes con Protector (X1,X2 ∈ {1,1},{1,2},{2,2},{2,3}) cancelan en total min(X1+X2, impactos+críticos), críticos primero. Distribución exacta de Heridas del objetivo y del total de los guardianes: 64 escenarios × 1500, p mín 1,1·10⁻³, SIN VIOLACIONES; `MUT=face` detectada. UNVERIFIED 3 (un guardián con Protector y otro sin él —depende del orden—, colores distintos, azar del 89).
+
+## Oráculo 104 — estadístico XII, Rally con modificadores (`audit/oracle104/rally_mod_oracle.js`)
+Rally con 1–4 fichas de Supresión y ficha Graffiti aliada (+1 dado), enemiga (−1 dado, mín. 1), ambas (se anulan) y Unrelenting Fire del rival (máx. 1 ficha quitada): fichas quitadas == min(fichas, Binomial(dados, 1/3)) con el tope. 32 casos × 400 activaciones reales del motor (12.800), p mín 3,3·10⁻², SIN VIOLACIONES; `MUT=rally` detectada (64) y un modelo que ignora Graffiti falla (26), así que los modificadores sí se ejercen. UNVERIFIED 3 (Block by Block / ventajas de misión, Strict Orders, Ion y Battle-Shaken).
