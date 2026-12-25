@@ -1007,3 +1007,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 178 (palabras clave de construcción: Detachment, Equip, Special Issue)
 `audit/oracle178/kwbuild_oracle.js`: 57 comprobaciones sobre todas las unidades con esas palabras clave: Detachment (error sin anfitrión, sin error con una unidad que lo cumpla), Equip: <mejora> (error sin ella, sin error equipándola; «N slots» se ignora) y Special Issue (error fuera de su Battle Force, sin error dentro). Sin violaciones; MUT=a detecta 9. UNVERIFIED 5 (`LIST=1`): Detachment con icono de facción, Equip con nombres de personaje en vez de mejora y Entourage/Associate (efecto sobre el máximo de rango).
+
+## Oráculo 179 (Entourage y Associate)
+`audit/oracle179/entourage_oracle.js`: 18 comprobaciones: con Entourage, la unidad nombrada no cuenta para el máximo de su rango si está el dueño (con máx de relleno + nombrada no hay error; sin la nombrada, un relleno más sí; sin dueño, la nombrada sí cuenta); con Associate, el dueño no cuenta para su máximo si está la asociada. Sin violaciones; MUT=a detecta 4. UNVERIFIED 4 (`LIST=1`): unidades nombradas sin carta en la facción y rangos iguales entre dueño y nombrada, y Custom Clone Battalion (rasgos) y Mandalorian Clans/Creedless sin medir.
