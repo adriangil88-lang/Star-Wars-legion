@@ -882,3 +882,6 @@ Tarjeta p.13 (leída ampliada). 900 escenas: Seize the Goods (gratuita; POI Cont
 
 ## Oráculo 139 — Seize Your Destiny (`audit/oracle139/destiny_oracle.js`)
 Tarjeta p.15. 900 escenas: Landmark Contestado con líder a ≤Range 2 y LOS (no ½), Dueling Ground solo por unidades Commander con líder a ≤Range 1 y LOS, protección (una unidad que Contesta el Dueling Ground solo puede ser atacada por unidades que también lo Contestan) y ventaja «Birth of a Legend» (decisión por jugador sobre Commander no únicos, máximo 1; gana Infiltrate y 1 palabra clave entre Disengage, Immune: Pierce, Relentless). SIN VIOLACIONES; `MUT=lm`, `MUT=dg` y `MUT=duel` detectadas. UNVERIFIED 2 (protección frente a «efectos» solo aplicada a ataques; LOS sin terreno).
+
+## Oráculo 140 — resumen y cierre de límites (`tools/UNVERIFIED_SUMMARY.md`)
+Resumen agrupado de los UNVERIFIED de los oráculos 96–139 (A decisiones de diseño, B popups, C LOS/terreno, D efectos simultáneos, E evento vs estado, F IA). Cerrado: VCP + We're Not Regs — rulebook p.60 («cannot spend Green tokens on other Clone Trooper units») y p.5 («cannot» overrides «can») confirman el bloqueo del motor; el texto del oráculo 123 se actualizó.

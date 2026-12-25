@@ -80,5 +80,5 @@ for(const k of KINDS){let used=0,tr=0;for(let i=0;i<40;i++){const u=trial(k,i);i
  const ok=k.exp?(used>0&&used<98):used===0;if(!ok){BAD++;bad.push(k.n+': fichas ajenas gastadas '+used+' en '+tr+' ataques, '+(k.exp?'debía gastar':'no debía gastar'))}}
 D.units.length=BASEN;
 console.log('ORÁCULO 123 (mejora Veteran Clone Pilot): '+NT+' situaciones '+JSON.stringify(seen));
-console.log('UNVERIFIED: 2');if(process.env.LIST)console.log('  - VCP con We\'re Not Regs entre dos Clone Trooper (el motor lo bloquea: la FAQ prohíbe gastar fichas verdes entre Clone Trooper con la palabra clave; la carta dice «may spend»: conflicto sin resolver); la carta se enderezaba en la Fase Final (oráculo de estado)');
+console.log('UNVERIFIED: 2');if(process.env.LIST)console.log('  - VCP con We\'re Not Regs entre dos Clone Trooper (RESUELTO: el motor lo bloquea; el reglamento p.60 dice que We're Not Regs impide gastar fichas verdes entre Clone Trooper y la p.5 dice que «cannot» prevalece sobre «can», así que la carta «may spend» no lo anula); la carta se enderezaba en la Fase Final (oráculo de estado)');
 if(!BAD)console.log('SIN VIOLACIONES');else{console.log('VIOLACIONES '+BAD);bad.forEach(x=>console.log('   '+x))}
