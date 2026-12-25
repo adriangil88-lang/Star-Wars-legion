@@ -759,3 +759,6 @@ Cierra «Guardian+Deflect» del 93: el guardián con Deflect convierte Surge en 
 
 ## Oráculo 98 — Spray con LOS parcial (`audit/oracle98/spray_los_oracle.js`)
 Cierra «Spray con parte de las miniaturas fuera de LOS» del 92. Intercepta `Dice.rollPool` y exige dados reales = dados del arma × miniaturas defensoras VIVAS con LOS (mín. 1), con muro alto que tapa a un subconjunto (referencia Liang–Barsky propia, casos ambiguos a ≤0,7″ del borde omitidos) y miniaturas caídas. 421 escenarios (94 con LOS parcial), SIN VIOLACIONES; `MUT=cnt` detectada (326). UNVERIFIED 2 (varias miniaturas atacantes, peanas grandes/Cover parcial por miniatura).
+
+## Oráculo 99 — Spray con varias miniaturas atacantes (`audit/oracle99/spray_multi_oracle.js`)
+Cierra el límite del 98: unidad atacante de 2–3 miniaturas (cada una en su posición) contra 2–4 defensoras con muro alto y caídas. Dados totales = Σ por atacante con LOS (dados × visibles desde esa miniatura); un atacante sin LOS no es elegible. Casos con el rayo central a <1,3″ de un extremo del muro omitidos (la LOS real admite rayos entre puntos de ambas peanas; un primer intento con ±0,7″ paralelos dio falsos positivos del oráculo, no del motor). 554 escenarios (40 con LOS parcial), SIN VIOLACIONES; `MUT=cnt` detectada (32). UNVERIFIED 2.
