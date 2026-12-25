@@ -992,3 +992,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 173 (cartas únicas y limitadas)
 `audit/oracle173/uniq_oracle.js`: 207 cartas con bullets (unidades y mejoras; tope = menor nº de • entre cartas con el mismo nombre base): con b copias el validador no da error de única/limitada y con b+1 sí. Sin violaciones; MUT=a detecta. UNVERIFIED 2 (Clone Commander Fox y Hound & Grizzer, ranura Pilot sin unidad anfitriona en los datos).
+
+## Oráculo 174 (Battle Forces: listas de unidades)
+`audit/oracle174/bf_oracle.js`: las 18 Battle Forces con `units_en` (201 comprobaciones): cada unidad listada existe en los datos y el validador la admite (respetando «noStrike»); con max+1 copias da error de máximo; con 0 copias da error de mínimo si x.min; una unidad de la facción no listada se rechaza. Sin violaciones; MUT=a detecta 25. (Los 3 fallos iniciales eran del oráculo: BX-Series Droid Commandos «noStrike» elegía la carta Strike Team.) Quedan fuera los rangos por BF (ranks_std) y las reglas especiales de cada BF.
