@@ -780,3 +780,6 @@ Rally con 1–4 fichas de Supresión y ficha Graffiti aliada (+1 dado), enemiga 
 
 ## Oráculo 105 — estadístico XIII, un guardián con Protector y otro sin él (`audit/oracle105/mixed_protector_oracle.js`)
 Dos guardianes (X1,X2 ∈ {1,1},{1,2},{2,1},{2,2}), en los dos órdenes de resolución (Protector primero / Protector después), contra la enumeración exacta de Heridas del objetivo y del total de los guardianes. **Segundo fallo real encontrado y corregido** (`js/attack.js`): si el primer guardián (sin Protector) ya no tenía impactos que cancelar, el bucle hacía `break` y el segundo guardián (con Protector) nunca podía cancelar los críticos restantes; ahora `continue`. Antes del arreglo: 149 violaciones (todas en el orden «sin Protector primero»); después: 128 escenarios × 1500, p mín 8,3·10⁻³, SIN VIOLACIONES; `MUT=face` detectada. UNVERIFIED 3.
+
+## Oráculo 106 — estadístico XIV, guardianes de color distinto (`audit/oracle106/guardian_colors_oracle.js`)
+Dos guardianes sin Protector, uno de dados de defensa rojos y otro blancos (los dos órdenes, X ∈ {1,1},{1,2},{2,1},{2,2}): el primero cancela min(X1,impactos), el segundo min(X2,restantes). Heridas del objetivo y total de los guardianes (convolución exacta de binomiales de color distinto): 64 escenarios × 1500, p mín 2,5·10⁻², SIN VIOLACIONES; `MUT=face` detectada. UNVERIFIED 3.
