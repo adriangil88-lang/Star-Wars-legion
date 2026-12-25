@@ -133,3 +133,4 @@ cd ../oracle115 && node aim_share_oracle.js | tail -3
 cd ../oracle116 && node aim_share2_oracle.js | tail -3
 cd ../oracle117 && node green_tokens_oracle.js | tail -3
 cd ../oracle118 && node exemplar_oracle.js | tail -3
+cd ../oracle119 && node tactical_download_oracle.js | tail -3
