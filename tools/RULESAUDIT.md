@@ -771,3 +771,6 @@ Dos unidades con Guardian (X1,X2 ∈ {1,1},{1,2},{2,2},{2,3}, mismo color) prote
 
 ## Oráculo 102 — estadístico X, Divine Influence (`audit/oracle102/divine_influence_oracle.js`)
 C-3PO (kw Divine Influence) atacado a distancia con una tropa aliada a Range 1 y LOS: esa tropa gana Guardian 2 y cancela críticos como impactos sin agotar nada. Distribución exacta de Heridas de C-3PO y del guardián (política «críticos primero»): 20 escenarios × 1500, SIN VIOLACIONES (cubre también el arreglo de solo críticos del 100); `MUT=face` detectada. UNVERIFIED 3 (varios aliados a la vez, otros efectos de C-3PO, azar del 89).
+
+## Oráculo 103 — estadístico XI, dos Guardian con Protector (`audit/oracle103/two_protector_oracle.js`)
+Dos guardianes con Protector (X1,X2 ∈ {1,1},{1,2},{2,2},{2,3}) cancelan en total min(X1+X2, impactos+críticos), críticos primero. Distribución exacta de Heridas del objetivo y del total de los guardianes: 64 escenarios × 1500, p mín 1,1·10⁻³, SIN VIOLACIONES; `MUT=face` detectada. UNVERIFIED 3 (un guardián con Protector y otro sin él —depende del orden—, colores distintos, azar del 89).

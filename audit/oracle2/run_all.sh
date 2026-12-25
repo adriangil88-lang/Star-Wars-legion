@@ -117,3 +117,4 @@ cd ../oracle99 && node spray_multi_oracle.js | tail -3
 cd ../oracle100 && NCFG=40 NSAMP=1500 node guardian_protector_oracle.js | tail -3
 cd ../oracle101 && NCFG=40 NSAMP=1500 node two_guardians_oracle.js | tail -3
 cd ../oracle102 && NSAMP=1500 node divine_influence_oracle.js | tail -3
+cd ../oracle103 && NCFG=40 NSAMP=1500 node two_protector_oracle.js | tail -3
