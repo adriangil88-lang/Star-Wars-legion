@@ -128,3 +128,4 @@ cd ../oracle110 && NSAMP=400 node ion_oracle.js | tail -3
 cd ../oracle111 && node squadron_oracle.js | tail -3
 cd ../oracle112 && node squadron_die_oracle.js | tail -3
 cd ../oracle113 && NSAMP=60 node shaken_oracle.js | tail -3
+cd ../oracle114 && NCFG=60 NSAMP=1500 node clone_aim_oracle.js | tail -3

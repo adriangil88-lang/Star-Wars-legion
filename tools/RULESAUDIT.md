@@ -804,3 +804,6 @@ Cierra el límite del 111: con la reserva roja+negra+blanca+blanca y 7 permutaci
 
 ## Oráculo 113 — Rally con Battle-Shaken (`audit/oracle113/shaken_oracle.js`)
 Modo «tours»: tras el Rally, la unidad (no Vehicle, 3 miniaturas) con Supresión restante > Coraje sufre X Heridas (X = nivel shaken 1–2); si no, ninguna. Coraje 1–2 × shaken 1–2 × 1–5 fichas × 60 semillas: 1.200 activaciones reales (572 con Supresión>Coraje, 628 sin ella), 1.200 exactas; `MUT=shaken` detectada. SIN VIOLACIONES. UNVERIFIED 2 (Block by Block y ventajas de misión; Aim de aliados/clones).
+
+## Oráculo 114 — estadístico XVII, Aim de aliados Clone Trooper (`audit/oracle114/clone_aim_oracle.js`)
+Unidad Clone Trooper sin Aim propio con otra unidad Clone Trooper aliada (Range 2, LOS) con 1–2 fichas de Aim: la política automática relanza con la ficha ajena. Distribución exacta de Heridas idéntica a Aim propio (enumeración del 91): 108 escenarios × 1500, p mín 4,5·10⁻⁴, SIN VIOLACIONES; además la ficha propia queda en 0 y nunca aumenta la ajena (162.827 fichas ajenas gastadas); `MUT=aim` detectada. Falso arranque del oráculo: con un aliado en la partida, el defensor ya no era el segundo id. UNVERIFIED 3 (Tactical Download, Battle Force 212th/Exemplar, política óptima del jugador).
