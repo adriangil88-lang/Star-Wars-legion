@@ -68,6 +68,6 @@ for(const k of KINDS){let used=0,tr=0;for(let i=0;i<40;i++){const u=trial(k,i);i
  if(process.env.MUT==='share'&&k.exp===false){}
  const ok=k.exp?used>0:used===0;if(!ok){BAD++;bad.push(k.n+': fichas ajenas gastadas '+used+' en '+tr+' ataques, '+(k.exp?'debía gastar':'no debía gastar'))}}
 D.units.length=BASEN;
-console.log('ORÁCULO 120 (pareja VCP): '+NT+' situaciones '+JSON.stringify(seen));
+console.log('ORÁCULO 120 (pareja Size Matters Sometimes: Chewbacca y Yoda): '+NT+' situaciones '+JSON.stringify(seen));
 console.log('UNVERIFIED: 2');if(process.env.LIST)console.log('  - Block by Block y ventajas de misión en Rally; VCP con We\'re Not Regs entre Clone Trooper (el motor bloquea; texto sin verificar)');
 if(!BAD)console.log('SIN VIOLACIONES');else{console.log('VIOLACIONES '+BAD);bad.forEach(x=>console.log('   '+x))}
