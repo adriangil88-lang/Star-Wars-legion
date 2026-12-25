@@ -398,7 +398,7 @@ val=Math.max(0,Math.min(2,val)-cvRed); // p.12: los efectos que mejoran la Cober
  const amStart=liveMinis(D,A).slice(); // minis atacantes al empezar la resolución: Deflect/Guardian simultáneos no anulan la LOS del ataque
  let guardWounds=0;
  if((ranged||po.melee)&&(hits>0||crits>0)&&opts.guardian!==false){for(const g of guardians(D,S,defId,po,!ranged)){const G=S.units[g.id],dG=D.units[G.def];const protUp=crits>0&&upReady(D,G,'Protector'),prot=protUp||(crits>0&&g.div); // Protector: con Guardian X puede cancelar resultados de crítico como si fueran impactos (agota la carta)
-  if(hits<=0&&!prot)break;const mxG=Math.min(g.x,hits+(prot?crits:0));if(!mxG)continue;let n,cc=0;
+  if(hits<=0&&!prot)continue;const mxG=Math.min(g.x,hits+(prot?crits:0));if(!mxG)continue;let n,cc=0;
   if(prot){const LG=[],optl={};for(let t=mxG;t>=0;t--)for(let c=Math.min(t,crits);c>=0;c--){const h=t-c;if(h>hits)continue;const k=h+':'+c;LG.push(k);optl[k]=t===0?'No cancelar nada':'Cancelar '+h+' impacto(s)'+(c?' y '+c+' crítico(s)'+(g.div?' (Divine Influence)':' (agota Protector)'):'')}
    const ch=askDef('guard'+g.id+'_',LG,{hits,crits,guardian:g.id,optl,txt:'Guardian X con Protector: elige cuántos impactos y críticos cancelar (máx. '+mxG+')'});const [h_,c_]=ch.split(':').map(Number);n=h_+c_;cc=c_;if(cc>0){if(g.div)ev.push({t:'upfx',unit:g.id,up:'Divine Influence',txt:'C-3PO: cancela '+cc+' crítico(s) como impactos'});else{upExhaust(G,'Protector');ev.push({t:'upfx',unit:g.id,up:'Protector',txt:'se agota: cancela '+cc+' crítico(s) como impactos'})}}hits-=h_;crits-=cc}
   else{const LG=[];for(let k=mxG;k>=0;k--)LG.push(String(k));n=+askDef('guard'+g.id+'_',LG,{hits,crits,guardian:g.id});if(!n)continue;hits-=n}
