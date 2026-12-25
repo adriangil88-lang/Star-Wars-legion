@@ -1004,3 +1004,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 177 (reglas especiales de construcción de Battle Force)
 `audit/oracle177/bfspecial_oracle.js`: 13 escenarios sacados del texto de cada Battle Force: Ohnaka (WLO-5 ≤ Weequay Pirates, 5 combinaciones), Bright Tree (≥2 unidades que no sean Ewok ni Rebel: 0, 1 y 2) e Imperial Remnant (máx 1 de cada Corps «M» hasta tener uno de cada; sin Detachment). Sin violaciones; MUT=a detecta. UNVERIFIED 1: Custom Clone Battalion (rasgos), Mandalorian Clans/Creedless y Detachment/Entourage generales no están medidos.
+
+## Oráculo 178 (palabras clave de construcción: Detachment, Equip, Special Issue)
+`audit/oracle178/kwbuild_oracle.js`: 57 comprobaciones sobre todas las unidades con esas palabras clave: Detachment (error sin anfitrión, sin error con una unidad que lo cumpla), Equip: <mejora> (error sin ella, sin error equipándola; «N slots» se ignora) y Special Issue (error fuera de su Battle Force, sin error dentro). Sin violaciones; MUT=a detecta 9. UNVERIFIED 5 (`LIST=1`): Detachment con icono de facción, Equip con nombres de personaje en vez de mejora y Entourage/Associate (efecto sobre el máximo de rango).
