@@ -27,3 +27,8 @@ Optimización de las decisiones de dificultad media/difícil (pregunta abierta a
 ## Resuelto
 - Pánico como evento (oráculo 141): la ficha solo sale una vez y una unidad Panicked no puede reclamar otra; la diferencia con el estado no es observable.
 - VCP + We're Not Regs (oráculos 120–123): el motor bloquea el gasto entre Clone Trooper; el reglamento p.60 (We're Not Regs) y p.5 («cannot» prevalece sobre «can») lo confirman. Ya no es conflicto.
+
+## Resuelto por decisión del usuario (25-dic, «lo que digan las reglas al 100% exacto»)
+- Daring Rescue, ventaja Azul («a unit», sin «allied»): Dodge y +1 Coraje a CUALQUIER unidad (cambio en `panicCourage`).
+- Block by Block, puntuación del Evacuation Site: la tarjeta dice «1 VP within friendly, 2 VP completely within contested, 3 VP within enemy»; el motor ya coincide (cualquier parte en enemigo = 3; cualquier parte en aliado = 1; solo disputado completo = 2).
+- Block by Block, relanzar «cualquier número de dados»: relanzar un éxito nunca mejora, así que la única elección útil es relanzar los fallidos; se mantiene automático y anunciado.

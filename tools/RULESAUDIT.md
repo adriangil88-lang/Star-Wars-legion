@@ -894,3 +894,6 @@ Reglamento p.53 (Guardian X): no dice nada del orden entre varios guardianes ni 
 
 ## Oráculo 143 — comprobación de saturación (sin archivo nuevo)
 Revisadas las clases candidatas contra la lista de oráculos 2–142: cartas de Condición (22), Secundarias (23), baraja de batalla y combos (41), cartas de mando (37, 50, 51, 58, 60, 68–72), mejoras (19, 39, 53–56, 59), unidades (33, 52, 57, 61–64), Battle Forces (20), Tours of Duty (21, 42, 43, 121–139), Recon/Spec-Ops/Evento (25, 26, 44), reglamento y glosario (35, 36), modo en línea y UI (81–84). Blitz queda fuera por decisión previa (sin reglas oficiales; ver NOTES.md). Los límites que quedan en `tools/UNVERIFIED_SUMMARY.md` (grupos A, D, E parcial, F) no se pueden cerrar desde las fuentes: necesitan una decisión de diseño del usuario. Se detiene el encadenado automático de oráculos hasta recibir esas decisiones.
+
+### Oráculo 143 (decisión del usuario)
+Lectura literal de la ventaja Azul de Daring Rescue: el +1 de Coraje se aplica a cualquier unidad (antes solo Azul). Oráculos 136 y 141 actualizados.

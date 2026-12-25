@@ -26,7 +26,7 @@ function partsIn(S,poi,p){const c=poiCells(S,poi),col=colorOf(S,p);return {ally:
 // Coraje efectivo para comprobar Pánico (p.24): si hay unidades aliadas de rango Commander con más coraje a Range 3, usa el mayor; Commander con coraje nulo => nunca Pánico.
 const tf_=(u,n)=>{const T=u&&u.tours;return !!T&&((T.comm||[]).includes(n)||T.high===n||(T.sb||[]).includes(n)||T.atrait===n||T.trait===n)};
 function panicCourage(D,u,S){const c=(u.courDash?'-':cbase(D,u));if(c===null||c===undefined||c===''||c==='-')return null;let best=c+(u.cbonus||0);
- if(S&&S.mission&&S.mission.name==='tp:DARING RESCUE'&&u.owner===S.blue&&u.deployed&&!u.defeated){const M_=S.mission;const vip=M_.poi.find(q=>q.type==='VIP');let up=vip&&vip.holder&&S.units[vip.holder]===u;
+ if(S&&S.mission&&S.mission.name==='tp:DARING RESCUE'&&u.deployed&&!u.defeated){const M_=S.mission;const vip=M_.poi.find(q=>q.type==='VIP');let up=vip&&vip.holder&&S.units[vip.holder]===u;
   if(!up)for(const q of M_.poi){if(q.type!=='Holding Cell'||q.destroyed)continue;if(u.minis.some((m,i)=>!m.dead&&m.x!=null&&Geo.gap(Geo.baseShape(Geo.baseKey(D.units[u.def]),m.x,m.y,m.ang),{t:'c',x:q.x,y:q.y,r:POI_R})<=3.001)){up=true;break}}
   if(up)best+=1}
  if(S&&u.deployed&&!tf_(u,'Self-Serving')&&!tf_(u,'Faltering Loyalty')){const li=u.minis.findIndex(x=>!x.dead);if(li>=0){const L=u.minis[li],ls=Geo.baseShape(Geo.baseKey(D.units[u.def]),L.x,L.y,L.ang);

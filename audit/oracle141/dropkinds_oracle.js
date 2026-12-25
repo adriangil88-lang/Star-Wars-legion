@@ -72,7 +72,7 @@ for(let i=0;i<NS&&bad.length<8;i++){const [name,kind]=KINDS[i%KINDS.length];cons
  if(kind==='vip')S.mission.poi[0].holder=id;if(kind==='civ')S.mission.poi[1].holder=id;if(kind==='holo')S.mission.holos=[{id:'h0',owner:0,holder:id,x:null,y:null}];
  if(kind==='bomb')u.bomb=1;if(kind==='prisoner')u.prisoner=true;if(kind==='asset')u.assets=['dig','ppe'].slice(0,1+Math.floor(r()*2));
  const nA=kind==='asset'?u.assets.length:1;
- const mode=Math.floor(r()*4);const C=(kind==='vip'&&u.owner===1)?3:2;/* ventaja Azul de Daring Rescue: +1 Coraje con el VIP */if(mode===1)u.tokens.suppression=C+Math.floor(r()*C);else if(mode===2)u.tokens.suppression=2*C+Math.floor(r()*3);else if(mode===3){u.defeated=true;u.minis.forEach(m=>m.dead=true)}
+ const mode=Math.floor(r()*4);const C=(kind==='vip')?3:2;/* ventaja Azul (lectura literal «a unit»): +1 Coraje a cualquier unidad con el VIP */if(mode===1)u.tokens.suppression=C+Math.floor(r()*C);else if(mode===2)u.tokens.suppression=2*C+Math.floor(r()*3);else if(mode===3){u.defeated=true;u.minis.forEach(m=>m.dead=true)}
  if(process.env.MUT==='drop'&&mode===1)u.tokens.suppression=2*C;
  const x0=u.minis[0].x,y0=u.minis[0].y;const dr=MI.collectDrops(D,S);const should=mode>=2;
  const own=dr.filter(d=>true);
