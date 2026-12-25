@@ -786,3 +786,6 @@ Dos guardianes sin Protector, uno de dados de defensa rojos y otro blancos (los 
 
 ## Oráculo 107 — estadístico XV, Observation (`audit/oracle107/observation_oracle.js`)
 Fichas de Observation del defensor (1–3): cada una deja relanzar 1 dado de ataque (en blanco; si no hay, Surge no convertible), antes de Aim. Distribución exacta de Heridas (reservas, surge de ataque/defensa, Dodge, Pierce, Impact, Armor, Cover…, enumeración independiente basada en el 91 con 1 dado por ficha): 120 escenarios × 1500, p mín 1,9·10⁻³, SIN VIOLACIONES; `MUT=obs` detectada. UNVERIFIED 4 (Aim de aliados/Marksman, Squadron Leader, Clairvoyance, azar del 89).
+
+## Oráculo 108 — estadístico XVI, Marksman (`audit/oracle108/marksman_oracle.js`)
+Con Marksman NO hay relanzamientos de Aim: tras convertir Surge, cada ficha de Aim cambia un Blanco (también el Surge sin convertir) en Impacto —todos los blancos primero— y luego Impactos en Críticos (2 fichas: Blanco→Crítico). Distribución exacta de Heridas contra At.resolve con 1–3 fichas y Precise 0–1 (enumeración independiente): 120 escenarios × 1500, p mín 1,4·10⁻², SIN VIOLACIONES; `MUT=mk` detectada. Falso positivo inicial del oráculo (Surge sin convertir cuenta como blanco) corregido. UNVERIFIED 4 (política óptima, Aim de aliados, Squadron Leader, azar del 89).
