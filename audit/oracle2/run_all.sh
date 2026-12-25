@@ -148,3 +148,4 @@ cd ../oracle130 && node scoring5_oracle.js | tail -3
 cd ../oracle131 && node secondary_oracle.js | tail -3
 cd ../oracle132 && node wto_sec_oracle.js | tail -3
 cd ../oracle133 && node pirate_oracle.js | tail -3
+cd ../oracle134 && node actions_oracle.js | tail -3
