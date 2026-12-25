@@ -18972,8 +18972,8 @@
    "points": 21,
    "restr": {
     "include": {
-     "unit": [
-      "Clone Trooper Infantry"
+     "type": [
+      "Clone Trooper"
      ]
     }
    },
@@ -20487,7 +20487,9 @@
     "include": {
      "unit": [
       "Ewok Slingers",
-      "Ewok Skirmishers"
+      "Ewok Skirmishers",
+      "Wicket",
+      "Logray"
      ]
     }
    },
@@ -22101,6 +22103,10 @@
     "include": {
      "type": [
       "Trooper"
+     ],
+     "kw": [
+      "Infiltrate",
+      "Prepared Position"
      ]
     }
    },
