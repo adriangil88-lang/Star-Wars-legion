@@ -807,3 +807,6 @@ Modo «tours»: tras el Rally, la unidad (no Vehicle, 3 miniaturas) con Supresi�
 
 ## Oráculo 114 — estadístico XVII, Aim de aliados Clone Trooper (`audit/oracle114/clone_aim_oracle.js`)
 Unidad Clone Trooper sin Aim propio con otra unidad Clone Trooper aliada (Range 2, LOS) con 1–2 fichas de Aim: la política automática relanza con la ficha ajena. Distribución exacta de Heridas idéntica a Aim propio (enumeración del 91): 108 escenarios × 1500, p mín 4,5·10⁻⁴, SIN VIOLACIONES; además la ficha propia queda en 0 y nunca aumenta la ajena (162.827 fichas ajenas gastadas); `MUT=aim` detectada. Falso arranque del oráculo: con un aliado en la partida, el defensor ya no era el segundo id. UNVERIFIED 3 (Tactical Download, Battle Force 212th/Exemplar, política óptima del jugador).
+
+## Oráculo 115 — Aim ajeno: controles positivos y negativos (`audit/oracle115/aim_share_oracle.js`)
+8 situaciones × 30 ataques: la ficha de Aim de un aliado se gasta solo con Clone Trooper↔Clone Trooper o Exemplar de la misma facción, a ≤Range 2 y con LOS (casos positivos: 59–60 fichas gastadas en 30 ataques); nunca con aliado no clon, atacante no clon, a 14″ ni tras un muro alto (0 fichas). SIN VIOLACIONES; `MUT=share` (LOS siempre cierta) detectada. UNVERIFIED 2 (Battle Force 212th, Tactical Download, VCP, We're Not Regs).
