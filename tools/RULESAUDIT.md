@@ -983,3 +983,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 170 (armas de unidades y mejoras)
 `audit/oracle170/weap_oracle.js`: 544 armas (todas las de unidades y las de 211 mejoras equipadas en una unidad válida): nombre, dados por color (la cadena «white2,black2» sumada por color), palabras clave y alcance (tabla independiente contra `parseRange`) frente a `weaponsOf` del motor. Sin violaciones; MUT=a detecta 68. UNVERIFIED 0 (rangos 2-3 y 2-5 incluidos en la tabla).
+
+## Oráculo 171 (miniaturas al montar la partida)
+`audit/oracle171/minis_oracle.js`: 328 comprobaciones: las miniaturas de cada unidad (nmini del dato; las unidades de nmini 0 se componen solo con mejoras y el motor garantiza al menos 1) y las de cada mejora «Add N … miniature(s)» equipada en una unidad válida (base + N). Sin violaciones; MUT=a detecta 55. UNVERIFIED 0. (Los fallos iniciales eran del oráculo: dígitos >4 y nmini 0.)
