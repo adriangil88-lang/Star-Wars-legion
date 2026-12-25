@@ -142,3 +142,4 @@ cd ../oracle124 && node hammer_oracle.js | tail -3
 cd ../oracle125 && node scoring_oracle.js | tail -3
 cd ../oracle126 && node bb_blue_oracle.js | tail -3
 cd ../oracle127 && node scoring2_oracle.js | tail -3
+cd ../oracle128 && node scoring3_oracle.js | tail -3
