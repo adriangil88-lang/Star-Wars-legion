@@ -942,3 +942,6 @@ Lee las 197 entradas SPEC de `cardcmd.js` como texto y comprueba, por carta, que
 
 ## Oráculo 158 (Rule with Respect)
 `audit/oracle156/rwr_oracle.js`: ataque a distancia de un aliado a Alcance 1 y con LOS de Boba Fett (con Orden boca arriba) añade 1 dado negro (attack.js, buildPool). Mide distancia 0/1″ (sí), 9″ (no), sin Orden boca arriba (no) y sin la carta (no). MUT=r. Quedan 42 cartas sin SPEC.
+
+## Oráculo 159 (Let the Executions Begin!)
+`audit/oracle156/exec_oracle.js`: un Corps Trooper aliado gana SURGE: CRIT si el defensor está a Alcance 2 y con LOS de Poggle (attack.js, resolve). Mide 3″ y 6″ (sí), 14″ (no), atacante no Corps (no) y sin la carta (no). MUT=x. Nota: Idiot's Array ya estaba implementado en attack.js (el oráculo 155 lo cuenta como «sin SPEC» porque no está en la tabla SPEC, no por falta de código); quedan ≤41 cartas realmente sin automatizar.

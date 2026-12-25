@@ -231,6 +231,10 @@ function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.s
   {const W_=weaponsOf(D,A);const chW=choices.map(ch=>W_[ch.weapon]).filter(Boolean);
    if(chW.length&&chW.every(w=>w.upName==='Crosshair'))kws.push('Critical 1');
    if(chW.some(w=>w.upName==='Fragmentation Grenades'))aSur='crit';
+   {const PL=S.players&&S.players[A.owner];if(!A.token&&PL&&PL.played!==null&&PL.played!==undefined&&D.commands[PL.played]&&D.commands[PL.played].name==='Let the Executions Begin!'&&/Trooper$/.test(dA.type.trim())&&(A.rank||dA.rank)==='Corps'){ // «each time an allied Corps Trooper unit makes an attack, if the defending unit is within Range 2 and in LOS of Poggle the Lesser, the attacking unit gains SURGE: CRIT»
+    const pg=PL.units.map(i=>S.units[i]).find(u=>u&&!u.defeated&&u.deployed&&D.units[u.def].name==='Poggle the Lesser');
+    if(pg){const pm=liveMinis(D,pg),dm=liveMinis(D,B);let ok=false;for(const x of pm){for(const y of dm){if(Geo.gap(x.shape,y.shape)<=12.001&&Los.hasLOS(x,y,po.W)){ok=true;break}}if(ok)break}
+     if(ok){aSur='crit';ev.push({t:'cmdfx',card:'Let the Executions Begin!',unit:atkId,txt:'gana SURGE: CRIT en este ataque'})}}}}
    if(upReady(D,A,'Yoda')&&askDef('yodaAtk',['use','no'],{txt:'Yoda: ¿agotar la carta para mejorar 4 dados de ataque de esta reserva?',optl:{use:'Agotar y mejorar 4 dados',no:'No'}},true)==='use'){upExhaust(A,'Yoda');upgrade(colors,4,1);ev.push({t:'upfx',unit:atkId,up:'Yoda',txt:'se agota: mejora 4 dados de ataque'})}
    {const vi=kwVal(ukw(D,A),'Vicious');if(vi&&B.tokens.suppression>0){const nU=Math.min(colors.length,vi*B.tokens.suppression);upgrade(colors,nU,1);ev.push({t:'kwtok',unit:atkId,kw:'Vicious '+vi,n:B.tokens.suppression,tok:'mejora '+nU+' dado(s) de ataque (Supresión del defensor)'})}}
    {const SAB=/Saboteur$|^Mag-Det Enforcer$/;const sw=chW.find(w=>SAB.test(w.upName||''));if(sw&&po.gapLeader<=6.001){const n=chW.filter(w=>!SAB.test(w.upName||'')&&!/^melee$/.test(w.rng)).length;if(n>0){upgrade(colors,n,1);ev.push({t:'upfx',unit:atkId,up:sw.upName,txt:'Assault 1 a las demás armas a distancia: mejora '+n+' dado(s)'})}}}
