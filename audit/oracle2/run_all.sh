@@ -177,3 +177,4 @@ cd ../oracle156 && node wcl_oracle.js | tail -3
 cd ../oracle156 && node exp_oracle.js | tail -3
 cd ../oracle156 && node wren_oracle.js | tail -3
 cd ../oracle156 && node vs_oracle.js | tail -3
+cd ../oracle156 && node ots2_oracle.js | tail -3

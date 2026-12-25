@@ -557,6 +557,7 @@ CardFx.effects.cmdPick=(D,S,X,pd,ans,ev)=>{give.D=D;(ans.uids||[]).forEach(id=>g
 // ---- Divulge / Permanent (glosario): Divulge se revela en el paso indicado (aquí «Resolve Setup Effects»); la carta no se juega y vuelve a la mano al final del paso, salvo Permanent, que se queda en juego.
 const DIV={
  'Sneak Attack':{pend:'sneak'},
+ 'Out of the Shadows':{pend:'ots'},
  'Darkness Descends':{who:'Darth Vader',kw:['Infiltrate'],perm:true},
  'The Phantom Menace':{who:'Maul',kw:['Infiltrate']},
  'Corellian Spike':{who:'Lando Calrissian',kw:['Infiltrate','Incognito']},

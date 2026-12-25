@@ -464,6 +464,7 @@ const effects={
   if(d.perm){P.hand=P.hand.filter(x=>x!==pd.data.card);(P.perm=P.perm||[]).push(pd.data.card)}
   if(d.who&&(d.kw||[]).length)for(const id of CC.byName(D,S,p,d.who)){(S.units[id].kwAdd=S.units[id].kwAdd||[]).push(...d.kw);ev.push({t:'cmdfx',card:n,unit:id,txt:'Divulge: gana '+d.kw.join(' y ')+' esta partida'})}
   const al=alive(S,p);
+  if(d.pend==='ots'){const cl=al.filter(id=>(S.units[id].aff||D.units[S.units[id].def].aff)==='Children of the Watch'&&!hasKw(D,S.units[id],/^Infiltrate$/));if(cl.length)push(S,{k:'units',p,eff:'kwAll',cand:cl,min:0,max:Math.min(2,cl.length),data:{kw:'Infiltrate',card:n,txt:'Out of the Shadows: elige hasta 2 unidades [Children of the Watch] aliadas; ganan Infiltrate esta partida'}})}
   if(d.pend==='sneak'){const cl=al.filter(id=>/Clone Trooper/.test(D.units[S.units[id].def].type)&&rankOf(D,S.units[id])==='Corps'&&!hasKw(D,S.units[id],/^Infiltrate$/));if(cl.length)push(S,{k:'units',p,eff:'sneakA',cand:cl,min:0,max:Math.min(2,cl.length),data:{card:n,txt:'Sneak Attack: elige hasta 2 unidades Corps Clone Trooper; ganan Infiltrate esta partida'}})}
   if(d.pend==='bane')CC.baneDivulge(D,S,p);
   if(d.pend==='dnuom'){const ai=al.filter(id=>AttackL().ukw(D,S.units[id]).some(k=>/^AI: /i.test(k)));if(ai.length)push(S,{k:'units',p,eff:'kwAll',cand:ai,min:0,max:Math.min(3,ai.length),data:{kw:'Reinforcements',card:n,txt:n+': elige hasta 3 unidades aliadas con AI; ganan Reinforcements esta partida'}})}

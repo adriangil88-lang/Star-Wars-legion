@@ -971,3 +971,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 166 (Vengeful Strike)
 `audit/oracle156/vs_oracle.js`: al inicio de la Fase de Activación Rook Kast gana 1 Standby y se elige otra unidad [Clan Saxon] aliada a Range 2 que también lo gana (cardcmd.js, `actStartVs`/`vsPick`); esta Ronda, al gastar o retirar Standby (tokWatch) esas unidades ganan 1 Aim y 1 Dodge. Mide: a 6″ ofrece, a 20″ no, sin la carta no hay efecto, gasto de Standby → Aim+Dodge. MUT=v. Pendiente (UNVERIFIED): varias retiradas en la misma acción cuentan una vez; DIVULGE Infiltrate de Out of the Shadows. Con esto, de las cartas de mando con texto de reglas solo queda sin automatizar el DIVULGE Infiltrate de Out of the Shadows y las Órdenes extra de A Beautiful Friendship.
+
+## Oráculo 167 (Out of the Shadows, DIVULGE)
+`audit/oracle156/ots2_oracle.js`: Out of the Shadows entra en la tabla DIV (`pend:'ots'`) y al divulgarla se eligen hasta 2 unidades [Children of the Watch] aliadas que ganan Infiltrate esta partida (cardfx.js). Mide: se ofrece para divulgar, candidatos solo [Children of the Watch], máximo 2, Infiltrate ganado, sin candidatas no ofrece. MUT=i. Queda sin automatizar de las cartas de mando con texto: las Órdenes adicionales de A Beautiful Friendship.
