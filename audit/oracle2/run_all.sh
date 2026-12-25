@@ -130,3 +130,4 @@ cd ../oracle112 && node squadron_die_oracle.js | tail -3
 cd ../oracle113 && NSAMP=60 node shaken_oracle.js | tail -3
 cd ../oracle114 && NCFG=60 NSAMP=1500 node clone_aim_oracle.js | tail -3
 cd ../oracle115 && node aim_share_oracle.js | tail -3
+cd ../oracle116 && node aim_share2_oracle.js | tail -3

@@ -810,3 +810,6 @@ Unidad Clone Trooper sin Aim propio con otra unidad Clone Trooper aliada (Range 
 
 ## Oráculo 115 — Aim ajeno: controles positivos y negativos (`audit/oracle115/aim_share_oracle.js`)
 8 situaciones × 30 ataques: la ficha de Aim de un aliado se gasta solo con Clone Trooper↔Clone Trooper o Exemplar de la misma facción, a ≤Range 2 y con LOS (casos positivos: 59–60 fichas gastadas en 30 ataques); nunca con aliado no clon, atacante no clon, a 14″ ni tras un muro alto (0 fichas). SIN VIOLACIONES; `MUT=share` (LOS siempre cierta) detectada. UNVERIFIED 2 (Battle Force 212th, Tactical Download, VCP, We're Not Regs).
+
+## Oráculo 116 — Aim ajeno II: We're Not Regs y Battle Force 212th (`audit/oracle116/aim_share2_oracle.js`)
+10 situaciones × 30 ataques: clon↔clon comparte (control, 59 fichas); We're Not Regs en cualquiera de las dos unidades lo anula (0); Vehículos sin 212th no comparten (0); con Battle Force 212th un Vehículo comparte con otro Vehículo (59) y con un Clone Trooper aliado (60), pero no a 14″, ni tras un muro alto, ni un Trooper no clon con un Vehículo, ni un Clone Trooper con un Vehículo (0). SIN VIOLACIONES; `MUT=share` detectada. UNVERIFIED 2 (Tactical Download/VCP, Surge entre Vehículos 212th).
