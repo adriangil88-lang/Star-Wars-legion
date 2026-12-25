@@ -158,6 +158,7 @@ const SPEC={
  'The Empire Does Not Tolerate Failure':{issued:[{ednf:true}]},
  'Insolence?! We are Pirates!':{},
  'Make the Impossible Possible':{reveal:[{who:'Sabine Wren',kw:['Steady']}]},
+ 'Luminous Beings Are We':{reveal:[{who:'Yoda',tok:{aim:2,dodge:2,surge:2},noAtkRound:true}]}, // Yoda gana 2 Aim/2 Dodge/2 Surge y no ataca esta Ronda (gasto de fichas por aliados a Alcance 3 y retorno de Size Matters Not: sin automatizar)
  'Close Formation':{dyn:[{scope:'all',only:'clanKryze',nearOf:'clanKryze',nearD:6,anyOrder:true,kw:['Precise 1','Outmaneuver']}]},
  'Courageous Counterattack':{round:{cc:true}},
  'Close Call':{reveal:[{who:'Wicket',kw:['Outmaneuver'],speedTo:3,noAtkRound:true}],actStartTok:{who:'Wicket',tok:{dodge:1}}}, // texto: al inicio de la Fase de Activación +1 Dodge; hasta el final de la Ronda su Velocidad máxima pasa a ser 3 (si es menor) y Outmaneuver; no puede hacer ataques esta Ronda
@@ -760,7 +761,7 @@ function refreshLeaders(D,S){try{refreshMot(D,S)}catch(e){}for(const p of [0,1])
 function tokLocked(D,S,uid){const U=S.units[uid];if(!U||!U.deployed)return false;if(engagedLock(D,S,uid))return true;const Q=S.players[1-U.owner];if(Q.played===null||D.commands[Q.played].name!=='Duel of the Fates')return false;
  for(const mid of byName(D,S,1-U.owner,'Maul')){const M=S.units[mid];if(M.deployed&&Attack.isEngaged(D,S,M)&&gapU(D,U,M)<=0.01)return true}return false}
 // The Phantom Menace: Maul no puede atacar y las unidades enemigas que no estén a Range 2 de Maul no pueden atacarle
-function atkBlocked(D,S,atkId,defId){const A=S.units[atkId],B=S.units[defId];if(!A||!B||A.token)return null;if(A.noAtkRound)return 'Close Call: esta unidad no puede hacer ataques esta Ronda';const nM=u=>key(D.units[u.def].name)==='MAUL';
+function atkBlocked(D,S,atkId,defId){const A=S.units[atkId],B=S.units[defId];if(!A||!B||A.token)return null;if(A.noAtkRound)return (A.noAtkRound===true?'Carta de mando':'Carta de mando')+': esta unidad no puede hacer ataques esta Ronda';const nM=u=>key(D.units[u.def].name)==='MAUL';
  for(const r of S.cmdRound||[]){if(r.jediNo===atkId)return r.card+': Luke Skywalker no puede hacer ataques esta Ronda';if(r.blocked&&r.blocked.includes(atkId))return r.card+': esta unidad no puede hacer ataques esta Ronda'}
  if(A.noAtkAct&&S.cur&&S.cur.uid===atkId)return 'Making His Way in the Galaxy: no puede hacer acciones de Ataque en esta Activación';
  const PA=S.players[A.owner];if(PA.played!==null&&D.commands[PA.played].name==='The Phantom Menace'&&nM(A))return 'The Phantom Menace: Maul no puede hacer ataques esta Ronda';

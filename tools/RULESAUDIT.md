@@ -936,3 +936,6 @@ Lee las 197 entradas SPEC de `cardcmd.js` como texto y comprueba, por carta, que
 
 ## Oráculo 156 (cartas de mando antes sin SPEC)
 `audit/oracle156/unauto_oracle.js`: mide Close Formation (Precise 1 y Outmaneuver a unidades [Clan Kryze] a Alcance 1 de otra) y Courageous Counterattack (Coraje «-» con Orden boca arriba y +1 dado blanco por Herida y miniatura derrotada, solo [Bright Tree] Trooper). Ambas estaban sin automatizar y se implementaron (cardcmd.js SPEC + ccRefresh, attack.js). MUT=cc/cf. Quedan 44 cartas sin SPEC (`LIST=1 node audit/oracle155/clause_oracle.js`). El oráculo 155 ahora reconoce entradas SPEC con comillas dobles.
+
+## Oráculo 157 (Luminous Beings Are We)
+`audit/oracle156/yoda_oracle.js`: Yoda gana 2 Aim, 2 Dodge y 2 Surge y no puede atacar esta Ronda (SPEC reveal + noAtkRound). Sin automatizar (UNVERIFIED 2): gasto de las fichas de Yoda por aliados a Alcance 3 y retorno de Size Matters Not en la Fase Final. MUT=y. Quedan 43 cartas sin SPEC.

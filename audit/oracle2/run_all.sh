@@ -168,3 +168,4 @@ cd ../oracle153 && node handpip_oracle.js | tail -3
 cd ../oracle154 && node speed_oracle.js | tail -3
 cd ../oracle155 && node clause_oracle.js | tail -3
 cd ../oracle156 && node unauto_oracle.js | tail -3
+cd ../oracle156 && node yoda_oracle.js | tail -3
