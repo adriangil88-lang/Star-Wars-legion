@@ -1001,3 +1001,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 176 (mínimos de rango y Comandante+Agente por Battle Force)
 `audit/oracle176/bfmin_oracle.js`: 251 comprobaciones sobre las 18 BF (incluidas las de mercenarios) en Estándar y Escaramuza: con ejército vacío el validador da «Rango X: 0<min» exactamente en los rangos con mínimo >0 (cmd_min incluido), y para las BF con límite combinado `cmdop` da error con total fuera de [min,max] y no con total dentro (min-1, max, max+1). Sin violaciones; MUT=a detecta 31. UNVERIFIED 0. Siguen fuera de oráculo las reglas especiales por BF (Remnant, Custom Clone, Ohnaka, Bright Tree) y Detachment/Entourage en BF.
+
+## Oráculo 177 (reglas especiales de construcción de Battle Force)
+`audit/oracle177/bfspecial_oracle.js`: 13 escenarios sacados del texto de cada Battle Force: Ohnaka (WLO-5 ≤ Weequay Pirates, 5 combinaciones), Bright Tree (≥2 unidades que no sean Ewok ni Rebel: 0, 1 y 2) e Imperial Remnant (máx 1 de cada Corps «M» hasta tener uno de cada; sin Detachment). Sin violaciones; MUT=a detecta. UNVERIFIED 1: Custom Clone Battalion (rasgos), Mandalorian Clans/Creedless y Detachment/Entourage generales no están medidos.
