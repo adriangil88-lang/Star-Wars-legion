@@ -903,3 +903,6 @@ Analizador propio del texto de las 184+ cartas: las 10 con frase incondicional �
 
 ## Oráculo 145 (`audit/oracle145/foreach_oracle.js`): cartas de mando «por cada…»
 General Kenobi (Surge por cada otra unidad aliada a Range 1), Crush Them! (Surge por unidad enemiga derrotada) y Constantly Alert (Aim por enemigo a Range 1, si no 1 Standby): 1200 comprobaciones con posiciones propias lejos del umbral; el texto de cada carta se verifica antes. Sin violaciones; mutaciones 3/3. Límite (`LIST=1`): el borde exacto de Range 1 lo cubren los oráculos de geometría.
+
+## Oráculo 146 (`audit/oracle146/reveal_oracle.js`): efectos al REVELAR cartas de mando
+233 cartas, 916 escenas con las unidades nombradas en cada texto: toda ficha/palabra clave añadida debe citarse en el texto (SOUND), el rival no cambia (NOEXTRA) y se contrastan 200 frases «<unidad> gains KW». Fallo real: el texto de **Face Me!** tenía el OCR roto «Hotp THe Line» (EN, data.json y faq.json): corregido a «Hold the Line». Mutaciones sound/enemy detectadas; compl solo sube el contador UNVERIFIED. Límite (`LIST=1`): 16 frases cuyo efecto no ocurre al revelar sino al emitir/activar (Indomitable de Leaders of the 501st, Deflect de Size Matters Sometimes, Demoralize de Exterminate/Fearsome Oration, etc.; las cubren oráculos 37/69-72) y 4 cartas genéricas sin escena (Push, Standing Orders, Ambush, Assault).

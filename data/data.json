@@ -30440,7 +30440,7 @@
    ],
    "pip": 1,
    "units": "AGENT KALLUS",
-   "txt": "Agent Kallus gains Hotp THe Line this Round. Additionally, until the end of the Round, enemy Trooper units that are Engaged with Agent Kallus cannot Move, except to Pivot.",
+   "txt": "Agent Kallus gains Hold the Line this Round. Additionally, until the end of the Round, enemy Trooper units that are Engaged with Agent Kallus cannot Move, except to Pivot.",
    "req": "AGENT KALLUS",
    "weapons": null,
    "note": "Carta oficial AMG (PDF); texto por OCR, iconos de rango sin leer; efecto aún no automatizado",
