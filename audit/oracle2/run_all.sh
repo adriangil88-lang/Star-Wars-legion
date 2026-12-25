@@ -145,3 +145,4 @@ cd ../oracle127 && node scoring2_oracle.js | tail -3
 cd ../oracle128 && node scoring3_oracle.js | tail -3
 cd ../oracle129 && node scoring4_oracle.js | tail -3
 cd ../oracle130 && node scoring5_oracle.js | tail -3
+cd ../oracle131 && node secondary_oracle.js | tail -3
