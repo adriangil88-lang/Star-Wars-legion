@@ -801,3 +801,6 @@ Combinatorio con respuestas del jugador (`S.atkAns`): nº de relanzamientos de d
 
 ## Oráculo 112 — Squadron Leader, dado elegido (`audit/oracle112/squadron_die_oracle.js`)
 Cierra el límite del 111: con la reserva roja+negra+blanca+blanca y 7 permutaciones de respuestas del jugador (incluidas repetidas), los relanzamientos extra (`Dice.rollDie` interceptado) se llaman con los colores de los dados elegidos y en el orden respondido; una respuesta repetida (dado ya usado) no es válida y corta los relanzamientos. 28 casos, SIN VIOLACIONES; `MUT=die` detectada. UNVERIFIED 3 (Aim de aliados/clones, líder que además es Squadron, Battle-Shaken, Block by Block).
+
+## Oráculo 113 — Rally con Battle-Shaken (`audit/oracle113/shaken_oracle.js`)
+Modo «tours»: tras el Rally, la unidad (no Vehicle, 3 miniaturas) con Supresión restante > Coraje sufre X Heridas (X = nivel shaken 1–2); si no, ninguna. Coraje 1–2 × shaken 1–2 × 1–5 fichas × 60 semillas: 1.200 activaciones reales (572 con Supresión>Coraje, 628 sin ella), 1.200 exactas; `MUT=shaken` detectada. SIN VIOLACIONES. UNVERIFIED 2 (Block by Block y ventajas de misión; Aim de aliados/clones).
