@@ -977,3 +977,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 168 (acciones de cartas de mejora)
 `audit/oracle168/upgact_oracle.js`: 31 acciones «[card action] K» / «[free action] K» de mejoras (64 mejoras con texto de acción; las demás van por UPACT, medidas por el oráculo 151) equipadas en una unidad válida: se comprueba que el motor las ofrece (ucardActions), que Jump X consta como acción en las palabras clave y que Repair/Treat X: Capacity Y quedan registrados en la unidad; Sabine Wren (mejora) concede la acción libre Graffiti. Sin violaciones; 2 sin verificar (Clone Commander Fox y Hound & Grizzer: sin unidad válida en el oráculo; Jump de Master Duelist condicionado a Block). MUT=a. No se encontró ninguna acción de mejora sin implementar.
+
+## Oráculo 169 (palabras clave base de unidades)
+`audit/oracle169/unitkw_oracle.js`: 920 palabras clave de todas las unidades (data.kw) frente a `Attack.ukw` de la unidad desplegada: presencia, valor X (kwVal ≥ dato), listas «Immune: A, B, Range 1 Weapons» = una palabra por elemento. Sin violaciones; MUT=a detecta 105. UNVERIFIED: palabras con «X» en los datos (Hondo Ohnaka, etc.): el motor da un valor >0 pero no se contrasta con la carta (`LIST=1`).
