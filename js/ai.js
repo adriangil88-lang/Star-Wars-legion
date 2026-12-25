@@ -58,7 +58,7 @@ function moveToward(D,S,p,uid,target,r,opt){opt=opt||{};const u=S.units[uid],def
  if(!u.deployed){const edgeY=p===0?3.5:H-3.5;const slots=S.players[p].units.indexOf(uid);
   for(let t=0;t<40;t++){const x=4+((slots*9+t*2.3)%(W-8)),y=edgeY+(p===0?1:-1)*(t%3);const pos=formation(D,u,x,y,p===0?Math.PI/2:-Math.PI/2);
    const a={t:'move',p,uid,speed:def.speed,pos};if(tryApply(D,S,a))return a}return null}
- const i=liveMini(S,u),m=u.minis[i];const dx=target.x-m.x,dy=target.y-m.y,d=Math.hypot(dx,dy)||1,base=Math.atan2(dy,dx);
+ const i=liveMini(S,u),m=u.minis[i];const dx=target.x-m.x,dy=target.y-m.y,d=Math.hypot(dx,dy)||1,base=Math.atan2(dy,dx)+(opt.bias||0);
  const sp0=opt.spur?Math.min(3,Engine.speedOf(D,u)+1):opt.turbo?Math.max(3,Engine.speedOf(D,u)):opt.ryder?Math.max(1,Engine.speedOf(D,u)+opt.ryder):Engine.speedOf(D,u);
  const L=Geo.templateLen(sp0,Geo.baseKey(def)!=='small');
  const stopAt=opt.stopAt||0;
@@ -96,6 +96,31 @@ function withdrawMove(D,S,p,uid,r){const u=S.units[uid],i=liveMini(S,u),m=u.mini
  const n=foes.reduce((b,e)=>dist(m,e.minis[liveMini(S,e)])<dist(m,b.minis[liveMini(S,b)])?e:b);const t=n.minis[liveMini(S,n)];const base=Math.atan2(m.y-t.y,m.x-t.x);
  for(const da of[0,0.6,-0.6,1.2,-1.2,1.8,-1.8])for(const step of[3,2,1.2]){const ang=base+da;const fa=isNotched(D,u)?Geo.notchedFacing(m.ang||0,ang,Attack.hasK(D,u,/^(Speeder( \d+)?|Mobile)$/i)):ang;if(fa===null)continue;const a={t:'move',p,uid,speed:1,withdraw:true,pos:formation(D,u,m.x+Math.cos(ang)*step,m.y+Math.sin(ang)*step,fa)};if(tryApply(D,S,a))return a}
  return null}
+
+// Variantes de decisión de la IA (todas candidatas: la elección sale del aprendizaje, nunca de una regla fija).
+// Objetivos de aproximación: más cercano, Comandante, más débil, más fuerte, POI/ficha de misión sin poseer, POI propio (defensa), agrupar con aliados, flanqueo, posición de espera.
+function foeValue(D,e){const d=D.units[e.def],w=d.w||1,cap=e.minis.length*w;let rem=0;e.minis.forEach(m=>{if(!m.dead)rem+=w-(m.wounds||0)});return (d.points||0)*(cap?rem/cap:0)}
+function moveVariants(D,S,p,uid,r){const u=S.units[uid],foes=enemies(S,p),out=[];if(!u.deployed||u.defeated||!u.minis[liveMini(S,u)])return out;const mu=u.minis[liveMini(S,u)];const push=(v,mv)=>{if(mv){mv.v=v;out.push(mv)}};
+ if(foes.length){const near=nearest(S,u,foes);const pos=e=>e.minis[liveMini(S,e)];
+  const cmd=foes.filter(e=>Engine.rankOf(D,e)==='Commander'&&e!==near);if(cmd.length)push('advC',moveToward(D,S,p,uid,pos(nearest(S,u,cmd)),r,{stopAt:8}));
+  const byV=foes.slice().sort((a,b)=>foeValue(D,a)-foeValue(D,b));const wk=byV.find(e=>e!==near&&foeValue(D,e)>0),st=byV.slice().reverse().find(e=>e!==near);
+  if(wk)push('advW',moveToward(D,S,p,uid,pos(wk),r,{stopAt:8}));if(st&&st!==wk)push('advS',moveToward(D,S,p,uid,pos(st),r,{stopAt:8}));
+  for(const b of[1.1,-1.1])push('flank',moveToward(D,S,p,uid,pos(near),r,{stopAt:8,bias:b}));
+  // posición de espera: quedarse a alcance largo del enemigo cercano (para decisiones futuras: disparar primero / forzar que el rival avance)
+  push('wait',moveToward(D,S,p,uid,pos(near),r,{stopAt:14}))}
+ if(S.mission){const poi=(S.mission.poi||[]).filter(q=>!q.destroyed);let best=null,bd=1e9;for(const q of poi){const d=Math.hypot(mu.x-q.x,mu.y-q.y);if(d<bd){bd=d;best=q}}
+  if(best)push('poi',moveToward(D,S,p,uid,{x:best.x,y:best.y},r,{stopAt:1.6}));}
+ const fr=Engine.alive(S,p).filter(id=>id!==uid&&S.units[id].deployed&&S.units[id].minis[liveMini(S,S.units[id])]);
+ if(fr.length){const cm=fr.find(id=>Engine.rankOf(D,S.units[id])==='Commander');const t=cm?S.units[cm].minis[liveMini(S,S.units[cm])]:{x:fr.reduce((a,id)=>a+S.units[id].minis[liveMini(S,S.units[id])].x,0)/fr.length,y:fr.reduce((a,id)=>a+S.units[id].minis[liveMini(S,S.units[id])].y,0)/fr.length};push('regroup',moveToward(D,S,p,uid,t,r,{stopAt:3}))}
+ return out}
+// Variantes de retirada (unidad trabada): alejarse del más cercano, hacia el Comandante aliado, hacia un POI, o hacia el lado contrario al enemigo más fuerte
+function withdrawVariants(D,S,p,uid,r){const u=S.units[uid],i=liveMini(S,u),m=u.minis[i],out=[];const foes=enemies(S,p);if(!foes.length)return out;
+ const cands=[];const near=nearest(S,u,foes);cands.push(['retA',near.minis[liveMini(S,near)]]);
+ const cm=Engine.alive(S,p).find(id=>id!==uid&&Engine.rankOf(D,S.units[id])==='Commander'&&S.units[id].deployed);if(cm){const q=S.units[cm].minis[liveMini(S,S.units[cm])];cands.push(['retC',{x:2*m.x-q.x,y:2*m.y-q.y,inv:1}])}
+ const st=foes.slice().sort((a,b)=>foeValue(D,b)-foeValue(D,a))[0];if(st&&st!==near)cands.push(['retS',st.minis[liveMini(S,st)]]);
+ for(const [v,t] of cands){const base=t.inv?Math.atan2(t.y-m.y,t.x-m.x)+Math.PI:Math.atan2(m.y-t.y,m.x-t.x);
+  found:for(const da of[0,0.6,-0.6,1.2,-1.2,1.8,-1.8])for(const step of[3,2,1.2]){const ang=base+da;const fa=isNotched(D,u)?Geo.notchedFacing(m.ang||0,ang,Attack.hasK(D,u,/^(Speeder( \d+)?|Mobile)$/i)):ang;if(fa===null)continue;const a={t:'move',p,uid,speed:1,withdraw:true,v,pos:formation(D,u,m.x+Math.cos(ang)*step,m.y+Math.sin(ang)*step,fa)};if(tryApply(D,S,a)){out.push(a);break found}}}
+ return out}
 // Política nivel FÁCIL: aleatoria con sesgo (ataca si puede, se acerca, a veces apunta/esquiva/recupera)
 function easy(D,S,p,r){
  const P=S.players[p];
@@ -137,15 +162,20 @@ function easy(D,S,p,r){
    for(const x of acts.slice().sort(()=>r()-.5)){const a={t:'card',p,uid,name:x.name,obj:x.obj};if(tryApply(D,S,a)){opts.sec=a;break}}
    const objs=(S.objs||[]).filter(o=>!o.holder&&o.x!==undefined&&['Scanner','Bomb','Supply Cache','Prisoner','Comms Relay','Data Core'].includes(o.name)&&o.owner!==1-p);
    if(objs.length&&u.minis[liveMini(S,u)]){const m0=u.minis[liveMini(S,u)];const o=objs.reduce((b,q)=>dist(m0,q)<dist(m0,b)?q:b);const mv=moveToward(D,S,p,uid,{x:o.x,y:o.y},r,{stopAt:2});if(mv)opts.obj=mv}}
-  if(Attack.isEngaged(D,S,u)&&!done.includes('move')&&!done.includes('attack')){const w=withdrawMove(D,S,p,uid,r);if(w)opts.ret=w}
+  if(Attack.isEngaged(D,S,u)&&!done.includes('move')&&!done.includes('attack')){const wv=withdrawVariants(D,S,p,uid,r);if(wv.length){const w=wv.length>1?A2g().itemPick(S,p,LV,r,'wdr',wv,x=>x.v):wv[0];opts.ret=w}else{const w=withdrawMove(D,S,p,uid,r);if(w)opts.ret=w}}
   if(!done.includes('move')&&!done.includes('attack')){const c=chargeMove(D,S,p,uid,r);if(c)opts.chg=c}
   if(!done.includes('attack')&&!done.includes('standby')){
    const m0=u.minis[liveMini(S,u)];const order=foes.slice().sort((a,b)=>dist(m0,a.minis[liveMini(S,a)])-dist(m0,b.minis[liveMini(S,b)]));
-   for(const e of order.slice(0,4)){let ch=attackChoices(D,S,uid,e.uid);if(ch){const vs=Attack.weaponVariants(D,S,uid,e.uid).filter(v=>tryApply(D,S,{t:'attack',p,uid,target:e.uid,choices:v.choices}));if(vs.length>1){const v=A2g().itemPick(S,p,LV,r,'wpn',vs,x=>x.lbl);if(v)ch=v.choices}const a={t:'attack',p,uid,target:e.uid,choices:ch};if(tryApply(D,S,a)){opts.atk=a;break}}
-    if(!ch&&u.tokens.aim>0){const c2=Attack.autoChoices(D,S,uid,e.uid,true);if(c2){const a={t:'attack',p,uid,target:e.uid,choices:c2,longShot:true};if(tryApply(D,S,a)){opts.atk=a;break}}}}}
+   // Elección de objetivo: se reúnen TODOS los ataques válidos (hasta 6 objetivos) y la elección sale de la política aprendida (cercano/lejano × rango × estado), no del más cercano siempre
+   const cand=[];const vmax=Math.max(1,...order.map(e=>foeValue(D,e)));
+   for(const e of order.slice(0,6)){let ch=attackChoices(D,S,uid,e.uid),a=null;if(ch){const vs=Attack.weaponVariants(D,S,uid,e.uid).filter(v=>tryApply(D,S,{t:'attack',p,uid,target:e.uid,choices:v.choices}));if(vs.length>1){const v=A2g().itemPick(S,p,LV,r,'wpn',vs,x=>x.lbl);if(v)ch=v.choices}const a0={t:'attack',p,uid,target:e.uid,choices:ch};if(tryApply(D,S,a0))a=a0}
+    if(!a&&!ch&&u.tokens.aim>0){const c2=Attack.autoChoices(D,S,uid,e.uid,true);if(c2){const a1={t:'attack',p,uid,target:e.uid,choices:c2,longShot:true};if(tryApply(D,S,a1))a=a1}}
+    if(a){const fv=foeValue(D,e)/vmax;a.tl=(e===order[0]?'near':'far')+'|'+Engine.rankOf(D,e)+'|'+(fv<0.4?'weak':fv>0.8?'strong':'mid');cand.push(a)}}
+   if(cand.length){const a=cand.length>1?A2g().itemPick(S,p,LV,r,'tgt',cand,x=>x.tl):cand[0];opts.atk=a}}
   for(const x of Engine.ucardActions(D,S,uid)){if(done.includes(x.key))continue;const a={t:'ucard',p,uid,name:x.name};if(tryApply(D,S,a)){opts.card=a;break}}
   const near=nearest(S,u,foes);
   if(near){const j=liveMini(S,near);const mv=moveToward(D,S,p,uid,near.minis[j],r,{stopAt:8});if(mv)opts.adv=mv}
+  if(!done.includes('move')&&!done.includes('attack'))for(const mv of moveVariants(D,S,p,uid,r))if(!opts['m_'+mv.v])opts['m_'+mv.v]=mv;
   if(!done.includes('standby')&&!done.includes('attack')&&!S.cur.wdDone&&/Trooper$|Ground Vehicle$/.test(D.units[u.def].type.trim()))opts.stby={t:'standby',p,uid};
   if(!done.includes('aim'))opts.aim={t:'aim',p,uid};
   if(!done.includes('dodge'))opts.dodge={t:'dodge',p,uid};
@@ -163,12 +193,14 @@ function enumerate(D,S,p,r){const out=[];const add=a=>{if(a&&tryApply(D,S,a))out
  if(S.phase==='command'&&S.sub==='select'){const P=S.players[p];if(P.played!==null||!Engine.hasCommander(S,D,p))return out;for(const c of P.hand){const a={t:'selectCard',p,card:c};if(tryApply(D,S,a))out.push(a)}return out}
  if(!(S.phase==='activation'&&S.sub==='acting'&&S.turn===p)||(S.cur.actions<=0&&!S.cur.freeGrant))return out;
  const uid=S.cur.uid,u=S.units[uid];if(!u.deployed||u.defeated)return out;const done=S.cur.done,foes=enemies(S,p);
- if(!done.includes('attack')&&!done.includes('standby'))for(const e of foes){const ch=attackChoices(D,S,uid,e.uid);if(ch){add({t:'attack',p,uid,target:e.uid,choices:ch});for(const v of Attack.weaponVariants(D,S,uid,e.uid))if(v.lbl!=='max')add({t:'attack',p,uid,target:e.uid,choices:v.choices})}}
+ const nrE=nearest(S,u,foes),vmx=Math.max(1,...foes.map(e=>foeValue(D,e)));const tlOf=e=>{const fv=foeValue(D,e)/vmx;return (e===nrE?'near':'far')+'|'+Engine.rankOf(D,e)+'|'+(fv<0.4?'weak':fv>0.8?'strong':'mid')};
+ if(!done.includes('attack')&&!done.includes('standby'))for(const e of foes){const ch=attackChoices(D,S,uid,e.uid);if(ch){add({t:'attack',p,uid,target:e.uid,choices:ch,tl:tlOf(e)});for(const v of Attack.weaponVariants(D,S,uid,e.uid))if(v.lbl!=='max')add({t:'attack',p,uid,target:e.uid,choices:v.choices,tl:tlOf(e)})}}
  if(!done.includes('attack')&&!done.includes('standby')&&Attack.hasK(D,u,/^Gunslinger$/i)&&!S.cur.gunslingerUsed)for(const e1 of foes){const ch=attackChoices(D,S,uid,e1.uid);if(!ch||!ch.length)continue;for(const e2 of foes){if(e2===e1)continue;const po=Attack.poolOptions(D,S,uid,e2.uid);if(!po||!po.ok||po.melee)continue;for(const c0 of ch.slice(0,2))add({t:'attack',p,uid,target:e1.uid,choices:ch,extra:[{target:e2.uid,gun:true,choices:[c0]}]})}}
  if(!done.includes('move')&&!done.includes('attack')){const c=chargeMove(D,S,p,uid,r);if(c)out.push(c)}
- if(Attack.isEngaged(D,S,u)&&!done.includes('move')&&!done.includes('attack')){const w=withdrawMove(D,S,p,uid,r);if(w)out.push(w)}
+ if(Attack.isEngaged(D,S,u)&&!done.includes('move')&&!done.includes('attack')){const w=withdrawMove(D,S,p,uid,r);if(w)out.push(w);for(const x of withdrawVariants(D,S,p,uid,r))out.push(x)}
  if(!done.includes('move')&&foes.length){const near=nearest(S,u,foes),m=near.minis[liveMini(S,near)];
   for(const stop of[1.5,4,8,14]){const mv=moveToward(D,S,p,uid,m,r,{stopAt:stop});if(mv)out.push(mv)}
+  for(const mv of moveVariants(D,S,p,uid,r))out.push(mv);
   if(Attack.upReady(D,u,'Turbo-Charge')){const mv=moveToward(D,S,p,uid,m,r,{stopAt:4,turbo:true});if(mv)out.push(mv)}
   if(Engine.canSpur(D,S,uid))for(const stop of[1.5,4,8]){const mv=moveToward(D,S,p,uid,m,r,{stopAt:stop,spur:true});if(mv)out.push(mv)}
   if(Attack.upReady(D,u,'Ryder Azadi'))for(const k of[1,-1]){const mv=moveToward(D,S,p,uid,m,r,{stopAt:4,ryder:k});if(mv)out.push(mv)}

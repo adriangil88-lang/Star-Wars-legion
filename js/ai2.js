@@ -47,7 +47,8 @@ let OPP={},OPPg={};
 const OCL=['atk','adv','away','ret','hold','card','end'];
 function foeDist(S,owner,x,y){let b=99;for(const id in S.units){const e=S.units[id];if(e.owner===owner||e.defeated||!e.deployed||e.cardTok)continue;const m=e.minis.find(q=>!q.dead&&q.x!==null&&q.x!==undefined);if(m){const d=Math.hypot(m.x-x,m.y-y);if(d<b)b=d}}return b}
 // clase de una acción (para el modelo del rival y la política aprendida): atk, adv (acercarse), chg (cargar), away (alejarse), ret (retirada), hold (apuntar/esquivar/standby/recuperar), card, end, obj (hacia objetivo)
-function actClass(D,S,a){if(!a)return null;switch(a.t){case'attack':return'atk';case'aim':case'dodge':case'standby':case'recover':return'hold';case'ucard':case'card':case'smoke':case'graffiti':return'card';case'endActivation':return'end';
+function actClass(D,S,a){const c=actClass0(D,S,a);if(!c)return c;if(a&&a.tl&&c==='atk')return c+':'+a.tl;if(a&&a.v)return c+':'+a.v;return c}
+function actClass0(D,S,a){if(!a)return null;switch(a.t){case'attack':return'atk';case'aim':case'dodge':case'standby':case'recover':return'hold';case'ucard':case'card':case'smoke':case'graffiti':return'card';case'endActivation':return'end';
  case'move':{if(a.withdraw)return'ret';if(a.pivot)return'hold';const u=S.units[a.uid];if(!u||!u.deployed)return null;const m=u.minis.find(q=>!q.dead&&q.x!==null&&q.x!==undefined);if(!m||!a.pos)return'adv';const i=u.minis.indexOf(m),q=a.pos[i]||a.pos[0];
   const d0=foeDist(S,u.owner,m.x,m.y),d1=foeDist(S,u.owner,q.x,q.y);if(d1>=99)return'adv';
   if(S.mission&&S.mission.poi){let bo=99,bn=99;for(const o of S.mission.poi){if(o.destroyed)continue;bo=Math.min(bo,Math.hypot(m.x-o.x,m.y-o.y));bn=Math.min(bn,Math.hypot(q.x-o.x,q.y-o.y))}if(bo<99&&bo-bn>1.2&&d0-d1<=bo-bn)return'obj'}
@@ -77,7 +78,7 @@ function pick(D,S,p,level,r,easy,enumFn){
  if(enumFn){try{for(const a of enumFn(D,S,p,mulberry((S.rng^0x9e3779b9)>>>0)))seen.set(JSON.stringify(a),a)}catch(e){}}
  if(acting)seen.set(JSON.stringify({t:'endActivation',p}),{t:'endActivation',p});
  if(!seen.size)return null;
- const ctx=ctxOf(S,{});let ctot=1;for(const k of['atk','adv','chg','away','ret','hold','card','end','obj']){const e=DEC['cls|'+ctx+'|'+k];if(e)ctot+=e[1]}
+ const ctx=ctxOf(S,{});let ctot=1;{const ks=new Set(['atk','adv','chg','away','ret','hold','card','end','obj']);for(const a of seen.values()){const k=actClass(D,S,a);if(k)ks.add(k)}for(const k of ks){const e=DEC['cls|'+ctx+'|'+k];if(e)ctot+=e[1]}}
  const PB=level==='hard'?0.3:0.4;
  let best=null,bs=-1e9,bf=null;const scored=[];
  for(const a of seen.values()){let s=0,n=0,F=null;
@@ -94,6 +95,10 @@ function pick(D,S,p,level,r,easy,enumFn){
     for(const b of nx.slice(0,24)){const S3=JSON.parse(JSON.stringify(R.state));S3.rng=(S.rng^81006)>>>0;const R3=Engine.apply(D,S3,b);if(R3.error)continue;const f=feats(D,R3.state,p),sc=dot(W,f);if(sc>top){top=sc;tf=f}}}
    if(top>b2){b2=top;best2=c.a;f2=tf}}
   if(best2){best=best2;bf=f2}}
+ // Elección ESTOCÁSTICA por valor aprendido (softmax): las opciones casi igual de buenas no se eligen siempre igual; la preferencia sale de la política aprendida (pesos W + tabla de decisiones), no de una regla fija
+ if(scored.length>1&&!(pick.EXPLORE>0)){const T=level==='hard'?0.03:0.06;let top=-1e9,top0=null;for(const c of scored)if(c.s>top){top=c.s;top0=c}
+  let tot=0;const wgt=scored.map(c=>{const w=Math.exp((c.s-top)/T);tot+=w;return w});let x=r()*tot,ch=top0;for(let i=0;i<scored.length;i++){x-=wgt[i];if(x<=0){ch=scored[i];break}}
+  if(!(level==='hard'&&ch===top0&&best)){best=ch.a;bf=ch.f}}
  // exploración de entrenamiento (autojuego): a veces la 2.ª/3.ª mejor, para que el aprendizaje vea alternativas; en partidas reales EXPLORE=0
  if(pick.EXPLORE>0&&scored.length>1&&r()<pick.EXPLORE){scored.sort((x,y)=>y.s-x.s);const c=scored[Math.min(scored.length-1,1+Math.floor(r()*Math.min(2,scored.length-1)))];best=c.a;bf=c.f}
  if(best){pick.rec.push({p,l:level,f:bf});const ck=actClass(D,S,best);if(ck)recDec(p,level,'cls|'+ck,'cls|'+ctx+'|'+ck)}return best}
