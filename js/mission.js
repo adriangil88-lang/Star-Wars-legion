@@ -122,7 +122,7 @@ function scoreEndPhase(D,S,ev){const M=S.mission;if(M&&M.name==='tp:WIPE THEM OU
  const f=sel[M.name];if(!f)return;
  for(const p of order){const n=f(ctx,p);if(n>0){S.vp[p]+=n;ev.push({t:'vp',p,n,why:M.name})}}
  // tras puntuar: el Azul retira los POI que Asegura (Wipe Them Out: todos; The Big One: solo Supply Stockpile)
- if(M.name==='tp:WIPE THEM OUT'||M.name==='tp:THE BIG ONE'||M.name==='tp:BLOCK BY BLOCK')for(const q of live)if(ctx.sec[q.id]===S.blue&&(M.name!=='tp:THE BIG ONE'||q.type==='Supply Stockpile')){q.destroyed=true;ev.push({t:'poiRemoved',poi:q.id});if(M.name==='tp:BLOCK BY BLOCK'){for(const e of M.poi)if(e.type==='Evacuee'&&!e.destroyed&&Math.hypot(e.x-q.x,e.y-q.y)<=3+2*POI_R+0.001){e.destroyed=true;S.vp[S.blue]+=2;ev.push({t:'evacRemoved',poi:e.id},{t:'vp',p:S.blue,n:2,why:'BLOCK BY BLOCK (Evacuado)'})}}}}
+ if(M.name==='tp:WIPE THEM OUT'||M.name==='tp:THE BIG ONE'||M.name==='tp:BLOCK BY BLOCK')for(const q of live)if(ctx.sec[q.id]===S.blue&&(M.name!=='tp:THE BIG ONE'||q.type==='Supply Stockpile')&&(M.name!=='tp:BLOCK BY BLOCK'||q.type==='Evacuation Site')){q.destroyed=true;ev.push({t:'poiRemoved',poi:q.id});if(M.name==='tp:BLOCK BY BLOCK'){for(const e of M.poi)if(e.type==='Evacuee'&&!e.destroyed&&Math.hypot(e.x-q.x,e.y-q.y)<=3+2*POI_R+0.001){e.destroyed=true;S.vp[S.blue]+=2;ev.push({t:'evacRemoved',poi:e.id},{t:'vp',p:S.blue,n:2,why:'BLOCK BY BLOCK (Evacuado)'})}}}}
 
 
 // Daring Rescue - secundaria: el Rojo hiere las celdas que Asegura y destruye las de 3+ Heridas; el Azul las cura y puntúa por celdas limpias
