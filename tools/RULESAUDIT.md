@@ -924,3 +924,6 @@ Lee la tabla `UPACT` del código de `state.js` (39 entradas, 38 mejoras) y contr
 
 ## Oráculo 152 (`audit/oracle152/dieact_oracle.js`): acciones de mejora con dado
 Hunter, Rebel Marksman, Stormtrooper Marksman y Din's Amban Rifle: color del dado, resultados que hieren, Heridas y Supresión de la tabla UPACT contra el texto de cada mejora, y probabilidad de herir calculada con las caras reales de `Dice.ATK` frente a las caras oficiales. Sin violaciones; mutaciones color/res detectadas. Sin límites propios; las tiradas se cubren con los oráculos estadísticos 88-92.
+
+## Oráculo 153 (`audit/oracle153/handpip_oracle.js`): pips de mano de las cartas de mando
+237 cartas: `handPip` == N de «When building a command hand, treat this card as though it has N pips» (y ausente sin la frase), ninguna carta fuera de 1-3 pips efectivos salvo las dos Standing Orders (pip 4, vuelven a la mano), y la prioridad (`decidePriority`) usa el pip IMPRESO: `state.js` no toca `handPip`, que sí usan `ai.js` y `play.js`. Sin violaciones; mutaciones hp/prio detectadas. Límite (`LIST=1`): los demás efectos sobre pips (Uplink, Change of Plans) los cubren otros oráculos.
