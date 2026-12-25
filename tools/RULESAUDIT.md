@@ -918,3 +918,6 @@ Barre 1049 textos (cartas, mejoras, unidades, armas, palabras clave, batalla): m
 
 ## Oráculo 150 (`audit/oracle150/side_oracle.js`): Light Side / Dark Side
 Reglamento p.16 (Rebel+Republic = Light; Empire+Separatist = Dark). 13 mejoras «Light/Dark Side Only» × 27 unidades con ranura Force: elegibilidad de `Army.upgradeAllowed` exacta (341 comprobaciones) y efectos de Hope (Inspire 1), Fear (Demoralize 1), Thirst for Power (Vicious 2) con y sin la mejora. Sin violaciones; mutaciones 2/2. Límite (`LIST=1`): unidades Mercenary con ranura Force (el reglamento dice que cada ejército declara su bando).
+
+## Oráculo 151 (`audit/oracle151/upact_oracle.js`): tabla UPACT (acciones de mejoras) vs texto
+Lee la tabla `UPACT` del código de `state.js` (39 entradas, 38 mejoras) y contrasta alcance («within/at Range N» = 6N″, ½ = 3″), agotar ([exhaust]) y número de objetivos («up to N units») con el texto de cada mejora. Sin violaciones; mutaciones range/exh detectadas. Triage: «up to 3 Suppression» de Limiter Override se refería a fichas, no a unidades. Límite (`LIST=1`): 7 entradas sin alcance citable en el texto (Rebel/Stormtrooper Marksman, Din's Amban Rifle: «in LOS» sin alcance; las 3 variantes de C-3PO: acción Distract de otro keyword; Electro Grappling Line sin mejora homónima).
