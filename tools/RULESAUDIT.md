@@ -974,3 +974,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 167 (Out of the Shadows, DIVULGE)
 `audit/oracle156/ots2_oracle.js`: Out of the Shadows entra en la tabla DIV (`pend:'ots'`) y al divulgarla se eligen hasta 2 unidades [Children of the Watch] aliadas que ganan Infiltrate esta partida (cardfx.js). Mide: se ofrece para divulgar, candidatos solo [Children of the Watch], máximo 2, Infiltrate ganado, sin candidatas no ofrece. MUT=i. Queda sin automatizar de las cartas de mando con texto: las Órdenes adicionales de A Beautiful Friendship.
+
+## Oráculo 168 (acciones de cartas de mejora)
+`audit/oracle168/upgact_oracle.js`: 31 acciones «[card action] K» / «[free action] K» de mejoras (64 mejoras con texto de acción; las demás van por UPACT, medidas por el oráculo 151) equipadas en una unidad válida: se comprueba que el motor las ofrece (ucardActions), que Jump X consta como acción en las palabras clave y que Repair/Treat X: Capacity Y quedan registrados en la unidad; Sabine Wren (mejora) concede la acción libre Graffiti. Sin violaciones; 2 sin verificar (Clone Commander Fox y Hound & Grizzer: sin unidad válida en el oráculo; Jump de Master Duelist condicionado a Block). MUT=a. No se encontró ninguna acción de mejora sin implementar.
