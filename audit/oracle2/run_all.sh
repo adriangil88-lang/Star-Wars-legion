@@ -139,3 +139,4 @@ cd ../oracle121 && NSAMP=300 node rally_mission_oracle.js | tail -3
 cd ../oracle122 && NSAMP=300 node bb_threshold_oracle.js | tail -3
 cd ../oracle123 && node vcp_upgrade_oracle.js | tail -3
 cd ../oracle124 && node hammer_oracle.js | tail -3
+cd ../oracle125 && node scoring_oracle.js | tail -3
