@@ -1109,3 +1109,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 208 — cartas de mando (data.commands)
 `audit/oracle208/cmdcards_oracle.js` (1694 comprobaciones): pips, textos ES/EN, imágenes, retiradas excluidas del mazo IA y, sobre todo, nº de órdenes que da cada carta calculado de forma independiente desde el campo `units` frente a `Engine.parseOrders`. **Fallos reales: (17) dato: AI Coordination tenía `units:null` → daba 0 órdenes (ahora "1 UNIT", como su FAQ); (18) UI: Assault y Not Out of it Yet no tienen imagen y se mostraban rotas en la mano/selector → `cmdSrc()` en play.js genera una tarjeta SVG.** UNVERIFIED (LIST=1): nombres de héroe de "units" sin unidad exacta (PARAGON, Paz Viszla).
+
+## Oráculo 209 — keywords de unidades/armas vs kw_es.json y motor
+`audit/oracle209/keywords_oracle.js` (2861 comprobaciones, 155 keywords distintos): cada keyword usado tiene texto ES, aparece en el código del motor (comprobado también con apóstrofes, p. ej. We're Not Regs), X entero, armas con dados/alcance válidos, valores de defensa/surge/puntos/heridas legales. Sin violaciones (falsos positivos: sufijos "(action)", compuestos nmini 0). Límite: la mención en el código no prueba que el efecto sea exacto (lo cubren los oráculos de combate).
