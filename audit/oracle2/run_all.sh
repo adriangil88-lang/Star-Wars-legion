@@ -214,3 +214,4 @@ cd ../oracle200 && node ui_static_oracle.js | tail -3
 cd ../oracle201 && node data_oracle.js | tail -3
 cd ../oracle202 && G=300 node army_cost_oracle.js | tail -3
 cd ../oracle203 && G=4 node fuzz_oracle.js | tail -3
+cd ../oracle204 && G=3 node impersonate_oracle.js | tail -3

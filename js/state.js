@@ -315,6 +315,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   let rank;if(a.from!==undefined)rank=ct.splice(a.from,1)[0];else{const i=Math.floor(rnd(S)*P.pool.length);rank=P.pool.splice(i,1)[0]}
   finishDraw(D,S,a.p,rank,ev);break}
  case 'drawnNoneContinue':{ // sin unidad del rango sacado: pierde el turno (Pasa sin gastar ficha)
+  if(S.phase!=='activation'||S.sub!=='drawnNone'||S.turn!==a.p)return err('no hay ficha sin unidad que continuar para ti');
   S.sub='choose';S.drawn=null;
   if(hasPlay(S,D,a.p)){S.freePass=a.p;ev.push({t:'noneDrawn',p:a.p});break} // Reglamento p.23: «that player may Pass. If they do not Pass and still have units to activate, they must choose to either activate an allied unit with a faceup Order token or to draw another Order token»
   S.lastPass[a.p]=true;ev.push({t:'pass',p:a.p});S.turn=1-a.p;if(!hasPlay(S,D,S.turn)&&hasPlay(S,D,a.p))S.turn=a.p;checkEndActivation(S,D,ev);break} // el jugador decide pasar/elegir de nuevo con 'pass' o 'activate'
