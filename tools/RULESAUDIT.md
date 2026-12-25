@@ -986,3 +986,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 171 (miniaturas al montar la partida)
 `audit/oracle171/minis_oracle.js`: 328 comprobaciones: las miniaturas de cada unidad (nmini del dato; las unidades de nmini 0 se componen solo con mejoras y el motor garantiza al menos 1) y las de cada mejora «Add N … miniature(s)» equipada en una unidad válida (base + N). Sin violaciones; MUT=a detecta 55. UNVERIFIED 0. (Los fallos iniciales eran del oráculo: dígitos >4 y nmini 0.)
+
+## Oráculo 172 (validador de ejércitos: puntos y rangos)
+`audit/oracle172/army_oracle.js`: 1080 ejércitos aleatorios (Estándar 800, Escaramuza 500, Recon 600; cuatro facciones; sin mejoras, sin unidades únicas ni con Detachment/Entourage/Mercenary/Field Commander) frente a una tabla independiente de límite de puntos y mín/máx de cada rango. Coincide con `Army.validate` en todos (semillas 1,2,3 y la de defecto); MUT=a detecta 108. UNVERIFIED 3: la facción República no tiene suficientes unidades sin bullets/palabras especiales para generar ejércitos (cubierta por oráculos de army anteriores); las reglas de Battle Force, mejoras y únicas quedan fuera de este oráculo.
