@@ -989,3 +989,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 172 (validador de ejércitos: puntos y rangos)
 `audit/oracle172/army_oracle.js`: 1080 ejércitos aleatorios (Estándar 800, Escaramuza 500, Recon 600; cuatro facciones; sin mejoras, sin unidades únicas ni con Detachment/Entourage/Mercenary/Field Commander) frente a una tabla independiente de límite de puntos y mín/máx de cada rango. Coincide con `Army.validate` en todos (semillas 1,2,3 y la de defecto); MUT=a detecta 108. UNVERIFIED 3: la facción República no tiene suficientes unidades sin bullets/palabras especiales para generar ejércitos (cubierta por oráculos de army anteriores); las reglas de Battle Force, mejoras y únicas quedan fuera de este oráculo.
+
+## Oráculo 173 (cartas únicas y limitadas)
+`audit/oracle173/uniq_oracle.js`: 207 cartas con bullets (unidades y mejoras; tope = menor nº de • entre cartas con el mismo nombre base): con b copias el validador no da error de única/limitada y con b+1 sí. Sin violaciones; MUT=a detecta. UNVERIFIED 2 (Clone Commander Fox y Hound & Grizzer, ranura Pilot sin unidad anfitriona en los datos).
