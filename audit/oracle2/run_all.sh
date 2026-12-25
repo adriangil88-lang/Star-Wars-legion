@@ -210,3 +210,4 @@ cd ../oracle196 && G=1 node perf_oracle.js | tail -3
 cd ../oracle197 && G=6 node symmetry_oracle.js | tail -3
 cd ../oracle198 && G=3 node conserve_oracle.js | tail -3
 cd ../oracle199 && G=3 node turn_oracle.js | tail -3
+cd ../oracle200 && node ui_static_oracle.js | tail -3
