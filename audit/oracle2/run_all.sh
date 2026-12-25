@@ -217,3 +217,4 @@ cd ../oracle203 && G=4 node fuzz_oracle.js | tail -3
 cd ../oracle204 && G=3 node impersonate_oracle.js | tail -3
 cd ../oracle205 && node phase_matrix_oracle.js | tail -3
 cd ../oracle206 && node maps_oracle.js | tail -3
+cd ../oracle207 && node battleforce_oracle.js | tail -3

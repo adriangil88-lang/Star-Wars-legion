@@ -1103,3 +1103,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 206 — mapas y zonas de despliegue
 `audit/oracle206/maps_oracle.js` (224 comprobaciones): data.maps (23 mapas) y battle.zone: dimensiones (celda 3"), alfabeto, ambas zonas presentes, áreas iguales y simetría 180° en misiones estándar, POI dentro del mapa/únicos, miniaturas 6×12, mapa para cada misión de despliegue. Sin violaciones. UNVERIFIED (LIST=1): escenarios de Tours asimétricos por diseño (sin PDF comparable), zonas partidas (Close the Pocket, Outflank) y misiones cuyo texto no indica el nº de POI.
+
+## Oráculo 207 — Fuerzas de Batalla vs unidades/mejoras
+`audit/oracle207/battleforce_oracle.js` (1045 comprobaciones): las 18 battleforces; cada unidad existe en data.units, categoría (cmd/op/corps/sf/sup/hv) = rango, facción, mejoras únicas existentes, cotas de rangos coherentes (min≤max, skirmish≤std). Sin violaciones tras triage: excepciones documentadas por regla de la fuerza (BX Droid Commandos como Corps, Irregulars cambian facción). UNVERIFIED (LIST=1): voladores sin datos de unidad (Flying Vehicles no implementado), BARC Speeder en cmd de Custom Clone, facción de fuerzas mixtas, listas ES/EN desiguales.
