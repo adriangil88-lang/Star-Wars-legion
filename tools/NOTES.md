@@ -973,3 +973,6 @@ FASE 3c COMPLETA para standard (b0-b33) y skirmish (b34-b42, duplicados) -> batt
 `sw.js` se genera con `python3 tools/mk_sw.py` (sube la versión V; `--keep` para no subirla). Ejecutarlo tras cada build de paquetes
 (los `pack/t*.wasm` cambian de nombre). No regenerar `sw.js` con otro script: la versión de este repo tiene instalación atómica y
 caché persistente de paquetes; las anteriores dejaban la caché vacía si fallaba la red durante una actualización.
+
+## Publicación 25-dic (pedida por el usuario: «Publica»)
+Artefacto fb1c20de actualizado a sw legion-v516 (patch de los 14 archivos cambiados desde v410 + PDFs de reglas en docs/). Límite de 256 MiB por versión: en docs/ van reglamento, errata, specops, recon, tod, conquista, terreno, peligrosos y las cartas c_bright_tree, c_fuerzas_batalla, c_mandalorianos, c_mejoras_base, c_mejoras_pack, c_separatistas(no), c_sombras(no)… (ver list_files). Faltan en el artefacto por tamaño: c_imperio, c_rebeldes, c_republica, c_actualizacion_dev, c_mercenarios, c_batalla_mazos, c_separatistas, c_sombras, c_tour_of_duty (en el repo sí están).
