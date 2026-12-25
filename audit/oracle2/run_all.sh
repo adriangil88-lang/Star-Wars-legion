@@ -160,3 +160,4 @@ cd ../oracle145 && node foreach_oracle.js | tail -3
 cd ../oracle146 && node reveal_oracle.js | tail -3
 cd ../oracle147 && node vocab_oracle.js | tail -3
 cd ../oracle148 && node es_oracle.js | tail -3
+cd ../oracle149 && node upkw_oracle.js | tail -3
