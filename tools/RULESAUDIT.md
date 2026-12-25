@@ -995,3 +995,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 174 (Battle Forces: listas de unidades)
 `audit/oracle174/bf_oracle.js`: las 18 Battle Forces con `units_en` (201 comprobaciones): cada unidad listada existe en los datos y el validador la admite (respetando «noStrike»); con max+1 copias da error de máximo; con 0 copias da error de mínimo si x.min; una unidad de la facción no listada se rechaza. Sin violaciones; MUT=a detecta 25. (Los 3 fallos iniciales eran del oráculo: BX-Series Droid Commandos «noStrike» elegía la carta Strike Team.) Quedan fuera los rangos por BF (ranks_std) y las reglas especiales de cada BF.
+
+## Oráculo 175 (rangos por Battle Force)
+`audit/oracle175/bfrank_oracle.js`: 254 comprobaciones (BF no mercenarias, formatos Estándar y Escaramuza): con max y con max+1 unidades de un rango (carta con ese rango tomada de units_en) el validador da «Rango X: n>max» solo con max+1. Sin violaciones; MUT=a detecta 42. UNVERIFIED 38 (`LIST=1`): rangos sin unidades listadas (p. ej. Flier), límites combinados Comandante+Agente (cmdop), BF con mercenarios, rangos mínimos y Detachment/Entourage. Los fallos iniciales eran del oráculo (elegía la carta Commander de Jedi Knight en vez de la Operative).
