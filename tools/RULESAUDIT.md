@@ -813,3 +813,6 @@ Unidad Clone Trooper sin Aim propio con otra unidad Clone Trooper aliada (Range 
 
 ## Oráculo 116 — Aim ajeno II: We're Not Regs y Battle Force 212th (`audit/oracle116/aim_share2_oracle.js`)
 10 situaciones × 30 ataques: clon↔clon comparte (control, 59 fichas); We're Not Regs en cualquiera de las dos unidades lo anula (0); Vehículos sin 212th no comparten (0); con Battle Force 212th un Vehículo comparte con otro Vehículo (59) y con un Clone Trooper aliado (60), pero no a 14″, ni tras un muro alto, ni un Trooper no clon con un Vehículo, ni un Clone Trooper con un Vehículo (0). SIN VIOLACIONES; `MUT=share` detectada. UNVERIFIED 2 (Tactical Download/VCP, Surge entre Vehículos 212th).
+
+## Oráculo 117 — fichas verdes ajenas: Dodge y Surge (`audit/oracle117/green_tokens_oracle.js`)
+14 situaciones × 40 ataques con consumo medido de fichas del aliado: Clone Trooper↔Clone Trooper comparten Surge de ataque (15), Dodge (75) y Surge de defensa (27); We're Not Regs en cualquiera de los dos lo impide (FAQ), igual que un defensor no clon, 14″ o un muro alto (0). Con Battle Force 212th los Vehículos comparten Surge en ataque (23) y defensa (16) y Dodge con un Clone Trooper aliado (73), pero no Surge con un clon (restringido a Aim/Dodge) ni sin 212th (0). SIN VIOLACIONES; `MUT=share` detectada. UNVERIFIED 2 (Tactical Download/VCP, Exemplar con Dodge/Surge).
