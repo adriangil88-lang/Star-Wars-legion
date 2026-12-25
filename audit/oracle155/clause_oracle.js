@@ -10,7 +10,7 @@ const cc=fs.readFileSync(J+'cardcmd.js','utf8');
 const V={};const viol=(id,m)=>{(V[id]=V[id]||{n:0,ej:[]}).n++;if(V[id].ej.length<60)V[id].ej.push(m.slice(0,230))};
 const OK=JSON.parse(fs.existsSync(path.join(__dirname,'ok.json'))?fs.readFileSync(path.join(__dirname,'ok.json'),'utf8'):'{}');
 const a=cc.indexOf('const SPEC={');const body=cc.slice(a,cc.indexOf('\n};',a));
-const entries={};for(const l of body.split('\n')){const m=/^\s*'((?:[^'\\]|\\.)+)':(\{.*\}),?\s*(?:\/\/.*)?$/.exec(l);if(m)entries[m[1].replace(/\\'/g,"'")]=m[2]}
+const entries={};for(const l of body.split('\n')){const m=/^\s*(?:'((?:[^'\\]|\\.)+)'|"([^"]+)"):(\{.*\}),?\s*(?:\/\/.*)?$/.exec(l);if(m)entries[(m[1]||m[2]).replace(/\\'/g,"'")]=m[3]}
 let N=0,NC=0;const unv=[];const tokUnv=[];
 const KWRE=/\b(?:gains?|gain|loses?) ((?:[A-Z][A-Za-z']+(?: [A-Z][a-z]+)?(?: \d)?(?:: [A-Za-z ,]+)?)(?:(?:,| and|, and) [A-Z][A-Za-z']+(?: \d)?)*)/g;
 const TOKW={aim:'aim',dodge:'dodge',surge:'surge',standby:'standby',observation:'observation',suppression:'suppression'};
