@@ -11,10 +11,13 @@ const V={};const viol=(id,m)=>{(V[id]=V[id]||{n:0,ej:[]}).n++;if(V[id].ej.length
 const OK=JSON.parse(fs.existsSync(path.join(__dirname,'ok.json'))?fs.readFileSync(path.join(__dirname,'ok.json'),'utf8'):'{}');
 const a=cc.indexOf('const SPEC={');const body=cc.slice(a,cc.indexOf('\n};',a));
 const entries={};for(const l of body.split('\n')){const m=/^\s*(?:'((?:[^'\\]|\\.)+)'|"([^"]+)"):(\{.*\}),?\s*(?:\/\/.*)?$/.exec(l);if(m)entries[(m[1]||m[2]).replace(/\\'/g,"'")]=m[3]}
-let N=0,NC=0;const unv=[];const tokUnv=[];
+let N=0,NC=0,NO=0;const unv=[];const tokUnv=[];
+const SRC=fs.readdirSync(J).filter(f=>/\.js$/.test(f)&&!/\.test\.js$/.test(f)).map(f=>fs.readFileSync(J+f,'utf8')).join('\n');
+const otherFile=n=>{const e=n.replace(/[\\']/g,x=>x=="'"?"\\\\'":x);return SRC.includes("'"+n+"'")&&(SRC.split("'"+n+"'").length-1)>(entries[n]?1:0)||SRC.includes('"'+n+'"')&&!entries[n]};
+
 const KWRE=/\b(?:gains?|gain|loses?) ((?:[A-Z][A-Za-z']+(?: [A-Z][a-z]+)?(?: \d)?(?:: [A-Za-z ,]+)?)(?:(?:,| and|, and) [A-Z][A-Za-z']+(?: \d)?)*)/g;
 const TOKW={aim:'aim',dodge:'dodge',surge:'surge',standby:'standby',observation:'observation',suppression:'suppression'};
-for(const c of D.commands){if(c.retired)continue;let e=entries[c.name];if(!e){NC++;continue}
+for(const c of D.commands){if(c.retired)continue;let e=entries[c.name];if(!e){if(otherFile(c.name)){NO++;continue}NC++;continue}
  N++;const T=(c.txt||'').replace(/\s+/g,' ');let code=e;
  // el código que trata la carta por nombre (fuera de SPEC) también cuenta
  const byName=src.split('\n').filter(l=>l.includes("'"+c.name.replace(/'/g,"\\'")+"'")||l.includes('"'+c.name+'"')).join('\n');code+='\n'+byName;
@@ -44,6 +47,6 @@ for(const c of D.commands){if(c.retired)continue;let e=entries[c.name];if(!e){NC
  let w1=run(c.i,null);const w0=run(so,null);if(process.env.MUT==='ram')w1=false;N++;
  if(w1==='ERR'||String(w1).startsWith('ERR'))unv.push('Death Before Defeat: escena de ataque no montable ('+w1+')');else{if(!w1)viol('RAM','Death Before Defeat: el ataque Melee de un Clan Saxon no gana Ram 1');if(w0===true)viol('RAM','Ram 1 sin la carta revelada')}}
 const ks=Object.keys(V);
-console.log('ORÁCULO 155 (cobertura de cláusulas de cartas con SPEC): '+Object.keys(entries).length+' entradas SPEC, '+N+' cartas contrastadas, '+NC+' cartas sin entrada SPEC (no automatizadas)');
+console.log('ORÁCULO 155 (cobertura de cláusulas de cartas con SPEC): '+Object.keys(entries).length+' entradas SPEC, '+N+' cartas contrastadas, '+NC+' cartas sin entrada SPEC ni código por nombre en js/ (realmente no automatizadas), '+NO+' implementadas fuera de la tabla SPEC');
 if(ks.length){console.log('VIOLACIONES '+ks.reduce((x,k)=>x+V[k].n,0));ks.forEach(k=>{console.log(' ['+k+'] '+V[k].n);V[k].ej.forEach(e=>console.log('   '+e))})}else console.log('SIN VIOLACIONES');
-console.log('UNVERIFIED: '+(NC+tokUnv.length));if(process.env.LIST){tokUnv.forEach(x=>console.log('  - '+x))}if(process.env.LIST)D.commands.filter(c=>!c.retired&&!entries[c.name]).forEach(c=>console.log('  - '+c.name+': sin automatizar'));
+console.log('UNVERIFIED: '+(NC+NO+tokUnv.length)+' ('+NC+' cartas sin código por nombre; '+NO+' con código fuera de SPEC, cuyo efecto completo mide cada oráculo propio, no este)');if(process.env.LIST){tokUnv.forEach(x=>console.log('  - '+x))}if(process.env.LIST)D.commands.filter(c=>!c.retired&&!entries[c.name]&&!otherFile(c.name)).forEach(c=>console.log('  - '+c.name+': sin automatizar'));

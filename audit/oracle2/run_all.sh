@@ -172,3 +172,4 @@ cd ../oracle156 && node yoda_oracle.js | tail -3
 cd ../oracle156 && node rwr_oracle.js | tail -3
 cd ../oracle156 && node exec_oracle.js | tail -3
 cd ../oracle156 && node scout_oracle.js | tail -3
+cd ../oracle156 && node ots_oracle.js | tail -3

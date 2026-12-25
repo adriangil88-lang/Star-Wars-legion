@@ -948,3 +948,7 @@ Lee las 197 entradas SPEC de `cardcmd.js` como texto y comprueba, por carta, que
 
 ## Oráculo 160 (Sneaky Scouting)
 `audit/oracle156/scout_oracle.js`: al revelar, Wicket elige hasta 2 unidades enemigas a Alcance 2 que ganan 2 Observation (cardcmd.js, cláusula `pickNear`); un aliado que ataca a una unidad con Observation puede gastar 1 y la reserva gana SURGE: HIT (attack.js, pregunta `sneaky`; solo si no tenía ya otra conversión de Surge). MUT=s. Comprobado con grep: Brains and Brawn, Call Me Captain, Take That Clankers!, Corellian Spike, Incapacitate e Idiot's Array ya están implementados en otros archivos (la tabla SPEC no los lista). Sin automatizar de verdad: Vengeful Strike y otras.
+
+## Oráculo 161 (Out of the Shadows + lista real de cartas sin automatizar)
+- `audit/oracle155/clause_oracle.js` distingue ahora «sin código por nombre» (realmente sin automatizar: Push, No One Threatens Our Family, Vengeful Strike y similares) de «código fuera de la tabla SPEC» (37; su efecto lo miden oráculos propios y el UNVERIFIED lo declara).
+- `audit/oracle156/ots_oracle.js`: Out of the Shadows (cardcmd.js afterAttack): tras el ataque de una unidad [Children of the Watch] a una unidad con Orden boca arriba, la ficha se baraja en la reserva del rival y el defensor gana 1 Supresión. Pendiente (UNVERIFIED): el DIVULGE Infiltrate. MUT=o.
