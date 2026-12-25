@@ -1052,3 +1052,6 @@ Antes del arreglo el oráculo daba violaciones (Dark en Shadow/Ohnaka/Mando), ah
 
 ## Oráculo 190 (coherencia de Tours of Duty)
 `audit/oracle190/tours_oracle.js` (117 comprobaciones): Register inicial 600 CP/5 SP, tablas de dado negro con los 4 resultados, Active Recruiting +150/1 SP, requisitos de High Commendation (commendations existentes y VR), arcos ↔ turning points ↔ mapas `tp:`, agendas ↔ arcos, imágenes tod_pNN. 0 violaciones; MUT=a detecta varias. UNVERIFIED 3: mapeo de iconos de dado «DEDUCIDO», mapeo icono→rango deducido en agendas, y los textos de efectos no comparados frase a frase con el PDF de Tours. Sin fallo real nuevo.
+
+## Modo sin conexión y actualización automática (desktop/móvil)
+La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js`: comprobación de versión nueva del service worker (GitHub Pages) al abrir, al volver a la ventana, al recuperar red y cada 5 min; al instalarse la nueva versión se recarga sola fuera de partida o con la app oculta, y en partida muestra «Hay una versión nueva» con botón «Actualizar» (la partida no se pierde). sw.js cambia de versión en cada `mk_sw.py`.

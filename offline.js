@@ -92,11 +92,23 @@
   window.addEventListener('online', function () { setTimeout(run, 800); });
   window.addEventListener('appinstalled', function () { ls(KEY + ':ok', null); setTimeout(run, 500); });
   if (navigator.serviceWorker) {
-    var had = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (had) show('prog', '<b>Nueva versión instalada.</b> Recarga para usarla.', 'Recargar', function () { location.reload(); });
-      had = true;
-    });
+    var had = !!navigator.serviceWorker.controller, reloading = false, pending = false;
+    // Partida en curso = la pestaña «play» visible. Fuera de partida (o con la app oculta) se actualiza sola; en partida avisa con «Actualizar».
+    var playing = function () { var p = document.getElementById('play'); return !!p && p.style.display !== 'none' && !document.hidden; };
+    var reload = function () { if (reloading) return; reloading = true; location.reload(); };
+    var offer = function () {
+      pending = true;
+      show('warn', '<b>Hay una versión nueva</b> de la app.<br><span style="opacity:.8">Tu partida sigue como está hasta que pulses Actualizar.</span>', 'Actualizar', reload);
+    };
+    var apply = function () { pending = false; if (!playing()) reload(); else offer(); };
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (had) apply(); had = true; });
+    // Busca versión nueva del service worker (GitHub Pages) al abrir, al volver a la ventana, al recuperar red y cada 5 min.
+    var check = function () { if (navigator.onLine === false) return; navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update().catch(function () { }); }).catch(function () { }); };
+    window.addEventListener('focus', check); window.addEventListener('online', check);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { check(); if (pending && !playing()) reload(); } });
+    setInterval(check, 300000); setTimeout(check, 4000);
+    // Si había una actualización pendiente y el jugador sale de la partida, se aplica.
+    setInterval(function () { if (pending && !playing()) reload(); }, 3000);
   }
   function start() { setTimeout(run, 1200); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
