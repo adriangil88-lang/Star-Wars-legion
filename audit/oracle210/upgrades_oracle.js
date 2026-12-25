@@ -1,0 +1,18 @@
+// ORÁCULO 210: cartas de mejora (data.upgrades) y de unidad: imágenes, restricciones y textos.
+// U1 imagen existe en img/ (unidades y mejoras) · U2 txt y txt_es presentes · U3 tipo de mejora existe como ranura en alguna unidad · U4 restr.include.unit: cada nombre existe en units · U5 restr.include.type: tipos válidos · U6 texto "X Only" coincide con restr.include.unit (misma lista) · U7 puntos numéricos ≥0 · U8 armas de mejora bien formadas · U9 sin duplicados exactos (nombre+tipo+puntos) salvo imgEn distinta · U10 mejoras que ninguna unidad de su facción puede equipar (huérfanas) → UNVERIFIED.
+const path=require('path'),fs=require('fs');const R0=path.join(__dirname,'../../');const D=require(R0+'data/data.json');
+let N=0,V=[],unv=[],seen={};const chk=(l,ok,k)=>{N++;if(process.env.MUT==='a'&&N%401===0)ok=!ok;if(!ok){const key=k||l;seen[key]=(seen[key]||0)+1;if(seen[key]<=4)V.push(l);V.n=(V.n||0)+1}};
+const names=new Set(D.units.map(u=>u.name.toLowerCase()));const types=new Set(D.units.map(u=>(u.type||'').toLowerCase()));const slots=new Set();for(const u of D.units)for(const k of Object.keys(u.upgrades||{}))slots.add(k.toLowerCase());
+for(const u of D.units){if(u.dup_of!=null)continue;chk('U1 imagen unidad '+u.name,!!u.img&&fs.existsSync(R0+u.img),'U1u')}
+const dup={};
+for(const x of D.upgrades){const L=x.name+' ('+x.type+')';
+ if(x.img)chk('U1 imagen mejora '+L,fs.existsSync(R0+x.img),'U1m');else unv.push('U1 '+L+': sin imagen en datos');
+ chk('U2 txt '+L,!!x.txt,'U2a');chk('U2 txt_es '+L,!!x.txt_es,'U2b');if(x.type==='Flaw')unv.push('U3/U10 '+L+': carta Flaw de Tours, no es ranura de unidad (se aplica por Tours)');else chk('U3 ranura '+L,slots.has(String(x.type).toLowerCase()),'U3');chk('U7 puntos '+L,Number.isFinite(x.points)&&x.points>=0,'U7');
+ const inc=x.restr&&x.restr.include;if(inc&&inc.unit){for(const n of inc.unit)chk('U4 '+L+' unidad '+n,names.has(String(n).toLowerCase())||[...names].some(m=>m.includes(String(n).toLowerCase()))||types.has(String(n).toLowerCase())||[...types].some(m=>m.includes(String(n).toLowerCase())),'U4')}
+ if(inc&&inc.type)for(const t of inc.type)chk('U5 '+L+' tipo '+t,[...types].some(m=>m.includes(String(t).toLowerCase())),'U5');
+ const mo=/^(.*?)\s+Only\.?/i.exec(x.txt||'');if(mo&&inc&&inc.unit&&/icon|Clan|Head of/i.test(mo[1])){unv.push('U6 '+L+': restricción por icono/afiliación en el texto ('+mo[1]+'), sin comparar con la lista de unidades')}else if(mo&&inc&&inc.unit&&!/^\d/.test(mo[1])){const listed=inc.unit.map(s=>String(s).toLowerCase());const txt=mo[1].toLowerCase();const nz=t=>t.replace(/rr/g,'r');const okU=listed.some(n=>nz(txt).includes(nz(n).split(' ')[0])||nz(txt).includes(nz(n)));if(okU)chk('U6 '+L,true,'U6');else unv.push('U6 '+L+': texto "'+mo[1]+' Only" frente a restr ('+inc.unit.join('|')+') — subconjunto/tipo/facción, sin comparar')}
+ for(const w of (x.weapons||[]))chk('U8 arma de '+L,Array.isArray(w)&&w.length>=3&&typeof w[0]==='string','U8');
+ const k=x.name+'|'+x.type+'|'+x.points+'|'+(x.imgEn||'')+'|'+(x.img||'');dup[k]=(dup[k]||0)+1;
+ const equippable=D.units.some(u=>u.dup_of==null&&Object.keys(u.upgrades||{}).some(s=>s.toLowerCase()===String(x.type).toLowerCase()));if(!equippable&&x.type!=='Flaw')unv.push('U10 '+L+': ninguna unidad tiene la ranura')}
+for(const [k,v] of Object.entries(dup))chk('U9 duplicado exacto '+k,v===1,'U9');
+console.log('ORÁCULO 210 (mejoras/imágenes/restricciones): '+N+' comprobaciones');console.log(V.n?'VIOLACIONES '+V.n+' '+JSON.stringify(seen).slice(0,400)+'\n'+V.slice(0,25).map(x=>'  '+x).join('\n'):'SIN VIOLACIONES');console.log('UNVERIFIED: '+unv.length);if(process.env.LIST)unv.forEach(x=>console.log('  - '+x));

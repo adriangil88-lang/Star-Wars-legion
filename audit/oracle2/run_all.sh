@@ -220,3 +220,4 @@ cd ../oracle206 && node maps_oracle.js | tail -3
 cd ../oracle207 && node battleforce_oracle.js | tail -3
 cd ../oracle208 && node cmdcards_oracle.js | tail -3
 cd ../oracle209 && node keywords_oracle.js | tail -3
+cd ../oracle210 && node upgrades_oracle.js | tail -3

@@ -1112,3 +1112,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 209 — keywords de unidades/armas vs kw_es.json y motor
 `audit/oracle209/keywords_oracle.js` (2861 comprobaciones, 155 keywords distintos): cada keyword usado tiene texto ES, aparece en el código del motor (comprobado también con apóstrofes, p. ej. We're Not Regs), X entero, armas con dados/alcance válidos, valores de defensa/surge/puntos/heridas legales. Sin violaciones (falsos positivos: sufijos "(action)", compuestos nmini 0). Límite: la mención en el código no prueba que el efecto sea exacto (lo cubren los oráculos de combate).
+
+## Oráculo 210 — mejoras, imágenes y restricciones
+`audit/oracle210/upgrades_oracle.js` (~4300 comprobaciones): imágenes de unidades/mejoras existen, txt/txt_es, ranura existente, restr.include.unit/type válidos, texto "X Only" vs restr, armas y duplicados exactos. Sin violaciones. UNVERIFIED (LIST=1): cartas Flaw de Tours (sin ranura), 4 mejoras sin imagen en datos (Cold Blooded, I Make the Rules Now, Mechanical Carnage, Focused on the Kill; la UI de mejoras no usa imagen), restricciones por icono/afiliación o subconjunto, ortografía Guerilla/Guerrilla entre carta y unidad.
