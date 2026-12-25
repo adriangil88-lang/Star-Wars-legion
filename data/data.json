@@ -29683,7 +29683,7 @@
    "name": "AI Coordination",
    "faction": "Separatist",
    "pip": 1,
-   "units": null,
+   "units": "1 UNIT",
    "txt": "When a unit is issued an Order with this card, it gains 1 Standby token.",
    "req": "Separatist",
    "weapons": null,

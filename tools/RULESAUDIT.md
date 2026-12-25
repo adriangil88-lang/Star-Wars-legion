@@ -1106,3 +1106,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 207 — Fuerzas de Batalla vs unidades/mejoras
 `audit/oracle207/battleforce_oracle.js` (1045 comprobaciones): las 18 battleforces; cada unidad existe en data.units, categoría (cmd/op/corps/sf/sup/hv) = rango, facción, mejoras únicas existentes, cotas de rangos coherentes (min≤max, skirmish≤std). Sin violaciones tras triage: excepciones documentadas por regla de la fuerza (BX Droid Commandos como Corps, Irregulars cambian facción). UNVERIFIED (LIST=1): voladores sin datos de unidad (Flying Vehicles no implementado), BARC Speeder en cmd de Custom Clone, facción de fuerzas mixtas, listas ES/EN desiguales.
+
+## Oráculo 208 — cartas de mando (data.commands)
+`audit/oracle208/cmdcards_oracle.js` (1694 comprobaciones): pips, textos ES/EN, imágenes, retiradas excluidas del mazo IA y, sobre todo, nº de órdenes que da cada carta calculado de forma independiente desde el campo `units` frente a `Engine.parseOrders`. **Fallos reales: (17) dato: AI Coordination tenía `units:null` → daba 0 órdenes (ahora "1 UNIT", como su FAQ); (18) UI: Assault y Not Out of it Yet no tienen imagen y se mostraban rotas en la mano/selector → `cmdSrc()` en play.js genera una tarjeta SVG.** UNVERIFIED (LIST=1): nombres de héroe de "units" sin unidad exacta (PARAGON, Paz Viszla).
