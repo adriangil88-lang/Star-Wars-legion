@@ -897,3 +897,6 @@ Revisadas las clases candidatas contra la lista de oráculos 2–142: cartas de 
 
 ### Oráculo 143 (decisión del usuario)
 Lectura literal de la ventaja Azul de Daring Rescue: el +1 de Coraje se aplica a cualquier unidad (antes solo Azul). Oráculos 136 y 141 actualizados.
+
+## Oráculo 144 (`audit/oracle144/issued_oracle.js`): efectos inmediatos de cartas de mando al recibir Orden
+Analizador propio del texto de las 184+ cartas: las 10 con frase incondicional «When a unit is issued an Order with this card, it gains N token(s) / KW this Round» se comparan con `CardCmd.onIssue` en 120 escenas aleatorias (fichas esperadas, fichas ajenas sin cambios, palabras clave). Sin violaciones; mutaciones tok/extra/kw 3/3. Límite (`LIST=1`): Enemy Down! (Paragon) sin unidades de su facción en los datos para la escena; las cartas con elecciones («or», «for each», Range) quedan fuera del analizador y las cubren los oráculos 37/50/69-72.
