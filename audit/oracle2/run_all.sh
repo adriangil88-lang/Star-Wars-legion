@@ -110,3 +110,4 @@ cd ../oracle92 && NCFG=60 NSAMP=1500 node multi_stat_oracle.js | tail -3
 cd ../oracle93 && NCFG=50 NSAMP=1500 node deflect_pierce_oracle.js | tail -3
 cd ../oracle94 && NSAMP=400 node rally_stat_oracle.js | tail -3
 cd ../oracle95 && STEP=0.01 node boundary_oracle.js | tail -4
+cd ../oracle96 && STEP=0.01 node boundary2_oracle.js | tail -4
