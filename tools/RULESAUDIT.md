@@ -980,3 +980,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 169 (palabras clave base de unidades)
 `audit/oracle169/unitkw_oracle.js`: 920 palabras clave de todas las unidades (data.kw) frente a `Attack.ukw` de la unidad desplegada: presencia, valor X (kwVal ≥ dato), listas «Immune: A, B, Range 1 Weapons» = una palabra por elemento. Sin violaciones; MUT=a detecta 105. UNVERIFIED: palabras con «X» en los datos (Hondo Ohnaka, etc.): el motor da un valor >0 pero no se contrasta con la carta (`LIST=1`).
+
+## Oráculo 170 (armas de unidades y mejoras)
+`audit/oracle170/weap_oracle.js`: 544 armas (todas las de unidades y las de 211 mejoras equipadas en una unidad válida): nombre, dados por color (la cadena «white2,black2» sumada por color), palabras clave y alcance (tabla independiente contra `parseRange`) frente a `weaponsOf` del motor. Sin violaciones; MUT=a detecta 68. UNVERIFIED 0 (rangos 2-3 y 2-5 incluidos en la tabla).
