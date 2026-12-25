@@ -163,3 +163,4 @@ cd ../oracle148 && node es_oracle.js | tail -3
 cd ../oracle149 && node upkw_oracle.js | tail -3
 cd ../oracle150 && node side_oracle.js | tail -3
 cd ../oracle151 && node upact_oracle.js | tail -3
+cd ../oracle152 && node dieact_oracle.js | tail -3

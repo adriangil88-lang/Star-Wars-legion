@@ -921,3 +921,6 @@ Reglamento p.16 (Rebel+Republic = Light; Empire+Separatist = Dark). 13 mejoras �
 
 ## Oráculo 151 (`audit/oracle151/upact_oracle.js`): tabla UPACT (acciones de mejoras) vs texto
 Lee la tabla `UPACT` del código de `state.js` (39 entradas, 38 mejoras) y contrasta alcance («within/at Range N» = 6N″, ½ = 3″), agotar ([exhaust]) y número de objetivos («up to N units») con el texto de cada mejora. Sin violaciones; mutaciones range/exh detectadas. Triage: «up to 3 Suppression» de Limiter Override se refería a fichas, no a unidades. Límite (`LIST=1`): 7 entradas sin alcance citable en el texto (Rebel/Stormtrooper Marksman, Din's Amban Rifle: «in LOS» sin alcance; las 3 variantes de C-3PO: acción Distract de otro keyword; Electro Grappling Line sin mejora homónima).
+
+## Oráculo 152 (`audit/oracle152/dieact_oracle.js`): acciones de mejora con dado
+Hunter, Rebel Marksman, Stormtrooper Marksman y Din's Amban Rifle: color del dado, resultados que hieren, Heridas y Supresión de la tabla UPACT contra el texto de cada mejora, y probabilidad de herir calculada con las caras reales de `Dice.ATK` frente a las caras oficiales. Sin violaciones; mutaciones color/res detectadas. Sin límites propios; las tiradas se cubren con los oráculos estadísticos 88-92.
