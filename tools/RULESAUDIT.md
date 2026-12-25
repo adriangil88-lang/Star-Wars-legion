@@ -783,3 +783,6 @@ Dos guardianes (X1,X2 ∈ {1,1},{1,2},{2,1},{2,2}), en los dos órdenes de resol
 
 ## Oráculo 106 — estadístico XIV, guardianes de color distinto (`audit/oracle106/guardian_colors_oracle.js`)
 Dos guardianes sin Protector, uno de dados de defensa rojos y otro blancos (los dos órdenes, X ∈ {1,1},{1,2},{2,1},{2,2}): el primero cancela min(X1,impactos), el segundo min(X2,restantes). Heridas del objetivo y total de los guardianes (convolución exacta de binomiales de color distinto): 64 escenarios × 1500, p mín 2,5·10⁻², SIN VIOLACIONES; `MUT=face` detectada. UNVERIFIED 3.
+
+## Oráculo 107 — estadístico XV, Observation (`audit/oracle107/observation_oracle.js`)
+Fichas de Observation del defensor (1–3): cada una deja relanzar 1 dado de ataque (en blanco; si no hay, Surge no convertible), antes de Aim. Distribución exacta de Heridas (reservas, surge de ataque/defensa, Dodge, Pierce, Impact, Armor, Cover…, enumeración independiente basada en el 91 con 1 dado por ficha): 120 escenarios × 1500, p mín 1,9·10⁻³, SIN VIOLACIONES; `MUT=obs` detectada. UNVERIFIED 4 (Aim de aliados/Marksman, Squadron Leader, Clairvoyance, azar del 89).

@@ -121,3 +121,4 @@ cd ../oracle103 && NCFG=40 NSAMP=1500 node two_protector_oracle.js | tail -3
 cd ../oracle104 && NSAMP=300 node rally_mod_oracle.js | tail -3
 cd ../oracle105 && NCFG=40 NSAMP=1500 node mixed_protector_oracle.js | tail -3
 cd ../oracle106 && NCFG=40 NSAMP=1500 node guardian_colors_oracle.js | tail -3
+cd ../oracle107 && NCFG=60 NSAMP=1500 node observation_oracle.js | tail -3
