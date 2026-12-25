@@ -136,3 +136,4 @@ cd ../oracle118 && node exemplar_oracle.js | tail -3
 cd ../oracle119 && node tactical_download_oracle.js | tail -3
 cd ../oracle120 && node vcp_oracle.js | tail -3
 cd ../oracle121 && NSAMP=300 node rally_mission_oracle.js | tail -3
+cd ../oracle122 && NSAMP=300 node bb_threshold_oracle.js | tail -3
