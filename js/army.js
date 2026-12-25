@@ -15,12 +15,14 @@ const facAllows=(u,f)=>u.facs?u.facs.includes(f):facOf(u)===f; // facs = faccion
 const mercAllows=(u,f)=>{if(u.facs)return u.facs.includes(f);const m=mercF(u);return !m||m.includes(f)};
 const isMerc=u=>(u.kw||[]).some(k=>/^Mercenary/i.test(k))||u.faction==='MERCENARY';
 function typeMatch(u,t){const ut=norm(u.type);return ut===t||(t==='Trooper'&&/Trooper$/.test(ut))||(t==='Vehicle'&&/Vehicle$/.test(ut))||(ut==='Heavy Droid Trooper'&&(t==='Droid Trooper'||t==='Heavy Trooper'))}
-let _strictMerc=false;
+let _strictMerc=false,_alignBf=null;
 function unitMatches(u,m){ // m = {faction,unit,alignment,type,rank,slot}
  if(!m)return true;
  if(m.faction&&!m.faction.includes(facOf(u))&&!(isMerc(u)&&false))return false;
  if(m.faction&&_strictMerc&&isMerc(u))return false; // reglamento: un Mercenary «no se considera parte de la Facción del ejército» (fuera de Fuerzas de Batalla mercenarias)
- if(m.alignment&&!m.alignment.includes(ALIGN[facOf(u)]))return false;
+ if(m.alignment){ // Mercenary en una Battle Force: Shadow Collective está alineada con el Lado Oscuro (hoja de Battle Forces); Ohnaka Gang y Mandalorian Clans eligen Lado Oscuro/Luminoso al montar, así que admiten ambos
+  if(isMerc(u)&&_alignBf){if(_alignBf==='shadow'){if(!m.alignment.includes('Dark'))return false}else if(!/^(ohnaka|mando)$/.test(_alignBf)&&!m.alignment.includes(ALIGN[facOf(u)]))return false}
+  else if(!m.alignment.includes(ALIGN[facOf(u)]))return false}
  if(m.unit&&!m.unit.some(n=>{n=ALIAS[n]||n;return n.toLowerCase()===u.name.toLowerCase()||(/^(Vehicle|Droid Trooper)$/.test(n)&&typeMatch(u,n))}))return false;
  if(m.title&&!m.title.some(t=>String(u.title||'').toLowerCase()===t.toLowerCase()))return false;
  if(m.type&&!m.type.some(t=>typeMatch(u,t)))return false;
@@ -39,7 +41,7 @@ const CLONE_TRAITS={bat:['Assault','Garrison','Scout'],jedi:['Decisive','Patient
 // Unidades que cada Rasgo añade a las unidades permitidas (BattleForces.pdf pp.7-8)
 const CLONE_ADD={'Assault':['Arc Troopers'],'Garrison':['ARF Troopers'],'Scout':['LAAT/LE Patrol Transport','BARC Speeder'],'Armored Support':['Saber-Class Tank'],'Elite Repulsor Crews':['LAAT/LE Patrol Transport','BARC Speeder'],'Forward Observers':['ARF Troopers'],'Hand Picked':['Clone Commandos'],'Superior ARC Training':['Arc Troopers']};
 function traitUnits(tr){const L=[];if(tr)for(const k of ['bat','jedi','vet'])for(const n of (CLONE_ADD[tr[k]]||[]))if(!L.includes(n))L.push(n);return L}
-function upgradeAllowed(up,u,nanny,upNames,bfid,creed){_strictMerc=!bfid&&!irrF(bfid,u).__x;u=irrF(bfid,u);
+function upgradeAllowed(up,u,nanny,upNames,bfid,creed){_alignBf=bfid||null;_strictMerc=!bfid&&!irrF(bfid,u).__x;u=irrF(bfid,u);
  if(bfid==='mando'&&(creed||[]).includes('Tools of the Trade')&&['Flame Projector','Jetpack Rockets','Whipcord Launcher'].includes(up.name)&&/Mandalorian Trooper/.test(u.type))return true; // Creedless: Tools of the Trade, cualquier Mandalorian Trooper aliado, ignorando restricciones
  if(bfid==='remnant'&&up.type==='Heavy Weapon'&&/Trooper$/.test(String(u.type).trim())&&!/Droid/.test(u.type)&&up.restr&&up.restr.include&&up.restr.include.unit&&up.restr.include.unit.every(n=>/^(Stormtroopers|Shoretroopers|Scout Troopers|Imperial Death Troopers)/.test(n))&&!up.restr.aff&&!(up.restr.exclude&&((up.restr.exclude.unit||[]).includes(u.name))))return true; // Imperial Remnant: ignora la restricción de las mejoras Heavy de Stormtroopers/Shoretroopers/Scout/Death Troopers
 

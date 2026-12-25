@@ -195,3 +195,4 @@ cd ../oracle181 && node restr_oracle.js | tail -3
 cd ../oracle182 && node title_oracle.js | tail -3
 cd ../oracle183 && node only_oracle.js | tail -3
 cd ../oracle184 && node grammar_oracle.js | tail -3
+cd ../oracle185 && node merc_oracle.js | tail -3
