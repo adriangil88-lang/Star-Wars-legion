@@ -24,4 +24,5 @@ Pánico como evento («when a unit Panics») evaluado como estado; glifo «withi
 Optimización de las decisiones de dificultad media/difícil (pregunta abierta al usuario).
 
 ## Resuelto
+- Pánico como evento (oráculo 141): la ficha solo sale una vez y una unidad Panicked no puede reclamar otra; la diferencia con el estado no es observable.
 - VCP + We're Not Regs (oráculos 120–123): el motor bloquea el gasto entre Clone Trooper; el reglamento p.60 (We're Not Regs) y p.5 («cannot» prevalece sobre «can») lo confirman. Ya no es conflicto.

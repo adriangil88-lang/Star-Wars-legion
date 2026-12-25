@@ -154,3 +154,4 @@ cd ../oracle136 && node rescue_oracle.js | tail -3
 cd ../oracle137 && node holo_oracle.js | tail -3
 cd ../oracle138 && node weekend_oracle.js | tail -3
 cd ../oracle139 && node destiny_oracle.js | tail -3
+cd ../oracle141 && node dropkinds_oracle.js | tail -3

@@ -885,3 +885,6 @@ Tarjeta p.15. 900 escenas: Landmark Contestado con líder a ≤Range 2 y LOS (no
 
 ## Oráculo 140 — resumen y cierre de límites (`tools/UNVERIFIED_SUMMARY.md`)
 Resumen agrupado de los UNVERIFIED de los oráculos 96–139 (A decisiones de diseño, B popups, C LOS/terreno, D efectos simultáneos, E evento vs estado, F IA). Cerrado: VCP + We're Not Regs — rulebook p.60 («cannot spend Green tokens on other Clone Trooper units») y p.5 («cannot» overrides «can») confirman el bloqueo del motor; el texto del oráculo 123 se actualizó.
+
+## Oráculo 141 — soltar fichas de todas las clases (`audit/oracle141/dropkinds_oracle.js`)
+Reglamento p.20 + p.24. 900 escenas con una unidad que lleva VIP, Civilian, Holorecorder, Bomba, Prisionero o Assets de carta (1–2) y modo sana / Suprimida (< 2×Coraje) / en Pánico / derrotada: solo Pánico y derrota sueltan; cada ficha sale una vez (una segunda llamada no suelta nada: Pánico como evento es indistinguible del estado), desde la posición del líder y la coloca el oponente del controlador. Nota: el VIP da +1 Coraje a unidades Azules en Daring Rescue, así que el umbral de Pánico sube a 6 (el oráculo lo incluye). SIN VIOLACIONES; `MUT=drop` detectada. UNVERIFIED 2 (Treasure no es Asset; el evento de Pánico no es observable distinto del estado). Cierra el límite «Pánico como evento» del grupo E de UNVERIFIED_SUMMARY.md.
