@@ -1100,3 +1100,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 205 — matriz acción × fase/subfase × jugador
 `audit/oracle205/phase_matrix_oracle.js`: 22 tipos de acción del motor × 75 estados reales × ambos jugadores × plantillas reales/sintéticas (10 350 sondeos). Comprueba que toda acción aceptada figura en una tabla de legalidad independiente (X1), que el estado resultante es válido (X2), cobertura por tipo (X3) y que el rechazo no muta ni queda sin texto (X4). Resultado: sin violaciones (setGuardian es un ajuste propio admitido en cualquier fase). UNVERIFIED (LIST=1): tabla permisiva y tipos raros sondeados sobre todo con plantilla sintética.
+
+## Oráculo 206 — mapas y zonas de despliegue
+`audit/oracle206/maps_oracle.js` (224 comprobaciones): data.maps (23 mapas) y battle.zone: dimensiones (celda 3"), alfabeto, ambas zonas presentes, áreas iguales y simetría 180° en misiones estándar, POI dentro del mapa/únicos, miniaturas 6×12, mapa para cada misión de despliegue. Sin violaciones. UNVERIFIED (LIST=1): escenarios de Tours asimétricos por diseño (sin PDF comparable), zonas partidas (Close the Pocket, Outflank) y misiones cuyo texto no indica el nº de POI.
