@@ -756,3 +756,6 @@ Cierra los límites del 95: C1 arcos con peana de radio>0 (0,5/0,9/1,5″, a 4/9
 
 ## Oráculo 97 — estadístico VII, Guardian X con Deflect (`audit/oracle97/guardian_deflect_oracle.js`)
 Cierra «Guardian+Deflect» del 93: el guardián con Deflect convierte Surge en Bloqueo y, si algún dado suyo da Surge, el atacante sufre 1 Herida (una vez por guardián). Distribución exacta (enumeración independiente) de Heridas del objetivo, del guardián y del atacante, con Guardian 1–2, colores rojo/blanco, Pierce 0–2 (política: máximo al guardián) y 4 reservas: 96 escenarios × 1500, 576 pruebas, p mín 7,4·10⁻³, SIN VIOLACIONES. `MUT=face` detectada. UNVERIFIED 3 (Protector/Divine Influence, varios guardianes simultáneos, azar del 89).
+
+## Oráculo 98 — Spray con LOS parcial (`audit/oracle98/spray_los_oracle.js`)
+Cierra «Spray con parte de las miniaturas fuera de LOS» del 92. Intercepta `Dice.rollPool` y exige dados reales = dados del arma × miniaturas defensoras VIVAS con LOS (mín. 1), con muro alto que tapa a un subconjunto (referencia Liang–Barsky propia, casos ambiguos a ≤0,7″ del borde omitidos) y miniaturas caídas. 421 escenarios (94 con LOS parcial), SIN VIOLACIONES; `MUT=cnt` detectada (326). UNVERIFIED 2 (varias miniaturas atacantes, peanas grandes/Cover parcial por miniatura).
