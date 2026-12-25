@@ -141,3 +141,4 @@ cd ../oracle123 && node vcp_upgrade_oracle.js | tail -3
 cd ../oracle124 && node hammer_oracle.js | tail -3
 cd ../oracle125 && node scoring_oracle.js | tail -3
 cd ../oracle126 && node bb_blue_oracle.js | tail -3
+cd ../oracle127 && node scoring2_oracle.js | tail -3
