@@ -795,3 +795,6 @@ Unidad con orden boca arriba y 1–4 fichas de Supresión, con una mejora Strict
 
 ## Oráculo 110 — estadístico XIII, Ion en el Rally (`audit/oracle110/ion_oracle.js`)
 Unidad con 1–3 fichas de Ion: por cada ficha se tira un dado de defensa blanco en el Rally y, si alguno sale en blanco (4/6), la unidad pierde 1 acción: P(acciones=1) = 1 − (1/3)ⁿ. 600 activaciones reales por caso, p mín 0,26, SIN VIOLACIONES; `MUT=ion` detectada. UNVERIFIED 3 (Battle-Shaken —requiere el modo «tours»—, Block by Block / ventajas de misión, Squadron Leader por decisión del jugador).
+
+## Oráculo 111 — Squadron Leader (`audit/oracle111/squadron_oracle.js`)
+Combinatorio con respuestas del jugador (`S.atkAns`): nº de relanzamientos de dados de ataque = Σ líderes aliados con la mejora (el atacante mismo o a ≤6″) × otras unidades Squadron aliadas a ≤6″ del atacante (tope = nº de dados). Intercepta `Dice.rollDie` y compara con y sin la mejora en 40 configuraciones (0–4 relanzamientos esperados; líder propio/ajeno, cercano/lejano, Squadron cercanas/lejanas). SIN VIOLACIONES; `MUT=sq` detectada. UNVERIFIED 3 (qué dado concreto se relanza, líder que además es Squadron, Aim de aliados).
