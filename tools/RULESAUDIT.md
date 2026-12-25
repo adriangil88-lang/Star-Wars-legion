@@ -1046,3 +1046,6 @@ Antes del arreglo el oráculo daba violaciones (Dark en Shadow/Ohnaka/Mando), ah
 
 ## Oráculo 188 (cartas de batalla)
 `audit/oracle188/battle_oracle.js` (133 comprobaciones, 67 cartas): imagen existente, rejilla de despliegue 6×12, objetivos/condiciones sin zona y número de fichas frente a «Place N …» cuando el texto lo dice. 0 violaciones; MUT=a detecta 5. UNVERIFIED 43: en 19 cartas el número de fichas solo está en el mapa/imagen y no en el texto; 24 cartas Blitz no tienen imagen ni texto (solo zona y fichas). Sin fallo real nuevo.
+
+## Oráculo 189 (mapas de despliegue)
+`audit/oracle189/maps_oracle.js` (97 comprobaciones): cada despliegue estándar/Recon tiene mapa en `D.maps`, nº de POI = fichas POI de la carta, rejilla de celdas de 3" coherente con W/H (72×36 estándar, 36×36 Recon), POI dentro del tablero, solo B/R/. y cada mapa tiene carta. 0 violaciones; MUT=a detecta varias. UNVERIFIED 10: los mapas `tp:` de Tours of Duty no tienen carta de batalla en data (solo se pueden comprobar contra el PDF de Tours). Sin fallo real nuevo.
