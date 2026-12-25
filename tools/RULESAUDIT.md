@@ -825,3 +825,6 @@ Unidad Clone Trooper sin Aim propio con otra unidad Clone Trooper aliada (Range 
 
 ## Oráculo 120 — pareja Veteran Clone Pilot (`audit/oracle120/vcp_oracle.js`)
 7 situaciones × 40 ataques con consumo medido: el piloto («chew») gasta Aim y Surge (ataque) y Dodge y Surge (defensa) del aliado en contacto de peana (22–79 fichas), sin ser Clone Trooper; con 3″ de separación, en sentido inverso o sin pareja → 0. SIN VIOLACIONES; `MUT=vcp` detectada. UNVERIFIED 2 (VCP con We're Not Regs entre Clone Trooper, que el motor bloquea; Block by Block y ventajas de misión en Rally).
+
+## Oráculo 121 — Rally con ventajas de misión (`audit/oracle121/rally_mission_oracle.js`)
+96 pruebas χ² (+ media por z) sobre 19 200 activaciones: en The Big One la unidad aliada del Paragon azul (a ≤6″, LOS, no Paragon) tira +1 dado en el Rally y la rival −1 (mín. 1); sin efecto a 12″, tras un muro, siendo el propio Paragon o con otra misión. En Block by Block la unidad azul que disputa un Evacuation Site/Evacuee intacto relanza los blancos fallidos (P quitar = 5/9 en lugar de 1/3); sin efecto si el rival es azul, el POI está lejos, destruido o es de otro tipo. SIN VIOLACIONES (p mínimo 1.0e-2); `MUT=big` y `MUT=bb` detectadas. UNVERIFIED 2 (Block by Block con unidades rivales que también disputen el POI; VCP con We're Not Regs entre Clone Trooper).
