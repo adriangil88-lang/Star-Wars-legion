@@ -15,6 +15,7 @@ Setup/ventajas por popup (holoPick, Prepared Position/Infiltrate, seizeKw), elec
 LOS con terreno a POI (cubierta por oráculos de LOS), muros curvos y suelo elevado (oráculo 86), rendijas <0,03″, Spray con LOS parcial por esquinas, peanas grandes y Cover parcial por miniatura.
 
 ## D. Interacciones con varios efectos simultáneos (por casos)
+_(Oráculo 142: el reglamento p.53 no define el orden entre varios guardianes; no hay fuente para cerrarlo, queda como decisión de diseño.)_
 Varios guardianes simultáneos, Protector/Divine Influence con orden de resolución, Deflect con varias miniaturas/Shien Mastery, Aim de aliados/Marksman/Clairvoyance, Tactical Download con 212th/Exemplar.
 
 ## E. Reglas de evento vs estado
