@@ -1043,3 +1043,6 @@ Antes del arreglo el oráculo daba violaciones (Dark en Shadow/Ohnaka/Mando), ah
 
 ## Oráculo 187 (integridad de las cartas de mando)
 `audit/oracle187/cmd_oracle.js` (1894 comprobaciones sobre las cartas de mando no retiradas): imagen existente, pips 0–4, `handPip` frente a «treat this card as though it has N pips», textos EN y ES presentes, sin duplicados, `factions` coherente (las Generic listan las facciones jugables). 0 violaciones; MUT=a detecta 37. UNVERIFIED 2: Assault y Not Out of it Yet no tienen imagen (se muestran por texto). Sin fallo real nuevo.
+
+## Oráculo 188 (cartas de batalla)
+`audit/oracle188/battle_oracle.js` (133 comprobaciones, 67 cartas): imagen existente, rejilla de despliegue 6×12, objetivos/condiciones sin zona y número de fichas frente a «Place N …» cuando el texto lo dice. 0 violaciones; MUT=a detecta 5. UNVERIFIED 43: en 19 cartas el número de fichas solo está en el mapa/imagen y no en el texto; 24 cartas Blitz no tienen imagen ni texto (solo zona y fichas). Sin fallo real nuevo.
