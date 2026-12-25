@@ -211,6 +211,7 @@ function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.s
  { // mejoras del atacante al formar la reserva
   if(upHas(D,A,'Enhanced Combat Subroutines'))kws.push('Lethal 1');
   if(po.melee&&upHas(D,A,'Jedi Guardian (Doctrine)'))kws.push('Lethal 1');
+  {const PA=S.players&&S.players[A.owner];if(po.melee&&PA&&PA.played!==null&&PA.played!==undefined&&D.commands[PA.played]&&D.commands[PA.played].name==='Death Before Defeat'&&(A.aff||dA.aff)==='Clan Saxon'){kws.push('Ram 1');ev.push({t:'cmdfx',card:'Death Before Defeat',unit:atkId,txt:'la reserva de ataque Melee gana Ram 1'})}} // «when an allied [Clan Saxon] unit makes a Melee attack, the Attack Pool gains Ram 1»
   if(!po.melee&&upHas(D,A,'IG-100 MagnaGuard Pilot')&&!kws.includes('Scatter'))kws.push('Scatter'); // «This unit's [icono arma a distancia] weapons gain Scatter» (el icono de la carta es el de arma a distancia, no un Rango)
   if(S.cur&&S.cur.uid===atkId&&S.cur.wkw)S.cur.wkw.forEach(k=>kws.push(k));
   if(ranged&&upHas(D,A,'Frenzied Gunner')&&askDef('upFG',['use','no'],{txt:'Frenzied Gunner: ¿tirar 1 dado rojo de defensa para añadir un dado de ataque? (blanco: +1 blanco, bloqueo: +1 negro, surge: +1 rojo)',optl:{use:'Tirar',no:'No'}},true)==='use'){const f=Dice.rollDie(rnd,'def','red').face;const col=f==='blank'?'white':f==='block'?'black':'red';colors.push(col);ev.push({t:'upfx',unit:atkId,up:'Frenzied Gunner',txt:'saca '+f+': añade 1 dado '+col})}

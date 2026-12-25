@@ -1,0 +1,30 @@
+{
+ "Leaders of the 501st": [
+  "kw:indomitable"
+ ],
+ "Evasive Action": [
+  "kw:outmaneuver"
+ ],
+ "A Simple Man": [
+  "kw:marksman"
+ ],
+ "We Do What We Do": [
+  "kw:tactical",
+  "kw:reliable",
+  "kw:precise",
+  "kw:inspire",
+  "kw:suppressive"
+ ],
+ "Size Matters Sometimes": [
+  "kw:deflect"
+ ],
+ "The Phantom Menace": [
+  "cannot"
+ ],
+ "I Am a Jedi": [
+  "cannot"
+ ],
+ "No Escape": [
+  "cannot"
+ ]
+}
