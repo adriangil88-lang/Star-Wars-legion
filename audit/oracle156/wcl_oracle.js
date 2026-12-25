@@ -13,4 +13,9 @@ function run(card,dx,tgt,doIt){const S=E.newGame(D,[{faction:'Mercenary',units:[
 for(const [card,dx,tgt,wo,wi,ws] of [[c.i,4,st,true,2,2],[c.i,9,st,false],[c.i,4,at,false],[so,4,st,false]]){N++;let r=run(card,dx,tgt,true);let off=r.offered;if(process.env.MUT==='w')off=!off;
  if(off!==wo)V.push('dx '+dx+' tgt '+D.units[tgt].name+(card===so?' sin carta':'')+': acción ofrecida '+off+', esperado '+wo);
  if(wo&&(r.imm!==wi||r.sup!==ws))V.push('fichas: inmovilización '+r.imm+' supresión '+r.sup+' (esperado 2/2)')}
-console.log('ORÁCULO 162 (Whipcord Launcher, carta de mando): '+N+' escenas');console.log(V.length?'VIOLACIONES '+V.length+'\n'+V.map(x=>'  '+x).join('\n'):'SIN VIOLACIONES');console.log('UNVERIFIED: 1 (primera cláusula: Boba Enganchado puede mover si una unidad con la que está Enganchado tiene Inmovilización)');
+// primera cláusula: Boba Enganchado puede mover si la unidad con la que está Enganchado tiene Inmovilización
+{const A=require(J+'attack.js');const mv=(card,imm,dx)=>{const S=E.newGame(D,[{faction:'Mercenary',units:[{id:bf}],hand:[card,so]},{faction:'Empire',units:[{id:st}],hand:[so]}],5,{format:'standard'});
+ const b=S.units[S.players[0].units[0]],t=S.units[S.players[1].units[0]];[b,t].forEach(u=>u.deployed=true);b.minis.forEach(m=>{m.x=20;m.y=20});t.minis.forEach((m,k)=>{m.x=20+dx;m.y=20+k*1.2});S.players[0].played=card;t.tokens.immobilize=imm;
+ return {eng:A.isEngaged(D,S,b),free:A.gauntMove(D,S,b)}};
+ for(const [card,imm,want] of [[c.i,1,true],[c.i,0,false],[so,1,false]]){N++;const r=mv(card,imm,0.9);let g=r.eng&&r.free;if(process.env.MUT==='w2')g=!g;if(!r.eng)V.push('escena: no Enganchado');else if(g!==want)V.push('Enganchado, inmov '+imm+(card===so?' sin carta':'')+': puede mover '+g+', esperado '+want)}}
+console.log('ORÁCULO 162 (Whipcord Launcher, carta de mando): '+N+' escenas');console.log(V.length?'VIOLACIONES '+V.length+'\n'+V.map(x=>'  '+x).join('\n'):'SIN VIOLACIONES');console.log('UNVERIFIED: 0');
