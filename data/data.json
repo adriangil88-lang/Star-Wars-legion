@@ -19564,10 +19564,14 @@
    "type": "Gear",
    "points": 15,
    "restr": {
-    "type": [
-     "Commander",
-     "Operative"
-    ]
+    "include": {
+     "rank": [
+      "Corps",
+      "Special Forces",
+      "Support",
+      "Heavy"
+     ]
+    }
    },
    "txt": "Non-Commander Non-Operative Unit Only. When this unit defends against an enemy Ranged attack, upgrade 2 of its defense dice.",
    "weapons": [],
