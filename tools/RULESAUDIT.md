@@ -900,3 +900,6 @@ Lectura literal de la ventaja Azul de Daring Rescue: el +1 de Coraje se aplica a
 
 ## Oráculo 144 (`audit/oracle144/issued_oracle.js`): efectos inmediatos de cartas de mando al recibir Orden
 Analizador propio del texto de las 184+ cartas: las 10 con frase incondicional «When a unit is issued an Order with this card, it gains N token(s) / KW this Round» se comparan con `CardCmd.onIssue` en 120 escenas aleatorias (fichas esperadas, fichas ajenas sin cambios, palabras clave). Sin violaciones; mutaciones tok/extra/kw 3/3. Límite (`LIST=1`): Enemy Down! (Paragon) sin unidades de su facción en los datos para la escena; las cartas con elecciones («or», «for each», Range) quedan fuera del analizador y las cubren los oráculos 37/50/69-72.
+
+## Oráculo 145 (`audit/oracle145/foreach_oracle.js`): cartas de mando «por cada…»
+General Kenobi (Surge por cada otra unidad aliada a Range 1), Crush Them! (Surge por unidad enemiga derrotada) y Constantly Alert (Aim por enemigo a Range 1, si no 1 Standby): 1200 comprobaciones con posiciones propias lejos del umbral; el texto de cada carta se verifica antes. Sin violaciones; mutaciones 3/3. Límite (`LIST=1`): el borde exacto de Range 1 lo cubren los oráculos de geometría.
