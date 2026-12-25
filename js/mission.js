@@ -191,7 +191,7 @@ function actions(D,S,uid){const M=S.mission,u=S.units[uid],out=[];if(!M||!u||u.d
  if(M.name==='tp:BLOCK BY BLOCK'&&u.owner===S.blue)for(const q of M.poi)if(!q.destroyed&&q.type==='Evacuee'&&near(q)&&securedBy(contesting(D,S,q))===S.blue)out.push({name:'m:guide',obj:q.id,cost:0,label:'Guide Evacuee'});
  if(M.name==='tp:RUNNING OUT OF TIME'){const done=(S.cur&&S.cur.done)||[];
   for(const q of M.poi){if(q.destroyed)continue;const cs=contesting(D,S,q)[u.owner].includes(uid);if(!cs)continue;
-   if((q.supp||0)>=1)out.push({name:'m:seize',obj:q.id,cost:0,label:'Seize the Goods'});
+   if((q.supp||0)>=1&&!done.includes('card:m:stash'))out.push({name:'m:seize',obj:q.id,cost:0,label:'Seize the Goods'});
    if(q.type==='Cargo Container'&&(u.treasure||0)>=1&&!done.includes('card:m:seize'))out.push({name:'m:stash',obj:q.id,cost:0,label:'Stash the Goods'})}}
  if(M.name==='tp:DARING RESCUE'){vipDrop(S);
   const vip=M.poi.find(x=>x.type==='VIP');if(vip&&!vip.holder&&near(vip)&&!panicked(D,u,S)&&true)out.push({name:'m:claimVip',obj:vip.id,cost:1,label:'Claim: VIP'});

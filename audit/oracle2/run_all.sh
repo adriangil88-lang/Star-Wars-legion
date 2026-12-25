@@ -152,3 +152,4 @@ cd ../oracle134 && node actions_oracle.js | tail -3
 cd ../oracle135 && node drops_oracle.js | tail -3
 cd ../oracle136 && node rescue_oracle.js | tail -3
 cd ../oracle137 && node holo_oracle.js | tail -3
+cd ../oracle138 && node weekend_oracle.js | tail -3
