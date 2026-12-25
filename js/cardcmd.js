@@ -17,7 +17,7 @@ const rankU=(D,u)=>u.rank||D.units[u.def].rank;FILT.corpsDroid=(D,u)=>/Droid Tro
 // condiciones de cláusula: quién emite la orden (Commander nominado) / estado de la unidad
 const COND={issuerSFWookiee:(D,S,p,u)=>{const c=S.players[p].commander&&S.units[S.players[p].commander];return !!c&&rankU(D,c)==='Commander'&&/Wookiee Trooper/.test(typeOf(D,c))},
  wounded:(D,S,p,u)=>u.minis.some(m=>m.dead||m.wounds>0)};
-const TOK={observation:'Observation',aim:'Aim',dodge:'Dodge',surge:'Surge',standby:'Standby',suppression:'Supresión'};
+const TOK={immobilize:'Inmovilización',observation:'Observation',aim:'Aim',dodge:'Dodge',surge:'Surge',standby:'Standby',suppression:'Supresión'};
 // issued: al recibir una Orden con la carta. reveal: al revelarse (fichas/keywords a la unidad nombrada). who: nombre de unidad.
 const SPEC={
  'Diversionary Tactics':{issued:[{tok:{dodge:1,observation:1}}]},
@@ -516,6 +516,7 @@ CardFx.effects.rebelAct=(D,S,X,pd,ans,ev)=>{if(ans.choice!=='use')return;const r
  CardFx.push(S,{k:'place',p:pd.p,eff:'cmdMove',uid:pd.data.uid,r:0,optional:true,c:{},data:{speed:D.units[J.def].speed,card:pd.data.card}});
  CardFx.push(S,{k:'choice',p:pd.p,eff:'rebelAtk',opts:['use','skip'],data:{uid:pd.data.uid,card:pd.data.card,txt:pd.data.card+': ¿Jyn Erso hace ahora un Ataque gratuito?'}})};
 CardFx.effects.rebelAtk=(D,S,X,pd,ans,ev)=>{if(ans.choice!=='use')return;const J=S.units[pd.data.uid];if(!J||J.defeated)return;const op=['skip'];for(const eid in S.units){const E_=S.units[eid];if(E_.owner===J.owner||E_.defeated||!E_.deployed)continue;if(Attack.autoChoices(D,S,pd.data.uid,eid))op.push('atk:'+eid)}if(op.length>1)CardFx.push(S,{k:'choice',p:pd.p,eff:'freeatk',opts:op,data:{uid:pd.data.uid,txt:pd.data.card+': ataque gratuito'}})};
+CardFx.effects.wclTgt=(D,S,X,pd,ans,ev)=>{for(const id of ans.uids||[]){const T=S.units[id];if(!T||T.defeated)continue;give.D=D;give(S,id,{immobilize:2,suppression:2},ev,'Whipcord Launcher')}};
 CardFx.effects.wbTgt=(D,S,X,pd,ans,ev)=>{const Dc=req('./dice.js')||root.Dice;for(const id of ans.uids||[]){const T=S.units[id];if(!T||T.defeated)continue;const n=T.minis.filter(m=>!m.dead).length;const fs=Dc.rollPool(X.rnd,'atk',Array(n).fill('white')).map(d=>d.face);const w=fs.filter(f=>f!=='blank').length;
   ev.push({t:'cmdfx',card:pd.data.card,unit:id,txt:'tirada de '+n+' dado(s) blanco(s) de ataque → '+fs.join(', ')+': '+w+' Herida(s)'});if(w>0)CardFx.wound(D,S,id,w,ev,pd.data.uid)}};
 CardFx.effects.cavOpt=(D,S,X,pd,ans,ev)=>{give.D=D;const c=ans.choice,u=S.units[pd.data.uid];if(c==='skip'||!u||u.defeated)return;if(c==='move'){CardFx.push(S,{k:'place',p:pd.p,eff:'cmdMove',uid:pd.data.uid,r:0,optional:true,c:{},data:{speed:1,card:pd.data.card}});return}give(S,pd.data.uid,{[c]:1},ev,pd.data.card)};
