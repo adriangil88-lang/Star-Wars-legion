@@ -1040,3 +1040,6 @@ Antes del arreglo el oráculo daba violaciones (Dark en Shadow/Ohnaka/Mando), ah
 
 ## Oráculo 186 (mejoras Mandalorianas leídas de imagen)
 `audit/oracle186/clan_oracle.js` (764 comprobaciones): Strike Team Leader, Combat Shields, Beskad Duelist y GALAAR-15 Carbines frente a su imagen inglesa; 0 violaciones, MUT=a detecta 109. UNVERIFIED 2: las restricciones por icono de afiliación (Din Djarin, Ursa/Sabine/Tristan Wren, iconos de GALAAR-15) no se leen por texto. Mercenary en ejército de facción sigue pendiente de FAQ. Sin fallo real nuevo.
+
+## Oráculo 187 (integridad de las cartas de mando)
+`audit/oracle187/cmd_oracle.js` (1894 comprobaciones sobre las cartas de mando no retiradas): imagen existente, pips 0–4, `handPip` frente a «treat this card as though it has N pips», textos EN y ES presentes, sin duplicados, `factions` coherente (las Generic listan las facciones jugables). 0 violaciones; MUT=a detecta 37. UNVERIFIED 2: Assault y Not Out of it Yet no tienen imagen (se muestran por texto). Sin fallo real nuevo.

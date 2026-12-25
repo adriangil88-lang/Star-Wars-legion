@@ -197,3 +197,4 @@ cd ../oracle183 && node only_oracle.js | tail -3
 cd ../oracle184 && node grammar_oracle.js | tail -3
 cd ../oracle185 && node merc_oracle.js | tail -3
 cd ../oracle186 && node clan_oracle.js | tail -3
+cd ../oracle187 && node cmd_oracle.js | tail -3
