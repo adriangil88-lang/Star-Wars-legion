@@ -998,3 +998,6 @@ Las fichas de Carga de Merciless Munitions (Bossk) se generalizaron en cardcmd.j
 
 ## Oráculo 175 (rangos por Battle Force)
 `audit/oracle175/bfrank_oracle.js`: 254 comprobaciones (BF no mercenarias, formatos Estándar y Escaramuza): con max y con max+1 unidades de un rango (carta con ese rango tomada de units_en) el validador da «Rango X: n>max» solo con max+1. Sin violaciones; MUT=a detecta 42. UNVERIFIED 38 (`LIST=1`): rangos sin unidades listadas (p. ej. Flier), límites combinados Comandante+Agente (cmdop), BF con mercenarios, rangos mínimos y Detachment/Entourage. Los fallos iniciales eran del oráculo (elegía la carta Commander de Jedi Knight en vez de la Operative).
+
+## Oráculo 176 (mínimos de rango y Comandante+Agente por Battle Force)
+`audit/oracle176/bfmin_oracle.js`: 251 comprobaciones sobre las 18 BF (incluidas las de mercenarios) en Estándar y Escaramuza: con ejército vacío el validador da «Rango X: 0<min» exactamente en los rangos con mínimo >0 (cmd_min incluido), y para las BF con límite combinado `cmdop` da error con total fuera de [min,max] y no con total dentro (min-1, max, max+1). Sin violaciones; MUT=a detecta 31. UNVERIFIED 0. Siguen fuera de oráculo las reglas especiales por BF (Remnant, Custom Clone, Ohnaka, Bright Tree) y Detachment/Entourage en BF.

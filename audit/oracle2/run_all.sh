@@ -186,3 +186,4 @@ cd ../oracle172 && node army_oracle.js | tail -3
 cd ../oracle173 && node uniq_oracle.js | tail -3
 cd ../oracle174 && node bf_oracle.js | tail -3
 cd ../oracle175 && node bfrank_oracle.js | tail -3
+cd ../oracle176 && node bfmin_oracle.js | tail -3
