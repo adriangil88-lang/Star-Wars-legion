@@ -945,3 +945,6 @@ Lee las 197 entradas SPEC de `cardcmd.js` como texto y comprueba, por carta, que
 
 ## Oráculo 159 (Let the Executions Begin!)
 `audit/oracle156/exec_oracle.js`: un Corps Trooper aliado gana SURGE: CRIT si el defensor está a Alcance 2 y con LOS de Poggle (attack.js, resolve). Mide 3″ y 6″ (sí), 14″ (no), atacante no Corps (no) y sin la carta (no). MUT=x. Nota: Idiot's Array ya estaba implementado en attack.js (el oráculo 155 lo cuenta como «sin SPEC» porque no está en la tabla SPEC, no por falta de código); quedan ≤41 cartas realmente sin automatizar.
+
+## Oráculo 160 (Sneaky Scouting)
+`audit/oracle156/scout_oracle.js`: al revelar, Wicket elige hasta 2 unidades enemigas a Alcance 2 que ganan 2 Observation (cardcmd.js, cláusula `pickNear`); un aliado que ataca a una unidad con Observation puede gastar 1 y la reserva gana SURGE: HIT (attack.js, pregunta `sneaky`; solo si no tenía ya otra conversión de Surge). MUT=s. Comprobado con grep: Brains and Brawn, Call Me Captain, Take That Clankers!, Corellian Spike, Incapacitate e Idiot's Array ya están implementados en otros archivos (la tabla SPEC no los lista). Sin automatizar de verdad: Vengeful Strike y otras.
