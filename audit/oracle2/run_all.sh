@@ -114,3 +114,4 @@ cd ../oracle96 && STEP=0.01 node boundary2_oracle.js | tail -4
 cd ../oracle97 && NCFG=40 NSAMP=1500 node guardian_deflect_oracle.js | tail -3
 cd ../oracle98 && node spray_los_oracle.js | tail -3
 cd ../oracle99 && node spray_multi_oracle.js | tail -3
+cd ../oracle100 && NCFG=40 NSAMP=1500 node guardian_protector_oracle.js | tail -3
