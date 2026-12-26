@@ -1169,3 +1169,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 228 — textos de la interfaz en español
 `audit/oracle228/ui_text_oracle.js` (4227 comprobaciones): cadenas con espacios de 17 archivos de interfaz/motor: palabras en -ción/-sión sin tilde, placeholders sin sustituir (`${}`, `{{`, `%s`, undefined, NaN, [object]), preguntas sin «¿», espaciado, españolismos sin tilde frecuentes (también, después, cámara…), frases inglesas sueltas. Sin violaciones (excepciones: nombres ingleses de cartas como Secret Mission, Ascension Cables, Close Formation). UNVERIFIED (1): revisión ortográfica/estructural, no semántica.
+
+## Oráculo 229 — rendimiento y tamaño
+`audit/oracle229/perf_oracle.js` (12 comprobaciones, 3 partidas IA vs IA en «hard», 704 decisiones): peor decisión de la IA 1271 ms (límite 2000 ms en este servidor), mediana 1,2 ms; mediana de `apply` 0,16 ms; estado máximo 0,01 MB, crecimiento acotado, registro < 5000 entradas. Sin violaciones. UNVERIFIED (1): tiempos medidos en el servidor; en iPhone/tablet serán ~3–5× mayores (la peor decisión rondaría 4–6 s), sin medición en dispositivo real.
