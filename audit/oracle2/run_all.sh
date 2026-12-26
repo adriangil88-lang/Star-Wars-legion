@@ -317,3 +317,4 @@ cd ../oracle304 && node specops_games_oracle.js | tail -3
 cd ../oracle305 && node uitext_oracle.js | tail -3
 cd ../oracle306 && node persist_hq_ux_oracle.js | tail -3
 cd ../oracle307 && node terrain_geom_oracle.js | tail -3
+cd ../oracle308 && node geometry_oracle.js | tail -3
