@@ -8,7 +8,7 @@ const has=(S,id,k)=>A.ukw(D,S.units[id]).includes(k);
 // Tempest: Scout 2 a los vehículos
 {const S=mk('tempest','Empire',[ui('AT-ST'),ui('Stormtroopers')]);const [a,b]=S.players[0].units;ok(has(S,a,'Scout 2'),'Tempest: vehículo Scout 2');ok(!has(S,b,'Scout 2'),'Tempest: trooper no')}
 // Stormtrooper Battalion: Target 2 a no únicas; Vader no
-{const S=mk('stormbn','Empire',[ui('Stormtroopers'),ui('Darth Vader')]);const [a,b]=S.players[0].units;ok(has(S,a,'Target 2'),'Stormbn: no única Target 2');ok(!has(S,b,'Target 2'),'Stormbn: única no')}
+{const S=mk('stormbn','Empire',[ui('Imperial Officer'),ui('Darth Vader'),ui('Stormtroopers')]);const [a,b,c]=S.players[0].units;ok(has(S,a,'Target 2'),'Stormbn: Commander no único Target 2');ok(!has(S,b,'Target 2'),'Stormbn: único no');ok(!has(S,c,'Target 2'),'Stormbn: Corps no (solo Commander/Operative no únicos, DOC61 p.18)')}
 // Field Commander prohibido
 {const S=mk('blizzard','Empire',[ui('Darth Vader')]);ok(!has(S,S.players[0].units[0],'Field Commander'),'Blizzard: sin Field Commander')}
 // Bright Tree: Rebel Commander gana Allies of Convenience

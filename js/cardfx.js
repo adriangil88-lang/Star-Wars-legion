@@ -344,7 +344,7 @@ function resolve(D,S,X,pd,ans,ev){
  if(pd.k==='units'&&!validUnits(S,pd,ans.uids))return {error:'selección no válida'};
  if(pd.k==='choice'&&!pd.opts.includes(ans.choice))return {error:'opción no válida'};
  if(pd.k==='place'&&!ans.skip){const e=placeCheck(D,S,X,pd,ans);if(e)return {error:e}}
- if(pd.k==='place'&&ans.skip&&!pd.optional)return {error:'no se puede omitir'};
+ if(pd.k==='place'&&ans.skip&&!pd.optional&&!(pd.eff==='asideDeploy'&&!asideAble(D,S,pd)))return {error:'no se puede omitir'};
  S.pend=S.pend.filter(x=>x.id!==pd.id);
  const eff=effects[pd.eff];if(!eff)return {error:'efecto desconocido '+pd.eff};
  eff(D,S,X,pd,ans,ev);
@@ -405,6 +405,7 @@ function goDeployCheck(D,S,pd,ans){const u=S.units[pd.uid];const ramp=S.mission.
  for(const id in S.units){if(id===pd.uid)continue;const o=S.units[id];if(!o.deployed)continue;for(const m of o.minis){if(m.dead)continue;const sh=Geo.baseShape(Geo.baseKey(D.units[o.def]),m.x,m.y,m.ang);
   if(pos.some((q,i)=>!u.minis[i].dead&&Geo.gap(Geo.baseShape(key,q.x,q.y,q.ang),sh)<=0.001))return 'solape'}}
  return null}
+function asideAble(D,S,pd){const [W,H]=Geo.FIELD[S.format];for(let x=3;x<=W-3;x+=1.5)for(let y=3;y<=H-3;y+=1.5)if(!prepDeployCheck(D,S,pd,{x,y},true))return true;return false}
 function prepDeployCheck(D,S,pd,ans,free){const u=S.units[pd.uid];const pos=formation(D,u,ans.x,ans.y,pd.p===0?Math.PI/2:-Math.PI/2);
  if(!free&&!pos.every((q,i)=>u.minis[i].dead||Mission.inAllied(S,pd.p,q.x,q.y)))return 'fuera del Territorio aliado';
  if(free){const key0=Geo.baseKey(D.units[u.def]);for(const id in S.units){const o=S.units[id];if(o.owner===u.owner||o.defeated||!o.deployed)continue;for(const m of o.minis){if(m.dead)continue;const sh=Geo.baseShape(Geo.baseKey(D.units[o.def]),m.x,m.y,m.ang);if(pos.some((q,i)=>!u.minis[i].dead&&Geo.gap(Geo.baseShape(key0,q.x,q.y,q.ang),sh)<=12.001))return 'a Range 2 o menos de una unidad enemiga'}}}
@@ -791,7 +792,7 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
   if(pd.eff==='reinf'||pd.eff==='sbMove'||pd.eff==='calBuckleMove'||pd.eff==='cmdMove'||pd.eff==='upActMove'||pd.eff==='ocMove'||pd.eff==='irrMove'){return autoMove(D,S,X,pd)}
   if(pd.eff==='goDeploy'){const ramp=S.mission.poi.find(q=>q.type==='Cargo Ramp');if(!ramp)return {skip:true};for(let t=0;t<200;t++){const a=r()*6.2832,d=Math.sqrt(r())*3,ans={x:Math.round((ramp.x+Math.cos(a)*d)*2)/2,y:Math.round((ramp.y+Math.sin(a)*d)*2)/2};if(!goDeployCheck(D,S,pd,ans))return ans}return {x:ramp.x,y:ramp.y}}
   if(pd.eff==='calPlace'||pd.eff==='calHerdPlace'){const [W,H]=Geo.FIELD[S.format];const o=pd.data&&pd.data.ox!==undefined?{x:pd.data.ox,y:pd.data.oy}:null;for(let t=0;t<600;t++){const ans=o?{x:o.x+(r()*2-1)*6,y:o.y+(r()*2-1)*6}:{x:12+r()*(W-24),y:12+r()*(H-24)};if(!placeCheck(D,S,X,pd,ans))return ans}return o?{x:o.x,y:o.y}:{x:W/2,y:H/2}}
-  if(pd.eff==='asideDeploy'){const [W,H]=Geo.FIELD[S.format];for(let t=0;t<400;t++){const ans={x:Math.round((3+r()*(W-6))*2)/2,y:Math.round((3+r()*(H-6))*2)/2};if(!prepDeployCheck(D,S,pd,ans,true))return ans}return {skip:true}}
+  if(pd.eff==='asideDeploy'){const [W,H]=Geo.FIELD[S.format];for(let t=0;t<400;t++){const ans={x:Math.round((3+r()*(W-6))*2)/2,y:Math.round((3+r()*(H-6))*2)/2};if(!prepDeployCheck(D,S,pd,ans,true))return ans}for(let x=3;x<=W-3;x+=1.5)for(let y=3;y<=H-3;y+=1.5)if(!prepDeployCheck(D,S,pd,{x,y},true))return {x,y};return {skip:true}}
   if(pd.eff==='prepDeploy'){const cells=Mission.cellsOf(S,pd.p);for(let t=0;t<80;t++){const c=cells[Math.floor(r()*cells.length)];const ans={x:c[0]+(r()-.5)*2,y:c[1]+(r()-.5)*2};if(!prepDeployCheck(D,S,pd,ans))return ans}return {skip:true}}
   if(pd.eff==='flBar'||pd.eff==='flMove'){const U=S.units[pd.data.uid],t=pd.eff==='flMove'?(S.terrain||[]).find(q=>q.id===pd.data.bar):null;const m0=U&&U.minis.find(m=>!m.dead&&m.x!==null);const o=t?{x:t.cx,y:t.cy}:(m0||{x:36,y:18});
    for(let k=0;k<120;k++){const ang=r()*Math.PI,rad=r()*(t?6:7),th=r()*6.283,ans={x:o.x+Math.cos(th)*rad,y:o.y+Math.sin(th)*rad,ang};if(!placeCheck(D,S,X,pd,ans))return ans}
@@ -818,7 +819,7 @@ function bfSetup(D,S){for(let p=0;p<S.players.length;p++){const bf=S.players[p].
   const rkn=def.rank,veh=/Vehicle$/.test(t),troop=/Trooper$/.test(t);
   if(bf==='wookiee'&&nm==='Raddaugh Gnasp Fluttercraft')add('Transport'); // Allied Raddaugh Gnasp Fluttercraft gain Transport
   if(bf==='tempest'&&veh)add('Scout 2'); // Vehicles in this army gain Scout 2
-  if(bf==='stormbn'&&!def.bul)add('Target 2'); // non-unique units gain Target 2
+  if(bf==='stormbn'&&!def.bul&&['Commander','Operative'].includes(rkn))add('Target 2'); // non-unique units gain Target 2
   if(bf==='brighttree'&&def.faction==='REBEL'&&rkn==='Commander')add('Allies of Convenience'); // Rebel Commander units gain Allies of Convenience
   if(bf==='mando'&&armyAff==='Creedless'&&(S.players[p].creed||[]).includes('Guns for Hire')&&['A-A5 Speeder Truck','TX-225 GAVw Occupier Tank','WLO-5 Speeder Tank'].includes(nm)){u.aff='Creedless';add('Coordinate: Mandalorian Warriors');add('Independent: Surge 1')}
   if(armyAff==='Clan Wren'&&/Mandalorian/.test(t+' '+nm)&&troop)add('Guardian 1'); // Wren: los Mandalorian Trooper aliados ganan Guardian 1
@@ -838,7 +839,7 @@ function bfActStart(D,S,ev){for(let p=0;p<S.players.length;p++){if(S.players[p].
 function bfRevealed(D,S,pr){for(const p of [0,1]){const P=S.players[p];if(P.bf==='custclone'&&P.played!==null&&P.played!==undefined&&/^(Ambush|Push|Assault)$/.test(D.commands[P.played].name)){P.atReady=S.round;if(S.events)S.events.push({t:'cmdfx',card:'Custom Clone Battalion',txt:'At the Ready hasta el fin de la Ronda'})}} for(const p of [S.blue,1-S.blue]){if(S.players[p].bf!=='rrf'||pr[0]===null||pr[1]===null)continue;
  const n=pr[p]<pr[1-p]?3:1,cand=alive(S,p).filter(id=>{const u=S.units[id];return u.deployed&&!u.defeated&&!u.adv&&isHeavyDroid(D,u)});
  if(cand.length)push(S,{k:'units',p,eff:'rifAdv',cand,min:0,max:Math.min(n,cand.length),data:{txt:'Rapid Interdiction Force: puedes poner una ficha Advantage a hasta '+n+' unidad(es) Heavy Droid Trooper/Vehicle sin ella'}})}}
-function bfAsideAct(D,S,uid){const u=S.units[uid];if(!u||!u.setAside||u.deployed||!S.cur||S.cur.uid!==uid)return false;u.setAside=false;u.adv=0;S.cur.actions=0;S.cur.needRally=false;push(S,{k:'place',p:u.owner,eff:'asideDeploy',uid,r:1,optional:true,c:{},data:{card:'Tempest Force'}});return true}
+function bfAsideAct(D,S,uid){const u=S.units[uid];if(!u||!u.setAside||u.deployed||!S.cur||S.cur.uid!==uid)return false;u.setAside=false;u.adv=0;S.cur.actions=0;S.cur.needRally=false;push(S,{k:'place',p:u.owner,eff:'asideDeploy',uid,r:1,optional:S.players[u.owner].bf==='mando',c:{},data:{card:S.players[u.owner].bf==='mando'?'Rapid Deployment':'Tempest Force'}});return true}
 function bfKill(D,S,uid,ev){const u=S.units[uid];if(!u||u.defeated)return;const P=S.players[u.owner];if(P.bf!=='mando')return;
  if(P.armyAff==='Clan Saxon')push(S,{k:'choice',p:u.owner,eff:'saxonAct',opts:['recover','move','skip'],data:{uid,txt:'Clan Saxon: has derrotado a una unidad enemiga. Puedes hacer una acción de Recover o un Movimiento de Velocidad 1',optl:{recover:'Recover',move:'Movimiento (Velocidad 1)',skip:'No'}}});
  if(P.armyAff==='Creedless'&&(P.creed||[]).includes('Feats of Valor')){u.valor=(u.valor||0)+1;const add=k=>{if(!(u.kwAdd||(u.kwAdd=[])).includes(k))u.kwAdd.push(k)};if(u.valor>=1)add('Dauntless');if(u.valor>=3)add('Exemplar');ev.push({t:'cmdfx',card:'Feats of Valor',unit:uid,txt:'gana 1 ficha de Valor ('+u.valor+')'})}}
@@ -860,7 +861,7 @@ function bfNoSupp(D,S,id){const u=S.units[id],bf=S.players[u.owner].bf;if(!bf)re
  return false}
 
 // Battle Force: al emitir una Orden a una unidad / al nombrar Commander
-function bfOrder(D,S,id,ev){const u=S.units[id],bf=S.players[u.owner].bf;if(bf==='stormbn'&&!D.units[u.def].bul&&!u.defeated){u.tokens.surge=(u.tokens.surge||0)+1;ev.push({t:'cmdfx',card:'Stormtrooper Battalion',unit:id,txt:'unidad no única que recibe una Orden: gana 1 ficha de Surge'})}}
+function bfOrder(D,S,id,ev){const u=S.units[id],bf=S.players[u.owner].bf;if(bf==='stormbn'&&!D.units[u.def].bul&&['Commander','Operative'].includes(rankOf(D,u))&&!u.defeated){u.tokens.surge=(u.tokens.surge||0)+1;ev.push({t:'cmdfx',card:'Stormtrooper Battalion',unit:id,txt:'unidad no única que recibe una Orden: gana 1 ficha de Surge'})}}
 function bfNominate(D,S,uid,ev){const u=S.units[uid],bf=S.players[u.owner].bf;if(bf==='stormbn'&&rankOf(D,u)==='Commander'&&!(u.kwAdd||[]).includes('Compel')){(u.kwAdd=u.kwAdd||[]).push('Compel');(u.kwRound=u.kwRound||[]).push('Compel');ev.push({t:'cmdfx',card:'Stormtrooper Battalion',unit:uid,txt:'Commander nombrado: tiene Compel esta ronda'})}}
 
 
