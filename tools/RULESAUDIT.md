@@ -1136,3 +1136,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 217 — coherencia de unidades (data.units)
 `audit/oracle217/units_oracle.js` (4050 comprobaciones): dup_of válido y sin cadenas, copias idénticas a su original, armas bien formadas (alcance, dados, nombres únicos por perfil), dominios de tamaño/rango/velocidad/heridas/defensa, ranuras 1..4 (Heavy Weapon hasta 5: The Bad Batch), claves únicas entre unidades vigentes y exclusión de old/retired en builder/validate. **Dato real corregido (20): «Stormtroopers Heavy Response Unit» (#78, DOC51, ranuras Heavy Weapon) convivía vigente con la carta oficial 2026 «Stormtroopers — Heavy Response Unit» (#240, Personnel) → #78 marcada `old`.** UNVERIFIED (LIST=1): Delta Squad courage "-" vs null (equivalente).
+
+## Oráculo 218 — duplicados y versiones solapadas de cartas
+`audit/oracle218/dupcards_oracle.js` (238 comprobaciones): mejoras vigentes con mismo nombre+tipo (variantes Reconfigure/legacy aceptadas), cartas de mando vigentes repetidas por nombre+facción, mismo nombre en facciones distintas e índices secuenciales. Sin violaciones ni UNVERIFIED (la clase del fallo #78 de unidades ya no se repite en mejoras ni cartas de mando).

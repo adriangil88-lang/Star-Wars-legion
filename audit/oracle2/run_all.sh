@@ -228,3 +228,4 @@ cd ../oracle214 && node pips_oracle.js | tail -3
 cd ../oracle215 && node points_oracle.js | tail -3
 cd ../oracle216 && node i18n_oracle.js | tail -3
 cd ../oracle217 && node units_oracle.js | tail -3
+cd ../oracle218 && node dupcards_oracle.js | tail -3
