@@ -375,3 +375,4 @@ cd ../oracle362 && node ctrait_oracle.js | tail -3
 cd ../oracle363 && node creedless_oracle.js | tail -3
 cd ../oracle364 && node toursval_oracle.js | tail -3
 cd ../oracle369 && node mandoaff_oracle.js | tail -3
+cd ../oracle370 && node mandodyn_oracle.js | tail -3
