@@ -253,3 +253,4 @@ cd ../oracle239 && node contrast_oracle.js | tail -3
 cd ../oracle240 && node litcontrast_oracle.js | tail -3
 cd ../oracle241 && node missioncov_oracle.js | tail -3
 cd ../oracle242 && node bfcov_oracle.js | tail -3
+cd ../oracle243 && node bfarmy_oracle.js | tail -3
