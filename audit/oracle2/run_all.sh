@@ -323,3 +323,4 @@ cd ../oracle310 && node kwcmd_cov_oracle.js | tail -3
 cd ../oracle311 && node crossdata_oracle.js | tail -3
 cd ../oracle312 && node los_oracle.js | tail -3
 cd ../oracle313 && node rulesfaq_oracle.js | tail -3
+cd ../oracle314 && node precache_oracle.js | tail -3

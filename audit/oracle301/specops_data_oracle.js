@@ -47,7 +47,7 @@ for(const r of refs)if(fs.existsSync(R+r)&&/fetch\(\s*['"]/.test('')===false&&(r
 const H=fs.readFileSync(R+'specops.html','utf8'),sw=fs.readFileSync(R+'sw.js','utf8');
 for(const m of H.matchAll(/(?:fetch\('|src=")((?:data|js)\/[^'"?]+)/g))chk('H1 recurso de specops.html existe '+m[1],fs.existsSync(R+m[1]));
 chk('H2 specops.html en sw FILES',/"specops\.html"/.test(sw));chk('H3 specops.json en sw FILES',/"data\/specops\.json"/.test(sw));
-for(const f of ['data/specops_ai.json','data/specops_ai_vehicle.json'])chk('H4 '+f+' en sw FILES',sw.includes('"'+f+'"'));
+for(const f of ['data/specops_ai.json','data/specops_ai_vehicle.json','data/specops_ai_codes.json','data/specops_ai_shields.json'])chk('H4 '+f+' en sw FILES',sw.includes('"'+f+'"'));
 // nombres de unidades de escuadra vs unidades con carta
 const cardNames=new Set(ids.map(i=>(UN[i].name+(UN[i].sub?' '+UN[i].sub:'')).toLowerCase()));let miss=[];
 for(const s of sq)for(const u of s.units){const n=u.replace(/^\d+x\s*/,'').toLowerCase();const ok=[...cardNames].some(c=>c.includes(n.replace(/s$/,''))||n.includes(c)||n.split(/[ ,]+/).every(w=>[...cardNames].some(c=>c.includes(w.replace(/s$/,'')))));if(!ok)miss.push(s.name+': '+u)}
