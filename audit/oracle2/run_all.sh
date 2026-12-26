@@ -392,3 +392,4 @@ cd ../oracle383 && node allowed_oracle.js | tail -3
 cd ../oracle384 && node only_oracle.js | tail -3
 cd ../oracle385 && node bfcmd_oracle.js | tail -3
 cd ../oracle386 && node reqcmd_oracle.js | tail -3
+cd ../oracle387 && node hand_rules_oracle.js | tail -3

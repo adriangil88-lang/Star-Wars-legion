@@ -5,7 +5,8 @@ const D=JSON.parse(fs.readFileSync('../../data/data.json','utf8'));const AI=requ
 const MUT=process.env.MUT==='a';let n=0,viol=0,k=0;const V=[],UN=[];
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9&,]+/g,' ').replace(/\s+/g,' ').trim();
 const units=D.units.map((u,i)=>({i,u,nm:norm(u.name),tt:norm(u.title)})).filter(x=>!x.u.dup_of);
-const findAll=t=>{t=norm(t);let r=units.filter(x=>x.nm===t);if(r.length)return r;const m=/^(.+?), (.+)$/.exec(t);if(m)r=units.filter(x=>x.nm===m[1]&&x.tt===m[2]);return r};
+const findAll=t=>{t=norm(t);let r=units.filter(x=>x.nm===t);if(r.length)return r;const m=/^(.+?), (.+)$/.exec(t);if(m)r=units.filter(x=>x.nm===m[1]&&x.tt===m[2]);if(!r.length)r=units.filter(x=>x.tt===t); // subtítulo («Jedi Council»)
+ return r};
 function chk(msg,ok){n++;if(MUT&&(++k%6===0))ok=!ok;if(!ok){viol++;V.push(msg)}}
 const so=D.commands.find(c=>c.name==='Standing Orders').i;
 let cards=0;
