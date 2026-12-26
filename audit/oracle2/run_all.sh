@@ -357,3 +357,4 @@ cd ../oracle344 && node import_oracle.js | tail -3
 cd ../oracle345 && node persist_oracle.js | tail -3
 cd ../oracle346 && node swbehav_oracle.js | tail -3
 cd ../oracle347 && node proj_oracle.js | tail -3
+cd ../oracle348 && node decide_oracle.js | tail -3
