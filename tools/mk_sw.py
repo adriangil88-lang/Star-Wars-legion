@@ -16,7 +16,10 @@ prefix, num = (m.group(1), m.group(2)) if m.group(1) is not None else (m.group(3
 files = re.search(r'const FILES=(\[.*?\]);', sw, re.S).group(1)
 files = [f for f in re.findall(r'"([^"]+)"', files) if not f.startswith('pack/') and f != 'offline.js']
 os.chdir(root)
-files += ['offline.js', 'pack/idx2.json'] + sorted(glob.glob('pack/t*.wasm'), key=lambda s: int(re.search(r'/t(\d+)\.', s).group(1)))
+# Solo los paquetes t*.wasm que idx2.json referencia (en disco pueden quedar paquetes viejos de builds anteriores: no se descargan)
+import json
+_ref = {v[0] for v in json.load(open('pack/idx2.json')).values()}
+files += ['offline.js', 'pack/idx2.json'] + sorted([f for f in glob.glob('pack/t*.wasm') if os.path.basename(f) in _ref], key=lambda s: int(re.search(r'/t(\d+)\.', s).group(1)))
 missing = [f for f in files if f != './' and not os.path.exists(f)]
 if missing: sys.exit('Faltan archivos base: %s' % missing)
 V = prefix + (num if '--keep' in sys.argv else str(int(num) + 1))
