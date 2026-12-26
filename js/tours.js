@@ -66,6 +66,24 @@ function addUnit(D,R,unitId,dossierName,opt){opt=opt||{};
  if((first||u.rank==='Commander'||u.rank==='Operative')&&!dossierName)return{ok:false,err:'Los Comandantes y Operativos necesitan nombre de Dossier'};
  if(opt.free)d.free=true;if(first)R.dossiers.unshift(d);else R.dossiers.push(d);return{ok:true,dossier:d};
 }
+// Compatibilidad de Registers guardados (localStorage) de versiones anteriores o corruptos: rellena los campos que una versión previa pudo no guardar.
+// Devuelve null si el Register es utilizable o el motivo si no (la interfaz lo descarta en vez de romperse). Idempotente.
+function migrate(R){
+ if(!R||typeof R!=='object'||Array.isArray(R))return 'Register no es un objeto';
+ if(!Array.isArray(R.dossiers))return 'sin Dossiers';
+ if(typeof R.name!=='string')R.name='Register';
+ for(const k of ['cp','sp','rep','games'])if(typeof R[k]!=='number'||!isFinite(R[k]))R[k]=({cp:600,sp:5,rep:0,games:0})[k];
+ if(!R.arc||typeof R.arc!=='object')R.arc={name:'',agendas:[]};if(!Array.isArray(R.arc.agendas))R.arc.agendas=[];if(typeof R.arc.name!=='string')R.arc.name='';
+ for(const a of R.arc.agendas){if(!a||typeof a!=='object')return 'Agenda inválida';if(typeof a.need!=='number')a.need=1;if(typeof a.prog!=='number')a.prog=0;if(typeof a.name!=='string')a.name=''}
+ if(!Array.isArray(R.assets))R.assets=[];if(!Array.isArray(R.log))R.log=[];
+ let mx=0;
+ for(const d of R.dossiers){if(!d||typeof d!=='object')return 'Dossier inválido';if(typeof d.id!=='number'||typeof d.unit!=='number'&&typeof d.unit!=='string')return 'Dossier sin id o unidad';mx=Math.max(mx,d.id);
+  for(const k of ['upgrades','setbacks','comm'])if(!Array.isArray(d[k]))d[k]=[];
+  for(const k of ['xp','vrEarned','vrBonus','traitGames'])if(typeof d[k]!=='number'||!isFinite(d[k]))d[k]=0;
+  if(d.trait===undefined)d.trait=null;if(d.highComm===undefined)d.highComm=null;if(typeof d.casualtyPending!=='boolean')d.casualtyPending=false;if(typeof d.name!=='string')d.name='';
+  if(!d.slots||typeof d.slots!=='object')d.slots={upg:1,used:0}}
+ if(typeof R.nextId!=='number'||R.nextId<=mx)R.nextId=mx+1;
+ return null}
 // Validación del Register (reglamento: ≥1 Comandante, ≥2 Corps, sin únicos, CP)
 function validate(D,R){const e=[];const us=R.dossiers.map(d=>D.units[d.unit]);
  if(!us.some(u=>u.rank==='Commander'))e.push('El Register necesita al menos 1 Comandante');
@@ -197,6 +215,6 @@ function removeOneSetback(d,i){if(!d.setbacks.length)return null;const k=(i!=nul
 function drawOrderRanks(D,R,partIds,k,rnd){const pool=partIds.map(id=>dossier(R,id)).filter(Boolean).map(d=>rankOf(D,d));const out=[];while(out.length<k&&pool.length){out.push(pool.splice(Math.min(pool.length-1,Math.floor(rnd()*pool.length)),1)[0])}return out}
 function agRed2(rnd){return[rollRed(rnd),rollRed(rnd)]}
 function redAtk(rnd){return['crit','hit','hit','hit','hit','hit','surge','blank'][Math.min(7,Math.floor(rnd()*8))]}
-const API={redAtk,agendaList,agByName,agProg,rankOf,removeAllSetbacks,removeOneSetback,drawOrderRanks,agRed2,uniqBan,canAddUpgrade,addUpgrade,initQuota,pcardsAllowed,pickPCard,ARC_FX,SB_TWICE,SLOT_COMM,COMM_OPT,selflessWarden,playedOut,COMM_KW,armyEntries,VR_TABLE,MAXVR,COMM,ASSETS,vrOf,vrNow,maxVR,newRegister,addUnit,validate,validateArmy,armyCost,reinforcementBonus,awardSP,casualtyCheck,gainSetback,applyTrait,tickTraits,awardXP,commOptions,award,aid,endArc,agendasDone,cost,spent,paragon,dossier,rollBlack,rollRed};
+const API={migrate,redAtk,agendaList,agByName,agProg,rankOf,removeAllSetbacks,removeOneSetback,drawOrderRanks,agRed2,uniqBan,canAddUpgrade,addUpgrade,initQuota,pcardsAllowed,pickPCard,ARC_FX,SB_TWICE,SLOT_COMM,COMM_OPT,selflessWarden,playedOut,COMM_KW,armyEntries,VR_TABLE,MAXVR,COMM,ASSETS,vrOf,vrNow,maxVR,newRegister,addUnit,validate,validateArmy,armyCost,reinforcementBonus,awardSP,casualtyCheck,gainSetback,applyTrait,tickTraits,awardXP,commOptions,award,aid,endArc,agendasDone,cost,spent,paragon,dossier,rollBlack,rollRed};
 if(typeof module!=='undefined')module.exports=API;else root.Tours=API;
 })(this);

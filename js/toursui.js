@@ -2,7 +2,7 @@
 (function(){
 const T=window.Tours,K='legion_tours';let box=null,S={regs:[],cur:0},view='reg',log=[];
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.regs)S=s}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.regs)){s.regs=s.regs.filter(r=>!T.migrate(r));s.cur=s.regs.length?Math.min(Math.max(0,+s.cur||0),s.regs.length-1):0;S=s}}catch(e){}};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const Dd=()=>(typeof D!=='undefined'?D:null);
 const R=()=>S.regs[S.cur];
