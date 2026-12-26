@@ -113,7 +113,10 @@ function learn(won,lr){/* compat: A = jugador 1 en partidas contra humano */lear
 // + bono de exploración (UCB) y, según el nivel, una fracción de decisiones aleatorias. Tras cada partida se actualizan las opciones elegidas (Monte Carlo).
 const EPS={easy:0.35,medium:0.12,hard:0.04};
 function exportBrain(){const o={v:2,b:{},opp:OPP};for(const l of LEVELS){const b=brain(l);o.b[l]={W:b.W,DEC:b.DEC}}return o}
-function importBrain(o,merge){if(!o||!o.b)return;for(const l of LEVELS){const x=o.b[l];if(!x)continue;const b=brain(l);if(Array.isArray(x.W)&&x.W.length===DEF.length)b.W=x.W.slice();if(x.DEC&&typeof x.DEC==='object')b.DEC=JSON.parse(JSON.stringify(x.DEC))}if(o.opp&&!merge)OPP=JSON.parse(JSON.stringify(o.opp));use(CUR)}
+const fin=x=>typeof x==='number'&&isFinite(x);
+// importBrain valida el contenido (el cerebro viene de localStorage o de otra versión): pesos = 16 números finitos; DEC = pares [n,m] finitos ≥0; OPP = números finitos ≥0. Lo que no cumpla se descarta (una IA con NaN/null elegiría acciones absurdas)
+function cleanDec(d){const o={};for(const k in d){const e=d[k];if(Array.isArray(e)&&e.length===2&&fin(e[0])&&fin(e[1])&&e[0]>=0&&e[1]>=0)o[k]=[e[0],e[1]]}return o}
+function importBrain(o,merge){if(!o||typeof o!=='object'||!o.b||typeof o.b!=='object')return;for(const l of LEVELS){const x=o.b[l];if(!x||typeof x!=='object')continue;const b=brain(l);if(Array.isArray(x.W)&&x.W.length===DEF.length&&x.W.every(fin))b.W=x.W.slice();if(x.DEC&&typeof x.DEC==='object'&&!Array.isArray(x.DEC))b.DEC=cleanDec(x.DEC)}if(o.opp&&typeof o.opp==='object'&&!Array.isArray(o.opp)&&!merge){const q={};for(const k in o.opp)if(fin(o.opp[k])&&o.opp[k]>=0)q[k]=o.opp[k];OPP=q}use(CUR)}
 // carga: cerebro preentrenado por autojuego (AIBRAIN, incrustado en la app) y, encima, lo aprendido en este dispositivo (localStorage)
 function loadAll(){try{if(root.AIBRAIN&&!loadAll.done){importBrain(root.AIBRAIN);loadAll.done=true}}catch(e){}const ls=LS();try{const s=ls&&JSON.parse(ls.getItem('legion_brain2'));if(s&&s.v===2)importBrain(s)}catch(e){}return true}
 function saveAll(){const ls=LS();try{ls&&ls.setItem('legion_brain2',JSON.stringify(exportBrain()))}catch(e){}}

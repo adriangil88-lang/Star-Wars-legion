@@ -270,3 +270,4 @@ cd ../oracle256 && node tourreg_oracle.js | tail -3
 cd ../oracle257 && node event_oracle.js | tail -3
 cd ../oracle258 && node savedarmy_oracle.js | tail -3
 cd ../oracle259 && node lsread_oracle.js | tail -3
+cd ../oracle260 && node brain_oracle.js | tail -3
