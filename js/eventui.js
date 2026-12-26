@@ -2,7 +2,7 @@
 (function(){
 const V=window.GCEvent,K='legion_event';let box=null,E=null;
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(K));E=s&&s.players?s:null}catch(e){E=null}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(K));E=s&&s.players&&!V.migrate(s)?s:null}catch(e){E=null}};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(E))}catch(e){}try{window.Persist&&window.Persist.save&&window.Persist.save()}catch(e){}};
 const NAMES=['Cmdr. Vale','Gen. Okoro','Capt. Rhee','Lt. Brandt','Cmdr. Isola','Gen. Tarn','Capt. Maro','Lt. Sevik','Cmdr. Dray','Gen. Hale','Capt. Ioris','Lt. Quill','Cmdr. Zane','Gen. Pike','Capt. Nolan'];
 function ensure(){if(box)return;box=document.createElement('div');box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:none;align-items:center;justify-content:center';document.body.append(box)}

@@ -50,6 +50,20 @@ function timeWinner(m){if(m.vpA!==m.vpB)return m.vpA>m.vpB?'A':'B';if(m.pdA!==m.
 function concedeResult(conceder,pdWinner){return {pdWinner:Math.max(900,pdWinner||0),loser:conceder}}
 // Duración variable de la ronda suiza: base 150 min (Recon 90) + 1 minuto por cada Block (D) y Surge (E) en 5 dados rojos de defensa
 function roundMinutes(faces,recon){return (recon?90:150)+faces.filter(f=>f==='block'||f==='surge').length}
-const API={timeWinner,concedeResult,roundMinutes,swissRounds,create,pair,report,simulate,pending,standings,sos,finishSwiss,bracketReport,seedBracket};
+// Compatibilidad de Eventos guardados (localStorage) de versiones anteriores o corruptos: rellena lo que falte; devuelve null si es utilizable o el motivo (la interfaz lo descarta). Idempotente.
+function migrate(E){
+ if(!E||typeof E!=='object'||Array.isArray(E))return 'Evento no es un objeto';
+ if(!Array.isArray(E.players)||E.players.length<2)return 'jugadores inválidos';
+ const num=(o,k,d)=>{if(typeof o[k]!=='number'||!isFinite(o[k]))o[k]=d};
+ for(let i=0;i<E.players.length;i++){const p=E.players[i];if(!p||typeof p!=='object')return 'jugador '+i+' inválido';if(p.id!==i)p.id=i;if(typeof p.name!=='string')p.name='J'+(i+1);for(const k of ['ep','pd','vt','played'])num(p,k,0);
+  if(!Array.isArray(p.opps))p.opps=[];if(p.opps.some(o=>!E.players[o]))return 'rival inexistente en jugador '+i;if(typeof p.bye!=='boolean')p.bye=!!p.bye;if(typeof p.dropped!=='boolean')p.dropped=!!p.dropped}
+ if(E.stage!=='swiss'&&E.stage!=='bracket'&&E.stage!=='done'){if(E.stage===undefined)E.stage='swiss';else return 'fase inválida'}
+ num(E,'v',1);num(E,'seed',1);num(E,'rngN',0);num(E,'round',0);num(E,'rnd',E.seed);
+ const sw=swissRounds(E.players.length,E.cut!==0);num(E,'rounds',sw.rounds);num(E,'cut',sw.cut);
+ if(!Array.isArray(E.history))E.history=[];if(!Array.isArray(E.pairings))E.pairings=[];
+ for(const pr of E.pairings){if(!pr||typeof pr!=='object'||!E.players[pr.a]||(pr.b!==null&&!E.players[pr.b]))return 'emparejamiento inválido';if(typeof pr.done!=='boolean')pr.done=!!pr.done}
+ if(E.stage==='bracket'){if(!Array.isArray(E.bracket)||!E.bracket.length||E.bracket.some(r=>!Array.isArray(r)||r.some(m=>!m||!E.players[m.a]||!E.players[m.b])))return 'eliminatoria inválida'}else if(E.bracket===undefined)E.bracket=null;
+ return null}
+const API={migrate,timeWinner,concedeResult,roundMinutes,swissRounds,create,pair,report,simulate,pending,standings,sos,finishSwiss,bracketReport,seedBracket};
 if(typeof module!=='undefined')module.exports=API;else root.GCEvent=API;
 })(typeof window!=='undefined'?window:globalThis);
