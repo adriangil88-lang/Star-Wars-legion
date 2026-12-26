@@ -287,3 +287,4 @@ cd ../oracle273 && G=2 node evtext_oracle.js | tail -3
 cd ../oracle274 && G=2 node undo_oracle.js | tail -3
 cd ../oracle275 && G=1 node aitime_oracle.js | tail -3
 cd ../oracle276 && node kwgloss_oracle.js | tail -3
+cd ../oracle277 && node faqcards_oracle.js | tail -3
