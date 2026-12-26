@@ -1139,3 +1139,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 218 — duplicados y versiones solapadas de cartas
 `audit/oracle218/dupcards_oracle.js` (238 comprobaciones): mejoras vigentes con mismo nombre+tipo (variantes Reconfigure/legacy aceptadas), cartas de mando vigentes repetidas por nombre+facción, mismo nombre en facciones distintas e índices secuenciales. Sin violaciones ni UNVERIFIED (la clase del fallo #78 de unidades ya no se repite en mejoras ni cartas de mando).
+
+## Oráculo 219 — dados
+`audit/oracle219/dice_oracle.js` (71 comprobaciones): caras exactas de los dados de ataque (rojo 5/1/1/1, negro 3/1/1/3, blanco 1/1/1/5) y defensa (rojo 3/1/2, blanco 1/1/4) en `js/dice.js`, 100 000 tiradas por dado dentro de 4σ, subir/bajar color, `rollRedDef`/`rollWhiteDef` de `state.js` (extraídas de la fuente) y chi² del PRNG `rnd(S)`. Sin violaciones. UNVERIFIED (1): las caras oficiales proceden del diseño del juego, no hay OCR de dados en los PDFs.
