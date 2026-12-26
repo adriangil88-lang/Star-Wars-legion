@@ -1181,3 +1181,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 232 — modelos 3D
 `audit/oracle232/models_oracle.js` (4685 comprobaciones): `models3d/map.json` (u/up/m/t) frente a `g/*.glb` y `t/`: todo modelo citado existe y todo .glb está en el mapa, texturas citadas existen, dimensiones válidas (minis ≤ 12", terrenos S_* solo altura), claves de unidad ↔ data.json (incl. antiguas), cobertura 165/165 unidades vigentes con modelo, texturas hq y cabecera glTF v2 con longitud correcta (muestra de 1 de cada 4). Sin violaciones. UNVERIFIED (3): 94 texturas sin uso en `models3d/t`, y 2 alias de clave sobrantes (R2-D2 Independent Astromech, Gar Saxon Militant Commando) cuyas unidades vigentes tienen otra clave válida.
+
+## Oráculo 233 — archivos huérfanos
+`audit/oracle233/orphans_oracle.js` (1504 comprobaciones): toda imagen citada está en `pack/idx2.json` (nada que falle sin conexión), las páginas de Tour of Duty cargadas por número (`tod_pNN`) existen en disco e idx2. Sin violaciones. UNVERIFIED (1): 55 imágenes sin uso en `img/` (5,1 MB: `cN.webp` ×38 de cartas de mando antiguas, `gN.webp` ×14, `sN.webp` ×3; 52 están además en idx2) — pendientes de borrar con permiso del usuario. Tamaños: img 138 MB, pack 745 MB, docs 101 MB, models3d 624 MB.

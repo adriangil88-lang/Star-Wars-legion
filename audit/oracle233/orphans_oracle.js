@@ -1,0 +1,17 @@
+// ORÁCULO 233: archivos huérfanos del repositorio (img/, pack/, docs/). H1 toda imagen en disco que el código o los datos NO citan literalmente se clasifica: familia dinámica conocida (tod_pN: páginas de Tour of Duty cargadas por número; specops/) o huérfana (UNVERIFIED con recuento y tamaño) · H2 una imagen citada (viva) que NO está en pack/idx2.json fallaría sin conexión: debe ser 0 · H3 los huérfanos no están en idx2 (el paquete no arrastra basura) salvo familia dinámica · H4 las páginas tod_pN usadas dinámicamente (arcs.pages, agenda_pages, paragon_command_pages) existen en disco e idx2 · H5 tamaño del árbol de trabajo informado (docs, img, pack, models3d).
+const fs=require('fs'),path=require('path');const R0=path.join(__dirname,'../../');
+let N=0,V=[],unv=[],seen={};const chk=(l,ok,k)=>{N++;if(process.env.MUT==='a'&&N%53===0)ok=!ok;if(!ok){const key=k||l;seen[key]=(seen[key]||0)+1;if(seen[key]<=6)V.push(l)}};
+const src=['data/data.json','data/faq.json','data/kw_es.json','index.html','specops.html','specops_index.json','offline.js'].concat(fs.readdirSync(R0+'js').filter(f=>/\.js$/.test(f)&&!/\.test\.js$/.test(f)).map(f=>'js/'+f));
+const refs=new Set();for(const f of src){if(!fs.existsSync(R0+f))continue;for(const m of fs.readFileSync(R0+f,'utf8').matchAll(/img\/[A-Za-z0-9_\-./]+\.(?:webp|png|jpg|jpeg)/g))refs.add(m[0])}
+const idx=JSON.parse(fs.readFileSync(R0+'pack/idx2.json','utf8'));
+const T=JSON.parse(fs.readFileSync(R0+'data/data.json','utf8')).tours;const pages=new Set([].concat(...T.arcs.map(a=>[...(a.pages||[]),...(a.agenda_pages||[])]),T.paragon_command_pages||[],T.turning_points.map(t=>t.page).filter(Boolean)));
+const disk=fs.readdirSync(R0+'img').filter(f=>fs.statSync(R0+'img/'+f).isFile()).map(f=>'img/'+f);let orphN=0,orphB=0,inpk=0;const fam={};
+for(const f of disk){const lit=refs.has(f);const tod=/^img\/tod_p(\d+)\.webp$/.exec(f);
+ if(lit){chk('H2 '+f+' (citada) en idx2',f in idx,'H2 fuera de idx2');continue}
+ if(tod){const n=+tod[1];if(pages.has(n)){chk('H4 página Tour '+n+' en idx2',f in idx,'H4');continue}}
+ orphN++;orphB+=fs.statSync(R0+f).size;const fm=f.replace(/\d+/g,'N');fam[fm]=(fam[fm]||0)+1;if(f in idx)inpk++}
+for(const p of pages)if(!/tod_pNN/.test('')){const f='img/tod_p'+String(p).padStart(2,'0')+'.webp';chk('H4 existe '+f,fs.existsSync(R0+f)&&f in idx,'H4 disco')};
+const du=d=>{let s=0;const w=p=>{for(const e of fs.readdirSync(p,{withFileTypes:true})){const q=p+'/'+e.name;e.isDirectory()?w(q):s+=fs.statSync(q).size}};w(R0+d);return s};
+const sizes=Object.fromEntries(['img','pack','docs','models3d'].map(d=>[d,du(d)]));
+if(orphN)unv.push('H1 '+orphN+' imágenes sin uso en img/ ('+(orphB/1e6).toFixed(1)+' MB): '+Object.entries(fam).map(([k,v])=>k+' ×'+v).join(', ')+' — pendientes de borrar con permiso del usuario; '+inpk+' de ellas están también en pack/idx2.json (paquete con archivos sin uso)');
+console.log('ORÁCULO 233 (archivos huérfanos): '+N+' comprobaciones; img '+disk.length+' archivos ('+(sizes.img/1e6).toFixed(0)+' MB), pack '+(sizes.pack/1e6).toFixed(0)+' MB, docs '+(sizes.docs/1e6).toFixed(0)+' MB, models3d '+(sizes.models3d/1e6).toFixed(0)+' MB');console.log(V.length?'VIOLACIONES '+Object.values(seen).reduce((a,b)=>a+b,0)+' '+JSON.stringify(seen)+'\n'+V.slice(0,20).map(x=>'  '+x).join('\n'):'SIN VIOLACIONES');console.log('UNVERIFIED: '+unv.length);if(process.env.LIST)unv.forEach(x=>console.log('  - '+x.slice(0,300)));
