@@ -10,8 +10,8 @@ const pick=(r,a)=>a[Math.floor(r()*a.length)];
 const A2g=()=>(typeof require!=='undefined')?require('./ai2.js'):root.AI2;
 const lblU=(D,S,id)=>{const u=S.units[id];return Engine.rankOf(D,u)+'|'+(D.units[u.def].type||'').trim()};
 // Mano de 7 cartas: 2 de 1 pip, 2 de 2, 2 de 3 + Standing Orders. Solo cartas jugables (órdenes parseables y sin interrogantes).
-function buildHand(D,faction,r,defs){const has=c=>{const o=Engine.parseOrders(c.units);if(!o.named.length)return true;if(!defs)return false;const ks=defs.map(i=>Engine.cardKey(D.units[i].name));return o.any?o.named.some(k=>ks.includes(k)):o.named.every(k=>ks.includes(k))};const ok=c=>!c.retired&&c.fx!==false&&has(c)&&Engine.cmdReqOk(D,c,defs)&&c.units&&!/\?|AND|OR /i.test(c.units)&&(c.faction===faction||c.faction==='Generic')&&c.name!=='Standing Orders';
- const so=D.commands.find(c=>c.name==='Standing Orders'),hand=[so.i];const req=defs?mustInclude(D,faction,defs):[];const hp=new Set(handPool(D,faction,defs).map(x=>x.i));
+function buildHand(D,faction,r,defs,bf){const has=c=>{const o=Engine.parseOrders(c.units);if(!o.named.length)return true;if(!defs)return false;const ks=defs.map(i=>Engine.cardKey(D.units[i].name));return o.any?o.named.some(k=>ks.includes(k)):o.named.every(k=>ks.includes(k))};const ok=c=>!c.retired&&c.fx!==false&&has(c)&&Engine.cmdReqOk(D,c,defs,bf)&&c.units&&!/\?|AND|OR /i.test(c.units)&&(c.faction===faction||c.faction==='Generic')&&c.name!=='Standing Orders';
+ const so=D.commands.find(c=>c.name==='Standing Orders'),hand=[so.i];const req=defs?mustInclude(D,faction,defs):[];const hp=new Set(handPool(D,faction,defs,undefined,undefined,bf).map(x=>x.i));
  for(const pip of[1,2,3]){const pool=D.commands.filter(c=>hp.has(c.i)&&c.fx!==false&&(c.handPip||c.pip)===pip&&(Engine.parseOrders(c.units).n>0||Engine.parseOrders(c.units).named.length>0));
   const ch=[];for(const i of req){const c=D.commands[i];if((c.handPip||c.pip)===pip&&ch.length<2){ch.push(i);const k=pool.findIndex(x=>x.i===i);if(k>=0)pool.splice(k,1)}}while(ch.length<2&&pool.length){const k=Math.floor(r()*pool.length);ch.push(pool.splice(k,1)[0].i)}hand.push(...ch)}
  return hand}
@@ -231,14 +231,14 @@ function aiForce(D,S,p,r,a){const L=S.cur&&S.cur.aiList;if(!L||!a||a.p!==p||(a.u
  return a}
 // Mano de Mando del jugador (p.18): exactamente 7 cartas: dos de 1 pip, dos de 2, dos de 3, sin duplicados, y siempre «Standing Orders» (4 pips).
 // Las restricciones impresas (unidades, subtítulos, Facciones, Battle Force) se comprueban contra el ejército; «or»: basta una unidad; «and»: todas.
-function handPool(D,faction,defs,px,ban){const ks=(defs||[]).map(i=>Engine.cardKey(D.units[i].name));
- return D.commands.filter(c=>{if(c.retired||c.name==='Standing Orders'||!(c.faction===faction||c.faction==='Generic'||(c.factions&&c.factions.includes(faction))))return false;if(!Engine.cmdReqOk(D,c,defs))return false;
+function handPool(D,faction,defs,px,ban,bf){const ks=(defs||[]).map(i=>Engine.cardKey(D.units[i].name));
+ return D.commands.filter(c=>{if(c.retired||c.name==='Standing Orders'||!(c.faction===faction||c.faction==='Generic'||(c.factions&&c.factions.includes(faction))))return false;if(!Engine.cmdReqOk(D,c,defs,bf))return false;
   const o=Engine.parseOrders(c.units);if(ban&&ban.length&&o.named.some(k=>ban.includes(k)))return false;if(!(c.reqU&&c.reqU.length)&&o.named.length&&!(o.any?o.named.some(k=>ks.includes(k)):o.named.every(k=>ks.includes(k))))return false;return true}).map(c=>({i:c.i,pip:c.handPip||c.pip})).concat((px||[]).filter(i=>D.commands[i]&&D.commands[i].pip<=3).map(i=>({i,pip:D.commands[i].pip})))}
 function mustInclude(D,faction,defs){const ks=(defs||[]).map(i=>Engine.cardKey(D.units[i].name));return D.commands.filter(c=>{const m=/if your army includes ([^,]+), this card must be included/i.exec(c.txt||'');return m&&(c.faction===faction||c.faction==='Generic')&&ks.includes(Engine.cardKey(m[1].trim()))}).map(c=>c.i)}
-function validateHand(D,hand,faction,defs,px,ban){const errs=[];for(const i of mustInclude(D,faction,defs))if(!hand.includes(i))errs.push('«'+D.commands[i].name+'» debe incluirse (tu ejército incluye a la unidad indicada)');const so=D.commands.find(c=>c.name==='Standing Orders').i;
+function validateHand(D,hand,faction,defs,px,ban,bf){const errs=[];for(const i of mustInclude(D,faction,defs))if(!hand.includes(i))errs.push('«'+D.commands[i].name+'» debe incluirse (tu ejército incluye a la unidad indicada)');const so=D.commands.find(c=>c.name==='Standing Orders').i;
  if(hand.length!==7)errs.push('La mano debe tener exactamente 7 cartas ('+hand.length+')');const parSO=D.commands.findIndex(c=>c.name==='Standing Orders (Paragon)');const hasPS=parSO>=0&&hand.includes(parSO)&&(px||[]).includes(parSO);if(hand.includes(parSO)&&!(px||[]).includes(parSO))errs.push('Standing Orders (Paragon) no está desbloqueada');if(hasPS&&hand.includes(so))errs.push('Standing Orders (Paragon) sustituye a Standing Orders');if(!hand.includes(so)&&!hasPS)errs.push('Falta Standing Orders');
  const names=hand.map(i=>D.commands[i].name);if(new Set(names).size!==names.length)errs.push('Hay cartas duplicadas');
- const pool=handPool(D,faction,defs,px,ban),pm={};pool.forEach(x=>pm[x.i]=x.pip);const cnt={1:0,2:0,3:0};
+ const pool=handPool(D,faction,defs,px,ban,bf),pm={};pool.forEach(x=>pm[x.i]=x.pip);const cnt={1:0,2:0,3:0};
  for(const i of hand){if(i===so||i===parSO)continue;if(pm[i]===undefined){errs.push('«'+D.commands[i].name+'» no está permitida con este ejército');continue}if(cnt[pm[i]]!==undefined)cnt[pm[i]]++}
  for(const k of [1,2,3])if(cnt[k]!==2)errs.push('Debes incluir 2 cartas de '+k+' pip (hay '+cnt[k]+')');
  return {ok:!errs.length,errors:errs}}

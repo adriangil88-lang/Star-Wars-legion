@@ -1039,7 +1039,10 @@ function doAction(D,S,a,ev,err){
  if(left[0]===0||left[1]===0){S.phase='over';S.sub=null;S.winner=left[0]?0:(left[1]?1:null);ev.push({t:'gameOver',winner:S.winner})}
  return {state:S,events:ev}}
 // Requisito de la carta de mando para incluirla en la mano: «Mercenary <rango> or <rango>» exige una unidad mercenaria de esos rangos en el ejército
-function cmdReqOk(D,card,defs){const r=card&&card.req;if(!r)return true;
+const CMDBF={'212th attack battalion':'212','501st legion':'501','blizzard force':'blizzard','bright tree village':'brighttree','echo base defenders':'echo','experimental droids':'expdroids','imperial remnant':'remnant','mandalorian clans':'mando','ohnaka gang':'ohnaka','the ohnaka gang':'ohnaka','rapid interdiction force':'rrf','separatist invasion':'sepinv','shadow collective':'shadow','stormtrooper battalion':'stormbn','tempest force':'tempest','wookiee war grove':'wookiee','custom clone battalion':'custclone','224th armored division':'a224','irregulars':'irreg'};
+// Reglamento («Command Cards»): algunas cartas de mando exigen una Battle Force (restricción impresa); solo pueden entrar en la mano si el ejército es esa Battle Force. Sin Battle Force (undefined/null) no entra ninguna.
+function cmdReqOk(D,card,defs,bf){const r=card&&card.req;if(!r)return true;
+ {const id=CMDBF[String(r).trim().toLowerCase()];if(id&&(bf||null)!==id)return false}
  if(card.reqU&&card.reqU.length){if(!defs)return false;const has=e=>defs.some(i=>{const u=D.units[i];return u&&cardKey(u.name)===cardKey(e[0])&&(!e[1]||cardKey(u.title||'')===cardKey(e[1]))});return card.reqMode==='all'?card.reqU.every(has):card.reqU.some(has)}
 const m=/^Mercenary\s+(.+)$/i.exec(String(r).trim());if(!m)return true;
  const want=RANKS.filter(k=>new RegExp('\\b'+k+'\\b','i').test(m[1]));if(!want.length)return true;if(!defs)return false;

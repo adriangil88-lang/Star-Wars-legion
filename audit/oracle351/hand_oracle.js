@@ -14,7 +14,7 @@ const so=D.commands.find(c=>c.name==='Standing Orders');const pipOf=c=>c.handPip
 const unitsOf=f=>D.units.map((u,i)=>[u,i]).filter(([u,i])=>u.faction===UF[f]&&!u.dup_of&&u.img).map(x=>x[1]);
 let withArmy=0,full=0;
 for(let g=0;g<300;g++){const fa=FAC[g%5],pool=unitsOf(fa);let defs=undefined;if(g%3){defs=[];for(let k=ri(3,7);k>0&&pool.length;k--)defs.push(pool[ri(0,pool.length-1)])}
- const s=ri(1,1e6);const h1=AI.buildHand(D,fa,AI.mk(s),defs),h2=AI.buildHand(D,fa,AI.mk(s),defs);
+ const s=ri(1,1e6);const bfM=fa==='Mercenary'?'mando':null;const h1=AI.buildHand(D,fa,AI.mk(s),defs,bfM),h2=AI.buildHand(D,fa,AI.mk(s),defs,bfM); // Mercenary siempre juega con Battle Force
  chk('H1 g'+g+': determinista con la misma semilla',JSON.stringify(h1)===JSON.stringify(h2));
  chk('H2 g'+g+': empieza por Standing Orders',h1[0]===so.i);
  chk('H3 g'+g+': sin repetidas',new Set(h1).size===h1.length);
