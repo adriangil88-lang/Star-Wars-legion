@@ -1145,3 +1145,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 220 — geometría de medición
 `audit/oracle220/geometry_oracle.js` (4134 comprobaciones): `rangeBand` (Melee, Range 1–5 en segmentos de 6", más allá) con barrido y fronteras, `withinRange`/`withinHalf` (Half-Range 3"), plantillas de movimiento (75/125/175 mm; con muesca −6 mm, clamp 1..3), `canMoveTo` y contacto de peana. Sin violaciones. UNVERIFIED (1): las longitudes en mm de las herramientas de Speed proceden de la fórmula del mod TTS (el reglamento no da cifras).
+
+## Oráculo 221 — peanas y campo
+`audit/oracle221/bases_oracle.js` (503 comprobaciones): toda unidad vigente tiene base conocida, tabla de diámetros/rectángulos (27/50/70/100/120/150 mm, long 100×175, snail 100×200), `baseShape` (lados, centro, orientación, rotación), `baseKey` medium+Vehicle, `gap` simétrico/contacto, campos (standard 72×36, skirmish/recon 36×36), mapas y POI dentro del campo. Sin violaciones. UNVERIFIED (1): los mm de las peanas vienen de la tabla del mod TTS.
