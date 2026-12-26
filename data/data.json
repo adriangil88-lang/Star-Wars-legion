@@ -4911,7 +4911,8 @@
    "dup_of": null,
    "amg": true,
    "amgSrc": "DOC51_GalacticEmpire_Units-02",
-   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG"
+   "amgChk": "ocr rotado+tokens; negativos = nombre ausente en todos los PDF de AMG",
+   "old": true
   },
   {
    "faction": "EMPIRE",
