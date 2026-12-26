@@ -245,7 +245,7 @@ function selfAsk(S,id,up,ex){const u=S.units[id];if((S.pend||[]).some(q=>q.eff==
 function issueStep(D,S,X,p,ev){const A_=AttackL();
  for(const id of alive(S,p)){const u=S.units[id];if(u.issKwRound===S.round)continue; // Direct / Entourage / Transport: durante el paso Issue Orders puede emitir una Orden a la unidad indicada (FAQ/Keywords)
   const ks=kwList(D,u);const dk=ks.filter(k=>/^Direct: /i.test(k)).map(k=>k.replace(/^Direct:\s*/i,'')),ek=ks.filter(k=>/^Entourage: /i.test(k)).map(k=>k.replace(/^Entourage:\s*/i,''));
-  const cand=[];for(const x of alive(S,p)){if(x===id)continue;const V=S.units[x];if(V.order||!canBeIssued(D,S,x))continue;
+  const cand=[];for(const x of alive(S,p)){if(x===id)continue;const V=S.units[x];if(V.order||!canBeIssued(D,S,x,id))continue;
    const near=V.deployed&&u.deployed&&gapUnits(D,u,V)<=12.001;
    if(near&&dk.some(sp=>coordMatch(D,V,sp)))cand.push(x);else if(near&&ek.some(sp=>D.units[V.def].name.toLowerCase()===sp.toLowerCase().trim()))cand.push(x);
    else if(u.transport===x&&(S.round||1)===1)cand.push(x)}
@@ -282,7 +282,7 @@ function afterIssued(D,S,X,uid,ev){const u=S.units[uid];{const CC=(typeof requir
    if(near_.length){if(O.length>1)push(S,{k:'choice',p:u.owner,eff:'twOpt',opts:O.map(o=>o.act+o.x).concat(['skip']),data:{uid,txt:'This Is the Way: elige la acción que realizarán unidades aliadas a Range 2 de '+D.units[u.def].name+' (acción gratuita)',optl:Object.fromEntries(O.map(o=>[o.act+o.x,o.act[0].toUpperCase()+o.act.slice(1)+' (hasta '+o.x+' unidades)']).concat([['skip','Ninguna']])),O}});
     else push(S,{k:'units',p:u.owner,eff:'twAct',cand:near_,min:0,max:Math.min(O[0].x,near_.length),data:{uid,act:O[0].act}})}}}
  const ks=kwList(D,u).filter(k=>/^Coordinate:/i.test(k));if(!ks.length||u.defeated)return;
- const cand=alive(S,u.owner).filter(id=>id!==uid&&!S.units[id].order&&canBeIssued(D,S,id)&&gapUnitTo(D,S.units[id],...(()=>{const m=mini0(u);return [m.x,m.y,1]})())<=(AttackL().upHas(D,u,'Command Control Array')||AttackL().upHas(D,u,'OOM-Series Battle Droid')?12:6)+0.01&&ks.some(k=>coordMatch(D,S.units[id],k.replace(/^Coordinate:\s*/i,''))));
+ const cand=alive(S,u.owner).filter(id=>id!==uid&&!S.units[id].order&&canBeIssued(D,S,id,uid)&&gapUnitTo(D,S.units[id],...(()=>{const m=mini0(u);return [m.x,m.y,1]})())<=(AttackL().upHas(D,u,'Command Control Array')||AttackL().upHas(D,u,'OOM-Series Battle Droid')?12:6)+0.01&&ks.some(k=>coordMatch(D,S.units[id],k.replace(/^Coordinate:\s*/i,''))));
  if(cand.length)push(S,{k:'units',p:u.owner,eff:'coordinate',cand,min:0,max:1,data:{src:uid}})}
 // Inicio de la Fase Final (antes de puntuar). Devuelve true si quedan decisiones.
 function goRecover(D,S,X){if(S.mission&&S.mission.name==='tp:GOLDEN OPPORTUNITY'&&S.goTok){const R=1-S.blue;unitsDec(S,R,'goRec',alive(S,R).filter(id=>['aim','dodge','surge'].some(k=>S.units[id].tokens[k]>0)),0,3,{txt:'Golden Opportunity (ventaja Roja): elige hasta 3 unidades aliadas; cada una puede quitar 1 ficha verde y se pone 1 ficha equivalente en la carta'})}}
