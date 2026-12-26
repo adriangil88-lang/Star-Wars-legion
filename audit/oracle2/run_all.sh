@@ -360,3 +360,4 @@ cd ../oracle347 && node proj_oracle.js | tail -3
 cd ../oracle348 && node decide_oracle.js | tail -3
 cd ../oracle349 && node learn_w_oracle.js | tail -3
 cd ../oracle350 && node opp_oracle.js | tail -3
+cd ../oracle351 && node hand_oracle.js | tail -3
