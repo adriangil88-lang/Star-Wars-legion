@@ -417,3 +417,4 @@ cd ../oracle408 && node atkpost2_oracle.js | tail -3
 cd ../oracle409 && node arity_oracle.js | tail -3
 cd ../oracle410 && node issuer_oracle.js | tail -3
 cd ../oracle411 && node afterattack_oracle.js | tail -3
+cd ../oracle412 && node meleecold_oracle.js | tail -3

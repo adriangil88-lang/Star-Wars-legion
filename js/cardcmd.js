@@ -332,7 +332,7 @@ function cardTargets(D,S,uid,card,excl,beamLast){return withWeapon(D,S,uid,card,
 function offerAttack(D,S,p,uid,card,left,excl,roundIdx,beamLast){const u=S.units[uid];if(!u||u.defeated||!u.deployed||left<=0)return false;const ts=cardTargets(D,S,uid,card,excl,beamLast);if(!ts.length)return false;
  CardFx.push(S,{k:'choice',p,eff:'cmdAtk',opts:ts.map(t=>'atk:'+t).concat(['skip']),data:{uid,card,left,excl:excl||[],roundIdx:roundIdx===undefined?-1:roundIdx,beamLast:beamLast||null}});return true}
 CardFx.effects.cmdAtk=(D,S,X,pd,ans,ev)=>{const m=/^atk:(.+)$/.exec(String(ans.choice||''));if(!m)return;const d=pd.data,t=m[1];if(d.roundIdx>=0&&S.cmdRound&&S.cmdRound[d.roundIdx])S.cmdRound[d.roundIdx].used=true;
- const r=withWeapon(D,S,d.uid,d.card,idx=>{const po=Attack.poolOptions(D,S,d.uid,t,false,false,!!d.beamLast);const el=po.ok&&po.eligible.find(e=>e.weapons.includes(idx));if(!el)return null;return Attack.resolve(D,S,X.rnd,d.uid,t,[{mini:el.mini,weapon:idx}],{beam:!!d.beamLast})});
+ const r=withWeapon(D,S,d.uid,d.card,idx=>{const po=Attack.poolOptions(D,S,d.uid,t,false,false,!!d.beamLast);const el=po.ok&&po.eligible.find(e=>e.weapons.includes(idx));if(!el)return null;const pc=po.melee&&X.meleeContacts?X.meleeContacts(D,S):null;const rr=Attack.resolve(D,S,X.rnd,d.uid,t,[{mini:el.mini,weapon:idx}],{beam:!!d.beamLast});if(rr&&!rr.error&&pc)rr.prevC=pc;return rr});
  if(!r||r.error)return;ev.push({t:'cmdfx',card:d.card,unit:d.uid,txt:'ataca con el arma de la carta'},...r.events);
  CardFx.killHooks(D,S,d.uid,r,ev,X);
  for(const e of r.events){if(e.t==='suppress'&&CardFx.onSuppressed&&S.adv)CardFx.onSuppressed(null,D,S,e.unit,ev);else if(e.t==='defeated'&&CardFx.onDefeated&&S.adv)CardFx.onDefeated(null,D,S,e.unit,d.uid,ev)}

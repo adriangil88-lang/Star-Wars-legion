@@ -424,7 +424,15 @@ function prepDeployCheck(D,S,pd,ans,free){const u=S.units[pd.uid];const pos=form
 function onlyUpChoices(D,S,uid,tr,upName){const A_=AttackL(),u=S.units[uid];const W=A_.weaponsOf(D,u);const wi=W.findIndex(w=>w.upName===upName);if(wi<0)return null;
  for(let mi=0;mi<u.minis.length;mi++){if(u.minis[mi].dead)continue;if(W[wi].minis&&!W[wi].minis.includes(mi))continue;const ch=[{mini:mi,weapon:wi}];
   try{const r=A_.resolve(D,JSON.parse(JSON.stringify(S)),()=>0.5,uid,tr,ch,{});if(!r.error)return ch}catch(e){if(e&&e.ask)return ch}}return null}
-function freeRes(D,S,X,ans,uid,tr,steady,only){if(only){const ch=onlyUpChoices(D,S,uid,tr,only);if(!ch)return null;const r=AttackL().resolve(D,S,X.rnd,uid,tr,ch,{});return r.error?null:r}const fix=ch=>ch&&steady&&X.rangedOnly?X.rangedOnly(D,S,uid,ch):ch;const auto=fix(AttackL().autoChoices(D,S,uid,tr));
+// Melé: tras un ataque cuerpo a cuerpo las miniaturas que pierden el contacto avanzan (Advance); `prevC` = contactos antes del ataque. Ruta única (ataque básico y ataques gratuitos).
+function meleeAfter(D,S,X,uid,tid,r,ev){const pc=r&&r.prevC;if(!pc||!X||!X.meleeAdvance)return;const live=id=>S.units[id]&&!S.units[id].defeated;
+ if(r.events.some(e=>e.t==='newLeader')&&[uid,tid].some(id=>live(id)&&S.units[id].minis.filter(m=>!m.dead).length>1&&r.events.some(e=>e.t==='newLeader'&&e.unit===id))){(S.advDefer=S.advDefer||[]).push({uid,prev:pc[uid]},{uid:tid,prev:pc[tid]})}
+ else{X.meleeAdvance(D,S,uid,pc[uid],ev);X.meleeAdvance(D,S,tid,pc[tid],ev)}}
+// Cold Blooded: objetivos de ataques Ranged hechos durante la Activación (cualquier ataque Ranged, también gratuito)
+function rngNote(S,uid,tid,r){if(r&&r.ranged&&S.cur&&S.cur.uid===uid)(S.cur.rngTgt=S.cur.rngTgt||[]).includes(tid)||S.cur.rngTgt.push(tid)}
+const meleePre=(D,S,X,uid,tr,bm)=>{try{const po=AttackL().poolOptions(D,S,uid,tr,false,false,!!bm);return po&&po.melee&&X&&X.meleeContacts?X.meleeContacts(D,S):null}catch(e){return null}};
+function freeRes(D,S,X,ans,uid,tr,steady,only){const pc=meleePre(D,S,X,uid,tr);const r=freeRes0(D,S,X,ans,uid,tr,steady,only);if(r&&pc)r.prevC=pc;return r}
+function freeRes0(D,S,X,ans,uid,tr,steady,only){if(only){const ch=onlyUpChoices(D,S,uid,tr,only);if(!ch)return null;const r=AttackL().resolve(D,S,X.rnd,uid,tr,ch,{});return r.error?null:r}const fix=ch=>ch&&steady&&X.rangedOnly?X.rangedOnly(D,S,uid,ch):ch;const auto=fix(AttackL().autoChoices(D,S,uid,tr));
  if(Array.isArray(ans.choices)&&ans.choices.length){const ch=fix(ans.choices);if(ch&&ch.length){const r=AttackL().resolve(D,S,X.rnd,uid,tr,ch,{});if(!r.error)return r}}
  if(!auto)return null;const r=AttackL().resolve(D,S,X.rnd,uid,tr,auto,{});return r.error?null:r}
 const effects={
@@ -869,7 +877,7 @@ function atkPost(D,S,uid,r,ev){const events=(r&&r.events)||[];const sum=events.f
 // Ataques gratuitos de carta: lo que ocurre cuando «esta unidad derrota a una unidad enemiga» (Clone Captain Rex: 1 acción gratuita; BF Mandalorian: Clan Saxon / Feats of Valor) igual que en el ataque básico (state.js).
 function killHooks(D,S,uid,r,ev,X){const events=(r&&r.events)||[];const u=S.units[uid];if(!u)return;atkPost(D,S,uid,r,ev);
  // Tras el ataque (cualquier ataque, no solo la Acción básica): efectos de cartas de mando («makes an attack», «defeats an enemy unit»: Exterminate, Out of the Shadows, I'm Sorry Master…) y de Tours (Enemy Down!, Fighting Retreat)
- {const sm=events.find(e=>e.t==='atkSum');if(sm&&X){CCx().afterAttack(D,S,X,u.owner,uid,sm.def,r,ev);((typeof require!=='undefined')?require('./tfx.js'):root.TFX).afterAttack(D,S,uid,r,ev)}}if(!(events||[]).some(e=>e.t==='defeated'&&S.units[e.unit]&&S.units[e.unit].owner!==u.owner))return;
+ {const sm=events.find(e=>e.t==='atkSum');if(sm){rngNote(S,uid,sm.def,r);meleeAfter(D,S,X,uid,sm.def,r,ev)}if(sm&&X){CCx().afterAttack(D,S,X,u.owner,uid,sm.def,r,ev);((typeof require!=='undefined')?require('./tfx.js'):root.TFX).afterAttack(D,S,uid,r,ev)}}if(!(events||[]).some(e=>e.t==='defeated'&&S.units[e.unit]&&S.units[e.unit].owner!==u.owner))return;
  if(S.cur&&S.cur.uid===uid&&!u.defeated&&AttackL().upHas(D,u,'Clone Captain Rex')){S.cur.freeGrant=(S.cur.freeGrant||0)+1;ev0(ev,{t:'upfx',unit:uid,up:'Clone Captain Rex',txt:'ha derrotado a una unidad enemiga: puede hacer 1 acción gratuita (cualquier acción básica)'})}
  bfKill(D,S,uid,ev)}
 function bfKill(D,S,uid,ev){const u=S.units[uid];if(!u||u.defeated)return;const P=S.players[u.owner];if(P.bf!=='mando')return;
@@ -956,7 +964,7 @@ function recoverFx(D,S,uid,ev,p){const u=S.units[uid];if(!u||u.defeated)return;c
  if(A.upHas(D,u,'Baron Rudor')){u.tokens.aim++;ev.push({t:'upfx',unit:uid,up:'Baron Rudor',txt:'gana 1 Aim'})}
  if(u.tokens.suppression>0){const L=[];for(let k=u.tokens.suppression;k>=0;k--)L.push('sup'+k);push(S,{k:'choice',p:p!=null?p:u.owner,eff:'recoverN',opts:L,data:{uid}})}
  const rc=A.kwVal(A.ukw(D,u),'Recharge');if(rc&&A.shMax(D,u)){A.shActive(D,u);u.sh=Math.min(A.shMax(D,u),u.sh+rc)}}
-const API={atkPost,killHooks,aimFx,dodgeFx,standbyFx,standbyOk,recoverFx,setFlipPartner,irrSetup,irrActStart,irrOn,ctSetup,ctActStart,ctUnitStart,ctActEnd,ctHas,atReady,trenchCover,trenchDeployOk,bfKill,bfValorStart,bfAsideAct,bfActStart,bfRevealed,bfThirdMove,advSpendOpts,ADVL,bfOrder,bfNominate,bfNoSupp,bfSetup,goRecover,dropFx,bbEndFx,drAdvFx,actPhaseStart,cmdEndAdv,placeCheck,afterNominate,cardOrderTokens,isForceUp,annulGate,impOrdersAsk,onlyUpChoices,upSetup,retinue,orderFx,issueStep,keepTokens,upEndAct,push,primaryAfter,endActivation,cardActions,card,endScore,onPanic,formation,setup,afterPend,afterPools,beginIssue,canBeIssued,afterIssued,startEnd,startActivation,onSuppressed,onDefeated,resolve,autoAnswer,wound,addSupp,setSec,effects,coordMatch,roll3,unitFac,facOf};
+const API={meleeAfter,rngNote,meleePre,atkPost,killHooks,aimFx,dodgeFx,standbyFx,standbyOk,recoverFx,setFlipPartner,irrSetup,irrActStart,irrOn,ctSetup,ctActStart,ctUnitStart,ctActEnd,ctHas,atReady,trenchCover,trenchDeployOk,bfKill,bfValorStart,bfAsideAct,bfActStart,bfRevealed,bfThirdMove,advSpendOpts,ADVL,bfOrder,bfNominate,bfNoSupp,bfSetup,goRecover,dropFx,bbEndFx,drAdvFx,actPhaseStart,cmdEndAdv,placeCheck,afterNominate,cardOrderTokens,isForceUp,annulGate,impOrdersAsk,onlyUpChoices,upSetup,retinue,orderFx,issueStep,keepTokens,upEndAct,push,primaryAfter,endActivation,cardActions,card,endScore,onPanic,formation,setup,afterPend,afterPools,beginIssue,canBeIssued,afterIssued,startEnd,startActivation,onSuppressed,onDefeated,resolve,autoAnswer,wound,addSupp,setSec,effects,coordMatch,roll3,unitFac,facOf};
 {const _sb=effects.standby;effects.standby=(D,S,X,pd,ans,ev)=>{const had=pd&&pd.data&&S.units[pd.data.sb]&&S.units[pd.data.sb].tokens.standby>0&&ans.choice!=='skip';const r=_sb(D,S,X,pd,ans,ev);if(had&&CCx().pazStandby)CCx().pazStandby(D,S,pd.data.sb,ev);return r}}
 if(typeof module!=='undefined')module.exports=API;else root.CardFx=API;
 })(this);
