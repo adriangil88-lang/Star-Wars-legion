@@ -1364,3 +1364,6 @@ Ventajas (ADV) = cartas «condition» standard con la facción exigida por el te
 
 ## Oráculo 293 — meta-oráculo de pruebas js
 Ejecuta TODAS las `js/*.test.js` (83, 2 en paralelo, 90 s por prueba): código de salida 0, sin AssertionError/ReferenceError/TypeError/FAIL, salida no vacía. Detectó `board.test.js` roto (el dibujo con fantasmas usaba `window` sin definir tras añadir la animación; arreglo en la prueba, no en el juego). Sin violaciones. UNVERIFIED (>90 s, pesadas): bases, caught, combos, fuzz, fuzz2, newfx, sim. `ONLY=regex` filtra; tarda ≈9 min completo.
+
+## Oráculo 294 — pruebas js pesadas
+`audit/oracle294/heavy_tests.sh` ejecuta con el meta-oráculo 293 las 7 pruebas que superaban 90 s (bases, caught, combos, fuzz, fuzz2, newfx, sim) con 25 min de límite cada una (≈30 min con 2 en paralelo, no se añade a run_all.sh). Resultado: 21 comprobaciones, SIN VIOLACIONES, 0 UNVERIFIED. Con esto las 83 pruebas js pasan.
