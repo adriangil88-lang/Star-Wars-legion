@@ -1370,3 +1370,6 @@ Ejecuta TODAS las `js/*.test.js` (83, 2 en paralelo, 90 s por prueba): código d
 
 ## Oráculo 295 — datos de Tours of Duty frente a tours.js
 ARC_FX = 10 arcos con efectos existentes en `arc_effects` (30 distintos), ASSETS = strategic_assets (nombres y costes), 22 Commendations = T.COMM, High Commendations con su requisito (Commendation + VR; «Born to Lead» solo al Paragon), 30 agendas (3 por arco, ids únicos, th creciente), 10 turning points (1 por arco, nombre = arcs[].turning_point, colocaciones dentro de 72×48), gainSetback/applyTrait producen los 4 tipos de Setback y no lanzan, T.aid trata los 7 ids. Sin violaciones. Límites: Headhunters/Veteran Gunners (tipo de unidad) y efectos en partida (pruebas ctfx/toursarcs).
+
+## Oráculo 296 — js/maps.js (127 mapas del mod)
+MAPS/ORDER coherentes, textura de campo `models3d/t/G_<g>.jpg` y escenario `models3d/maps/<g>/M_<hash>.glb` existentes, 6 500+ piezas con 9–10 campos (tipo, movimiento, cobertura, posición, ángulo, hull de ≥3 vértices con área, altura, extras cmax/g/r), obstáculos no «open», áreas no «impassable». Sin violaciones. Límites en el oráculo (`LIST=1`): piezas totalmente fuera del campo (decorado, p. ej. bl06), 5 alturas negativas en scatter, 3 hulls degenerados, forma real del hull sin fuente independiente.
