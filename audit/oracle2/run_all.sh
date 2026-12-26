@@ -314,3 +314,4 @@ cd ../oracle301 && node specops_data_oracle.js | tail -3
 cd ../oracle302 && node aidata_oracle.js | tail -3
 cd ../oracle303 && node specops_rules_oracle.js | tail -3
 cd ../oracle304 && node specops_games_oracle.js | tail -3
+cd ../oracle305 && node uitext_oracle.js | tail -3
