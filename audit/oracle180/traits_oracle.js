@@ -3,6 +3,7 @@ const path=require('path'),fs=require('fs');const J=path.join(__dirname,'../../j
 let V=[],N=0,unv=[];const chk=(label,got,exp)=>{N++;if(process.env.MUT==='a'&&N%5===0)exp=!exp;if(got!==exp)V.push(label+': motor '+(got?'da':'no da')+' error, esperado '+(exp?'sí':'no'))};
 const U=n=>D.units.findIndex(u=>!u.dup_of&&!u.retired&&u.name===n);
 const rep=D.units.findIndex(u=>!u.dup_of&&!u.retired&&String(u.faction).toUpperCase()==='REPUBLIC'&&u.rank==='Corps');
+const lead=D.units.findIndex(u=>!u.dup_of&&!u.retired&&u.name==='Mandalorian Leader'); // la afiliación Creedless exige Comandante/Operativo Creedless
 const mand=D.units.findIndex(u=>!u.dup_of&&!u.retired&&/Mandalorian Warriors|Mandalorian Initiates/.test(u.name));
 // ---- Custom Clone Battalion
 const cc=(t,units)=>(Army.validate(D,{faction:'Republic',battleForce:'custclone',format:'standard',units:(units||[rep]).map(id=>({id,upgrades:[]})),traits:t}).errors||[]);
@@ -16,7 +17,7 @@ chk('Rasgos fuera de CCB',(Army.validate(D,{faction:'Republic',format:'standard'
 unv.push('CCB: los nombres de los 3×(3,3,6) rasgos no tienen fuente en data.json (extraídos de legion.takras.net); no verificables contra una carta/PDF desde aquí');
 // ---- Mandalorian Clans (Creedless)
 if(mand<0)unv.push('Mando: sin unidad mandaloriana de prueba');else{
- const cr=(o,bf)=>(Army.validate(D,{faction:'Mercenary',battleForce:bf===undefined?'mando':bf,format:'standard',units:[{id:mand,upgrades:[]}],traits:{},creedless:o}).errors||[]).filter(e=>/^Creedless/.test(e));
+ const cr=(o,bf)=>(Army.validate(D,{faction:'Mercenary',battleForce:bf===undefined?'mando':bf,format:'standard',units:[{id:lead,upgrades:[]},{id:mand,upgrades:[]}],traits:{},creedless:o}).errors||[]).filter(e=>/^Creedless/.test(e));
  const five=['Veterans','Tools of the Trade','Rapid Deployment','Guns for Hire','Feats of Valor']; // las 5 del texto «CHOISIR 2 OPTIONS»
  for(const a of five)for(const b of five)if(a<b)chk('Creedless '+a+' + '+b,cr([a,b]).length>0,false);
  chk('Creedless 1 opción',cr(['Veterans']).length>0,false);
