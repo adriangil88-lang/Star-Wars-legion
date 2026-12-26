@@ -1208,3 +1208,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 241 — Cobertura de misiones
 `audit/oracle241/missioncov_oracle.js`: las 10 misiones estándar de despliegue y los 10 Turning Points tienen su función de puntuación (`sel` en js/mission.js, 20 claves) y su mapa; sin claves sobrantes; texto de puntuación presente; nombres únicos por modo/tipo. Sin violaciones. UNVERIFIED: 24 misiones/condiciones **Blitz** sin texto de reglas en data.json (no están en los PDFs AMG disponibles; solo existe la rejilla de despliegue); los valores de VP los audita `main_audit.js`.
+
+## Oráculo 242 — Battleforces
+`audit/oracle242/bfcov_oracle.js` (1057 comprobaciones, 18 battleforces): cada unidad y mejora única de `units_en`/`unique_upgrades_en` resuelve a una carta vigente; rangos válidos (incl. `cmdop`, `cmd_min`, números fijos), min≤max, suma de mínimos ≤ 12 y de máximos ≥ 6; ids/nombres únicos. Sin violaciones. UNVERIFIED (3): voladores (`fl`: V-Wing, TIE/ln, X-Wing, Vulture Droid, Fang Fighter…) sin carta de unidad en data (no digitalizados); un nombre resuelto por prefijo (Cassian Andor); puntos totales y legalidad completa los cubren bf.test.js/bfrules.test.js.
