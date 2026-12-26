@@ -1118,3 +1118,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 211 — restricciones de mejoras (modelo independiente)
 `audit/oracle211/restr_oracle.js` (80 376 comprobaciones): modelo propio de `restr` (include.unit/title/rank/def/kw, exclude.unit, override.unit, or) frente a `Army.upgradeAllowed` en 72 576 pares mejora×unidad y frente a `Army.validate` (7 483 casos). Sin violaciones. UNVERIFIED (LIST=1): 94 mejoras con restricciones por type/faction/alignment/aff/slot (las cubre army.test.js), mejoras retiradas (Pao, Bistan, A-300, Electrostaff Guard: sus unidades ya no existen/son old) y las de nombre de tipo (Command Control Array, Adaptive Combat Network).
+
+## Oráculo 212 — estabilidad de partidas completas
+`audit/oracle212/stability_oracle.js` (G=40 partidas easy/medium/hard, ~235 acciones de media): la IA nunca propone una acción rechazada, sin excepciones en IA ni motor, toda partida termina, PV/rondas/coordenadas finitos, estado JSON estable sin NaN, determinismo por semilla. Sin violaciones. UNVERIFIED: cobertura limitada a G partidas por ejecución (G=n para más).
