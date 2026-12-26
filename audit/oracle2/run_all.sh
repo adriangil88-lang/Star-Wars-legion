@@ -294,3 +294,4 @@ cd ../oracle280 && node errata_engine_oracle.js | tail -3
 cd ../oracle281 && node errata_en_oracle.js | tail -3
 cd ../oracle282 && node pts_oracle.js | tail -3
 cd ../oracle283 && node rulesidx_oracle.js | tail -3
+cd ../oracle284 && node calamity_oracle.js | tail -3
