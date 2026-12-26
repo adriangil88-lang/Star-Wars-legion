@@ -310,3 +310,4 @@ cd ../oracle297 && node models3d_oracle.js | tail -3
 cd ../oracle298 && node pack_oracle.js | tail -3
 cd ../oracle299 && node shell_oracle.js 2>/dev/null | tail -3
 cd ../oracle300 && node sw_offline_oracle.js | tail -3
+cd ../oracle301 && node specops_data_oracle.js | tail -3
