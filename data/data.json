@@ -30336,7 +30336,7 @@
    ],
    "pip": 1,
    "units": "DARTH VADER",
-   "txt": "This Round, Darth Vader gains the following free action. [free action] Choose another Trooper unit within Range 1. Place the chosen unit's unit leader on the battlefield within Range ½ and within Height 1 of its current position. Then place the rest of the chosen unit in cohesion with the unit leader. Then, if it is an enemy unit, roll 1 white defense die for each miniature in the unit. That unit suffers 1 Wound for each block or surge result in the roll.",
+   "txt": "This Round, Darth Vader gains the following free action. [free action] Choose another Trooper unit within Range 1. Place the chosen unit's unit leader on the battlefield within Range ½ and within Height 1 of its current position. Then place the rest of the chosen unit in cohesion with the unit leader. Finally, if it is an enemy unit, roll 1 white defense die for each miniature in the unit. That unit suffers 1 Wound for each block or surge result in the roll.",
    "req": "DARTH VADER",
    "weapons": null,
    "note": "Carta oficial AMG; texto verificado contra la imagen de la carta (iconos de rango leídos de la imagen); efecto aún no automatizado",
@@ -30347,7 +30347,7 @@
    "txt_fixed": true,
    "amg": false,
    "amgSrc": null,
-   "txt_es": "Esta Ronda, Darth Vader gana la siguiente acción gratuita. [acción gratuita] Elige otra unidad Trooper a Alcance 1. Coloca al líder de la unidad elegida en el campo de batalla a Alcance ½ y a Altura 1 de su posición actual. Luego coloca el resto de la unidad elegida en cohesión con el líder. Después, si es una unidad enemiga, tira 1 dado blanco de defensa por cada miniatura de la unidad. Esa unidad sufre 1 Herida por cada resultado de bloqueo o de surge de la tirada."
+   "txt_es": "Esta Ronda, Darth Vader gana la siguiente acción gratuita. [acción gratuita] Elige otra unidad Trooper a Alcance 1. Coloca al líder de la unidad elegida en el campo de batalla a Alcance ½ y a Altura 1 de su posición actual. Luego coloca el resto de la unidad elegida en cohesión con el líder. Por último, si es una unidad enemiga, tira 1 dado blanco de defensa por cada miniatura de la unidad. Esa unidad sufre 1 Herida por cada resultado de bloqueo o de surge de la tirada."
   },
   {
    "i": 73,
@@ -31779,7 +31779,7 @@
    ],
    "pip": 3,
    "units": "HAN SOLO & 2 UNITS",
-   "txt": "When this card is revealed, you may discard it to return an opponent’s Command Card to their Command Hand and return to the Select Command Card step. That opponent cannot select the Command Card that was returned to their Command Hand.",
+   "txt": "When this card is revealed, you may discard it to return an opponent’s Command Card to their Command Hand and return to the Select and Play Command Cards step. That opponent cannot select the Command Card that was returned to their Command Hand.",
    "req": "HAN SOLO, UNORTHODOX GENERAL",
    "weapons": null,
    "note": "Carta oficial AMG (PDF); texto por OCR, iconos de rango sin leer; efecto aún no automatizado",
@@ -31790,7 +31790,7 @@
    "amg": true,
    "amgSrc": "cmd_rebel-3",
    "amgChk": "imagen v1.2",
-   "txt_es": "Cuando se revela esta carta, puedes descartarla para devolver una Carta de Mando del oponente a su Mano de Mando y volver al paso de Seleccionar Carta de Mando. Ese oponente no puede seleccionar la Carta de Mando que se devolvió a su Mano de Mando."
+   "txt_es": "Cuando se revela esta carta, puedes descartarla para devolver una Carta de Mando del oponente a su Mano de Mando y volver al paso de Seleccionar y Jugar Cartas de Mando. Ese oponente no puede seleccionar la Carta de Mando que se devolvió a su Mano de Mando."
   },
   {
    "i": 135,
@@ -34792,7 +34792,7 @@
    "mode": "standard",
    "kind": "deployment",
    "name": "CONTACT, CONTACT!",
-   "txt": "Setup: Place 5 Listening Posts (POI) as shown on the Contact, Contact! Map Card. Special Rules: Units Contesting 1 or more Listening Posts have Precise 1. Scoring: Starting in the second Round, during each End Phase, players score 1 VP for each Listening Post they Secure within allied Territory or completely within Contested Territory and 2 VP for each Listening Post they Secure in enemy Territory.",
+   "txt": "Setup: Place 5 Listening Posts (POI) as shown on the Contact, Contact! Map Card. Special Rules: Units Contesting 1 or more Listening Posts have Precise 1. Scoring: Starting in the second Round, during each End Phase, players score 1 VP for each Listening Post they Secure within allied Territory or completely within Contested Territory and 2 VP for each Listening Post they Secure within enemy Territory.",
    "note": null,
    "zone": [
     [
