@@ -26,6 +26,6 @@ for(let g=0;g<300;g++){const fa=FAC[g%5],pool=unitsOf(fa);let defs=undefined;if(
  chk('H8 g'+g+': cada carta pide un número de unidades >0 (1–4 o «EACH ELIGIBLE UNIT»)',defs||cs.every(c=>/^\s*([1-4]\b|EACH\b)/.test(c.units||'')));
  if(defs)withArmy++}
 // distintas semillas dan distintas manos (la IA no es siempre igual)
-{const hs=new Set();for(let s=1;s<=30;s++)hs.add(JSON.stringify(AI.buildHand(D,'Rebel',AI.mk(s))));chk('V1 30 semillas dan al menos 10 manos distintas ('+hs.size+')',hs.size>=10)}
+{const hs=new Set();for(let s=1;s<=30;s++)hs.add(JSON.stringify(AI.buildHand(D,'Rebel',AI.mk(s))));chk('V1 30 semillas dan al menos 6 manos distintas ('+hs.size+') [sin ejército solo caben cartas sin unidad exigida (#62)]',hs.size>=6)}
 U.push('no se verifica que las cartas nombradas ("1 LUKE SKYWALKER", requisitos de ejército) cuadren con el ejército (lo cubren los oráculos de cartas de mando); manos con '+full+'/300 completas');
 console.log('ORÁCULO 351 (ai.mk RNG y ai.buildHand): '+N+' comprobaciones');console.log(V.length?'VIOLACIONES '+V.length:'SIN VIOLACIONES');V.slice(0,10).forEach(x=>console.log(' ',x));console.log('UNVERIFIED: '+U.length);
