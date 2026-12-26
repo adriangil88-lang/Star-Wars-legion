@@ -344,3 +344,4 @@ cd ../oracle331 && node cohesion_oracle.js | tail -3
 cd ../oracle332 && node place_oracle.js | head -3
 cd ../oracle333 && node geom_oracle.js | tail -3
 cd ../oracle334 && node sil_notch_oracle.js | tail -3
+cd ../oracle335 && node bespin_oracle.js | tail -3
