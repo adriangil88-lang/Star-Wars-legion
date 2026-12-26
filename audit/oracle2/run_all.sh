@@ -232,3 +232,4 @@ cd ../oracle218 && node dupcards_oracle.js | tail -3
 cd ../oracle219 && node dice_oracle.js | tail -3
 cd ../oracle220 && node geometry_oracle.js | tail -3
 cd ../oracle221 && node bases_oracle.js | tail -3
+cd ../oracle222 && node los_oracle.js | tail -3

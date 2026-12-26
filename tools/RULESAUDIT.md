@@ -1148,3 +1148,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 221 — peanas y campo
 `audit/oracle221/bases_oracle.js` (503 comprobaciones): toda unidad vigente tiene base conocida, tabla de diámetros/rectángulos (27/50/70/100/120/150 mm, long 100×175, snail 100×200), `baseShape` (lados, centro, orientación, rotación), `baseKey` medium+Vehicle, `gap` simétrico/contacto, campos (standard 72×36, skirmish/recon 36×36), mapas y POI dentro del campo. Sin violaciones. UNVERIFIED (1): los mm de las peanas vienen de la tabla del mod TTS.
+
+## Oráculo 222 — línea de visión y cobertura
+`audit/oracle222/los_oracle.js` (173 comprobaciones): LOS sin terreno y con muros altos/bajos/laterales construidos a mano, simetría A↔B con 150 terrenos aleatorios, obscured con muro cercano/lejano, coverOf heavy vs light. Sin violaciones. UNVERIFIED (1): efecto de los POI como obstáculo y «tocar terreno» solo se comprueban indirectamente (oráculos de misión).
