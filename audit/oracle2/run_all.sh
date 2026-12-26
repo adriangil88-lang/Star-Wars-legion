@@ -347,3 +347,4 @@ cd ../oracle334 && node sil_notch_oracle.js | tail -3
 cd ../oracle335 && node bespin_oracle.js | tail -3
 cd ../oracle336 && node cat_oracle.js | head -3
 cd ../oracle337 && node models_oracle.js | head -3
+cd ../oracle338 && node pack_oracle.js | head -3
