@@ -257,3 +257,4 @@ cd ../oracle243 && node bfarmy_oracle.js | tail -3
 cd ../oracle244 && node oldstate_oracle.js | tail -3
 cd ../oracle245 && node upgrades_oracle.js | tail -3
 cd ../oracle246 && node imgguard_oracle.js | tail -3
+cd ../oracle247 && node restr_oracle.js | tail -3
