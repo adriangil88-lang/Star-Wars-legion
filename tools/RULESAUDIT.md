@@ -1618,3 +1618,6 @@ Sin verificar (límite): la restricción geométrica «no a Range 2 de todas las
 Verificados sin fallos: Tempest (Scout 2 a Vehicles, apartar 1 SF/Support, sin Supresión menos con Commander a Range 3 y sin Comms), Ohnaka (Eyes on the Prize: Relentless a Trooper), Wookiee (Transport a Raddaugh), RRF (BX Infiltrate), Bright Tree (Allies of Convenience a Commander Rebel; Ewok −1 Supresión), Compel al nombrar Commander (Stormbn).
 Oráculo 37 mantiene sus 12 violaciones preexistentes (datos de cartas de mando: factions/pips/fichas), no relacionadas.
 Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage por pips/tercer Movimiento) y Blizzard/Echo/Sepinv (Field Commander) quedan por modelo independiente.
+
+## Oráculo 372 — 224th Armored Division (DOC61 p.2, leída como imagen)
+`audit/oracle372/a224_oracle.js` (~1 080 comprobaciones/seed; SEED 372/1/2/3 limpias, MUT=a 57 violaciones): 2 fichas Trench propias en Resolve Setup Effects, hasta 2 Trooper aliados con Prepared Position (+1 Aim) o ganándola, obligación de desplegar a Range ½ del Trench, cobertura pesada solo con todas las miniaturas a Range ½. Sin bugs reales nuevos (total 54). UNVERIFIED: 1 (que el Trooper desplegado respete Range ½ en la colocación real, solo se verifica la bandera trenchDep).

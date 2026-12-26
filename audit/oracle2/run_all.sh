@@ -377,3 +377,4 @@ cd ../oracle364 && node toursval_oracle.js | tail -3
 cd ../oracle369 && node mandoaff_oracle.js | tail -3
 cd ../oracle370 && node mandodyn_oracle.js | tail -3
 cd ../oracle371 && node bfgame_oracle.js | tail -3
+cd ../oracle372 && node a224_oracle.js | tail -3
