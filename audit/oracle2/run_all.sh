@@ -387,3 +387,4 @@ cd ../oracle378 && node ccarmy_oracle.js | tail -3
 cd ../oracle379 && node echofc_oracle.js | tail -3
 cd ../oracle380 && node probe_oracle.js | tail -3
 cd ../oracle381 && node irreg_oracle.js | tail -3
+cd ../oracle382 && node bfranks_oracle.js | tail -3

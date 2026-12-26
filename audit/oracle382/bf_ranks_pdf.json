@@ -1,0 +1,1626 @@
+{
+"212": {
+"page": 1,
+"std": {
+"Commander": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander units. "
+},
+"Operative": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Operative unit. "
+},
+"Corps": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Heavy": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1–3 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander units. "
+},
+"Operative": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Operative unit. "
+},
+"Corps": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1–3 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Special Forces": {
+"rng": [
+0,
+2
+],
+"txt": "Each army must include up to 2 Special Forces units. "
+},
+"Heavy": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. 212 ATTACK BATTALION "
+}
+}
+},
+"a224": {
+"page": 2,
+"std": {
+"Commander/Operative": {
+"rng": [
+1,
+5
+],
+"txt": "Each army must include 1–5 Commander and Operative units. At least 1 unit must be a Commander unit. "
+},
+"Corps": {
+"rng": [
+4,
+7
+],
+"txt": "Each army must include 4–7 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+5
+],
+"txt": "Each army may include up to 5 Support units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander/Operative": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Commander and Operative units. At least 1 unit must be a Commander unit. "
+},
+"Corps": {
+"rng": [
+3,
+5
+],
+"txt": "Each army must include 3–5 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+4
+],
+"txt": "Each army may include up to 4 Support units. "
+},
+"Special Forces": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Special Forces units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. 224 ARMORED DIVISION "
+}
+}
+},
+"501": {
+"page": 3,
+"std": {
+"Commander/Operative": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander and Operative units. At least 1 unit must be a Commander unit. "
+},
+"Corps": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Corps units. "
+},
+"Special Forces": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Special Forces units. "
+},
+"Support": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander": {
+"rng": [
+1,
+1
+],
+"txt": "Each army must include 1 Commander unit and up to 1 Operative unit. "
+},
+"Operative": {
+"rng": [
+0,
+1
+],
+"txt": "Each army must include 1 Commander unit and up to 1 Operative unit. "
+},
+"Corps": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Corps units. "
+},
+"Special Forces": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Special Forces units. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 1–2 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. 501 LEGION "
+}
+}
+},
+"blizzard": {
+"page": 4,
+"std": {
+"Commander": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander units. "
+},
+"Corps": {
+"rng": [
+3,
+6
+],
+"txt": "Each army must include 3–6 Corps units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include 0–3 Special Forces units. "
+},
+"Support": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander units. "
+},
+"Corps": {
+"rng": [
+2,
+4
+],
+"txt": "Each army must include 2–4 Corps units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include 0–3 Special Forces units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include 0–3 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. BLIZZ ARD FORCE "
+}
+}
+},
+"brighttree": {
+"page": 5,
+"std": {
+"Commander/Operative": {
+"rng": [
+1,
+5
+],
+"txt": "Each army must include 1–5 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Corps": {
+"rng": [
+3,
+6
+],
+"txt": "Each army must include 3–6 Corps units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+}
+},
+"recon": {
+"Commander/Operative": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Corps": {
+"rng": [
+2,
+4
+],
+"txt": "Each army must include 2–4 Corps units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. BRIGHT TREE VILL AGE "
+}
+}
+},
+"custclone": {
+"page": 7,
+"std": {
+"Commander": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander units. "
+},
+"Operative": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Operative units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Corps": {
+"rng": [
+3,
+6
+],
+"txt": "Each army must include 3–6 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander units. "
+},
+"Operative": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Operative unit. "
+},
+"Special Forces": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Special Forces units. "
+},
+"Corps": {
+"rng": [
+2,
+4
+],
+"txt": "Each army must include 2–4 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. At the end of each enemy unit’s Activation, allied Jedi Knight General units that do not have a facedown Order token g"
+}
+}
+},
+"echo": {
+"page": 8,
+"std": {
+"Commander/Operative": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Corps": {
+"rng": [
+3,
+6
+],
+"txt": "Each army must include 3–6 Corps units. "
+},
+"Support": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander/Operative": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1–3 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Corps": {
+"rng": [
+2,
+4
+],
+"txt": "Each army must include 2–4 Corps units. "
+},
+"Support": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1–3 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. "
+}
+}
+},
+"expdroids": {
+"page": 9,
+"std": {
+"Commander": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander units. "
+},
+"Corps": {
+"rng": [
+3,
+6
+],
+"txt": "Each army must include 3–6 Corps units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander": {
+"rng": [
+1,
+1
+],
+"txt": "Each army must include 1 Commander unit. "
+},
+"Corps": {
+"rng": [
+2,
+4
+],
+"txt": "Each army must include 2–4 Corps units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Support": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Support unit. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. EXPERIMENTAL DROIDS "
+}
+}
+},
+"remnant": {
+"page": 10,
+"std": {
+"Commander/Operative": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Corps": {
+"rng": [
+3,
+6
+],
+"txt": "Each army must include 3–6 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander/Operative": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Corps": {
+"rng": [
+2,
+4
+],
+"txt": "Each army must include 2–4 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Support unit. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. "
+}
+}
+},
+"irreg": {
+"page": 11,
+"std": {
+"Operative": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1-4 Operative units "
+},
+"Corps": {
+"rng": [
+1,
+6
+],
+"txt": "Each army must include 1-6 Corps units. "
+},
+"Special Forces": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1-3 Special Forces units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1-3 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Operative": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1-2 Operative units "
+},
+"Corps": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1-4 Corps units. "
+},
+"Special Forces": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1-2 Special Forces units. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Support units. "
+},
+"Heavy": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1-2 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. "
+}
+}
+},
+"mando": {
+"page": 13,
+"std": {
+"Commander": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1-2 Commander units "
+},
+"Operative": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Operative units "
+},
+"Corps": {
+"rng": [
+2,
+6
+],
+"txt": "Each army must include 2-6 Corps units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander/Operative": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1-3 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Corps": {
+"rng": [
+2,
+4
+],
+"txt": "Each army must include 2-4 Corps units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. "
+}
+}
+},
+"ohnaka": {
+"page": 14,
+"std": {
+"Operative": {
+"rng": [
+1,
+1
+],
+"txt": "Each army must include 1 Operative. "
+},
+"Corps": {
+"rng": [
+3,
+6
+],
+"txt": "Each army must include 3-6 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+2,
+4
+],
+"txt": "Each army must include 2-4 Heavy units. "
+}
+},
+"recon": {
+"Operative": {
+"rng": [
+1,
+1
+],
+"txt": "Each army must include 1 Operative. "
+},
+"Corps": {
+"rng": [
+2,
+5
+],
+"txt": "Each army must include 2-5 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Support units. "
+},
+"Heavy": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1-3 Heavy units. "
+}
+}
+},
+"rrf": {
+"page": 15,
+"std": {
+"Commander/Operative": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1–3 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Corps": {
+"rng": [
+3,
+3
+],
+"txt": "Each army must include 3 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander/Operative": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Corps": {
+"rng": [
+1,
+1
+],
+"txt": "Each army must include 1 Corps unit. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. "
+}
+}
+},
+"sepinv": {
+"page": 16,
+"std": {
+"Commander/Operative": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander and Operative units. At least 1 of these units must be a Commander. "
+},
+"Special Forces": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Special Forces units. "
+},
+"Corps": {
+"rng": [
+4,
+8
+],
+"txt": "Each army must include 4–8 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander/Operative": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander and Operative units. At least 1 of these units must be a Commander. "
+},
+"Special Forces": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Special Forces units. "
+},
+"Corps": {
+"rng": [
+2,
+6
+],
+"txt": "Each army must include 2–6 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Support units. "
+},
+"Heavy": {
+"rng": [
+1,
+1
+],
+"txt": "Each army must include 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. "
+}
+}
+},
+"shadow": {
+"page": 17,
+"std": {
+"Commander/Operative": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Commander or Operative units. At least 1 unit must be a Commander. "
+},
+"Special Forces": {
+"rng": [
+0,
+4
+],
+"txt": "Each army may include up to 4 Special Forces units. "
+},
+"Corps": {
+"rng": [
+2,
+6
+],
+"txt": "Each army must include 2–6 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander/Operative": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander or Operative units. At least 1 unit must be a Commander. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Corps": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. "
+}
+}
+},
+"stormbn": {
+"page": 18,
+"std": {
+"Commander": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1–3 Commander units. "
+},
+"Operative": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Operative units. "
+},
+"Corps": {
+"rng": [
+4,
+7
+],
+"txt": "Each army must include 4–7 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Special Forces": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Special Forces units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1–3 Commander units. "
+},
+"Operative": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Operative unit. "
+},
+"Corps": {
+"rng": [
+4,
+6
+],
+"txt": "Each army must include 4–6 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Support units. "
+},
+"Special Forces": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Special Forces units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. "
+}
+}
+},
+"tempest": {
+"page": 19,
+"std": {
+"Commander/Operative": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Special Forces": {
+"rng": [
+2,
+6
+],
+"txt": "Each army must include 2–6 Special Forces units. "
+},
+"Corps": {
+"rng": [
+1,
+3
+],
+"txt": "Each army must include 1–3 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander/Operative": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander and Operative units. At least 1 unit must be a Commander. "
+},
+"Special Forces": {
+"rng": [
+1,
+4
+],
+"txt": "Each army must include 1–4 Special forces units. "
+},
+"Corps": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. "
+}
+}
+},
+"wookiee": {
+"page": 20,
+"std": {
+"Commander": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander units. "
+},
+"Operative": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Operative units. "
+},
+"Special Forces": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Special Forces units. "
+},
+"Corps": {
+"rng": [
+3,
+6
+],
+"txt": "Each army must include 3–6 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+3
+],
+"txt": "Each army may include up to 3 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Heavy units. "
+},
+"Flier": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Flier units. "
+}
+},
+"recon": {
+"Commander": {
+"rng": [
+1,
+2
+],
+"txt": "Each army must include 1–2 Commander units. "
+},
+"Operative": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Operative unit. "
+},
+"Special Forces": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Special Forces units. "
+},
+"Corps": {
+"rng": [
+2,
+4
+],
+"txt": "Each army must include 2–4 Corps units. "
+},
+"Support": {
+"rng": [
+0,
+2
+],
+"txt": "Each army may include up to 2 Support units. "
+},
+"Heavy": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Heavy unit. "
+},
+"Flier": {
+"rng": [
+0,
+1
+],
+"txt": "Each army may include up to 1 Flier unit. "
+}
+}
+}
+}
