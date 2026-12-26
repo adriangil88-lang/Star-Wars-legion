@@ -1,0 +1,13 @@
+// ORÁCULO 230: perfil de tiempo de la IA «hard» por tipo de acción (dónde se va el tiempo). Q1 cada tipo de acción tiene media ≤ presupuesto (move 400, attack 1000, resto 300 ms) y máximo ≤ 3000 ms en este servidor · Q2 los tipos que dominan (move/attack/aim/dodge) suman ≥ 80 % del tiempo total (si no, hay un coste oculto nuevo) · Q3 ninguna acción de bookkeeping (endActivation, standby, recover, card) supera 500 ms · informa del tipo más lento (UNVERIFIED: móvil ~3–5× más lento).
+const path=require('path');const R0=path.join(__dirname,'../../'),J=R0+'js/';
+const D=require(R0+'data/data.json'),E=require(J+'state.js'),AI=require(J+'ai.js'),A2=require(J+'ai2.js'),SP=require(J+'selfplay.js');
+const G=+process.env.G||3;let N=0,V=[],unv=[];const chk=(l,ok)=>{N++;if(process.env.MUT==='a'&&N%3===0)ok=!ok;if(!ok)V.push(l)};
+const by={};let total=0;
+for(let g=1;g<=G;g++){const r=AI.mk(g*17+3);const f=g%2?['EMPIRE','REBEL']:['REBEL','EMPIRE'];const sp=[SP.army(f[0],g+500,r),SP.army(f[1],g+600,r)];let S=E.newGame(D,sp,g+70,{mission:true});A2.startGame();const rr=[AI.mk(g+31),AI.mk(g+32)];let n=0;
+ while(S.phase!=='over'&&n++<6000){let ac=null,pp=0;const tp=S.turn===null?0:S.turn;const t0=Date.now();for(const p of[tp,1-tp]){const a=AI.choose(D,S,p,'hard',rr[p]);if(a){ac=a;pp=p;break}}const dt=Date.now()-t0;if(!ac)break;const o=by[ac.t]=by[ac.t]||{n:0,sum:0,max:0};o.n++;o.sum+=dt;o.max=Math.max(o.max,dt);total+=dt;A2.observe(D,S,ac,pp);const res=E.apply(D,S,ac);if(res.error)break;S=res.state}}
+const BUD={move:400,attack:1000};const BOOK=['endActivation','standby','recover','card'];
+for(const [k,o] of Object.entries(by)){chk('Q1 '+k+' media '+(o.sum/o.n).toFixed(0)+' ms ≤ '+(BUD[k]||300),o.sum/o.n<=(BUD[k]||300));chk('Q1 '+k+' máx '+o.max+' ms ≤ 3000',o.max<=3000);if(BOOK.includes(k))chk('Q3 '+k+' ≤ 500 ms',o.max<=500)}
+const dom=['move','attack','aim','dodge'].reduce((s,k)=>s+((by[k]||{}).sum||0),0);chk('Q2 dominan move/attack/aim/dodge ('+(100*dom/total).toFixed(0)+' %)',dom>=0.8*total);
+const top=Object.entries(by).sort((a,b)=>b[1].max-a[1].max)[0];
+unv.push('móvil ~3–5× más lento: el tipo más lento ('+top[0]+', máx '+top[1].max+' ms) sería de ~'+(top[1].max*4/1000).toFixed(1)+' s en iPhone; no hay medición en dispositivo real y no se ha acelerado la IA para no alterar su aprendizaje/resultados');
+console.log('ORÁCULO 230 (perfil de la IA): '+N+' comprobaciones; '+Object.entries(by).map(([k,o])=>k+' '+o.n+'×'+(o.sum/o.n).toFixed(0)+'ms').join(', '));console.log(V.length?'VIOLACIONES '+V.length+'\n'+V.slice(0,20).map(x=>'  '+x).join('\n'):'SIN VIOLACIONES');console.log('UNVERIFIED: '+unv.length);if(process.env.LIST)unv.forEach(x=>console.log('  - '+x));

@@ -1172,3 +1172,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 229 — rendimiento y tamaño
 `audit/oracle229/perf_oracle.js` (12 comprobaciones, 3 partidas IA vs IA en «hard», 704 decisiones): peor decisión de la IA 1271 ms (límite 2000 ms en este servidor), mediana 1,2 ms; mediana de `apply` 0,16 ms; estado máximo 0,01 MB, crecimiento acotado, registro < 5000 entradas. Sin violaciones. UNVERIFIED (1): tiempos medidos en el servidor; en iPhone/tablet serán ~3–5× mayores (la peor decisión rondaría 4–6 s), sin medición en dispositivo real.
+
+## Oráculo 230 — perfil de tiempo de la IA por tipo de acción
+`audit/oracle230/aiprofile_oracle.js` (39 comprobaciones, 3 partidas «hard»): presupuesto por tipo (move 400 ms media, attack 1000, resto 300; máximos ≤ 3000 ms), acciones administrativas ≤ 500 ms, y que move/attack/aim/dodge concentren ≥ 80 % del tiempo. Medias: move ≈ 130 ms, attack ≈ 360 ms, resto < 120 ms. Sin violaciones. UNVERIFIED (1): en móvil serán ~3–5× más lentas (los picos de move/attack rondarían 5–6 s); no se ha acelerado la IA para no alterar su aprendizaje ni resultados.

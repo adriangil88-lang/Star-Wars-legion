@@ -240,3 +240,4 @@ cd ../oracle226 && node offline_oracle.js | tail -3
 cd ../oracle227 && node replay_oracle.js | tail -3
 cd ../oracle228 && node ui_text_oracle.js | tail -3
 cd ../oracle229 && node perf_oracle.js | tail -3
+cd ../oracle230 && node aiprofile_oracle.js | tail -3
