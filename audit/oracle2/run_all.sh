@@ -328,3 +328,4 @@ cd ../oracle315 && node sohtml_oracle.js | tail -3
 cd ../oracle316 && node sohtml_ux_oracle.js | tail -3
 cd ../oracle317 && node a11y_oracle.js | tail -3
 cd ../oracle318 && node snapshot_oracle.js | tail -3
+cd ../oracle319 && node spanish_cov_oracle.js | tail -3
