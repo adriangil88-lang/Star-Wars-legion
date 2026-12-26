@@ -363,3 +363,4 @@ cd ../oracle350 && node opp_oracle.js | tail -3
 cd ../oracle351 && node hand_oracle.js | tail -3
 cd ../oracle352 && node selfplay_oracle.js | tail -3 # ~2 min
 cd ../oracle353 && node contest_oracle.js | tail -3
+cd ../oracle354 && node panic_oracle.js | tail -3
