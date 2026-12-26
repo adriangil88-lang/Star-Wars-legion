@@ -1621,3 +1621,6 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 
 ## Oráculo 372 — 224th Armored Division (DOC61 p.2, leída como imagen)
 `audit/oracle372/a224_oracle.js` (~1 080 comprobaciones/seed; SEED 372/1/2/3 limpias, MUT=a 57 violaciones): 2 fichas Trench propias en Resolve Setup Effects, hasta 2 Trooper aliados con Prepared Position (+1 Aim) o ganándola, obligación de desplegar a Range ½ del Trench, cobertura pesada solo con todas las miniaturas a Range ½. Sin bugs reales nuevos (total 54). UNVERIFIED: 1 (que el Trooper desplegado respete Range ½ en la colocación real, solo se verifica la bandera trenchDep).
+
+## Oráculo 373 — Imperial Remnant en partida (DOC61 p.10, imagen)
+`audit/oracle373/remnant_oracle.js` (~490 comprobaciones/seed; seeds 373/1/2/3 limpias, MUT=a detecta): Commander nominado solo da Órdenes a unidades a Range 2 (contraste con ejército sin Remnant), Independent: Aim 1 or Dodge 1 para unidades sin desplegar o sin Commander aliado a Range 2, el Coraje efectivo de Pánico solo usa el Commander aliado a Range 2. Sin bugs reales (total 54). UNVERIFIED: (1) si el propio Commander cuenta como "Commander aliado a Range 2" de sí mismo (el motor no: gana Independent); (2) el icono del texto se leyó como Commander, no Commander/Operative.
