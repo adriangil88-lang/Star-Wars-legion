@@ -224,3 +224,4 @@ cd ../oracle210 && node upgrades_oracle.js | tail -3
 cd ../oracle211 && node restr_oracle.js | tail -3
 cd ../oracle212 && node stability_oracle.js | tail -3
 cd ../oracle213 && node faq_oracle.js | tail -3
+cd ../oracle214 && node pips_oracle.js | tail -3

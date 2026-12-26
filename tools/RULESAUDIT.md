@@ -1124,3 +1124,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 213 — faq.json vs data.json / kw_es.json
 `audit/oracle213/faq_oracle.js` (~1000 comprobaciones): las 189 cartas de mando de faq.cards frente a data.commands (existencia, pips, units, texto) y las keywords del FAQ frente a kw_es. **Fallo real 19 (dato): «I Make the Rules Now» tenía 2 pips en data y la imagen oficial muestra 3 (carta retirada; corregido).** Verificado contra imagen que data.units es correcto en Air Support, Orbital Strike y For the Cause (el FAQ trae OCR con «?»). UNVERIFIED (LIST=1, ~100): textos del FAQ con OCR/edición anterior distintos de data (prevalece el más reciente), cartas con icono ilegible y keywords del FAQ sin uso en unidades ni ES.
+
+## Oráculo 214 — pips de cartas de mando vs imagen (OpenCV)
+`audit/oracle214/pips_oracle.js` + `pips_detect.py` (507 comprobaciones): cuenta los círculos de la esquina de cada una de las 252 imágenes de cartas de mando y los compara con `pip` de datos. 249 coinciden automáticamente (habría detectado el fallo 19); 3 cartas de estilo antiguo blanco (YHWARGGH…, MROWGH…, I Make the Rules Now) verificadas a ojo. UNVERIFIED: Assault y Not Out of it Yet sin imagen.
