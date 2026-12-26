@@ -47,7 +47,7 @@ const all=(arr,f,id,m)=>{ck(id+'0',arr.length>0,m+': carta no encontrada');arr.f
 for(const[nm,t]of[['Boba Fett','Daimyo of Mos Espa'],['Boba Fett','Infamous Bounty Hunter'],['Gar Saxon','Militant Commander'],['Sabine Wren','Explosive Artist']])all(U(nm,t),u=>u.type==='Mandalorian Trooper',  'E1','tipo Mandalorian Trooper '+nm+' '+t);
 all(U('Mandalorian Super Commandos'),u=>u.type==='Mandalorian Trooper','E1','tipo Super Commandos');
 for(const c of['Change of Plans','Reckless Diversion','Sorry About the Mess'])all(C(c),x=>/Han Solo, Unorthodox General/i.test(x.req||''),'E2','restricción «Han Solo, Unorthodox General» en '+c);
-all(C('Change of Plans'),x=>/you may discard it to return an opponent.s Command Card to their Command Hand and return to the Select Command Card step/i.test(x.txt),'E3','Change of Plans primera frase');
+all(C('Change of Plans'),x=>/you may discard it to return an opponent.s Command Card to their Command Hand and return to the Select and Play Command Cards step/i.test(x.txt),'E3','Change of Plans primera frase');
 const B=nm=>D.battle.filter(b=>b.name.toLowerCase()===nm.toLowerCase());
 all(B('Coordinated Strike'),x=>/Each unit gains Coordinate: Clone Trooper or Coordinate: Vehicle this Round\./.test(x.txt),'E4','Coordinated Strike frase final');
 for(const c of['I Am a Jedi','You Serve Your Master Well'])all(C(c),x=>/Luke Skywalker, Jedi Knight/i.test(x.req||''),'E5','restricción Luke Skywalker, Jedi Knight en '+c);

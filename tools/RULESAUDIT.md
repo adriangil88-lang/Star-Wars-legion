@@ -1596,3 +1596,9 @@ Pendientes revisados en otras BF (sin verificar, límites): Ohnaka (nº de WLO-5
 ## Oráculo 367 — barrido de regresión de los oráculos que usan Army.validate
 Tras los cambios #46–#52 en `js/army.js` se reejecutaron los 28 oráculos que llaman a `validate`. Único efecto: el oráculo 180 (Creedless) construía un ejército de Mando sin Comandante/Operativo Creedless, que ahora el motor rechaza correctamente (regla #51); se corrigió el modelo del oráculo (añade un Mandalorian Leader). Los oráculos 20 (87), 243, 27 y 279 (1 cada uno) ya tenían las mismas violaciones con la versión anterior de army.js (no son regresiones; son los puntos documentados de esos oráculos). Revisadas sin hallazgos: Imperial Remnant (Corps compartidos, sin destacamentos, mejoras Heavy Weapon), Ohnaka (WLO-5 ≤ Weequay), Custom Clone (Jedi Knight General obligatorio 1/1, máx Commander 2) y play.js BFOF (o.bf solo al jugador 0: es el humano en local; en red el invitado trae su ejército construido).
 Límite: oráculo 73 y otros muy lentos de run_all.sh no se pudieron esperar en primer plano (barrido completo >15 min).
+
+## Oráculo 368 — triaje de las violaciones preexistentes (oráculos 20, 243, 27, 279)
+Las 90 violaciones que arrastraban eran fallos de MODELO de los oráculos, no del motor; ya sin violaciones:
+- 20 (87) y 243 (1): esperaban que Bright Tree Village rechazara unidades Mercenary; DOC61 p.5 dice «may take any number of Mercenary units» (y el motor ya lo implementa desde #44). Los oráculos excluyen ahora las Mercenary en Bright Tree.
+- 27 (1) y 279 (1): buscaban el texto «Select Command Card step» en Change of Plans, pero la errata oficial (Errata Reference 12.01.2026) dice «Select and Play Command Cards step», que es lo que tienen los datos. Corregida la expresión; la restricción «Han Solo, Unorthodox General» también coincide.
+Sin cambios en el motor.

@@ -86,7 +86,7 @@ for(const {p,b} of pairs){const E=expUnits[b.id];const ent=[];for(const rk in E)
  for(const u of ALLU){const base=u.name.replace(/\s*\(CotW\)$/,'');if(b.id==='custclone'||b.id==='mando')continue;
   const strike=u.title==='Strike Team';
   const inPdf=ent.some(e=>{if(nm(e.name)!==nm(base))return false;const real=e.paren&&ALLU.some(x=>nm(x.name)===nm(e.name)&&nm(x.title||'')===nm(e.paren));if(real)return nm(e.paren)===nm(u.title||'');return !strike||/strike team/i.test(e.paren||'')});
-  const special=(u.kw||[]).includes('Special Issue: '+b.name);
+  const special=(u.kw||[]).includes('Special Issue: '+b.name)||(b.id==='brighttree'&&Army.isMerc(u)); // Bright Tree Village: «any number of Mercenary units» (DOC61 p.5)
   if(inPdf&&!u.title&&allDataEntries(b).some(x=>nm(x.name)===nm(base)&&x.title)&&ent.every(e=>nm(e.name)!==nm(base)||!e.paren)){if(!Army.bfAllows(D,b.id,u,{}))UNVERIFIED.push(`${b.id}: el PDF lista «${base}» sin título y los datos exigen el título «${allDataEntries(b).find(x=>nm(x.name)===nm(base)).title}» (la carta sin título queda excluida)`);cases++}
   else if(inPdf)ok(Army.bfAllows(D,b.id,u,{}),'UNIT-ALLOW',`${b.id}: «${u.name}» (${u.title||'-'}) permitida por PDF y rechazada por bfAllows`);
   else if(!special)ok(!Army.bfAllows(D,b.id,u,{}),'UNIT-DENY',`${b.id}: «${u.name}» (${u.title||'-'}, ${u.rank}) NO está en el PDF y bfAllows la acepta`)}}

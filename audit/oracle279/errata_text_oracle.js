@@ -14,7 +14,7 @@ const df=un.filter(u=>(u.weapons||[]).some(w=>w.n==='DF-90 Mortar'));chk('E2 exi
 const one=(arr,n)=>arr.filter(x=>x.name===n);
 const t=(arr,n)=>one(arr,n).map(x=>x.txt||'').join(' ');
 chk('E3 Trusted Agent: sin importar la afiliación',/regardless of Affiliation/i.test(t(up,'Trusted Agent')));
-chk('E4 Change of Plans: vuelve al paso Select Command Card',/return to the Select Command Card step/.test(t(cm,'Change of Plans')));
+chk('E4 Change of Plans: vuelve al paso Select Command Card',/return to the Select and Play Command Cards step/.test(t(cm,'Change of Plans')));
 chk('E4b Change of Plans existe una carta de mando',one(cm,'Change of Plans').length>=1);
 const ic=t(up,'Insatiable Curiosity');chk('E5 Insatiable Curiosity: Heavy Weapon o Personnel',/Heavy Weapon or Personnel/.test(ic));chk('E5b non-unique or limited',/non-unique or limited/.test(ic));
 const es=t(up,'Emergency Stims');chk('E6 Emergency Stims: quita fichas y sufre heridas = nº de fichas',/removes each Wound token from this card and suffers Wounds equal to the number of Wound tokens removed/.test(es));

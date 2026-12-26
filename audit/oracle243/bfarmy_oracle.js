@@ -21,7 +21,7 @@ for(const bf of D.battleforces){cur=bf;const fac=bf.faction&&FAC[bf.faction]||nu
  chk('G1 '+bf.name+' mínimo ('+army.length+' unid.) rechazado: '+errs.slice(0,2).join(' | '),errs.length===0);
  // G3: unidad ajena
  const allowedNames=new Set(Object.values(bf.units_en).flat().map(x=>x.name));
- const outsider=live.find(x=>!allowedNames.has(x.u.name)&&!/Special Issue/i.test(x.u.name)&&(!fac||({REBEL:'Rebel',EMPIRE:'Empire',REPUBLIC:'Republic',SEPARATIST:'Separatist'}[x.u.faction]===fac))&&x.u.rank==='Corps');
+ const outsider=live.find(x=>!allowedNames.has(x.u.name)&&!/Special Issue/i.test(x.u.name)&&(!fac||({REBEL:'Rebel',EMPIRE:'Empire',REPUBLIC:'Republic',SEPARATIST:'Separatist'}[x.u.faction]===fac))&&x.u.rank==='Corps'&&!(bf.id==='brighttree'&&A.isMerc(x.u))); // Bright Tree Village admite cualquier número de Mercenary (DOC61 p.5)
  if(outsider){const r2=A.validate(D,{format:'standard',battleForce:bf.id,faction:fac||undefined,units:army.concat([{id:outsider.i,upgrades:[]}]),limit:2000});chk('G3 '+bf.name+' acepta unidad ajena «'+outsider.u.name+'»',(r2.errors||[]).some(e=>/no está permitida|Special Issue|battle/i.test(e)))}
 }
 unv.push('G4 battleforces no construidos automáticamente: '+skipped.join('; '));
