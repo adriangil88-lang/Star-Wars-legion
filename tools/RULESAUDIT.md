@@ -1202,3 +1202,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 239 — Contraste WCAG AA de la paleta
 `audit/oracle239/contrast_oracle.js` (19 comprobaciones): luminancia relativa WCAG 2.1 calculada de forma independiente; texto principal y atenuado sobre los 4 fondos (mín. 5,63), avisos (--bad, --ok), acento y texto oscuro del botón principal ≥ 4,5. Sin violaciones. UNVERIFIED: no se evalúan los colores literales de js/*.js ni el texto sobre imágenes.
+
+## Oráculo 240 — Contraste de colores literales
+`audit/oracle240/litcontrast_oracle.js` (25 comprobaciones, 23 pares color/fondo literales de index.html y js/*.js; fondos con alfa compuestos sobre --bg): todos ≥ 4,5 (ninguno entre 3 y 4,5). Sin violaciones. UNVERIFIED: heredados, variables CSS y texto sobre imágenes no se evalúan.
