@@ -1630,3 +1630,6 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 
 ## Oráculo 375 — Rapid Interdiction Force en partida (DOC61 p.15, imagen)
 `audit/oracle375/rrf_oracle.js` (~1 300 comprobaciones/seed; seeds 375/1/2/3 limpias, MUT=a detecta): Advantage inicial a cada Heavy Droid Trooper/Vehicle, BX-Series Infiltrate, selección tras revelar cartas (menos pips: hasta 3; igual o más: 1; solo unidades sin Advantage), tercer Move, gasto solo al inicio de la activación (±1 Velocidad o Dodge). Sin bugs reales (total 54). UNVERIFIED: (1) el efecto aplicado de ±1 Velocidad/Dodge al resolver el gasto; (2) «BX-Series cuentan como Corps» en construcción de ejército.
+
+## Oráculo 376 — Custom Clone Battalion en partida (DOC61 p.6-7, imagen)
+`audit/oracle376/custclone_oracle.js` (~2 160 comprobaciones/seed; limpio, MUT=a detecta): At the Ready con Ambush/Push/Assault (y no con otras), Rasgo Assault (Charge a Corps solo At the Ready; Surge a Trooper en Melee al final de su activación), Garrison (candidatas non-Corps Trooper, o cualquiera At the Ready; 1 exacta), Scout (Observe solo tras SF/Operative, o Vehicle At the Ready). Sin bugs reales (total 54). UNVERIFIED: rasgos Jedi Knight (Decisive/Wise/Patient) y Veteran, Garrison Suppression, Scout +Aim con Observation.
