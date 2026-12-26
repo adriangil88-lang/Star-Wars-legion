@@ -262,3 +262,4 @@ cd ../oracle248 && node slots_oracle.js | tail -3
 cd ../oracle249 && G=2 node determinism_oracle.js | tail -3
 cd ../oracle250 && G=1 PER=20 node fuzz_oracle.js | tail -3
 cd ../oracle251 && node saveload_oracle.js | tail -3
+cd ../oracle252 && node netauth_oracle.js | tail -3

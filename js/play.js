@@ -226,7 +226,7 @@ function NET_NOCONF(){return false}
  function netMsgs(){NET.onmsg=m=>{
    if(m.t==='init'&&NET.role==='guest'){H=1;A=0;S=m.S;if(!BD){BD=new root.BoardUI.Board(boardCanvas,D,()=>S,{onPick:onPick});addEventListener('resize',()=>BD.fit())}logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.hideMinis=false;BD.trace=null;BD.fit();log('Partida en línea: juegas con '+S.players[1].faction+' contra '+S.players[0].faction);render()}
    else if(m.t==='st'&&NET.role==='guest'){netFree();S=m.S;(m.ev||[]).forEach(e=>{log(e[0]);if(e[1])annQ.push(e[0])});if(m.tr&&m.tr.p!==H)showTrace(m.tr);BD.draw();render();announce()}
-   else if(m.t==='act'&&NET.role==='host'){const a=m.a;if(!a||a.p!==1){NET.send({t:'err',e:'acción inválida'});return}
+   else if(m.t==='act'&&NET.role==='host'){const a=m.a;if(!a||a.p!==1){NET.send({t:'err',e:'acción inválida'});return}if(a.force&&root.Engine.hasCommander(S,D,1))delete a.force;
      const bfPos=a.uid!==undefined?posOf(a.uid):null;const R=root.Engine.apply(D,S,a);if(R.error){NET.send({t:'err',e:R.error});NET.send({t:'st',S:root.Engine.redact(S,1),ev:[]});return}
      S=R.state;setTrace(a,bfPos);const evs=[];R.events.forEach(e=>{const t=evText(e);if(t){log('Rival: '+t);evs.push([t,isAuto(e)?1:0]);if(isAuto(e))annQ.push(t)}});NET.send({t:'st',S:root.Engine.redact(S,1),ev:evs,tr:mkTrace(a,bfPos)});BD.draw();render();announce()}
    else if(m.t==='cfg'&&NET.role==='guest'){guestCfg=m;guestSetup(m)}
