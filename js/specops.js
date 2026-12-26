@@ -262,7 +262,7 @@ R.rollPriority=(S,rnd)=>{const f=Dice.rollDie(rnd,'atk','black').face;S.prio=f==
 R.control=(S,o)=>{const c=[0,0];for(const u of Object.values(S.units))if(!u.dead&&!u.net&&!u.res&&R.dist(u,{x:o.x,y:o.y,rad:0})<=3)c[u.owner]+=(R.mic(S,u)===2?2:1);return c[0]>c[1]?0:c[1]>c[0]?1:null};
 R.scoreEnd=S=>{if(!S.obj)return;S.obj.forEach((o,i)=>{const c=R.control(S,o);if(c!==null)S.score[c]+=1+(S.prio===i?1:0)})};
 R.winner=S=>{const[a,b]=S.score;if(a>=7||b>=7)return a>b?0:b>a?1:null;return undefined}; // undefined = sigue
-R.endRound=(D,S,rnd)=>{const _sbHad=Object.values(S.units).filter(u=>!u.dead&&u.sb).map(u=>u.id),_keep=[];
+const SPEC_TIE_CAP=12;R.endRound=(D,S,rnd)=>{const _sbHad=Object.values(S.units).filter(u=>!u.dead&&u.sb).map(u=>u.id),_keep=[];
   for(let p=0;p<2;p++)if(R.has(S,p,'Vigilant')){let c=R.alive(S,p).filter(u=>u.ut==='Trooper'&&(u.dodge||0)>0);for(let k=0;k<3&&c.length;k++){const t=R.pick(S,p,'Vigilant: elige una unidad trooper que conserva 1 ficha de esquiva ('+(k+1)+'/3)',c.concat([{id:'-',name:'ninguna',none:true,dodge:0}]),x=>x.none?-1:x.dodge);if(!t||t.none)break;_keep.push(t.id);c=c.filter(x=>x!==t)}}
   for(const u of Object.values(S.units)){if(u.dead)continue;u.done=[];u.sb=false;u.acted=false;u.aim=0;u.dodge=0;u.obs=0;u.surge=0;u.aimedNow=false;u.ord=false;u.freeMove=false;u.uaPending=false;u.ftrPending=false;u.fdPending=false;u.spd3=false;u.obsOnMove=false}
   _keep.forEach(id=>{const u=S.units[id];if(u&&!u.dead)u.dodge=1});for(const id of _sbHad){const u=S.units[id];if(u&&!u.dead&&R.has(S,u.owner,'Guard Duty')&&u.name==='Stormtrooper'){R.gain(typeof S==='undefined'?null:S,u,'aim',1);S.note&&S.note('Guard Duty: '+u.name+' ('+u.id+') gana 1 apuntar')}}
@@ -273,7 +273,8 @@ R.endRound=(D,S,rnd)=>{const _sbHad=Object.values(S.units).filter(u=>!u.dead&&u.
   R.scoreEnd(S);const w=R.winner(S);const [a,b]=S.score;
   if(w!==undefined&&w!==null){S.over=true;S.win=w}
   else if(S.round>=S.max&&a!==b){S.over=true;S.win=a>b?0:1}
-  else if(S.round>=S.max+1){S.over=true;S.win=null} // tras la ronda extra
+  else if(S.round>=S.max+1&&!(a>=7&&b>=7)){S.over=true;S.win=null} // tras la ronda extra (si ambos llegaron a 7 PV empatados la partida sigue hasta que uno supere al otro: Spec-Ops «Winning the game»)
+  else if(S.round>=S.max+SPEC_TIE_CAP){S.over=true;S.win=null} // tope de seguridad (no está en las reglas) para que una partida con empate ≥7 PV eterno acabe
   else if(!R.alive(S,0).length||!R.alive(S,1).length){S.over=true;S.win=R.alive(S,0).length?0:R.alive(S,1).length?1:null}
   S.round++;S.first=1-S.first;if(!S.over&&S.obj&&S.round>=2)R.rollPriority(S,rnd);return S};
 
