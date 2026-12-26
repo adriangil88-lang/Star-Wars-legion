@@ -1184,3 +1184,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 233 — archivos huérfanos
 `audit/oracle233/orphans_oracle.js` (1504 comprobaciones): toda imagen citada está en `pack/idx2.json` (nada que falle sin conexión), las páginas de Tour of Duty cargadas por número (`tod_pNN`) existen en disco e idx2. Sin violaciones. UNVERIFIED (1): 55 imágenes sin uso en `img/` (5,1 MB: `cN.webp` ×38 de cartas de mando antiguas, `gN.webp` ×14, `sN.webp` ×3; 52 están además en idx2) — pendientes de borrar con permiso del usuario. Tamaños: img 138 MB, pack 745 MB, docs 101 MB, models3d 624 MB.
+
+## Oráculo 234 — orden de carga de los scripts
+`audit/oracle234/loadorder_oracle.js` (52 comprobaciones): los 35 scripts de `index.html` (y `specops.html`) se ejecutan en el orden real dentro de un navegador simulado; ninguno lanza excepción al cargarse; los globales de módulo (Geo, Los, Dice, Attack, Mission, Engine, Army, AI, AI2, Tours, Builder) existen; las 280 referencias `root.X`/`window.X` entre scripts apuntan a globales definidos tras la carga. Sin violaciones. UNVERIFIED (3): `window.PlayAPI` se define en ejecución (al abrir «Jugar») y `eventui.js` lo usa tras comprobarlo; `window.Persist` (referenciado por `eventui.js` con guarda) no lo define ningún script (`persist.js` solo expone `PERSIST_READY`): llamada inocua que no hace nada.
