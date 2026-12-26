@@ -1636,3 +1636,6 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 
 ## Oráculo 377 — Custom Clone Battalion, rasgos Jedi Knight y Veteran (DOC61 p.7-8, imagen)
 `audit/oracle377/cctraits_oracle.js` (~4 400 comprobaciones/seed; limpio, MUT=a detecta): Makashi Mastery (Decisive), Aid: Clone Trooper (Wise), Patience (solo tras activaciones enemigas, máx 3, sin Orden boca abajo), Mechanized Infantry, Assault 2, Scout 1 + Observe (suma), Retinue (icono comprobado ampliado: Commander), Precise 1. Sin bugs reales (total 54). UNVERIFIED: efecto real de Lethal 1→Pierce 1 (Decisive, solo se comprueba la marca), Wise/Patient al resolverse, Reinforced (ejército +1 SF/Operative) y la regla Precise de Superior ARC Training (texto no leído).
+
+## Oráculo 378 — Custom Clone Battalion, construcción de ejército (DOC61 p.7-8, imagen)
+`audit/oracle378/ccarmy_oracle.js` (~250 comprobaciones/seed; limpio, MUT=a detecta): Reinforced (+1 Operative; +1 icono Personnel a Trooper Corps), unidades añadidas por rasgo (ARC Troopers, ARF, Clone Commandos), General obligatorio. Texto de Superior ARC Training leído (Precise 1 a ARC Troopers y ARC Trooper Strike Team: coincide). Sin bugs reales (total 54). UNVERIFIED: +1 Special Forces de Reinforced y unidades LAAT/Saber añadidas (no ejercitadas), efectos en partida de Decisive/Wise/Patient/Garrison Suppression/Scout Aim.

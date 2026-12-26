@@ -383,3 +383,4 @@ cd ../oracle374 && node expdroids_oracle.js | tail -3
 cd ../oracle375 && node rrf_oracle.js | tail -3
 cd ../oracle376 && node custclone_oracle.js | tail -3
 cd ../oracle377 && node cctraits_oracle.js | tail -3
+cd ../oracle378 && node ccarmy_oracle.js | tail -3
