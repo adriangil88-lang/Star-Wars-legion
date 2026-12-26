@@ -403,3 +403,4 @@ cd ../oracle394 && node endsupp_oracle.js | tail -3
 cd ../oracle395 && node orderfx_oracle.js | tail -3
 cd ../oracle396 && GAMES=4 STEPS=400 node suppinv_oracle.js | tail -3
 cd ../oracle397 && GAMES=3 STEPS=300 node geom_inv_oracle.js | tail -3
+cd ../oracle398 && node defeat_hooks_oracle.js | tail -3
