@@ -242,3 +242,4 @@ cd ../oracle228 && node ui_text_oracle.js | tail -3
 cd ../oracle229 && node perf_oracle.js | tail -3
 cd ../oracle230 && node aiprofile_oracle.js | tail -3
 cd ../oracle231 && node pack_oracle.js | tail -3
+cd ../oracle232 && node models_oracle.js | tail -3
