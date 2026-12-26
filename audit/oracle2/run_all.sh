@@ -296,3 +296,4 @@ cd ../oracle282 && node pts_oracle.js | tail -3
 cd ../oracle283 && node rulesidx_oracle.js | tail -3
 cd ../oracle284 && node calamity_oracle.js | tail -3
 cd ../oracle285 && node ui_oracle.js | tail -3
+cd ../oracle286 && node terrain_oracle.js | tail -3
