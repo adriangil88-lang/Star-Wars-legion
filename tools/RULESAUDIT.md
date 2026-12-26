@@ -1352,3 +1352,6 @@ Registers por facción (Tours.newRegister + addUnit) en el DOM simulado; paseo a
 
 ## Oráculo 289 — eventui.js de punta a punta
 Eventos válidos (GCEvent.create, 4/5/8/9/13/16 jugadores) jugados en el DOM simulado con PlayAPI de prueba: botón «Jugar», `EventUI.onOver` con resultados ganar/perder/empatar/mixto hasta «terminado» (con corte → campeón), estado final coherente (rondas, EP enteros, migrate, jugador 0 con 3·rondas EP si gana todo), sin undefined/NaN, onOver sin partida inocuo. Sin violaciones. Nota: en vm `tours.js` usa `this`; el oráculo asigna `window.Tours`. Límites en el oráculo (`LIST=1`).
+
+## Oráculo 290 — OCR de cartas Spec-Ops frente a campos estructurados
+55 cartas con `ocrText` (de 85 unidades): cada palabra clave de `kw` aparece en el OCR (prefijo o distancia de edición tolerante al ruido), el valor numérico «Kw N» coincide, el OCR no cita como propia una palabra clave ausente de `kw`, heridas/movimiento/coraje enteros (null en vehículos), armas con dados y alcance válidos, imagen existente, sin duplicados. Sin violaciones. `ocrLow` es una lista de palabras de baja confianza (informativa). Límites en el oráculo (`LIST=1`).
