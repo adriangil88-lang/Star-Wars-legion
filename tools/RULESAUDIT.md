@@ -1130,3 +1130,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 215 — puntos vs Lista de Erratas
 `audit/oracle215/points_oracle.js` (1030 comprobaciones): puntos enteros/razonables y comparación con los pares «ANCIEN → ACTUEL» de la errata (PDF francés, OCR ruidoso): 33 de 98 pares emparejados por nombre (con tabla FR→EN); ninguna carta conserva los puntos ANCIEN (todas en ACTUEL o más recientes). UNVERIFIED (LIST=1): 65 pares sin emparejar por traducción/ambigüedad (la errata es solo para torneos) y casos donde las cartas valen otra cifra por actualización AMG posterior (Ahsoka 110, Fifth Brother, Darksaber 5, Clone Marksmen 50).
+
+## Oráculo 216 — traducciones ES vs EN
+`audit/oracle216/i18n_oracle.js` (2895 comprobaciones): textos ES de mejoras, cartas de mando y keywords (kw_es) conservan cifras (≠1/0), longitud razonable, sin restos de OCR y los calificativos de juego (Ewok, Corps, Operative, Special Forces…). **Datos corregidos (4 textos ES que perdían una restricción): Divine Influence (Ewok), Master Storyteller (Ewok), Ruthless (Corps), Transport (Corps/Special Forces), y la carta The Sith Will Rule (ficha de Orden de Operative).** UNVERIFIED (LIST=1): resúmenes ES que omiten calificativos no críticos o cifras entre paréntesis (J-19 Bo-Rifle anota «el índice dice 5»).
