@@ -40,6 +40,10 @@ for(let it=0;it<4000;it++){
   const errs=v.errors.join('|');
   ok(!!(cr&&cr.length>2)===/como máximo/.test(errs),'máx 2 '+JSON.stringify(cr));
   ok(!!(cr&&new Set(cr).size!==cr.length)===/repetidas/.test(errs),'repetidas');
+  {const aset=new Set(co.map(aff1));const cg=eff&&cr&&cr.includes('Guns for Hire');
+   const exp=units.filter(e=>!co.includes(e)&&!(cg&&GFH.includes(D.units[e.id].name))&&!aset.has(aff1(e))).length;
+   const got=errs.split('|').filter(x=>/debe tener la misma Afiliación/.test(x)).length;
+   ok(co.length?got===exp:got===0,'afiliación común esp '+exp+' motor '+got);}
   ok(!!(cr&&cr.length&&!eff)===/Creedless: solo si/.test(errs),'afiliación creedless AA='+AA+' cr='+JSON.stringify(cr));
   const nIni=units.filter(e=>D.units[e.id].name==='Mandalorian Initiates').length;
   ok((nIni>2&&AA!=='Children of the Watch')===/Mandalorian Initiates: máximo/.test(errs),'Initiates máx n='+nIni+' AA='+AA);

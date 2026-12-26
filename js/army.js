@@ -68,6 +68,7 @@ function validate(D,army,opts){
  const mCO=(army.units||[]).filter(e=>D.units[e.id]&&['Commander','Operative'].includes(D.units[e.id].rank));
  const mAA=(army.battleForce==='mando'&&mCO.length&&mCO.every(e=>mAff(e)===mAff(mCO[0])))?mAff(mCO[0]):null; // «si todos tus Comandantes/Operativos tienen la misma Afiliación, el ejército gana sus reglas especiales»
  const mCR=mAA==='Creedless'?(army.creedless||[]):[];
+ if(army.battleForce==='mando'&&mCO.length){const aset=new Set(mCO.map(mAff));const cg=(army.creedless||[]).includes('Guns for Hire')&&mAA==='Creedless';for(const e of army.units){const u=D.units[e.id];if(!u||mCO.includes(e)||(cg&&GFH.includes(u.name)))continue;const a_=mAff(e);if(!aset.has(a_))errs.push(`${u.name}: debe tener la misma Afiliación que al menos un Comandante u Operativo del ejército (${a_||'ninguna'})`)}} // Mandalorian Clans: «todas las unidades deben tener la misma Afiliación que al menos 1 Comandante u Operativo»
  const bfFaction=bf&&({Republica:'Republic','Republique':'Republic','Empire':'Empire','Alliance Rebelle':'Rebel','Séparatiste':'Separatist'}[bf.faction]);
  const faction=army.faction||bfFaction;
  if(!faction&&!(bf&&/Mercenaires/.test(bf.faction)))errs.push('Falta facción');
