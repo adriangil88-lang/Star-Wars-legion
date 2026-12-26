@@ -1379,3 +1379,6 @@ Cada modelo `Mxxxx` de unidades y mejoras tiene su `g/Mxxxx.glb`, medidas válid
 
 ## Oráculo 298 — pack/ e idx2.json
 9 799 entradas del índice en 425 paquetes: paquete existente que cubre sus entradas, tamaños>0, sin solapes parciales (duplicados idénticos permitidos), tamaño = el del original en el repo y contenido byte a byte igual en 200+ muestras; miniaturas con su original; sw.js menciona el índice. Sin violaciones. Límites en el oráculo (`LIST=1`): 19 paquetes huérfanos t*.79448 (pendientes de permiso), ≈3,9 MB de espacio muerto dentro de paquetes (huecos y bytes finales de archivos retirados; solo ocupa descarga), muestreo y no todos los bytes.
+
+## Oráculo 299 — cáscara de la app
+Manifest (nombre, start_url, colores = theme-color de index, iconos PNG con el tamaño declarado, apple-touch-icon), visor de documentos js/docs.js (22 PDF: id único = nombre de fichero, existe, cabecera %PDF y %%EOF, abre con PyMuPDF, todo PDF de docs/ está listado), sw.js FILES (existen, sin duplicados, incluye lo esencial, scripts de index.html cubiertos, caché docs aparte), data/kw_es.json (≥150 definiciones, texto no vacío). Sin violaciones. Límites (`LIST=1`): docs/xwing_card_TA_20261209.png sin visor (pendiente de permiso para borrar); la traducción de kw_es solo se comprueba con heurística de palabras comunes.
