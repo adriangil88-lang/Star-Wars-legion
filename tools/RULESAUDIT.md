@@ -1127,3 +1127,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 214 — pips de cartas de mando vs imagen (OpenCV)
 `audit/oracle214/pips_oracle.js` + `pips_detect.py` (507 comprobaciones): cuenta los círculos de la esquina de cada una de las 252 imágenes de cartas de mando y los compara con `pip` de datos. 249 coinciden automáticamente (habría detectado el fallo 19); 3 cartas de estilo antiguo blanco (YHWARGGH…, MROWGH…, I Make the Rules Now) verificadas a ojo. UNVERIFIED: Assault y Not Out of it Yet sin imagen.
+
+## Oráculo 215 — puntos vs Lista de Erratas
+`audit/oracle215/points_oracle.js` (1030 comprobaciones): puntos enteros/razonables y comparación con los pares «ANCIEN → ACTUEL» de la errata (PDF francés, OCR ruidoso): 33 de 98 pares emparejados por nombre (con tabla FR→EN); ninguna carta conserva los puntos ANCIEN (todas en ACTUEL o más recientes). UNVERIFIED (LIST=1): 65 pares sin emparejar por traducción/ambigüedad (la errata es solo para torneos) y casos donde las cartas valen otra cifra por actualización AMG posterior (Ahsoka 110, Fifth Brother, Darksaber 5, Clone Marksmen 50).
