@@ -1151,3 +1151,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 222 — línea de visión y cobertura
 `audit/oracle222/los_oracle.js` (173 comprobaciones): LOS sin terreno y con muros altos/bajos/laterales construidos a mano, simetría A↔B con 150 terrenos aleatorios, obscured con muro cercano/lejano, coverOf heavy vs light. Sin violaciones. UNVERIFIED (1): efecto de los POI como obstáculo y «tocar terreno» solo se comprueban indirectamente (oráculos de misión).
+
+## Oráculo 223 — Territorio y POIs de los mapas
+`audit/oracle223/zones_oracle.js` (443 comprobaciones): 23 mapas (standard, recon, Tours): dimensiones y formato, celdas válidas, zonas B/R no vacías, simetría por rotación de 180° (no-Tours), POIs únicos/dentro/en cuadrícula, simetría de POIs y coincidencia entre «Place N … (POI)» del texto de la misión y los POIs del mapa (10 misiones). Sin violaciones. Un POI dentro de Territorio es legal (Territorio ≠ zona de despliegue). UNVERIFIED (21): mapas Tours asimétricos por diseño y zonas de varios bloques (Close the Pocket, Outflank, algunos Tours).
