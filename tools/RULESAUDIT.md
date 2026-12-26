@@ -1349,3 +1349,6 @@ Tablas de rondas/corte (con corte y suizo completo), puntos de evento 3/1/0, bye
 
 ## Oráculo 288 — toursui.js con Registers válidos
 Registers por facción (Tours.newRegister + addUnit) en el DOM simulado; paseo aleatorio de 80 clics, estado guardado (JSON, CP/SP finitos, migrate/validate, gasto ≤ CP), reabrir, y todas las vistas con un Register vacío. **Bug #36 corregido:** «Armar ejército» con un Register recién creado (sin unidades) lanzaba una excepción (`cost` de un Dossier inexistente); ahora muestra un aviso. Límites en el oráculo (`LIST=1`): selects/campos de texto y diseño no se ejercitan.
+
+## Oráculo 289 — eventui.js de punta a punta
+Eventos válidos (GCEvent.create, 4/5/8/9/13/16 jugadores) jugados en el DOM simulado con PlayAPI de prueba: botón «Jugar», `EventUI.onOver` con resultados ganar/perder/empatar/mixto hasta «terminado» (con corte → campeón), estado final coherente (rondas, EP enteros, migrate, jugador 0 con 3·rondas EP si gana todo), sin undefined/NaN, onOver sin partida inocuo. Sin violaciones. Nota: en vm `tours.js` usa `this`; el oráculo asigna `window.Tours`. Límites en el oráculo (`LIST=1`).
