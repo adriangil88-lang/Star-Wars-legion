@@ -793,11 +793,11 @@ function moveFree(D,S,uid,pt,speed,ev,opt){const u=S.units[uid];const r=doMove(D
 function testFree(D,S,uid,pt,speed){const S2=JSON.parse(JSON.stringify(S));const u=S2.units[uid];const r=doMove(D,S2,{t:'move',p:u.owner,uid,speed,pos:freePos(D,S2,uid,pt,speed),free:true},[],m=>({error:m}));return !r.error}
 // Independent: al empezar la Fase de Activación, una unidad sin ficha de Orden gana los tokens indicados (o elige entre opciones "A or B")
 const INDTOK={Aim:'aim',Dodge:'dodge',Surge:'surge',Standby:'standby'};
-function applyIndep(U,txt){for(const part of txt.split(/ and /)){const m=/^(Aim|Dodge|Surge|Standby|Recover)(?: (\d+|X))?$/.exec(part.trim());if(!m)continue;const n=m[2]&&m[2]!=='X'?+m[2]:1;if(m[1]==='Recover'){U.tokens.suppression=0;Attack.upRecover(U)}else U.tokens[INDTOK[m[1]]]=(U.tokens[INDTOK[m[1]]]||0)+n}}
+function applyIndep(D,S,id,ev,U,txt){for(const part of txt.split(/ and /)){const m=/^(Aim|Dodge|Surge|Standby|Recover)(?: (\d+|X))?$/.exec(part.trim());if(!m)continue;const n=m[2]&&m[2]!=='X'?+m[2]:1;if(m[1]==='Recover'){CardFx.recoverFx(D,S,id,ev,U.owner)}else U.tokens[INDTOK[m[1]]]=(U.tokens[INDTOK[m[1]]]||0)+n}}
 function independentStart(D,S,ev){for(const id in S.units){const U=S.units[id];const rem=S.players[U.owner].bf==='remnant';if(U.defeated||(!U.deployed&&!rem)||U.order)continue;
   let k=Attack.ukw(D,U).find(x=>/^Independent: /.test(x));if(!k&&rem&&(!U.deployed||!alive(S,U.owner).some(x=>x!==id&&S.units[x].deployed&&rankOf(D,S.units[x])==='Commander'&&U.deployed&&unitWithin(D,S,id,x,12))))k='Independent: Aim 1 or Dodge 1'; // Imperial Remnant
   if(!k)continue;const txt=k.replace(/^Independent: /,'');if(/^Move/.test(txt))continue;
-  const opts=txt.split(/ or /);if(opts.length===1){applyIndep(U,txt);ev.push({t:'independent',unit:id,what:txt})}
+  const opts=txt.split(/ or /);if(opts.length===1){applyIndep(D,S,id,ev,U,txt);ev.push({t:'independent',unit:id,what:txt})}
   else CardFx.push(S,{k:'choice',p:U.owner,eff:'indep',opts,data:{uid:id}})}}
 // Acciones de carta propias de keywords: Observe X, Spotter X, Bolster X, Strategize X, Calculate Odds, Quick Thinking ("(action)" o "(free action)")
 // Acciones de carta de MEJORAS: icono [agotar][acción de carta gratuita] (verificado en las cartas oficiales: Force Choke, Wedge Antilles, Clone Specialist).
@@ -955,9 +955,9 @@ function doAction(D,S,a,ev,err){
  if(a.t==='card'){cardInfo.run(ev)}
  else if(a.t==='aim'){CardCmd.onAim(D,S,a.uid,ev);u.tokens.aim++;if(Attack.upHas(D,u,'Offensive Stance')){u.tokens.aim++;ev.push({t:'upfx',unit:a.uid,up:'Offensive Stance',txt:'gana 2 Aim en vez de 1'})}}
  else if(a.t==='dodge'){u.tokens.dodge++;if(Attack.upHas(D,u,'Defensive Stance')){u.tokens.dodge++;ev.push({t:'upfx',unit:a.uid,up:'Defensive Stance',txt:'gana 2 Dodge en vez de 1'})}}
- else if(a.t==='recover'){Attack.upRecover(u);for(const i_ of u.upgrades||[]){const x_=D.upgrades[i_];if(x_&&/(^|\s)Reconfigure/.test(x_.txt||'')&&flipPartner(D,x_.name)>=0)CardFx.push(S,{k:'choice',p:a.p,eff:'upFlip',opts:['flip','skip'],data:{uid:a.uid,up:x_.name,txt:'Reconfigure: ¿voltear «'+x_.name+'» a «'+D.upgrades[flipPartner(D,x_.name)].name+'»?',optl:{flip:'Voltear',skip:'No'}}})}if(Attack.upHas(D,u,'Baron Rudor')){u.tokens.aim++;ev.push({t:'upfx',unit:a.uid,up:'Baron Rudor',txt:'gana 1 Aim'})} // p.17: Recover endereza las cartas agotadas
-  // p.23: quita CUALQUIER número de fichas de Supresión (elige el jugador; la supresión puede interesar por la cobertura)
-  if(u.tokens.suppression>0){const L=[];for(let k=u.tokens.suppression;k>=0;k--)L.push('sup'+k);CardFx.push(S,{k:'choice',p:u.owner,eff:'recoverN',opts:L,data:{uid:a.uid}})}const rc=Attack.kwVal(Attack.ukw(D,u),'Recharge');if(rc&&Attack.shMax(D,u)){Attack.shActive(D,u);u.sh=Math.min(Attack.shMax(D,u),u.sh+rc)}}
+ else if(a.t==='recover'){CardFx.recoverFx(D,S,a.uid,ev,a.p)
+  // p.23: Recover = quita CUALQUIER número de fichas de Supresión + endereza mejoras agotadas; efectos (Recharge, Reconfigure, Baron Rudor) en CardFx.recoverFx (ruta única)
+ }
  else if(a.t==='standby'){if(!/Trooper$|Ground Vehicle$/.test(def.type.trim())&&!Attack.hasK(D,u,/^Hover: /i))return err('Standby solo Trooper o Ground Vehicle');
   if(S.cur.done.includes('attack'))return err('no Attack + Standby');u.tokens.standby=1;{const rx=Attack.kwVal(Attack.ukw(D,u),'Ready');if(rx){u.tokens.aim+=rx;ev.push({t:'kwtok',unit:a.uid,kw:'Ready',n:rx,tok:'Aim'})}}}
  else if(a.t==='attack'){
@@ -1082,6 +1082,7 @@ function migrate(D,S){
 function redact(S,viewer){const R=JSON.parse(JSON.stringify(S));const o=1-viewer,P=R.players[o];if(P){if(Array.isArray(P.hand))P.hand=P.hand.map(()=>-1);if(R.phase==='command'&&R.sub==='select'&&P.played!==null&&P.played!==undefined)P.played=-1}R.rng=0;return R}
 // ¿La acción reveló o consumió azar? (deshacer queda bloqueado). Un ataque que se detiene en una pregunta (atkAsk) NO avanza S.rng pero ya mostró tiradas: contarlo también.
 function usedChance(S0,R){if(!R||R.error||!R.state)return false;if(R.state.rng!==S0.rng)return true;return (R.events||[]).some(e=>e&&(e.dice||e.t==='roll'||e.t==='defense'||e.t==='atkAsk'))}
+CardFx.setFlipPartner(flipPartner);
 const API={usedChance,redact,migrate,wingmanScan,canSpur,coldTrigger,drawOk,independentStart,tourReport,grFree,grDelta,startCommand,acnCheck,endPhase3,lostUpgrades,freePos,newLeaderAsk,secretMissionGain,secretMissionScore,cmdReqOk,reqUnitsOf,reqBfOf:r=>CMDBF[String(r||'').trim().toLowerCase()]||null,cardNeed,speedOf,ordersFor,nominees,namedUnits,cardKey,newGame,apply,Mission,testFree,meleeAdvance,meleeContacts,ucardActions,applyIndep:(U,t)=>applyIndep(U,t),rangedOnly,mkX,rankOf,hasCommander,parseOrders,matchesFilter,rnd,alive,RANKS};
 if(typeof module!=='undefined')module.exports=API;else root.Engine=API;
 })(this);

@@ -303,7 +303,7 @@ CardFx.effects.cmdOpt=(D,S,X,pd,ans,ev)=>{give.D=D;const u=S.units[pd.data.uid],
  if(TOK[c])return give(S,pd.data.uid,{[c]:1},ev,card);
  if(/^(aim|dodge|surge)2$/.test(c))return give(S,pd.data.uid,{[c.slice(0,-1)]:2},ev,card);
  if(c==='unsuppall'){u.tokens.suppression=0;ev.push({t:'cmdfx',card,unit:pd.data.uid,txt:'quita todas sus fichas de Supresión'});return}
- if(c==='recover'){u.tokens.suppression=0;Attack.upRecover(u);const rc=Attack.kwVal(Attack.ukw(D,u),'Recharge');if(rc&&Attack.shMax(D,u)){Attack.shActive(D,u);u.sh=Math.min(Attack.shMax(D,u),u.sh+rc)}ev.push({t:'cmdfx',card,unit:pd.data.uid,txt:'hace una acción de Recuperación'});return}
+ if(c==='recover'){recoverU(D,S,pd.data.uid,ev,card);return}
  if(c==='woundmove'){CardFx.wound(D,S,pd.data.uid,1,ev,null);ev.push({t:'cmdfx',card,unit:pd.data.uid,txt:'sufre 1 Herida y hace una acción de Movimiento gratuita'});if(!S.units[pd.data.uid].defeated)CardFx.push(S,{k:'place',p:pd.p,eff:'cmdMove',uid:pd.data.uid,r:0,optional:true,c:{},data:{speed:D.units[S.units[pd.data.uid].def].speed,card}});return}
  if(c==='wound1'){CardFx.wound(D,S,pd.data.uid,1,ev,null);ev.push({t:'cmdfx',card,unit:pd.data.uid,txt:'sufre 1 Herida'});return}
  if(c==='unsupp'){u.tokens.suppression=Math.max(0,u.tokens.suppression-1);ev.push({t:'cmdfx',card,unit:pd.data.uid,txt:'quita 1 Supresión'});return}
@@ -340,7 +340,7 @@ CardFx.effects.cmdAtk=(D,S,X,pd,ans,ev)=>{const m=/^atk:(.+)$/.exec(String(ans.c
  if(d.beamLast)offerAttack(D,S,pd.p,d.uid,d.card,d.left-1,d.excl.concat([t]),-1,t);
  else{offerAttack(D,S,pd.p,d.uid,d.card,d.left-1,d.excl.concat([t]),-1);if(bx)offerAttack(D,S,pd.p,d.uid,d.card,bx,d.excl.concat([t]),-1,t)}};
 // efectos diferidos "At the start/end of X's next Activation": se resuelven una vez y se descartan (también al acabar la ronda)
-function recoverU(D,S,uid,ev,card){const u=S.units[uid];u.tokens.suppression=0;Attack.upRecover(u);const rc=Attack.kwVal(Attack.ukw(D,u),'Recharge');if(rc&&Attack.shMax(D,u)){Attack.shActive(D,u);u.sh=Math.min(Attack.shMax(D,u),u.sh+rc)}ev.push({t:'cmdfx',card,unit:uid,txt:'hace una acción de Recuperación'})}
+function recoverU(D,S,uid,ev,card){CardFx.recoverFx(D,S,uid,ev);ev.push({t:'cmdfx',card,unit:uid,txt:'hace una acción de Recuperación'})}
 function onAim(D,S,uid,ev){const u=S.units[uid],P=S.players[u.owner];if(P.played===null||D.commands[P.played].name!=='Take That, Clankers!')return;if(!(u.order&&u.order.faceup)||!FILT.cloneTrooper(D,u))return;u.rngPlus=true;ev.push({t:'cmdfx',card:'Take That, Clankers!',unit:uid,txt:'sus armas a distancia aumentan su alcance máximo en 1 (hasta 4) hasta el final de la Activación'})}
 function standbyGone(D,S,uid,ev){const u=S.units[uid];if(!u||!(u.tokens.standby>0))return;if(!(S.cmdRound||[]).length)return;const P=S.players[u.owner];if(P.played===null||D.commands[P.played].name!=='A Disturbance in the Force')return;
  if(!(D.units[u.def].upgrades&&D.units[u.def].upgrades.Force>0)&&!(u.upgrades||[]).some(i=>D.upgrades[i]&&D.upgrades[i].type==='Force'))return;
