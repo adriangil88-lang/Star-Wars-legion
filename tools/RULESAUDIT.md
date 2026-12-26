@@ -1355,3 +1355,6 @@ Eventos válidos (GCEvent.create, 4/5/8/9/13/16 jugadores) jugados en el DOM sim
 
 ## Oráculo 290 — OCR de cartas Spec-Ops frente a campos estructurados
 55 cartas con `ocrText` (de 85 unidades): cada palabra clave de `kw` aparece en el OCR (prefijo o distancia de edición tolerante al ruido), el valor numérico «Kw N» coincide, el OCR no cita como propia una palabra clave ausente de `kw`, heridas/movimiento/coraje enteros (null en vehículos), armas con dados y alcance válidos, imagen existente, sin duplicados. Sin violaciones. `ocrLow` es una lista de palabras de baja confianza (informativa). Límites en el oráculo (`LIST=1`).
+
+## Oráculo 291 — js/trainworker.js (autoaprendizaje en Worker)
+Worker ejecutado en vm (self/importScripts/fetch simulados): todos los scripts importados existen y cargan en un contexto, `go` con cerebro null y con un cerebro exportado emite un `prog` por partida y un `done`, resultados coherentes (suma = partidas, claves de par válidas), `stop` detiene antes de terminar, cerebros corruptos (cadena, array, NaN, null anidado) no lanzan y devuelven un cerebro utilizable; uiplus.js apunta a la ruta correcta. Sin violaciones. Límites: Worker real del navegador y calidad del aprendizaje.
