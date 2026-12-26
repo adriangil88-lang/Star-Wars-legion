@@ -285,3 +285,4 @@ cd ../oracle271 && node hostspec_oracle.js | tail -3
 cd ../oracle272 && G=2 node trace_oracle.js | tail -3
 cd ../oracle273 && G=2 node evtext_oracle.js | tail -3
 cd ../oracle274 && G=2 node undo_oracle.js | tail -3
+cd ../oracle275 && G=1 node aitime_oracle.js | tail -3
