@@ -281,3 +281,4 @@ cd ../oracle267 && node sw_oracle.js | tail -3
 cd ../oracle268 && node docs_oracle.js | tail -3
 cd ../oracle269 && node offline_oracle.js | tail -3
 cd ../oracle270 && node net_oracle.js 2>/dev/null | tail -3
+cd ../oracle271 && node hostspec_oracle.js | tail -3

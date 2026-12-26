@@ -243,7 +243,7 @@ function NET_NOCONF(){return false}
   if(fmt)box.append(btn('Construir mi ejército…',()=>{out.innerHTML='';out.append(root.Builder.ui(D,fac,fmt,army,a=>{army=a},m.bf||null))}),$('span','',' (si no construyes uno, se genera al azar)'));
   box.append(out,btn('Continuar: elegir mano',()=>{const b=build();if(!b){log('No se pudo generar un ejército');return}const sp=b.spec;sp.hand=root.AI.buildHand(D,fac,r,sp.units.map(e=>e.id));
    pickHand(sp,fac,()=>{NET.send({t:'spec',spec:sp,army:b.army});panel.innerHTML='';panel.append($('div','','Ejército y mano enviados. Esperando al anfitrión…'))})},'pri'))}
- function hostGotSpec(m){const o=netO;if(!o||!m.spec)return;const fac=(o.factions||['Empire','Rebel'])[1],fmt=o.format&&o.format!=='demo'?o.format:null;const bad=e=>{NET.send({t:'err',e:'Ejército o mano no válidos: '+e})};
+ function hostGotSpec(m){const o=netO;if(!o||!m||!m.spec)return;const fac=(o.factions||['Empire','Rebel'])[1],fmt=o.format&&o.format!=='demo'?o.format:null;const bad=e=>{NET.send({t:'err',e:'Ejército o mano no válidos: '+e})};
   try{const sp=m.spec;if(!Array.isArray(sp.units)||!sp.units.length||!Array.isArray(sp.hand))return bad('formato');
    let units;if(fmt){const a=m.army;if(!a||String(a.faction).toUpperCase()!==fac.toUpperCase()||a.format!==fmt)return bad('ejército de otra facción/formato');const c=root.Builder.check(D,a);if(!root.Builder.playable(D,a))return bad((c.errors||[]).join(', ')||'ejército ilegal');units=a.units.map(e=>({id:e.id,upgrades:(e.upgrades||[]).slice(),tours:e.tours}))}
    else{units=sp.units.map(e=>({id:e.id,upgrades:[]}));if(!units.every(e=>Number.isInteger(e.id)&&D.units[e.id]&&String(D.units[e.id].faction).toUpperCase()===fac.toUpperCase()))return bad('unidades de otra facción')}
