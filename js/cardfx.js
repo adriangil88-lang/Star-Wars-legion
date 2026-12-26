@@ -14,13 +14,14 @@ const rankIs=(D,u,x)=>rankOf(D,u)===x;
 const nmini=(D,u)=>D.units[u.def].nmini||u.minis.length;
 const ev0=(ev,e)=>{if(ev)ev.push(e)};
 // ---------- daño / supresión / derrota (compartidos con las cartas) ----------
-function wound(D,S,uid,n,ev,by){const u=S.units[uid];if(!u)return;const At=AttackL();let rem=n;
+function wound(D,S,uid,n,ev,by){const u=S.units[uid];if(!u)return;const At=AttackL();let rem=n;const dead0=u.minis.filter(m=>m.dead).length;
  // p.35: el jugador elige la miniatura (la de más Heridas es obligatoria; el líder solo si es la única no-Counterpart; Noncombatant solo si no hay otra con tantas; la Counterpart puede recibir la Herida). Cada elección real se pregunta (decisión woundPick) y la Herida restante continúa tras responder
  while(rem>0){const pool=At.woundOptions(D,u);if(!pool.length)break;
   let i=pool[0];
   if(pool.length>1){const optl={};pool.forEach(j=>{optl[j]=At.optLabel(u,j)});
    push(S,{k:'choice',p:u.owner,eff:'woundPick',opts:pool.map(String),data:{uid,rem,by:by||null,optl,name:D.units[u.def].name+': asigna una Herida, elige la miniatura'}});return}
-  const m=u.minis[i],wt=At.wThr(D,u,i);const take=u.minis.some(x=>x.cp&&!x.dead)?Math.min(1,rem):Math.min(wt-(m.wounds||0),rem);m.wounds=(m.wounds||0)+take;rem-=take;if(m.wounds>=wt){m.dead=true;u.lastDown={x:m.x,y:m.y,ang:m.ang};ev0(ev,{t:'down',unit:uid,mini:i})}}
+  const m=u.minis[i],wt=At.wThr(D,u,i);const take=u.minis.some(x=>x.cp&&!x.dead)?Math.min(1,rem):Math.min(wt-(m.wounds||0),rem);if(take<=0){rem=0;break}m.wounds=(m.wounds||0)+take;rem-=take;if(m.wounds>=wt&&!At.upHas(D,u,'Focused on the Kill')){m.dead=true;u.lastDown={x:m.x,y:m.y,ang:m.ang};ev0(ev,{t:'down',unit:uid,mini:i})}}
+ At.yodaReady(D,u,uid,ev,dead0);
  if(u.minis.every(m=>m.dead)){u.defeated=true;u.order=null;ev0(ev,{t:'defeated',unit:uid});onDefeated(null,D,S,uid,by,ev)}else if(AttackL().replaceLeader(u))ev0(ev,{t:'newLeader',unit:uid})}
 function addSupp(D,S,uid,n,ev){const u=S.units[uid];if(u.defeated||n<=0)return;{const CC=CCx();if(CC&&CC.noSupp&&CC.noSupp(D,S,uid)){ev0(ev,{t:'cmdfx',card:'Rebellions Are Built on Hope',unit:uid,txt:'no puede ser Suprimida'});return}}const def=D.units[u.def];if(((def.courage==='-'||def.courage===null)&&!(u.tours&&u.tours.dsc))||/Vehicle$/.test((def.type||'').trim()))return;
  u.tokens.suppression+=n;u.tokens.standby=0;ev0(ev,{t:'suppress',unit:uid});onSuppressed(null,D,S,uid,ev)}
@@ -440,7 +441,7 @@ const effects={
  overrun:(D,S,X,pd,ans,ev)=>{if(ans.choice!=='attack')return;const A=S.units[pd.data.uid],T=S.units[pd.data.tr];if(!A||A.defeated||!T||T.defeated||!S.cur)return;
   const ch=AttackL().autoChoices(D,S,pd.data.uid,pd.data.tr,false,true);if(!ch)return;const r=AttackL().resolve(D,S,X.rnd,pd.data.uid,pd.data.tr,ch,{overrun:true});if(r.error)return;S.cur.overruns=(S.cur.overruns||0)+1;ev.push({t:'overrun',unit:pd.data.uid,target:pd.data.tr},...r.events);
   if(S.adv)for(const e of r.events){if(e.t==='suppress')onSuppressed(null,D,S,e.unit,ev);else if(e.t==='defeated')onDefeated(null,D,S,e.unit,pd.data.uid,ev)}},
- woundPick:(D,S,X,pd,ans,ev)=>{const u=S.units[pd.data.uid];if(!u||u.defeated)return;const i=+ans.choice,w=AttackL().wThr(D,u,i);if(!u.minis[i]||u.minis[i].dead)return;const m=u.minis[i];const take=u.minis.some(x=>x.cp&&!x.dead)?Math.min(1,pd.data.rem):Math.min(w-(m.wounds||0),pd.data.rem);m.wounds=(m.wounds||0)+take;if(m.wounds>=w){m.dead=true;u.lastDown={x:m.x,y:m.y,ang:m.ang};ev0(ev,{t:'down',unit:pd.data.uid,mini:i})}wound(D,S,pd.data.uid,pd.data.rem-take,ev,pd.data.by)},
+ woundPick:(D,S,X,pd,ans,ev)=>{const u=S.units[pd.data.uid];if(!u||u.defeated)return;const i=+ans.choice,w=AttackL().wThr(D,u,i);if(!u.minis[i]||u.minis[i].dead)return;const m=u.minis[i];const take=u.minis.some(x=>x.cp&&!x.dead)?Math.min(1,pd.data.rem):Math.min(w-(m.wounds||0),pd.data.rem);if(take<=0)return;{const d0=u.minis.filter(x=>x.dead).length;m.wounds=(m.wounds||0)+take;if(m.wounds>=w&&!AttackL().upHas(D,u,'Focused on the Kill')){m.dead=true;u.lastDown={x:m.x,y:m.y,ang:m.ang};ev0(ev,{t:'down',unit:pd.data.uid,mini:i})}AttackL().yodaReady(D,u,pd.data.uid,ev,d0)}wound(D,S,pd.data.uid,pd.data.rem-take,ev,pd.data.by)},
  newLeader:(D,S,X,pd,ans,ev)=>{const U=S.units[pd.data.uid],j=+ans.choice;if(U&&!U.defeated&&j>0&&U.minis[j]&&!U.minis[j].dead&&!U.minis[j].cp){const t=U.minis[0];U.minis[0]=U.minis[j];U.minis[j]=t;ev.push({t:'newLeader',unit:pd.data.uid,chosen:j,done:true})}
   if(!S.pend.some(x=>x.eff==='newLeader')&&S.advDefer&&S.advDefer.length&&X.meleeAdvance){const L=S.advDefer;S.advDefer=[];L.forEach(e=>X.meleeAdvance(D,S,e.uid,e.prev,ev))}},
  scatter:(D,S,X,pd,ans,ev)=>{if(ans.choice!=='place')return;const T=S.units[pd.data.tr];if(!T||T.defeated)return;const L=T.minis.findIndex(m=>!m.dead);if(L<0)return;const key=Geo.baseKey(D.units[T.def]);

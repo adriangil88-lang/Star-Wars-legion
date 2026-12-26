@@ -134,11 +134,13 @@ function woundOptions(D,U){const live=U.minis.map((m,i)=>m.dead?-1:i).filter(i=>
  if(cp.length){const last=nc.length===1&&(U.minis[nc[0]].wounds||0)+1>=wThr(D,U,nc[0]);pool=last?cp:pool.concat(cp)} // Counterpart: puede recibir la Herida en lugar de otra miniatura; la debe recibir si la Herida derrotaría a la última no-Counterpart
  return pool}
 const optLabel=(U,j)=>{const m=U.minis[j];return 'Miniatura '+(j+1)+(m.cp?' (acompañante)':m.up!==undefined?' (mejora)':'')+' ('+Math.round(m.x*10)/10+', '+Math.round(m.y*10)/10+')'+((m.wounds||0)?' · '+m.wounds+' heridas':'')};
+// Yoda: «cuando una miniatura de esta unidad es derrotada, después de resolver el efecto, puedes enderezar esta carta» (ruta única para daño de combate, cartas y asignación de Heridas).
+function yodaReady(D,U,uid,ev,dead0){if(U.minis.filter(m=>m.dead).length>dead0&&upHas(D,U,'Yoda')&&U.upx&&U.upx.Yoda){delete U.upx.Yoda;ev.push({t:'upfx',unit:uid,up:'Yoda',txt:'una miniatura derrotada: la carta vuelve a estar lista'})}}
 function woundUnit(D,U,n,ev,uid,ask,tag){let rem=n,step=0;const dead0=U.minis.filter(m=>m.dead).length; // p.35: el jugador de la unidad elige la miniatura (la de más Heridas obligatoria; líder solo si es la única no-Counterpart)
  while(rem>0){const pool=woundOptions(D,U);if(!pool.length)break;
   let i=pool[0];if(pool.length>1&&ask){const optl={};pool.forEach(j=>{optl[j]=optLabel(U,j)});i=+ask('wu'+(tag||'')+(step++),pool.map(String),{txt:'Asigna una Herida: elige la miniatura de '+D.units[U.def].name,optl,unit:uid})}
   const m=U.minis[i],wt=wThr(D,U,i);const take=U.minis.some(x=>x.cp&&!x.dead)?Math.min(1,rem):Math.min(wt-(m.wounds||0),rem);if(take<=0){rem=0;break} /* Focused on the Kill: ya está en su umbral, las Heridas sobrantes se pierden */ m.wounds=(m.wounds||0)+take;rem-=take;if(m.wounds>=wt&&!upHas(D,U,'Focused on the Kill')){m.dead=true;U.lastDown={x:m.x,y:m.y,ang:m.ang};ev.push({t:'down',unit:uid,mini:i,waxSeen:false})}}
- if(U.minis.filter(m=>m.dead).length>dead0&&upHas(D,U,'Yoda')&&U.upx&&U.upx.Yoda){delete U.upx.Yoda;ev.push({t:'upfx',unit:uid,up:'Yoda',txt:'una miniatura derrotada: la carta vuelve a estar lista'})}
+ yodaReady(D,U,uid,ev,dead0);
  if(!U.defeated&&upHas(D,U,'Waxer')&&!U.waxUsed&&U.minis.some(m=>m.dead)&&ev.some(e=>e.t==='down'&&e.unit===uid&&e.waxSeen!==true)){U.waxUsed=true;U.tokens.surge=(U.tokens.surge||0)+1;ev.push({t:'upfx',unit:uid,up:'Waxer',txt:'una miniatura derrotada: la unidad gana 1 Surge (1 vez por Turno)'})}
  if(U.minis.every(m=>m.dead)){U.defeated=true;U.order=null;ev.push({t:'defeated',unit:uid});return true}
  if(replaceLeader(U))ev.push({t:'newLeader',unit:uid});return false}
@@ -460,11 +462,12 @@ val=Math.max(0,Math.min(2,val)-cvRed); // p.12: los efectos que mejoran la Cober
  // distintos (básicas / añadidas por cada mejora): opts.casualty = orden de tipos; si hay elección real y se pide (askCasualty), se devuelve 'ask' sin aplicar.
  // p.35: el jugador defensor elige la miniatura a la que asigna cada Herida: obligatoriamente la que tenga más Heridas asignadas; si hay empate elige él (un Noncombatant solo si ninguna otra tiene tantas Heridas);
  // el líder solo si es la única miniatura. Cada elección real (>=2 candidatas) se pregunta al jugador.
- let lastDead=-1;let step=0;while(rem>0){const pool=woundOptions(D,B);if(!pool.length)break;
+ let lastDead=-1;let step=0;const dead0B=B.minis.filter(m=>m.dead).length;while(rem>0){const pool=woundOptions(D,B);if(!pool.length)break;
   let i=pool[0];
   if(pool.length>1){const optl={};pool.forEach(j=>{optl[j]=optLabel(B,j)});
    i=+askDef('wd'+(step++),pool.map(String),{txt:'Asigna una Herida: elige la miniatura de '+dB.name,optl})}
-  const m=B.minis[i],wt=wThr(D,B,i);const take=B.minis.some(x=>x.cp&&!x.dead)?Math.min(1,rem):Math.min(wt-(m.wounds||0),rem);m.wounds=(m.wounds||0)+take;rem-=take;if(m.wounds>=wt){m.dead=true;B.lastDown={x:m.x,y:m.y,ang:m.ang};lastDead=i;ev.push({t:'down',unit:defId,mini:i})}}
+  const m=B.minis[i],wt=wThr(D,B,i);const take=B.minis.some(x=>x.cp&&!x.dead)?Math.min(1,rem):Math.min(wt-(m.wounds||0),rem);if(take<=0){rem=0;break}m.wounds=(m.wounds||0)+take;rem-=take;if(m.wounds>=wt&&!upHas(D,B,'Focused on the Kill')){m.dead=true;B.lastDown={x:m.x,y:m.y,ang:m.ang};lastDead=i;ev.push({t:'down',unit:defId,mini:i})}}
+ yodaReady(D,B,defId,ev,dead0B);
  if(B.minis.every(m=>m.dead)&&B.tours&&(B.tours.comm||[]).includes('Sterner Stuff')&&wounds>0){const T_=B.tours,rd=S.round||0,hi=T_.high==='Implacable';if(hi?T_.used.ss!==rd:T_.used.ss===undefined){T_.used.ss=hi?rd:true;const r_=Dice.rollDie(rnd,'atk','black').face;ev.push({t:'upfx',unit:defId,up:'Sterner Stuff',txt:'dado negro: '+r_});if(r_==='crit'||r_==='surge'){let li=lastDead>=0?lastDead:0;B.minis[li].dead=false;B.minis[li].wounds=Math.max(0,wThr(D,B,li)-1);ev.push({t:'upfx',unit:defId,up:'Sterner Stuff',txt:'sobrevive con 1 Herida'})}}}
  if(B.minis.every(m=>m.dead)){B.defeated=true;B.order=null;ev.push({t:'defeated',unit:defId});if((B.tokens.bounty||0)>0&&upHas(D,A,'I Make the Rules Now')&&(A.baneSpent||[]).length){A.baneT=(A.baneT||[]).concat(A.baneSpent);A.baneSpent=[];ev.push({t:'upfx',unit:atkId,up:'I Make the Rules Now',txt:'derrota a una unidad con Bounty: recupera sus fichas Bane gastadas'})}if((B.tokens.bounty||0)>0&&upHas(D,A,'Mechanical Carnage')){A.mcAdv=(A.mcAdv||0)+1;ev.push({t:'upfx',unit:atkId,up:'Mechanical Carnage',txt:'derrota a una unidad con Bounty: +1 Advantage en la carta'})}if((B.tokens.bounty||0)>0&&hasK(D,A,/^Bounty$/i)&&S.vp){S.vp[A.owner]+=1;ev.push({t:'vp',p:A.owner,n:1,why:'Bounty'})}}
  else{if(replaceLeader(B))ev.push({t:'newLeader',unit:defId});
@@ -514,6 +517,6 @@ function weaponVariants(D,S,uid,tid,ls,ov){const po=poolOptions(D,S,uid,tid,ls,o
  mk('alt',ws=>{const o=ws.slice().sort((a,b)=>dsc(b)-dsc(a));return o.length>1?o[1]:o[0]});
  mk('half',(ws,el)=>po.eligible.indexOf(el)%2===0?ws.slice().sort((a,b)=>dsc(b)-dsc(a))[0]:null);
  return out}
-const API={weaponVariants,tfx,tfxL,courOf,gauntMove,guardians,inArc,losUnits,worldOf,woundUnit,woundOptions,wThr,optLabel,ASK,upHas,upReady,upExhaust,upRecover,weaponsOf,shMax,shActive,enraged,woundsOn,miniShape,hasK,ukw,replaceLeader,standbyOk,autoChoices,parseRange,poolOptions,resolve,isEngaged,kwVal,annulCands,isForceUp};
+const API={yodaReady,weaponVariants,tfx,tfxL,courOf,gauntMove,guardians,inArc,losUnits,worldOf,woundUnit,woundOptions,wThr,optLabel,ASK,upHas,upReady,upExhaust,upRecover,weaponsOf,shMax,shActive,enraged,woundsOn,miniShape,hasK,ukw,replaceLeader,standbyOk,autoChoices,parseRange,poolOptions,resolve,isEngaged,kwVal,annulCands,isForceUp};
 if(typeof module!=='undefined')module.exports=API;else root.Attack=API;
 })(this);
