@@ -1229,3 +1229,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 248 — Ranuras de mejora y estadísticas de unidad
 `audit/oracle248/slots_oracle.js` (2228 comprobaciones, 164 unidades vigentes): cada ranura de `u.upgrades` es un tipo de mejora existente y de 1 a 5 casillas; puntos, heridas, valor, valentía, rango, facción y nº de miniaturas válidos (nmini 0 admitido en unidades con Equip/Counterpart). Sin violaciones. UNVERIFIED (2): 3 ranuras Armament sin ninguna mejora vigente permitida (Iden Versio, Padmé Amidala «Spirited Senator», Mandalorian Super Commandos; las Armament son casi todas específicas de unidad, no verificable contra la carta impresa); ranuras y puntos contra la carta/PDF los cubren los oráculos de cartas.
+
+## Oráculo 249 — Determinismo
+`audit/oracle249/determinism_oracle.js` (4 partidas IA vs IA jugadas dos veces desde cero): misma semilla → misma secuencia de acciones, mismo estado final y mismos PV; semillas distintas → partidas distintas; todas terminan; el motor y la IA no usan `Math.random` (todo el azar sale del RNG con semilla del estado, por lo que deshacer/repetir reproducen los mismos dados). Sin violaciones. UNVERIFIED: solo dificultad «medium»; no cubre `Math.random` de la interfaz ni los pesos aprendidos que persisten entre sesiones.
