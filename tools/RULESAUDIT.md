@@ -1205,3 +1205,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 240 — Contraste de colores literales
 `audit/oracle240/litcontrast_oracle.js` (25 comprobaciones, 23 pares color/fondo literales de index.html y js/*.js; fondos con alfa compuestos sobre --bg): todos ≥ 4,5 (ninguno entre 3 y 4,5). Sin violaciones. UNVERIFIED: heredados, variables CSS y texto sobre imágenes no se evalúan.
+
+## Oráculo 241 — Cobertura de misiones
+`audit/oracle241/missioncov_oracle.js`: las 10 misiones estándar de despliegue y los 10 Turning Points tienen su función de puntuación (`sel` en js/mission.js, 20 claves) y su mapa; sin claves sobrantes; texto de puntuación presente; nombres únicos por modo/tipo. Sin violaciones. UNVERIFIED: 24 misiones/condiciones **Blitz** sin texto de reglas en data.json (no están en los PDFs AMG disponibles; solo existe la rejilla de despliegue); los valores de VP los audita `main_audit.js`.
