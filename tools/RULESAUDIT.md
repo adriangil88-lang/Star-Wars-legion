@@ -1682,3 +1682,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 391 — máximos/mínimos por unidad de cada Battle Force (sin fallos nuevos)
 `audit/oracle391/unitlim_oracle.js` (+`bf_unitlim_pdf.json`, patrones «0-2 X»/«2+ X» extraídos del PDF DOC61 BattleForces): 20 entradas con max/min en data.json. Comprueba con `Army.validate` que n=max copias no da error y max+1 sí (también mezclando versiones), mínimos (0, min-1, min), y contrasta datos↔PDF en ambos sentidos (89 comprobaciones). Todo coincide.
 - UNVERIFIED (2): custclone «Jedi Knight General (required)» 1-1 (no es patrón numérico); max/min sólo contrastados con el PDF de BF, no con FAQ.
+
+## Oráculo 392 — Afiliación y emisión de Órdenes (sin fallos nuevos)
+`audit/oracle392/aff_orders_oracle.js`: 60 partidas (todas las BF + Empire/Rebel sin BF), 8 648 pares ordenados emisor→destino; modelo independiente (destino sin afiliación / misma afiliación / Shadow Collective con Transport / Allies of Convenience → Mercenary) contra `cardfx.canBeIssued`. 1 605 pares de afiliación distinta, 54 casos Transport Shadow, 75 Allies of Convenience. Irregulars: sólo se exige no permitir lo prohibido (su regla de Range 1 de Operative es otra).
+- UNVERIFIED (2): afiliaciones temporales por mejora/credo; otras causas de bloqueo (Comms Jammer, Calamity) en otros oráculos.
