@@ -337,3 +337,4 @@ cd ../oracle324 && node los_poly_oracle.js | tail -3
 cd ../oracle325 && node cover_oracle.js | tail -3
 cd ../oracle326 && node terrain_elev_oracle.js | tail -3
 cd ../oracle327 && node analyze_oracle.js | tail -3
+cd ../oracle328 && node analyze_cj_oracle.js | tail -3
