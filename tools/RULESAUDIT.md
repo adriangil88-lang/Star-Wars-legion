@@ -1376,3 +1376,6 @@ MAPS/ORDER coherentes, textura de campo `models3d/t/G_<g>.jpg` y escenario `mode
 
 ## Oráculo 297 — models3d (map.json y hq.json)
 Cada modelo `Mxxxx` de unidades y mejoras tiene su `g/Mxxxx.glb`, medidas válidas y texturas existentes (12 ranuras `null` = color liso, saltadas por `if(h)`); los nombres de modelo corresponden a unidades/mejoras de data (4 excepciones listadas: R2-D2 Independent Astromech, Gar Saxon Militant Commando, Cassian Andor, Missile Pod Rocket Droid); hq.json: 5 paquetes consecutivos, 963 archivos con offsets contiguos desde 0, todos con versión local más pequeña; sin modelos huérfanos relevantes. Sin violaciones. Límite: paquetes `.bin` en la rama maxcalidad (no en el repo) y adecuación gráfica de cada modelo.
+
+## Oráculo 298 — pack/ e idx2.json
+9 799 entradas del índice en 425 paquetes: paquete existente que cubre sus entradas, tamaños>0, sin solapes parciales (duplicados idénticos permitidos), tamaño = el del original en el repo y contenido byte a byte igual en 200+ muestras; miniaturas con su original; sw.js menciona el índice. Sin violaciones. Límites en el oráculo (`LIST=1`): 19 paquetes huérfanos t*.79448 (pendientes de permiso), ≈3,9 MB de espacio muerto dentro de paquetes (huecos y bytes finales de archivos retirados; solo ocupa descarga), muestreo y no todos los bytes.
