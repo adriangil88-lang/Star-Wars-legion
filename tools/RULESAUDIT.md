@@ -1220,3 +1220,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 245 — Mejoras (data.upgrades)
 `audit/oracle245/upgrades_oracle.js` (≈5760 comprobaciones, 510 mejoras): tipos, puntos, textos, índice, imágenes (disco e idx2), duplicados, armas bien formadas (228), mejoras únicas de battleforces vigentes. **Fallo #24:** el selector de mejoras del constructor (`index.html`) filtraba `x.img`, por lo que las 4 mejoras vigentes sin imagen (**Cold Blooded** de Bossk, **I Make the Rules Now** de Cad Bane, **Mechanical Carnage** de IG-11 y **Focused on the Kill** de IG-88) no se podían elegir; ahora se muestran como ficha de texto. UNVERIFIED: 33 mejoras retired no verificadas contra la errata oficial.
+
+## Oráculo 246 — Guardas de imagen
+`audit/oracle246/imgguard_oracle.js` (11 comprobaciones): unidades vigentes todas con imagen; mejoras vigentes sin imagen mostradas como ficha de texto (fallo #24); `cmdSrc` de play.js con alternativa para las cartas de mando sin imagen (fallo #18); todos los usos `img(X.img)` de index.html protegidos o con colección completa con imagen; hud.js protege `d.img`/`g.img`. Sin violaciones. UNVERIFIED: 2 cartas de mando vigentes sin imagen (Assault, Not Out of it Yet) mostradas como texto; análisis estático, sin ejecutar la interfaz.
