@@ -1358,3 +1358,6 @@ Eventos válidos (GCEvent.create, 4/5/8/9/13/16 jugadores) jugados en el DOM sim
 
 ## Oráculo 291 — js/trainworker.js (autoaprendizaje en Worker)
 Worker ejecutado en vm (self/importScripts/fetch simulados): todos los scripts importados existen y cargan en un contexto, `go` con cerebro null y con un cerebro exportado emite un `prog` por partida y un `done`, resultados coherentes (suma = partidas, claves de par válidas), `stop` detiene antes de terminar, cerebros corruptos (cadena, array, NaN, null anidado) no lanzan y devuelven un cerebro utilizable; uiplus.js apunta a la ruta correcta. Sin violaciones. Límites: Worker real del navegador y calidad del aprendizaje.
+
+## Oráculo 292 — lógica pura de cards.js y board.js
+Ventajas (ADV) = cartas «condition» standard con la facción exigida por el texto «[X] Only» y advAllowed para 5 facciones × todas las cartas; SECONDARIES = cartas «objective» standard; `formation` para todas las unidades del juego (1–12 miniaturas: líder en el centro, sin solapar peanas, dentro del radio de anillos, muertas apiladas); `board.candidates` (sobre la peana, borde ±0,05" con tolerancia 0,4 y 1,0, derrotadas/no desplegadas/muertas/filtro); `gapUnitTo`. Sin violaciones. Límites: dibujo en canvas y eventos táctiles.

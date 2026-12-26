@@ -302,3 +302,4 @@ cd ../oracle288 && node toursui_oracle.js | tail -3
 cd ../oracle289 && node eventui_oracle.js | tail -3
 cd ../oracle290 && node specops_ocr_oracle.js | tail -3
 cd ../oracle291 && node trainworker_oracle.js | tail -3
+cd ../oracle292 && node cards_board_oracle.js | tail -3
