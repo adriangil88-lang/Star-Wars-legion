@@ -379,3 +379,4 @@ cd ../oracle370 && node mandodyn_oracle.js | tail -3
 cd ../oracle371 && node bfgame_oracle.js | tail -3
 cd ../oracle372 && node a224_oracle.js | tail -3
 cd ../oracle373 && node remnant_oracle.js | tail -3
+cd ../oracle374 && node expdroids_oracle.js | tail -3
