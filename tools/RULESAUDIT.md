@@ -1457,3 +1457,6 @@ Amplía el 312 con 500 mundos aleatorios de 4 tipos contra rayos 3D independient
 
 ## Oráculo 324 — LOS con peanas poligonales (vehículos)
 `audit/oracle324/los_poly_oracle.js` (~880 comprobaciones, 500 mundos por semilla; semillas 324/1/2/3 sin violaciones; MUT=a da 14): `hasLOS` con peanas rectangulares rotadas (vehículo↔círculo, círculo↔vehículo, vehículo↔vehículo) contra rayos 3D independientes con cajas ε-agrandadas/encogidas; simetría A↔B. Sin bug. Límites: ~2 casos de frontera no comparados por semilla, peanas tocando una caja excluidas, sin elevación.
+
+## Oráculo 325 — coverOf (Cobertura y Obscured por unidad)
+`audit/oracle325/cover_oracle.js` (~580 comprobaciones, 400 mundos por semilla, ~280 decisivos; semillas 325/1/2/3 sin violaciones; MUT=a da 12): `Los.coverOf` con líder y 1–4 defensores contra un cálculo independiente (rayos 3D con margen ε; pieza que el líder no toca (≤0,05"), a ≤3" (Half) del defensor y cruzada por un rayo; bloqueo total) → nº de defensores obscurecidos, cobertura sí/no (mitad o más) y tipo (pesada si alguna pieza contribuyente lo es). Sin bug. Límites: ~125 mundos por semilla no comparados (peana junto a caja, umbral ±0,04", rayo en frontera); el tipo no se compara cuando contribuye un bloqueo total; solo cajas y peanas circulares, sin elevación ni terreno de área.

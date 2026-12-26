@@ -334,3 +334,4 @@ cd ../oracle321 && node los2_oracle.js | tail -3
 cd ../oracle322 && node manifest_oracle.js | tail -3
 cd ../oracle323 && node overlap_oracle.js | tail -3
 cd ../oracle324 && node los_poly_oracle.js | tail -3
+cd ../oracle325 && node cover_oracle.js | tail -3
