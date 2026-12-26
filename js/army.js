@@ -57,6 +57,10 @@ function upgradeAllowed(up,u,nanny,upNames,bfid,creed){_alignBf=bfid||null;_stri
  return true;}
 // army = {format, limit, faction, battleForce, units:[{id, upgrades:[upgradeId]}]}
 function validate(D,army,opts){
+ // ejército guardado (localStorage) corrupto o de otra versión: se rechaza con motivo en vez de lanzar excepción
+ if(!army||typeof army!=='object'||Array.isArray(army)||!Array.isArray(army.units))return {ok:false,errors:['Ejército inválido: sin lista de unidades'],warnings:[],warns:[],points:0,limit:0,ranks:{}};
+ if(army.format!==undefined&&army.format!==null&&!Object.prototype.hasOwnProperty.call(FORMATS,army.format))return {ok:false,errors:['Formato desconocido: '+String(army.format).slice(0,30)],warnings:[],warns:[],points:0,limit:0,ranks:{}};
+ if(army.units.some(u=>!u||typeof u!=='object'||Array.isArray(u)||(u.upgrades!==undefined&&u.upgrades!==null&&!Array.isArray(u.upgrades))))return {ok:false,errors:['Ejército inválido: unidad o mejoras con formato incorrecto'],warnings:[],warns:[],points:0,limit:0,ranks:{}};
  opts=opts||{};const F=FORMATS[army.format||'standard'];const limit=army.limit||F.default;
  const errs=[],warns=[];let pts=0;const ranks={};const upNames={};const seen={};
  const bf=army.battleForce?D.battleforces.find(b=>b.id===army.battleForce):null;

@@ -268,3 +268,4 @@ cd ../oracle254 && node crossplayer_oracle.js | tail -3
 cd ../oracle255 && node refs_oracle.js | tail -3
 cd ../oracle256 && node tourreg_oracle.js | tail -3
 cd ../oracle257 && node event_oracle.js | tail -3
+cd ../oracle258 && node savedarmy_oracle.js | tail -3
