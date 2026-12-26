@@ -340,3 +340,4 @@ cd ../oracle327 && node analyze_oracle.js | tail -3
 cd ../oracle328 && node analyze_cj_oracle.js | tail -3
 cd ../oracle329 && node analyze_sh_oracle.js | tail -3
 cd ../oracle330 && node analyze_veh_oracle.js | tail -3
+cd ../oracle331 && node cohesion_oracle.js | tail -3
