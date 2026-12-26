@@ -1,0 +1,701 @@
+{
+"212": {
+"page": 1,
+"units": {
+"Commander": [
+"Obi-Wan Kenobi",
+"Clone Commander Cody"
+],
+"Operative": [
+"Jedi Knight"
+],
+"Corps": [
+"Clone Trooper Infantry",
+"Clone Trooper Marksmen"
+],
+"Special Forces": [
+"ARF Troopers"
+],
+"Support": [
+"AT-RT"
+],
+"Heavy": [
+"Saber-Class Tank",
+"LAAT/le Patrol Transport",
+"Infantry Support Platform"
+],
+"Flier": [
+"V-Wing"
+]
+},
+"upgrades": [
+"Boil",
+"Clone Commander Cody",
+"Improvised Orders",
+"Jedi Consular",
+"Jedi Guardian",
+"Jedi Negotiator",
+"Obi-Wan Kenobi",
+"Strike Team Leader",
+"Squadron Leader",
+"Waxer",
+"CC- 2237"
+]
+},
+"a224": {
+"page": 2,
+"units": {
+"Commander": [
+"Imperial Officer"
+],
+"Operative": [
+"Imperial Agent"
+],
+"Corps": [
+"Imperial Mud Troopers",
+"0-2 Stormtroopers"
+],
+"Special Forces": [
+"Stormtrooper Riot Squad (Trench Busters)"
+],
+"Support": [
+"E-Web Heavy Blaster Team",
+"0-4 Wet Weather Gear Stormtroopers"
+],
+"Heavy": [
+"AT-ST",
+"TX-225 GAVw Occupier Tank"
+],
+"Flier": [
+"TIE/ln Fighter"
+]
+},
+"upgrades": [
+"Academy Trained",
+"Frontal Assault",
+"Tip of the Spear",
+"Platoon Commander",
+"Defend in Depth",
+"Command and Control Uplink",
+"Fire Control",
+"Strike Team Leader",
+"Trusted Agent"
+]
+},
+"501": {
+"page": 3,
+"units": {
+"Commander": [
+"Ahsoka Tano",
+"Anakin Skywalker",
+"Clone Captain Rex",
+"Clone Commander"
+],
+"Operative": [
+"Anakin Skywalker"
+],
+"Corps": [
+"Clone Trooper Infantry",
+"Clone Trooper Marksmen"
+],
+"Special Forces": [
+"ARC Troopers",
+"ARF Troopers"
+],
+"Support": [
+"ARC Troopers (Strike Team)",
+"AT-RT",
+"BARC Speeder",
+"Clone Commandos"
+],
+"Heavy": [
+"LAAT/le Patrol Transport"
+],
+"Flier": [
+"V-Wing"
+]
+},
+"upgrades": [
+"Ahsoka Tano",
+"Clone Captain Rex",
+"Echo (ARC Marksman)",
+"Fives",
+"Improvised Orders",
+"CT-4981"
+]
+},
+"blizzard": {
+"page": 4,
+"units": {
+"Commander": [
+"Darth Vader",
+"General Veers",
+"Imperial Officer"
+],
+"Corps": [
+"Snowtroopers",
+"0-2 Stormtroopers"
+],
+"Special Forces": [
+"Imperial Probe Droid"
+],
+"Support": [
+"74-Z Speeder Bikes",
+"E-Web Heavy Blaster Team"
+],
+"Heavy": [
+"AT-ST"
+],
+"Flier": [
+"TIE/ln Fighter"
+]
+},
+"upgrades": [
+"Academy Trained",
+"Defend in Depth",
+"General Weiss",
+"Improvised Orders",
+"Tip of the Spear",
+"Obsidian Leader"
+]
+},
+"brighttree": {
+"page": 5,
+"units": {
+"Commander": [
+"C-3PO",
+"Han Solo",
+"Leia Organa",
+"Logray",
+"Wicket"
+],
+"Operative": [
+"Chewbacca"
+],
+"Corps": [
+"Ewok Skirmishers",
+"0-2 Rebel Troopers"
+],
+"Special Forces": [
+"Ewok Slingers",
+"0-2 Rebel Commandos"
+],
+"Heavy": [
+"Chewbacca"
+]
+},
+"upgrades": [
+"Herbal Medicine",
+"Improvised Orders Onwards to Victory",
+"Secret Ingredients"
+]
+},
+"custclone": {
+"page": 7,
+"units": {
+"Commander": [
+"1 Jedi Knight General (required)",
+"BARC Speeder",
+"Clone Commander"
+],
+"Operative": [
+"Jedi Knight"
+],
+"Special Forces": [
+"None"
+],
+"Corps": [
+"Clone Trooper Infantry",
+"Clone Trooper Marksmen"
+],
+"Support": [
+"AT-RT"
+],
+"Heavy": [
+"Infantry Support Platform"
+],
+"Flier": [
+"V-Wing"
+]
+},
+"upgrades": [
+"Improvised Orders",
+"Fire Control",
+"Strike Team Leader"
+]
+},
+"echo": {
+"page": 8,
+"units": {
+"Commander": [
+"Leia Organa",
+"Luke Skywalker",
+"Han Solo",
+"Rebel Officer"
+],
+"Operative": [
+"Chewbacca",
+"Han Solo",
+"R2-D2 (C-3PO)",
+"Rebel Agent"
+],
+"Corps": [
+"Rebel Veterans",
+"Mark II Medium Blaster Trooper"
+],
+"Support": [
+"1.4 FD Laser Cannon Team",
+"Tauntaun Riders"
+],
+"Heavy": [
+"T-47 Airspeeder"
+],
+"Flier": [
+"T-65 X-Wing Fighter"
+]
+},
+"upgrades": [
+"Frontline Commander",
+"Improvised Orders",
+"Luke Skywalker",
+"Proven Tactician",
+"Reluctant Hero",
+"Squadron Leader",
+"Trusted Agent",
+"Unseen Saboteur",
+"Wedge Antilles"
+]
+},
+"expdroids": {
+"page": 9,
+"units": {
+"Commander": [
+"Kalani",
+"Kraken",
+"T-Series Tactical Droid"
+],
+"Corps": [
+"0-2 B1 Battle Droids. 0-2 B2 Battle Droids"
+],
+"Special Forces": [
+"0-2 BX-Series Droid Commandos",
+"IG-100 MagnaGuard (Prototype Assassin Droids)"
+],
+"Support": [
+"Droidekas"
+],
+"Heavy": [
+"Persuader-class Tank Droid (Prototype Tank Droid)"
+],
+"Flier": [
+"Vulture Droid"
+]
+},
+"upgrades": [
+"Improvised Orders",
+"Strike Team Leader",
+"Kraken"
+]
+},
+"remnant": {
+"page": 10,
+"units": {
+"Commander": [
+"Moff Gideon",
+"Imperial Officer"
+],
+"Operative": [
+"Imperial Agent"
+],
+"Corps": [
+"1-2 Stormtroopers",
+"1-2 Shoretroopers"
+],
+"Special Forces": [
+"Scout Troopers",
+"Imperial Death Troopers"
+],
+"Support": [
+"74-Z Speeder Bikes",
+"E-Web Heavy Blaster Team ARMY BUILDING (CONT)"
+],
+"Heavy": [
+"Imperial Dark Troopers"
+],
+"Flier": [
+"TIE/ln Fighter"
+]
+},
+"upgrades": [
+"Academy Trained",
+"Command and Control Uplink",
+"Defend in Depth",
+"Improvised Orders",
+"Platoon Commander",
+"Strike Team Leader",
+"Tip of the Spear",
+"The Darksaber",
+"Trusted Agent"
+]
+},
+"irreg": {
+"page": 11,
+"units": {
+"Operative": [
+"Cassian Andor",
+"Jyn Erso",
+"K-2SO",
+"Rebel Agent"
+],
+"Special Forces": [
+"Rebel Sleeper Cell",
+"Guerilla Troopers The chosen unit may make a Speed-1 Move or",
+"if it is undeployed",
+"may instead gain 1 Dodge token. The chosen unit may gain 1 Surge token and 1 Dodge token. The chosen unit may gain 1 Dodge token and may make a Free Recover action. Choose 1 POI that is within 7 of the chosen unit. Ten roll 5 black attack dice. For each a result in the roll each unit within 7 of the chosen POI gains 1 Suppression token. For each b result in the roll each unit within 7 of the chosen objective gains 1 Suppression token and suffers 1 Wound. n OR r q OR m o ARMY BUILDING (CONT)"
+],
+"Corps": [
+"Rebel Troopers"
+],
+"Support": [
+"AT-RT"
+],
+"Heavy": [
+"A-A5 Speeder Truck",
+"0-1 LAAT/le Patrol Transport",
+"0-1 TX-225 GAVw Occupier Tank",
+"0-1 WLO-5 Speeder Tank",
+"X-34 Landspeeder"
+],
+"Flier": [
+"T-65 X-Wing",
+"Stolen TIE/ln Fighter"
+]
+},
+"upgrades": [
+"Cassian Andor",
+"Jyn Erso",
+"Improvised Orders",
+"Unseen Saboteur",
+"Reluctant Hero",
+"Strike Team Leader"
+]
+},
+"mando": {
+"page": 13,
+"units": {
+"Commander": [
+"Bo-Katan Kryze",
+"Gar Saxon (Head of Clan Saxon)",
+"Ursa Wren",
+"The Armorer",
+"Mandalorian Leader"
+],
+"Operative": [
+"Axe Woves",
+"Din Djarin",
+"Paz Vizsla",
+"Rook Kast",
+"Sabine Wren (Back in the Fold)",
+"Mandalorian Hunter"
+],
+"Corps": [
+"0-2 Mandalorian Initiates",
+"Mandalorian Warriors"
+],
+"Special Forces": [
+"Clan Kryze Veterans",
+"Clan Wren Veterans",
+"Super Commandos"
+],
+"Support": [
+"Mandalorian Warriors (Fire Support) If Din Djarin is included in your army",
+"your army can include Grogu."
+],
+"Flier": [
+"Fang Fighter"
+]
+},
+"upgrades": [
+"Axe Woves",
+"Battle Master",
+"Beskar Spear",
+"Bo-Katan Kryze",
+"The Darksaber",
+"Deadeye",
+"Din's Amban Rifle",
+"Din Djarin",
+"Din's Jetpack",
+"Full Beskar Armor",
+"Gar Saxon",
+"Guildmember",
+"Improvised Orders",
+"Paz Vizsla",
+"Sabine Wren",
+"Rook Kast",
+"The Armorer",
+"Tristan Wren",
+"Ursa Wren",
+"War Party Leader."
+]
+},
+"ohnaka": {
+"page": 14,
+"units": {
+"Operative": [
+"Hondo Ohnaka"
+],
+"Corps": [
+"Weequay Pirates"
+],
+"Support": [
+"Swoop Bike Riders"
+],
+"Heavy": [
+"WLO-5 Speeder Tank"
+]
+},
+"upgrades": [
+"Gang Boss",
+"Improvised Orders",
+"Squadron Leader",
+"Raiding Party Leader"
+]
+},
+"rrf": {
+"page": 15,
+"units": {
+"Commander": [
+"Admiral Trench",
+"General Grievous (Wheelbike Warlord)",
+"Super Tactical Command Droid (Command and Control Droid)"
+],
+"Operative": [
+"Super Tactical Command Droid (Auxiliary Command Droid)"
+],
+"Corps": [
+"Geonosian Warriors (Geonosian Engineers)"
+],
+"Special Forces": [
+"BX-Series Commando Droids",
+"TSMEU-6 Wheel Bikes ARMY BUILDING (CONT)"
+],
+"Support": [
+"Droidekas",
+"DSD-1 Dwarf Spider Droid",
+"LM-432 Crab Droid",
+"STAP Riders"
+],
+"Heavy": [
+"AAT Battle Tank"
+],
+"Flier": [
+"Vulture Droid"
+]
+},
+"upgrades": [
+"Caught in a Web",
+"Improvised Orders",
+"Squadron Leader"
+]
+},
+"sepinv": {
+"page": 16,
+"units": {
+"Commander": [
+"Count Dooku",
+"General Grievous",
+"T-Series Tactical Droid"
+],
+"Operative": [
+"Maul (Impatient Apprentice)"
+],
+"Special Forces": [
+"IG-100 MagnaGuard"
+],
+"Corps": [
+"B1 Battle Droids"
+],
+"Support": [
+"Droidekas",
+"STAP Riders"
+],
+"Heavy": [
+"AAT Battle Tank"
+],
+"Flier": [
+"Vulture Droid"
+]
+},
+"upgrades": [
+"General Grievous",
+"Improvised Orders Squadron Leader",
+"DFS-081",
+"DFS-311"
+]
+},
+"shadow": {
+"page": 17,
+"units": {
+"Commander": [
+"Black Sun Vigo",
+"Gar Saxon (Militant Commander)",
+"Pyke Syndicate Capo"
+],
+"Operative": [
+"Bossk",
+"Cad Bane",
+"Maul (A Rival)",
+"Savage Oppress (Maul's Enforcer)"
+],
+"Special Forces": [
+"Mandalorian Super Commandos"
+],
+"Corps": [
+"Black Sun Enforcers",
+"Pyke Syndicate Foot Soldiers",
+"Weequay Pirates"
+],
+"Support": [
+"Swoop Bike Riders"
+],
+"Heavy": [
+"A-A5 Speeder Truck",
+"WLO-5 Speeder Tank"
+],
+"Flier": [
+"Fang Fighter"
+]
+},
+"upgrades": [
+"The Darksaber",
+"Gang Boss",
+"Improvised Orders",
+"Raiding Party Leader",
+"Rook Kast",
+"Saxon's Galar-90 Rifle",
+"Saxon's Jetpack Rockets",
+"Trusted Agent"
+]
+},
+"stormbn": {
+"page": 18,
+"units": {
+"Commander": [
+"Darth Vader",
+"Imperial Officer"
+],
+"Operative": [
+"Imperial Agent"
+],
+"Corps": [
+"Stormtrooper Riot Squad",
+"Stormtroopers"
+],
+"Special Forces": [
+"Imperial Probe Droid",
+"Scout Troopers"
+],
+"Support": [
+"74-Z Speeder Bikes",
+"E-Web Heavy Blaster Team",
+"Scout Troopers (Strike Team)"
+],
+"Heavy": [
+"AT-ST",
+"TX-225 GAVw Occupier Tank",
+"LAAT/le Patrol Transport"
+],
+"Flier": [
+"TIE/ln Fighter"
+]
+},
+"upgrades": [
+"Academy Trained",
+"Agent Kallus",
+"Command and Control Uplink",
+"Defend in Depth",
+"Improvised Orders",
+"Platoon Commander",
+"Tip of the Spear",
+"Trusted Agent",
+"Obsidian Leader",
+"Helix 2"
+]
+},
+"tempest": {
+"page": 19,
+"units": {
+"Commander": [
+"Imperial Officer"
+],
+"Operative": [
+"Imperial Agent"
+],
+"Special Forces": [
+"Imperial Probe Droid",
+"Scout Troopers"
+],
+"Corps": [
+"Stormtroopers"
+],
+"Support": [
+"74-Z Speeder Bikes"
+],
+"Heavy": [
+"AT-ST",
+"Major Marquand"
+],
+"Flier": [
+"TIE/ln Fighter"
+]
+},
+"upgrades": [
+"Academy Trained",
+"Command and Control Uplink",
+"Improvised Orders",
+"Platoon Commander",
+"Squadron Leader",
+"Tip of the Spear"
+]
+},
+"wookiee": {
+"page": 20,
+"units": {
+"Commander": [
+"Yoda",
+"Chewbacca",
+"Wookiee Chiefain"
+],
+"Operative": [
+"Jedi Knight"
+],
+"Special Forces": [
+"Wookiee Warriors (Fearsome Guardians)"
+],
+"Corps": [
+"2+ Wookiee Warriors (Treetop Defenders)",
+"0-2 Clone Trooper Infantry"
+],
+"Support": [
+"Raddaugh Gnasp Fluttercraf",
+"0-1 BARC Speeder"
+],
+"Heavy": [
+"0-1 Infantry Support Platform",
+"0-1 Saber-class Tank"
+],
+"Flier": [
+"V-Wing"
+]
+},
+"upgrades": [
+"Chewbacca",
+"Improvised Orders",
+"Jedi Consular",
+"Jedi Guardian",
+"Jedi Negotiator",
+"Strike Team Leader",
+"Yoda"
+]
+}
+}
