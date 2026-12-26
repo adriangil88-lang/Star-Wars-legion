@@ -225,6 +225,7 @@ function coordMatch(D,u,spec){const def=D.units[u.def];const t=typeOf(D,u).toLow
 // Tras emitir una Orden a uid: Coordinate
 /* Efectos de recibir una Orden (emitida, Coordinate o a sí misma): Defend, Fire Support, Target, Disciplined, Tip of the Spear */
 function orderFx(D,S,id,ev){const A_=AttackL(),u=S.units[id],p=u.owner;
+ bfOrder(D,S,id,ev); // reglas de Battle Force al ser emitida una Orden (Stormtrooper Battalion: Surge): TODA Orden emitida (carta de mando, Coordinate/Direct, a sí misma, mejoras), no solo las de carta de mando
  if(A_.upHas(D,u,'Tip of the Spear')&&u.deployed){const c=alive(S,p).filter(x=>x!==id&&S.units[x].deployed&&S.units[x].tokens.suppression>0&&gapUnits(D,u,S.units[x])<=6.001);if(c.length)push(S,{k:'choice',p,eff:'upGive',opts:c.concat(['skip']),data:{tok:'unsupp',up:'Tip of the Spear',txt:'Tip of the Spear: elige una unidad aliada a Range 1 que quita 1 Supresión'}})}
  const K=A_.ukw(D,u);const dx=A_.kwVal(K,'Defend');if(dx)u.tokens.dodge+=dx;
  if(K.some(k=>/^Fire Support$/i.test(k))&&/Trooper$|Ground Vehicle$/.test(D.units[u.def].type.trim())){u.tokens.standby=1;ev.push({t:'kwtok',unit:id,kw:'Fire Support',n:1,tok:'Standby'})}
@@ -614,7 +615,7 @@ const effects={
   else if(a.name==='COMMAND OVERRIDE'){a.tok--;const cand=alive(S,p).filter(id=>!S.units[id].order&&hasKw(D,S.units[id],/^AI(:|$)/));unshiftMany(S,[{k:'units',p,eff:'coUnit',cand,min:1,max:1,data:{}}])}},
  csUnits:(D,S,X,pd,ans)=>{unshiftMany(S,ans.uids.map(id=>({k:'choice',p:pd.p,eff:'csKw',opts:['Clone Trooper','Vehicle'],data:{uid:id}})))},
  csKw:(D,S,X,pd,ans)=>{const u=S.units[pd.data.uid];(u.kwAdd=u.kwAdd||[]).push('Coordinate: '+ans.choice);(u.kwRound=u.kwRound||[]).push('Coordinate: '+ans.choice)},
- coUnit:(D,S,X,pd,ans,ev)=>{const id=ans.uids[0];S.units[id].order={rank:rankOf(D,S.units[id]),faceup:true};ev.push({t:'selfOrder',uid:id});afterIssued(D,S,X,id,ev)},
+ coUnit:(D,S,X,pd,ans,ev)=>{const id=ans.uids[0];S.units[id].order={rank:rankOf(D,S.units[id]),faceup:true};ev.push({t:'selfOrder',uid:id});orderFx(D,S,id,ev);afterIssued(D,S,X,id,ev)},
  transportPick:(D,S,X,pd,ans,ev)=>{const id=(ans.uids||[])[0];if(!id)return;S.units[pd.data.src].transport=id;ev.push({t:'upfx',unit:pd.data.src,up:'Transport',txt:'transporta a '+D.units[S.units[id].def].name})},
  coordinate:(D,S,X,pd,ans,ev)=>{ans.uids.forEach(id=>{S.units[id].order={rank:rankOf(D,S.units[id]),faceup:true};ev.push({t:'coordOrder',uid:id,src:pd.data.src});{const CC=(typeof require!=='undefined')?require('./cardcmd.js'):root.CardCmd;if(CC&&CC.issuerHook&&pd.data.src)CC.issuerHook(D,S,pd.p,pd.data.src,id)}orderFx(D,S,id,ev);afterIssued(D,S,X,id,ev)})},
  ocMove:(D,S,X,pd,ans,ev)=>{const V=S.units[pd.uid];if(!V||V.defeated)return;if(!ans.skip){ev.push({t:'upfx',unit:pd.uid,up:pd.data.name,txt:'hace un Move de Velocidad 2'});X.moveFree(D,S,pd.uid,ans,2,ev)}V.tokens.immobilize=(V.tokens.immobilize||0)+1;ev.push({t:'upfx',unit:pd.uid,up:pd.data.name,txt:'gana 1 Inmovilización'})},

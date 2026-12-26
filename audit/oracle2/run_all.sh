@@ -400,3 +400,4 @@ cd ../oracle391 && node unitlim_oracle.js | tail -3
 cd ../oracle392 && node aff_orders_oracle.js | tail -3
 cd ../oracle393 && node bfgrants_oracle.js | tail -3
 cd ../oracle394 && node endsupp_oracle.js | tail -3
+cd ../oracle395 && node orderfx_oracle.js | tail -3

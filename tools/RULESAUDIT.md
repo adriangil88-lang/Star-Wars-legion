@@ -1695,3 +1695,10 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 394 — Quitar fichas (Supresión) con reglas de BF (sin fallos nuevos)
 `audit/oracle394/endsupp_oracle.js`: 70 partidas por semilla (tempest, brighttree, stormbn, 212, mando, rrf y sin BF), ~790 unidades con Supresión 1–3 en posiciones controladas (cerca/lejos de un Commander aliado); ejecuta `endPhase3` real. Modelo: base −1; Tempest «1 menos» si no hay Commander aliado a Range 3 y sin mejora Comms; Bright Tree «1 menos» a Ewok; Endurance −1 adicional. 4 semillas SIN VIOLACIONES; MUT=a 98. (El escáner de flags por regex de `state.js` —«This unit gains/has…» con condiciones temporales— no encontró más casos tipo #66: las mejoras temporales no se aplican de forma permanente.)
 - UNVERIFIED (2): glifos perdidos del PDF (icono Comms de Tempest, lista de unidades Ewok); otras causas que impiden quitar Supresión en otros oráculos.
+
+## Oráculo 395 — toda Orden emitida dispara los efectos de recibir Orden (bug real #67, #68)
+`audit/oracle395/orderfx_oracle.js`: (A) escaneo estático de cada asignación `.order={…faceup:true}` en js/*.js; (B) ejecución de las rutas reales de emisión (coordinate, coUnit, upSelfOrder, caSelf, caAct, upTrusted) sobre un ejército Stormtrooper Battalion. 
+- Bug #67: Stormtrooper Battalion («cuando una unidad P/O no única es emitida una Orden, gana 1 Surge») sólo se aplicaba a Órdenes de carta de mando (`bfOrder` se llamaba únicamente en state.js). Ahora `bfOrder` se invoca desde `orderFx`, que ejecutan todas las rutas de emisión (Coordinate/Direct/Entourage, auto-emisión, Trusted Agent, cartas…).
+- Bug #68: carta de batalla COMMAND OVERRIDE («la unidad elegida se emite una Orden a sí misma») no ejecutaba `orderFx` (Defend, Target, Fire Support, Disciplined, Tip of the Spear).
+- Antes del arreglo: 73 violaciones; después SIN VIOLACIONES (MUT=a: 159).
+- UNVERIFIED (2): rutas de emisión sin asignación literal `.order={…}`; Architects of Their Own Destruction «asigna» una Orden (no emite) y queda excluida.

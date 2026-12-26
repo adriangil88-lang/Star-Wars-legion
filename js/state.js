@@ -297,7 +297,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   // el Commander debe emitir todas las que pueda
   const elig=alive(S,a.p).filter(id=>!S.units[id].order&&!got.includes(id)&&matchesFilter(D.units[S.units[id].def],o.filter)&&CardFx.canBeIssued(D,S,id));
   if(!o.groups&&rest.length<Math.min(o.n,elig.length)-CardCmd.skipMax(card))return err('debe emitir todas las órdenes posibles');
-  uids.forEach(id=>{S.units[id].order={rank:rankOf(D,S.units[id]),faceup:true};CardFx.orderFx(D,S,id,ev);CardFx.bfOrder(D,S,id,ev)});
+  uids.forEach(id=>{S.units[id].order={rank:rankOf(D,S.units[id]),faceup:true};CardFx.orderFx(D,S,id,ev)});
   CardCmd.onIssue(D,S,mkX(S),a.p,card,uids,ev);TFX.onIssue(D,S,a.p,card,uids,ev);
   if(CardCmd.skipMax(card)){const sk=Math.min(CardCmd.skipMax(card),Math.max(0,Math.min(o.n,elig.length)-rest.length));CardCmd.afterSkip(D,S,a.p,card,sk,ev)}
   P.issued=true;
