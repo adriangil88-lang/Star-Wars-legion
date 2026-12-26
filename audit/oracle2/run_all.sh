@@ -260,3 +260,4 @@ cd ../oracle246 && node imgguard_oracle.js | tail -3
 cd ../oracle247 && node restr_oracle.js | tail -3
 cd ../oracle248 && node slots_oracle.js | tail -3
 cd ../oracle249 && G=2 node determinism_oracle.js | tail -3
+cd ../oracle250 && G=1 PER=20 node fuzz_oracle.js | tail -3
