@@ -273,3 +273,4 @@ cd ../oracle259 && node lsread_oracle.js | tail -3
 cd ../oracle260 && node brain_oracle.js | tail -3
 cd ../oracle261 && K=4 node tourdice_oracle.js | tail -3
 cd ../oracle262 && G=2 node dice_oracle.js | tail -3
+cd ../oracle263 && node txtes_oracle.js | tail -3
