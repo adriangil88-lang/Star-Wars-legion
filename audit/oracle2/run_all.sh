@@ -356,3 +356,4 @@ cd ../oracle343 && python3 docs_oracle.py | tail -3
 cd ../oracle344 && node import_oracle.js | tail -3
 cd ../oracle345 && node persist_oracle.js | tail -3
 cd ../oracle346 && node swbehav_oracle.js | tail -3
+cd ../oracle347 && node proj_oracle.js | tail -3
