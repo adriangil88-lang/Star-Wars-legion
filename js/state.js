@@ -403,6 +403,7 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   if(S.promoQueue.length)S.turn=S.promoQueue[0];else{S.promoQueue=null;startCommand(S,D,ev)}
   break}
  case 'move':case 'aim':case 'dodge':case 'standby':case 'recover':case 'attack':case 'card':case 'ucard':{
+  {const U0=S.units[a.uid];if(U0&&U0.owner!==a.p)return err('esa unidad no es suya');if(a.free&&!(a.t==='move'&&U0&&U0.transportFrom!==undefined&&!U0.deployed)){a=Object.assign({},a);delete a.free}} // `free` es de uso interno del motor (moveFree); desde fuera solo vale para desplegar al pasajero de un Transport. Antes un cliente podía mover cualquier unidad, incluso del rival, sin activación
   if(S.cur&&S.cur.aiList&&S.cur.uid===a.uid&&S.sub==='acting'&&!S.cur.needRally){const k=a.t;if(!S.cur.aiList.includes(k)){if(aiFeasible(D,S))return err('AI: la unidad debe hacer primero una de estas acciones: '+S.cur.aiList.join(', '));S.cur.aiList=null;S.cur.actions=Math.max(0,S.cur.actions-1);ev.push({t:'aiNone',unit:S.cur.uid})}}
   // Cartas que se voltean al declarar una acción (Force Pike Warrior: Move antes de colocar la Herramienta; Attack antes de Declarar Defensores). El jugador decide con a.flip=[nombre de la carta]
   if(Array.isArray(a.flip)&&a.flip.length&&(a.t==='move'||a.t==='attack')){const uF=S.units[a.uid];if(!uF)return err('unidad');for(const nm of a.flip){const upF=(uF.upgrades||[]).map(i=>D.upgrades[i]).find(x=>x&&x.name===nm);const kind=a.t==='move'?'Move':'Attack';
