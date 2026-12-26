@@ -95,7 +95,7 @@ function applyUpgrades(D,u){const def=D.units[u.def];
    if(up.name==='Double-Bladed Lightsaber'){const hasC=((def.kw||[]).concat(u.kwAdd||[])).some(k=>/^Charge$/.test(k));(u.kwAdd=u.kwAdd||[]).push(hasC?'Tactical 1':'Charge')}
    {const c2=/Cache: (Aim|Dodge|Surge) \d and (Aim|Dodge|Surge) (\d)/.exec(txt);if(c2){const t=c2[2].toLowerCase(),n=+c2[3];u.cache=u.cache||{};u.cache[t]=(u.cache[t]||0)+n;u.tokens[t]=(u.tokens[t]||0)+n}}
    if(/changes its (?:Courage|\[courage icon\]) to "-"/i.test(txt))u.courDash=true;
-   if(/regardless of Affiliation|even if they do not have the same Affiliation/i.test(txt))u.anyOrders=true;
+   if(up.name!=='Trusted Agent'&&/regardless of Affiliation|even if they do not have the same Affiliation/i.test(txt)){ /* Trusted Agent: la carta permite EMITIR una Orden (no recibirla): se aplica solo al Comandante elegido (cardfx) */ const mAny=/Allied (Corps|\[faction icon\]) units (?:may|can) issue (?:this unit )?Orders?(?: to this unit)?|Allied (Corps|\[faction icon\]) units can issue this unit Orders/i.exec(txt);u.anyOrders=mAny?((mAny[1]||mAny[2])==='Corps'?{rank:'Corps'}:{fac:1}):true} // Tristan Wren: solo unidades Corps aliadas; Shaak Ti: solo unidades aliadas de su Facción; (Trusted Agent y similares: cualquiera)
    if(/(^|\s)Treat this unit's rank as Commander\./.test(txt))u.rank='Commander';
    if(/^Jedi Training, Master Duelist$/.test(up.name)){const hasB=((def.kw||[]).concat(u.kwAdd||[])).some(k=>/^Block$/.test(k));(u.kwAdd=u.kwAdd||[]).push(hasB?'Outmaneuver':'Block')}
    {const am=/changes its Affiliation to \[([^\]]+?)(?: icon)?\]/.exec(txt);if(am)u.aff=/hammer/i.test(am[1])?'Children of the Watch':am[1]}

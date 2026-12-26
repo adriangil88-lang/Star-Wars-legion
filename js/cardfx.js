@@ -213,7 +213,8 @@ function canBeIssued(D,S,uid,issuer){const u=S.units[uid];{const CL=(typeof requ
  {const is1=issuer||(S.players[u.owner]&&S.players[u.owner].commander);if(AttackL().upHas(D,u,'Programmed Loyalty')&&is1&&S.units[is1]&&is1!==uid&&(S.units[is1].rank||D.units[S.units[is1].def].rank)!=='Commander')return false}
  {const C=S.players[u.owner]&&S.players[u.owner].commander; // Imperial Remnant: el Commander solo puede emitir Órdenes a unidades aliadas a Range 2
   if(S.players[u.owner].bf==='remnant'&&!issuer&&C&&C!==uid&&S.units[C]&&(!u.deployed||gapUnits(D,u,S.units[C])>12.001))return false}
- if(u.anyOrders)return true;
+ if(u.anyOrders===true)return true;
+ if(u.anyOrders&&typeof u.anyOrders==='object'){const is_=issuer||(S.players[u.owner]&&S.players[u.owner].commander),I_=is_&&S.units[is_];if(I_&&is_!==uid&&((u.anyOrders.rank&&(I_.rank||D.units[I_.def].rank)===u.anyOrders.rank)||(u.anyOrders.fac&&(I_.facOv||D.units[I_.def].faction)===(u.facOv||D.units[u.def].faction))))return true} // anyOrders con restricción (Tristan Wren: Corps; Shaak Ti: misma Facción): si el emisor no cumple, se aplica la regla normal de Afiliación
  {const af=u.aff||D.units[u.def].aff;const is=issuer||(S.players[u.owner]&&S.players[u.owner].commander);if(af&&is&&S.units[is]&&is!==uid&&!(S.players[u.owner].bf==='shadow'&&S.units[is].transport===uid)&&(S.units[is].aff||D.units[S.units[is].def].aff)!==af&&!(AttackL().ukw(D,S.units[is]).some(k=>/^Allies of Convenience$/i.test(k))&&(AttackL().ukw(D,u).some(k=>/^Mercenary/i.test(k))||D.units[u.def].faction==='MERCENARY')))return false} // Allies of Convenience: puede dar Órdenes a unidades Mercenary aliadas sin importar su Afiliación
  for(const o of S.objs||[])if(o.name==='Comms Scrambler'&&o.owner!==u.owner&&gapUnitTo(D,u,o.x,o.y,o.r)<=6)return false;return true}
 function coordMatch(D,u,spec){const def=D.units[u.def];const t=typeOf(D,u).toLowerCase(),nm=(def.name||'').toLowerCase();
