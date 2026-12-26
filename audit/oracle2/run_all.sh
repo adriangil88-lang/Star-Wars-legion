@@ -407,3 +407,4 @@ cd ../oracle398 && node defeat_hooks_oracle.js | tail -3
 cd ../oracle399 && GAMES=3 STEPS=400 node vpbook_oracle.js | tail -3
 cd ../oracle400 && node recover_routes_oracle.js | tail -3
 cd ../oracle401 && node freeact_oracle.js | tail -3
+cd ../oracle402 && GAMES=2 STEPS=400 node order_inv_oracle.js | tail -3
