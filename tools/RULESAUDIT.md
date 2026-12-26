@@ -1674,3 +1674,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 `audit/oracle389/cfg_oracle.js`: ejecuta el código real de play.js (mk/mkA/BFOF y el mensaje `cfg`) para 55 combinaciones facción/Battle Force del anfitrión y comprueba que el `bf` enviado al invitado es el de SU ejército, que genera ejército jugable y que coincide con `spec[1].bf`.
 - Bug #65: el anfitrión enviaba su propia BF (`o.bf`) al invitado de otra facción → `Builder.gen` devolvía null/ejército no válido (73 violaciones previas). Ahora se envía `sp[1].bf`.
 - UNVERIFIED (1): el invitado no elige BF en la interfaz; usa la asignada.
+
+## Oráculo 390 — persistencia y vista remota (sin fallos nuevos)
+`audit/oracle390/persist_oracle.js`: 36 partidas (todas las Battle Forces, ambos lados), 864 comprobaciones: newGame conserva bf/creed/traits/mano/assets del ejército; guardado→migrate sin pérdida; redact conserva bf/creed/traits de ambos, oculta solo la mano rival (misma longitud) y la semilla, y no muta el estado. Selfplay/train/trainworker solo usan ejércitos sin BF (no aplica).
+- UNVERIFIED (2): localStorage real del navegador; reanudación en pleno turno acción a acción.
