@@ -325,3 +325,4 @@ cd ../oracle312 && node los_oracle.js | tail -3
 cd ../oracle313 && node rulesfaq_oracle.js | tail -3
 cd ../oracle314 && node precache_oracle.js | tail -3
 cd ../oracle315 && node sohtml_oracle.js | tail -3
+cd ../oracle316 && node sohtml_ux_oracle.js | tail -3
