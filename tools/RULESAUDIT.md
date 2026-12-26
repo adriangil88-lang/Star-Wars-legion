@@ -1367,3 +1367,6 @@ Ejecuta TODAS las `js/*.test.js` (83, 2 en paralelo, 90 s por prueba): código d
 
 ## Oráculo 294 — pruebas js pesadas
 `audit/oracle294/heavy_tests.sh` ejecuta con el meta-oráculo 293 las 7 pruebas que superaban 90 s (bases, caught, combos, fuzz, fuzz2, newfx, sim) con 25 min de límite cada una (≈30 min con 2 en paralelo, no se añade a run_all.sh). Resultado: 21 comprobaciones, SIN VIOLACIONES, 0 UNVERIFIED. Con esto las 83 pruebas js pasan.
+
+## Oráculo 295 — datos de Tours of Duty frente a tours.js
+ARC_FX = 10 arcos con efectos existentes en `arc_effects` (30 distintos), ASSETS = strategic_assets (nombres y costes), 22 Commendations = T.COMM, High Commendations con su requisito (Commendation + VR; «Born to Lead» solo al Paragon), 30 agendas (3 por arco, ids únicos, th creciente), 10 turning points (1 por arco, nombre = arcs[].turning_point, colocaciones dentro de 72×48), gainSetback/applyTrait producen los 4 tipos de Setback y no lanzan, T.aid trata los 7 ids. Sin violaciones. Límites: Headhunters/Veteran Gunners (tipo de unidad) y efectos en partida (pruebas ctfx/toursarcs).

@@ -304,3 +304,4 @@ cd ../oracle290 && node specops_ocr_oracle.js | tail -3
 cd ../oracle291 && node trainworker_oracle.js | tail -3
 cd ../oracle292 && node cards_board_oracle.js | tail -3
 cd ../oracle293 && node alltests_oracle.js | tail -3   # ~9 min; ONLY=regex para filtrar
+cd ../oracle295 && node toursdata_oracle.js | tail -3
