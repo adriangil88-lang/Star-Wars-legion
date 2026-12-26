@@ -1154,3 +1154,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 223 — Territorio y POIs de los mapas
 `audit/oracle223/zones_oracle.js` (443 comprobaciones): 23 mapas (standard, recon, Tours): dimensiones y formato, celdas válidas, zonas B/R no vacías, simetría por rotación de 180° (no-Tours), POIs únicos/dentro/en cuadrícula, simetría de POIs y coincidencia entre «Place N … (POI)» del texto de la misión y los POIs del mapa (10 misiones). Sin violaciones. Un POI dentro de Territorio es legal (Territorio ≠ zona de despliegue). UNVERIFIED (21): mapas Tours asimétricos por diseño y zonas de varios bloques (Close the Pocket, Outflank, algunos Tours).
+
+## Oráculo 224 — miniatura de despliegue vs mapas
+`audit/oracle224/zonemap_oracle.js` (56 comprobaciones): `battle[].zone` (6×12, 6") frente a `maps[].t` (12×24, 3"): forma, ambos colores, inclusión en el Territorio del mismo color (identidad o giro 180°) y áreas comparables. Sin violaciones. UNVERIFIED (14): 6 miniaturas (Breakthrough, Shifting Priorities, Intercept Signals, Recover the Research, Bunker Assault, Close the Pocket) muestran Azul/Rojo en lados opuestos al mapa (solo visual: ningún código usa `zone`), 8 misiones Blitz sin mapa.
