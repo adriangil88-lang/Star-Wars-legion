@@ -11,7 +11,7 @@
    rq.onerror=()=>fin(0);
    rq.onsuccess=()=>{db=rq.result;
     try{const tx=db.transaction(ST,'readonly'),os=tx.objectStore(ST),all=os.getAllKeys(),vals=os.getAll();
-     tx.oncomplete=()=>{let n=0;try{const ks=all.result,vs=vals.result;ks.forEach((k,i)=>{if(PRE.test(k)&&localStorage.getItem(k)===null&&vs[i]!=null){localStorage.setItem(k,vs[i]);n++}});
+     tx.oncomplete=()=>{let n=0;try{const ks=all.result,vs=vals.result;ks.forEach((k,i)=>{try{if(typeof k==='string'&&PRE.test(k)&&typeof vs[i]==='string'&&localStorage.getItem(k)===null){localStorage.setItem(k,vs[i]);n++}}catch(e){}}); // solo textos (lo que escribe esta app) y cada clave por separado: una cuota llena o un valor raro no impide restaurar el resto ni copiar a IDB
       // lo que existe en localStorage pero no en IDB se copia ahora
       for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(PRE.test(k)&&!ks.includes(k))put(k,localStorage.getItem(k))}}catch(e){}fin(n)};
      tx.onerror=()=>fin(0)}catch(e){fin(0)}}
