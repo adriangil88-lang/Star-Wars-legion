@@ -265,3 +265,4 @@ cd ../oracle251 && node saveload_oracle.js | tail -3
 cd ../oracle252 && node netauth_oracle.js | tail -3
 cd ../oracle253 && node flags_oracle.js | tail -3
 cd ../oracle254 && node crossplayer_oracle.js | tail -3
+cd ../oracle255 && node refs_oracle.js | tail -3
