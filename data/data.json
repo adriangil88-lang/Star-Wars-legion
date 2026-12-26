@@ -30929,7 +30929,7 @@
    "factions": [
     "Mercenary"
    ],
-   "pip": 2,
+   "pip": 3,
    "units": "CAD BANE",
    "txt": "If this card was not Divulged, place 1 Bane token within Range 1 of Cad Bane and not within Range 1 of all enemy units. DIVULGE: Resolve Setup Effects step. Place 3 Bane tokens on the battlefield not within Range 1 of enemy Territory. Cad Bane cannot Deploy or make any actions until an allied Here I Am token is revealed. This card must be selected during Round 1.",
    "req": "Cap BANE",

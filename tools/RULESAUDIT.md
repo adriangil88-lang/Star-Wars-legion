@@ -1121,3 +1121,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 212 — estabilidad de partidas completas
 `audit/oracle212/stability_oracle.js` (G=40 partidas easy/medium/hard, ~235 acciones de media): la IA nunca propone una acción rechazada, sin excepciones en IA ni motor, toda partida termina, PV/rondas/coordenadas finitos, estado JSON estable sin NaN, determinismo por semilla. Sin violaciones. UNVERIFIED: cobertura limitada a G partidas por ejecución (G=n para más).
+
+## Oráculo 213 — faq.json vs data.json / kw_es.json
+`audit/oracle213/faq_oracle.js` (~1000 comprobaciones): las 189 cartas de mando de faq.cards frente a data.commands (existencia, pips, units, texto) y las keywords del FAQ frente a kw_es. **Fallo real 19 (dato): «I Make the Rules Now» tenía 2 pips en data y la imagen oficial muestra 3 (carta retirada; corregido).** Verificado contra imagen que data.units es correcto en Air Support, Orbital Strike y For the Cause (el FAQ trae OCR con «?»). UNVERIFIED (LIST=1, ~100): textos del FAQ con OCR/edición anterior distintos de data (prevalece el más reciente), cartas con icono ilegible y keywords del FAQ sin uso en unidades ni ES.
