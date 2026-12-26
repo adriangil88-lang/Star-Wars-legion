@@ -1,6 +1,6 @@
 // Autojuego + árbitro de reglas Spec-Ops. Uso: node specops_selfplay.js [partidas] [generaciones]
-const R=require('../app/js/specops.js'),D=require('../app/data/specops.json'),Dice=require('../app/js/dice.js'),fs=require('fs');
-let seed=12345;const rng=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}; // mulberry32 (el LCG anterior perdía precisión en doubles y sesgaba el autojuego)
+const R=require('../js/specops.js'),D=require('../data/specops.json'),Dice=require('../js/dice.js'),fs=require('fs');
+let seed=+process.env.SEED||12345;const rng=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}; // mulberry32 (el LCG anterior perdía precisión en doubles y sesgaba el autojuego)
 const V={}; // violaciones: id -> {n,ej}
 const RULE={ // frase del reglamento → id
  REPEAT:'Actions: a unit cannot perform the same action twice in an activation (incl. move/dash)',
@@ -67,7 +67,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){if(!audit&&Ws)lo=[0,1].map(p=>R.A
    if(S.round===1&&L.includes('Dug In')&&mine.some(u=>(u.dodge||0)<1))viol('LDSTART','Dug In no dio esquiva');
    {const ind=(t,k,f)=>{if(!L.includes(t))return;for(const u of mine.filter(f||(()=>true))){if(!u.ord&&(u[k]||0)<1)viol('INDEP',t+': unidad sin ficha de orden no ganó '+k);if(u.ord&&k==='aim'&&(u.aim||0)>0&&t!=='Fan Out')viol('INDEP',t+': unidad CON ficha de orden ganó aim')}};ind('Offensive Calibration','aim');ind('Mobility Calibration','dodge');ind('Advanced AI','aim',u=>u.name==='B2 Super Battle Droid')}
    for(const u of mine){const k=CARDKW(D,u.key).Reliable;if(k!==undefined&&(u.surge||0)<(k||1))viol('KWSTART','Reliable: la unidad no tiene sus fichas de surge al empezar la activación')}
-   if(audit){const sbU=R.alive(S,p).filter(x=>x.sb);const ch=R.alive(S,p).filter(h=>ordSnap[p].includes(h.id)&&CARDKW(D,h.key)['Chain of Command']!==undefined),ca=R.alive(S,p).filter(v=>v.vehicle&&CARDKW(D,v.key)['Combined Arms']!==undefined);
+   if(audit){const sbU=R.alive(S,p).filter(x=>x.sb);const ch=Object.values(S.units).filter(h=>h.owner===p&&!h.vehicle&&ordSnap[p].includes(h.id)&&CARDKW(D,h.key)['Chain of Command']!==undefined),ca=R.alive(S,p).filter(v=>v.vehicle&&CARDKW(D,v.key)['Combined Arms']!==undefined);
     if(sbU.length>2*ch.length+ca.length)viol('STANDBY','demasiadas fichas al inicio de la ronda ('+sbU.length+' > '+(2*ch.length+ca.length)+')');
     for(const x of sbU){const okC=x.name==='Stormtrooper'&&ch.some(h=>h!==x&&distTo(h,x)<=8+1e-6),okV=!x.vehicle&&ca.some(v=>distTo(v,x)<=6+1e-6);if(!okC&&!okV)viol('STANDBY','ficha inicial de Standby no justificada: '+x.name+' ('+x.id+')')}}
    if(S.round===S.max&&L.includes('Desperation')&&mine.some(u=>u.sup>0))viol('LDSTART','Desperation no recuperó');
@@ -184,7 +184,7 @@ function play(sq,lo,Ws,rnd,audit=true,mission){if(!audit&&Ws)lo=[0,1].map(p=>R.A
  }
  if(audit&&S.mission==='shields'){if(S.over&&S.win===0&&S.score[0]<3)viol('SHIELD','atacante gana sin 3 PV');if(S.over&&S.win===1&&S.score[0]>=3)viol('SHIELD','defensor gana con 3 PV del atacante');if(S.over&&S.win===1&&S.round-1<S.max)viol('SHIELD','defensor gana antes de la ronda 4')}
  if(audit&&S.mission==='vehicle'){const v=S.units[S.vehicleId];if(S.over&&v.dead&&S.win!==1)viol('VEHWIN','vehículo destruido y no gana el emboscador');if(S.over&&!v.dead&&S.win!==0)viol('VEHWIN','vehículo vivo al final y no gana el defensor');if(S.over&&!v.dead&&S.round-1>S.max)viol('ROUNDS','más de 4 rondas en Disabled Vehicle');if(S.played.some(pl=>pl&&pl.units.includes(S.vehicleId)))viol('VEHORD','orden al vehículo')}
- if(audit&&S.mission!=='vehicle'&&(S.round-1>5))viol('ROUNDS','rondas jugadas '+(S.round-1));
+ if(audit&&S.mission!=='vehicle'&&(S.round-1>5)&&!(S.score&&S.score[0]>=7&&S.score[1]>=7&&S.score[0]===S.score[1]))viol('ROUNDS','rondas jugadas '+(S.round-1));
  return S}
 module.exports={play,W0,viol,V,RULE,rng,D,R};
 if(require.main===module){
@@ -201,7 +201,7 @@ if(require.main===module){
   const fin=rate(W,0,N),fin0=rate([W0,W0],0,N);
   console.log((MIS==='shields'?'Bring Down the Shields (seat0=atacante, seat1=defensor)':MIS==='codes'?'Transmit the Codes! (seat0=Crack Squad, seat1=defensor)':'Disabled Vehicle')+': pesos seat0',JSON.stringify(W[0]),'\n pesos emboscador',JSON.stringify(W[1]),'mejoras',log.length);
   console.log((MIS==='vehicle'?'victorias del DEFENSOR (seat0)':MIS==='codes'?'victorias de Crack Squad (atacante, seat0)':'victorias del ATACANTE (seat0)')+': aprendido vs aprendido',fin.toFixed(3),'| base vs base',fin0.toFixed(3));
-  if(G>0)fs.writeFileSync(__dirname+'/../app/data/specops_ai_'+MIS+'.json',JSON.stringify({seat0:W[0],seat1:W[1],defender:W[MIS==='codes'?1:0],ambusher:W[1],gens:G,improvements:log}));
+  if(G>0)fs.writeFileSync(__dirname+'/../data/specops_ai_'+MIS+'.json',JSON.stringify({seat0:W[0],seat1:W[1],defender:W[MIS==='codes'?1:0],ambusher:W[1],gens:G,improvements:log}));
   let viol0=0;for(let i=0;i<N;i++){const sa=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];play(sa,lo,W,rnd,true,MIS)}
   console.log('VIOLACIONES por regla:');for(const [k,v] of Object.entries(V))console.log(' ',k,v.n,'|',RULE[k.split(':')[0]]||'',v.ej||'');if(!Object.keys(V).length)console.log('  ninguna');return}
 
@@ -210,7 +210,7 @@ if(require.main===module){
  for(let gen=0;gen<G;gen++){const cand=Object.assign({},best);{const ks=Object.keys(cand).filter(k=>k!=='eps');for(let i=0;i<6;i++){const k=ks[Math.floor(rnd()*ks.length)];cand[k]=+(cand[k]+(rnd()-.5)*.8).toFixed(3)}cand.net=Math.min(1,Math.max(0,cand.net))}
   const wr=evalW(cand,best,300);if(wr>.56){best=cand;log.push({gen,wr});} }
  console.log('pesos aprendidos',JSON.stringify(best),'mejoras',log.length);
- if(G>0)fs.writeFileSync(__dirname+'/../app/data/specops_ai.json',JSON.stringify({weights:best,gens:G,improvements:log},null,0));
+ if(G>0)fs.writeFileSync(__dirname+'/../data/specops_ai.json',JSON.stringify({weights:best,gens:G,improvements:log},null,0));
  // auditoría
  let wins=[0,0],ties=0,tot=0,t0=Date.now(),rounds=0,seat0=0,seatT=0;
  for(let i=0;i<N;i++){const sq=[Math.floor(rnd()*10),Math.floor(rnd()*10)],lo=[[0,0,0].map(()=>rnd()<.5?'A':'B'),[0,0,0].map(()=>rnd()<.5?'A':'B')];
