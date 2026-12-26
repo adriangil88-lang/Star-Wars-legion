@@ -372,3 +372,4 @@ cd ../oracle359 && node hq_oracle.js | tail -3
 cd ../oracle360 && node ux_oracle.js | tail -3
 cd ../oracle361 && node gen_oracle.js | tail -3
 cd ../oracle362 && node ctrait_oracle.js | tail -3
+cd ../oracle363 && node creedless_oracle.js | tail -3
