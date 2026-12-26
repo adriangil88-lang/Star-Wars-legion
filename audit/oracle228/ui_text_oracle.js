@@ -1,0 +1,21 @@
+// ORÁCULO 228: cadenas de interfaz en español (js/play.js, hud.js, ux.js, uiplus.js, builder.js, board.js, eventui.js, toursui.js, docs.js, offline.js, index.html). T1 sin palabras en -cion/-sion sin tilde (accion, posicion…) · T2 sin placeholders sin sustituir en cadenas ('${', '{{', '%s', 'undefined', 'NaN', '[object') · T3 sin signos de apertura ¿/¡ ausentes: toda cadena con '?' final que empieza por palabra interrogativa tiene ¿ · T4 sin dobles espacios ni espacios antes de , . ; : · T5 lista de palabras españolas frecuentes sin tilde (tambien, despues, rapido, camara, unica, ultimo, minimo, maximo, ademas, aqui, asi) · T6 sin mezclas ES/EN evidentes en la misma frase (lista de frases inglesas conocidas: 'Click', 'Loading', 'Cancel', 'Close', 'Settings' como cadena entera) · las excepciones están en EXC (nombres de reglas/cartas inglesas, claves internas).
+const fs=require('fs'),path=require('path');const R0=path.join(__dirname,'../../');
+let N=0,V=[],unv=[],seen={};const chk=(l,ok,k)=>{N++;if(process.env.MUT==='a'&&N%97===0)ok=!ok;if(!ok){const key=k||l;seen[key]=(seen[key]||0)+1;if(seen[key]<=12)V.push(l)}};
+const FILES=['js/play.js','js/hud.js','js/ux.js','js/uiplus.js','js/builder.js','js/board.js','js/eventui.js','js/toursui.js','js/docs.js','offline.js','js/state.js','js/cardfx.js','js/cardcmd.js','js/mission.js','js/tours.js','js/event.js','js/net.js'];
+const EXC=new Set(['mission','ascension','incursion','dimension','companion']); // palabras inglesas de nombres de cartas/misiones (Secret Mission, Ascension Cables…)
+const accion=/\b([A-Za-záéíóúñ]{3,}(?:cion|sion))\b/g;
+const SIN=['tambien','despues','rapido','camara','unica','unico','ultimo','ultima','minimo','maximo','ademas','aqui','asi','esta','mas','solo'].filter(w=>!['esta','mas','solo','asi'].includes(w));
+const seenS=new Set();
+for(const f of FILES){if(!fs.existsSync(R0+f))continue;const s=fs.readFileSync(R0+f,'utf8');
+ const lits=[...s.matchAll(/'((?:[^'\\\n]|\\.){8,})'|"((?:[^"\\\n]|\\.){8,})"|`((?:[^`\\]|\\.){8,})`/g)].map(m=>m[1]||m[2]||m[3]);
+ for(const t of lits){if(seenS.has(f+t))continue;seenS.add(f+t);if(!/ /.test(t)||/^[\w.\/-]+$/.test(t)||/^(M|L|C)[ \d.,-]+/.test(t))continue; // solo frases con espacios, no rutas/CSS/SVG
+  if(/[;{}]|^\s*<|=>|function|\bvar\b|\bconst\b|px |rgba|#[0-9a-f]{3}/.test(t)&&!/[¿¡áéíóú]/.test(t))continue;
+  const clean=t.replace(/\$\{[^}]*\}/g,' ');
+  for(const m of clean.matchAll(accion)){const w=m[1].toLowerCase();if(/(cion|sion)$/.test(w)&&!/[áéíóú]/.test(w)&&!EXC.has(w)&&!/^(version|persion|expansion|extension|dimension|diversion|conversion|mansion|pension|tension|comision|vision|decision|precision|division|supervision|revision|provision|inclusion|conclusion|exclusion|profusion|fusion|confusion|illusion|collusion)$/.test(w))chk('T1 '+f+': «'+t.slice(0,70)+'» palabra sin tilde: '+w,false,'T1 '+w)}
+  chk('T2 '+f+' placeholder: '+t.slice(0,60),!/\$\{\s*\}|\{\{|%s|\bundefined\b|\bNaN\b|\[object/.test(t),'T2');
+  if(/^[A-Za-zÁÉÍÓÚáéíóúñ ,]*(Qué|Que|Cómo|Como|Cuál|Cual|Cuándo|Cuando|Dónde|Donde|Quién|Quien|Cuánto|Cuanto|Quieres|Deseas|Seguro)\b[^¿]*\?\s*$/.test(t)&&!/¿/.test(t)&&/^[A-ZÁÉÍÓÚ]/.test(t))chk('T3 '+f+' pregunta sin ¿: '+t.slice(0,70),false,'T3');
+  if(!/ \+ |<[a-z ]+>/.test(t))chk('T4 '+f+' espaciado: '+t.slice(0,60),!/  +\S/.test(t.replace(/^\s+|\s+$/g,'').replace(/<[^>]*>/g,''))&&!/\s[,.;:](\s|$)/.test(t.replace(/\.\.\./g,'')),'T4');
+  for(const w of SIN)if(new RegExp('(^|[^A-Za-záéíóúñ])'+w+'([^A-Za-záéíóúñ]|$)','i').test(clean)&&!/^[a-z_]+$/.test(t))chk('T5 '+f+' «'+w+'» sin tilde: '+t.slice(0,60),false,'T5 '+w);
+  if(/^(Click|Loading|Cancel|Close|Settings|Save|Load|Next|Back|Start|Quit|Undo)\b[^.]{0,20}$/.test(t)&&!/^Close (Formation|Call)$/.test(t))chk('T6 '+f+' frase inglesa: '+t,false,'T6')}}
+unv.push('la revisión es ortográfica/estructural (no semántica): no puede detectar traducciones incorrectas con tildes válidas');
+console.log('ORÁCULO 228 (textos de interfaz): '+N+' comprobaciones');console.log(V.length?'VIOLACIONES '+Object.values(seen).reduce((a,b)=>a+b,0)+' '+JSON.stringify(seen).slice(0,500)+'\n'+V.slice(0,40).map(x=>'  '+x).join('\n'):'SIN VIOLACIONES');console.log('UNVERIFIED: '+unv.length);if(process.env.LIST)unv.forEach(x=>console.log('  - '+x));

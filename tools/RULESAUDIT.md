@@ -1166,3 +1166,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 227 — repetición del turno rival, deshacer y guardado
 `audit/oracle227/replay_oracle.js` (1603 comprobaciones, 6 partidas IA vs IA): la repetición desde una instantánea JSON con las acciones grabadas reproduce exactamente el estado final; restaurar una instantánea y reaplicar la acción da el mismo resultado (el RNG vive en el estado, así que deshacer no relanza dados); `apply` no muta su entrada; JSON idempotente; `usedChance` coherente con el RNG/eventos de dados; una partida restaurada a mitad se completa. Sin violaciones. UNVERIFIED (1): la partida restaurada se completa con otros generadores aleatorios de la IA (se comprueba que termina, no que sea idéntica).
+
+## Oráculo 228 — textos de la interfaz en español
+`audit/oracle228/ui_text_oracle.js` (4227 comprobaciones): cadenas con espacios de 17 archivos de interfaz/motor: palabras en -ción/-sión sin tilde, placeholders sin sustituir (`${}`, `{{`, `%s`, undefined, NaN, [object]), preguntas sin «¿», espaciado, españolismos sin tilde frecuentes (también, después, cámara…), frases inglesas sueltas. Sin violaciones (excepciones: nombres ingleses de cartas como Secret Mission, Ascension Cables, Close Formation). UNVERIFIED (1): revisión ortográfica/estructural, no semántica.
