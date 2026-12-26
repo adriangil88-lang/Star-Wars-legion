@@ -319,3 +319,4 @@ cd ../oracle306 && node persist_hq_ux_oracle.js | tail -3
 cd ../oracle307 && node terrain_geom_oracle.js | tail -3
 cd ../oracle308 && node geometry_oracle.js | tail -3
 cd ../oracle309 && node tourscov_oracle.js | tail -3
+cd ../oracle310 && node kwcmd_cov_oracle.js | tail -3

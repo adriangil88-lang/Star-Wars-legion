@@ -1412,3 +1412,6 @@ Tabla de peanas (mm del mod: 27/50/70/100/120/150 y 100×200, 100×175; largo a 
 
 ## Oráculo 309 — cobertura de Tours of Duty en el código
 Cada nombre de data.tours (33 efectos de arco, 22 comendaciones, 6 altas, 8 activos estratégicos, setbacks y rasgos, 7 ayudas, 10 puntos de giro, 10 arcos) aparece en js/*.js; las 30 agendas se tratan por datos (tipos de recompensa `rw.k`, ids únicos, umbrales y arco válidos); los Setbacks/Rasgos/activos clave se manejan por nombre; las 4 cartas Paragon tienen imagen. Sin violaciones. Límite (`LIST=1`): 23 nombres de agendas sin mención literal (se resuelven por datos); que un nombre aparezca no prueba que el efecto sea exacto (lo cubren ctfx/ctraits/ctgame y el oráculo 295).
+
+## Oráculo 310 — cobertura de palabras clave, cartas de mando y mejoras
+Todas las palabras clave de unidades vigentes (138 raíces, sin contar X ni valores), las 237 cartas de mando no retiradas (+ pips 1–4, texto, imagen existente) y los campos de las 477 mejoras vigentes (tipo, puntos, texto) tienen mención en js/*.js. Sin violaciones. Límites (`LIST=1`): 216 de 477 mejoras no se nombran literalmente (se resuelven por datos y texto: cubiertas por kwaudit/cardcmd/kw2026 y los oráculos 1–200); la mención literal no prueba que el efecto sea exacto.
