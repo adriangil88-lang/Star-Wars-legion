@@ -290,3 +290,4 @@ cd ../oracle276 && node kwgloss_oracle.js | tail -3
 cd ../oracle277 && node faqcards_oracle.js | tail -3
 cd ../oracle278 && node vendor_specops_oracle.js | tail -3
 cd ../oracle279 && node errata_text_oracle.js | tail -3
+cd ../oracle280 && node errata_engine_oracle.js | tail -3
