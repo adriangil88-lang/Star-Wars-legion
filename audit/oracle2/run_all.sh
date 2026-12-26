@@ -389,3 +389,4 @@ cd ../oracle380 && node probe_oracle.js | tail -3
 cd ../oracle381 && node irreg_oracle.js | tail -3
 cd ../oracle382 && node bfranks_oracle.js | tail -3
 cd ../oracle383 && node allowed_oracle.js | tail -3
+cd ../oracle384 && node only_oracle.js | tail -3

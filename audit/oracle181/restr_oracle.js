@@ -16,7 +16,7 @@ for(const up of D.upgrades){if(up.retired||up.dup_of)continue;const T=String(up.
  // engine vs texto: una unidad es admitida si su nombre o su tipo (Trooper/Vehicle/Mandalorian Trooper/Clone Trooper...) coincide con alguno de los nombres de la frase
  for(const [u,i] of live){
   const ty=nk(String(u.type).trim());const hit=names.some(n=>nk(n)===nk(u.name)||ty.endsWith(nk(n))||(inc.unit||[]).some(x=>nk(x)===nk(u.name)&&nk(x).startsWith(nk(n))));
-  let got;try{got=Army.upgradeAllowed(up,u,false,[],null,null)}catch(e){got=null}
+  let got;try{got=Army.upgradeAllowed(up,u,false,[],/Wookiee War Grove Only/.test(up.txt||'')?'wookiee':/224th Armored Division Only/.test(up.txt||'')?'a224':null,null)}catch(e){got=null}
   if(got===null)continue;if(process.env.MUT==='a'&&N%7===0&&i%5===0)got=!got;
   if(hit&&!got)V.push(up.name+': el texto admite «'+u.name+(u.title?' / '+u.title:'')+'» y el motor la rechaza');
   if(!hit&&got&&!/Unit with Transport/i.test(T))V.push(up.name+': el motor admite «'+u.name+(u.title?' / '+u.title:'')+'» que no figura en «'+phrase+' Only»')}}
