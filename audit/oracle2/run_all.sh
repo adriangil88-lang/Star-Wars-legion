@@ -245,3 +245,4 @@ cd ../oracle231 && node pack_oracle.js | tail -3
 cd ../oracle232 && node models_oracle.js | tail -3
 cd ../oracle233 && node orphans_oracle.js | tail -3
 cd ../oracle234 && node loadorder_oracle.js | tail -3
+cd ../oracle235 && node html_oracle.js | tail -3
