@@ -1163,3 +1163,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 226 — modo sin conexión (Service Worker)
 `audit/oracle226/offline_oracle.js` (167 comprobaciones): `FILES` de `sw.js` (110 archivos, 36,9 MB) sin duplicados y existentes; todos los recursos locales de `index.html` y `specops.html` en `FILES`; manifest (start_url, iconos con dimensiones reales 192/512); rutas literales de fetch/import/Worker en `js/` cubiertas por `FILES`; formato de versión; cachés V/DATA/DOCS conservadas (regresión del fallo 20). Sin violaciones. UNVERIFIED (1): que la versión cambie en cada commit depende de ejecutar `tools/mk_sw.py` (se hace cada ciclo).
+
+## Oráculo 227 — repetición del turno rival, deshacer y guardado
+`audit/oracle227/replay_oracle.js` (1603 comprobaciones, 6 partidas IA vs IA): la repetición desde una instantánea JSON con las acciones grabadas reproduce exactamente el estado final; restaurar una instantánea y reaplicar la acción da el mismo resultado (el RNG vive en el estado, así que deshacer no relanza dados); `apply` no muta su entrada; JSON idempotente; `usedChance` coherente con el RNG/eventos de dados; una partida restaurada a mitad se completa. Sin violaciones. UNVERIFIED (1): la partida restaurada se completa con otros generadores aleatorios de la IA (se comprueba que termina, no que sea idéntica).
