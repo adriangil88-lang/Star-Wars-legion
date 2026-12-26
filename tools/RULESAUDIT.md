@@ -1717,3 +1717,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 `audit/oracle398/defeat_hooks_oracle.js`: (A) escaneo de cada `.defeated=true` en js/*.js (debe ir con `onDefeated(` o con el evento `defeated` que procesan los llamadores; KNOWN: escape); (B) ejecución dirigida de «Focused on the Kill» (mejora de IG-88) al inicio de la Fase Final con heridas ≥ umbral.
 - Bug #70: al derrotar a IG-88 por «Focused on the Kill» (state.js, inicio de la Fase Final) no se llamaba a `CardFx.onDefeated` (a diferencia de la versión de carta de mando `focusEnd`): se perdían los efectos de derrota (Onward to Victory y objetivos secundarios que puntúan por unidades derrotadas). Ahora se llama. Antes: 2 violaciones (A y B2); después SIN VIOLACIONES (MUT=a 3).
 - UNVERIFIED (1): la versión de carta de mando PERMANENT («focusEnd») ya llamaba al hook; no se ejecuta en el oráculo.
+
+## Oráculo 399 — contabilidad de Puntos de Victoria (sin fallos nuevos)
+`audit/oracle399/vpbook_oracle.js`: (A) todo `S.vp[…]+=/++` del código lleva un evento `{t:'vp'}` cercano; (B) en 13 partidas IA vs IA (7 741 acciones, 83 variaciones de VP; semillas 81 y 300), tras cada acción la variación de `S.vp[p]` = suma de eventos `vp` de esa acción; (C) VP enteros ≥0. SIN VIOLACIONES (MUT=a: 1 en 80 pasos). Pocas variaciones por partida porque la IA «easy» marca poco en 600 pasos.
+- UNVERIFIED (2): la regla de puntuación de cada misión se audita en oráculos de misiones; VP por efectos diferidos se miden por variación acumulada.
