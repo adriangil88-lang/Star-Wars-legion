@@ -1054,6 +1054,7 @@ function migrate(D,S){
  if(!Array.isArray(S.passed))S.passed=[false,false];if(!Array.isArray(S.lastPass))S.lastPass=[false,false];if(!Array.isArray(S.vp))S.vp=[0,0];
  if(!Array.isArray(S.log))S.log=[];if(!Array.isArray(S.terrain))S.terrain=[];if(!Array.isArray(S.pend))S.pend=[];if(!Array.isArray(S.objs))S.objs=[];
  if(S.turn===undefined){if(S.phase==='activation')return 'falta el turno en activación';S.turn=null}
+ if(S.turn!==null&&S.turn!==0&&S.turn!==1)return 'turno inválido';
  if(typeof S.sub!=='string'&&!(S.sub===null&&(S.phase==='setup'||S.phase==='deploy'||S.phase==='over')))return 'falta la subfase';if(S.cur===undefined)S.cur=null;if(S.sub==='acting'&&!S.cur)return 'falta la unidad activa';if(S.drawn===undefined){if(S.sub==='drawn')return 'falta el token robado';S.drawn=null}
  for(const id in S.units){const u=S.units[id];if(!u||typeof u!=='object')return 'unidad '+id+' inválida';
   if(u.uid===undefined)u.uid=id;if(!D.units[u.def])return 'unidad '+id+': definición inexistente';if(u.owner!==0&&u.owner!==1)return 'unidad '+id+': dueño inválido';
