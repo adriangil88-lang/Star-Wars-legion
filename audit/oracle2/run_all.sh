@@ -366,3 +366,4 @@ cd ../oracle353 && node contest_oracle.js | tail -3
 cd ../oracle354 && node panic_oracle.js | tail -3
 cd ../oracle355 && node panic2_oracle.js | tail -3
 cd ../oracle356 && node refine_oracle.js | tail -3
+cd ../oracle357 && node panic3_oracle.js | tail -3
