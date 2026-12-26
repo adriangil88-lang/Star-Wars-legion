@@ -349,3 +349,4 @@ cd ../oracle336 && node cat_oracle.js | head -3
 cd ../oracle337 && node models_oracle.js | head -3
 cd ../oracle338 && node pack_oracle.js | head -3
 cd ../oracle339 && node learn_oracle.js | tail -3
+cd ../oracle340 && node net_oracle.js 2>/dev/null | tail -3
