@@ -1193,3 +1193,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 236 — Cobertura de palabras clave (faq.kw / kw_es)
 `audit/oracle236/kwcover_oracle.js` (841 comprobaciones, 155 palabras clave de unidades, mejoras y armas): toda palabra clave usada tiene definición en `faq.kw`; `kw_es` sin claves huérfanas ni textos vacíos/rotos; las cifras (≠1) de cada traducción coinciden con el inglés (6 excepciones revisadas a mano: se omite solo un ejemplo o el «0»); `faq.kw` sin definiciones vacías. Sin violaciones. UNVERIFIED (2): 34 definiciones sin traducir (la app las muestra en inglés); el significado de las traducciones no se verifica automáticamente.
+
+## Oráculo 237 — faq.cards vs data.commands
+`audit/oracle237/faqcards_oracle.js` (1607 comprobaciones): las 189 cartas de `faq.json` existen en `data.commands` con mismo nombre, pips e imagen; facción compatible; imágenes en disco e `idx2`; sin duplicados; pips 0..4 en las 237 cartas vigentes. Sin violaciones. UNVERIFIED (2): 95 textos de `faq.cards` (OCR/versión anterior) difieren de `data.json` (el código no usa `faq.cards`; prevalece `data.json`); 2 cartas sin imagen (Assault, Not Out of it Yet; la interfaz muestra el texto).
