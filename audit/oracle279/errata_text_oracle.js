@@ -5,7 +5,7 @@ const fs=require('fs'),path=require('path');const R0=path.join(__dirname,'../../
 const D=require(R0+'data/data.json'),F=require(R0+'data/faq.json');
 let N=0,V=[],unv=[];const chk=(l,ok)=>{N++;if(process.env.MUT==='a'&&N%7===0)ok=!ok;if(!ok)V.push(l)};
 const T=F.errata[0];chk('E0 errata FR presente y menciona «Valide à partir du 17/06/2026»',/17\/06\/2026/.test(T));
-chk('E0b secciones ERRATA DE CARTES y CARTES RETIRÉES en el texto',/ER\s*R\s*ATA\s+DE\s+C\s*A\s*R\s*T\s*E\s*S/.test(T)&&/CARTES\s+RETIR/.test(T));
+chk('E0b secciones de erratas de cartas y cartas retiradas en el texto',/ER\s*R\s*ATA\s+DE\s+C\s*A\s*R\s*T\s*E\s*S/.test(T)&&/R\s*E\s*T\s*I\s*R\s*É\s*E\s*S/.test(T));
 const up=D.upgrades,cm=D.commands,un=D.units;const by=(arr,re)=>arr.filter(x=>re.test(x.name));
 // E1
 for(const [n,re] of [['Boba Fett (unidades)',/^Boba Fett$/],['Gar Saxon',/^Gar Saxon$/],['Sabine Wren',/^Sabine Wren$/],['Super Commandos',/Super Commandos$/]]){const us=by(un,re);chk('E1 '+n+' existe',us.length>0);us.forEach(u=>chk('E1 '+n+' ('+u.faction+') tipo «'+u.type+'» ≠ Mandalorian Trooper',u.type==='Mandalorian Trooper'))}
