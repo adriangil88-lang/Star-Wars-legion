@@ -1702,3 +1702,9 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Bug #68: carta de batalla COMMAND OVERRIDE («la unidad elegida se emite una Orden a sí misma») no ejecutaba `orderFx` (Defend, Target, Fire Support, Disciplined, Tip of the Spear).
 - Antes del arreglo: 73 violaciones; después SIN VIOLACIONES (MUT=a: 159).
 - UNVERIFIED (2): rutas de emisión sin asignación literal `.order={…}`; Architects of Their Own Destruction «asigna» una Orden (no emite) y queda excluida.
+
+## Oráculo 396 — invariante de Supresión + rutas de ganancia directa (bug real #69)
+`audit/oracle396/suppinv_oracle.js`: (A) 12 partidas IA vs IA (7 418 acciones, 321 870 comprobaciones): ninguna unidad sin Coraje («-») ni Vehículo termina con Supresión; tokens enteros ≥0. (B) ejecución de las rutas de ganancia directa leídas del código: Creeping Barrage (`cbSupp`).
+- Bug #69: Creeping Barrage (y el traslado de Supresión de Hondo en «That's Just Good Business») sumaban `tokens.suppression` directamente, sin pasar por `addSupp`: Darth Vader, Imperial Dark Troopers, Clone Commandos (Coraje «-») o vehículos elegidos ganaban Supresión, y se saltaban los hooks (`onSuppressed`, «no puede ser Suprimida»). Ahora ambas usan `CardFx.addSupp`. Antes: 37 violaciones en (B); después SIN VIOLACIONES.
+- Rutas con suma directa revisadas y dejadas: Guardian (atacante/defensor que gana Supresión por su propia carta, Boil), Annul, Duck And Cover y Unexpected but not Unwelcome (elección voluntaria del dueño sobre sí mismo), Latent Power (excluye ya Vehículos/«-»), Caught in the Act (Commander).
+- UNVERIFIED (1): sólo se recorren las rutas que toma la IA; el traslado de Hondo no se ejecuta dinámicamente en el oráculo.

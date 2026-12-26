@@ -640,7 +640,7 @@ CardFx.effects.storiesUse=(D,S,X,pd,ans,ev)=>{if(ans.choice!=='use')return;const
 const GREEN=['aim','dodge','surge','standby'];
 function tjgbMelee(D,S,uid,ev){const U=S.units[uid];if(!U||!nameIs(D,U,'Hondo Ohnaka'))return;for(const r of S.cmdRound||[]){if(!r.tjgb||r.used||r.p!==U.owner)continue;
  const eid=Object.keys(S.units).find(id=>{const E=S.units[id];return E.owner!==U.owner&&!E.defeated&&E.deployed&&!E.cardTok&&Attack.isEngaged(D,S,E)&&gapU(D,U,E)<=0.01});if(!eid)continue;r.used=true;const E=S.units[eid];
- const sp=U.tokens.suppression||0;U.tokens.suppression=0;if(sp>0)E.tokens.suppression=(E.tokens.suppression||0)+sp;
+ const sp=U.tokens.suppression||0;U.tokens.suppression=0;if(sp>0)CardFx.addSupp(D,S,eid,sp,ev); // la unidad enemiga gana la Supresión por la vía normal (un Vehículo / unidad sin Coraje no puede ganarla)
  const got=[];for(const t of GREEN){const n=E.tokens[t]||0;if(n>0){E.tokens[t]=0;U.tokens[t]=(U.tokens[t]||0)+n;got.push(n+' '+t)}}
  ev.push({t:'cmdfx',card:r.card,unit:uid,txt:'Hondo traslada '+sp+' Supresión al enemigo y roba sus fichas verdes ('+(got.join(', ')||'ninguna')+')'})}}
 // Architects of Their Own Destruction
