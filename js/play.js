@@ -100,7 +100,7 @@ function NET_NOCONF(){return false}
   draw();m.append(b);document.body.append(m)}
  const SAVEK='legion_game';
  const SLOTK='legion_saves';let PLAYID=0;
- function slots(){try{const a=JSON.parse(localStorage.getItem(SLOTK)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+ function slots(){try{const a=JSON.parse(localStorage.getItem(SLOTK)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'&&x.S&&typeof x.S==='object'):[]}catch(e){return[]}}
  function putSlots(a){try{localStorage.setItem(SLOTK,JSON.stringify(a))}catch(e){try{localStorage.setItem(SLOTK,JSON.stringify(a.slice(0,2)))}catch(e2){}}}
  function saveGame(){try{if(NET)return;if(!PLAYID)PLAYID=Date.now();let a=slots().filter(x=>x.id!==PLAYID);
   if(S&&S.phase!=='over'){const g={S,LEVEL,t:Date.now()};localStorage.setItem(SAVEK,JSON.stringify(g));a.unshift({id:PLAYID,t:g.t,LEVEL,S});a=a.slice(0,5)}else localStorage.removeItem(SAVEK);putSlots(a)}catch(e){}}
@@ -111,7 +111,7 @@ function NET_NOCONF(){return false}
   delete o._specs;logEl.innerHTML='';mode=null;sel=null;orders=[];BD.sel=null;BD.hl=new Set();BD.hideMinis=false;BD.trace=null;BD.fit();log('Partida reanudada (ronda '+S.round+')');render();return true}
  const NF=f=>f==='Mandalorian'?'Mercenary':f,mTile=a=>a&&a.faction==='Mercenary'?(a.battleForce==='mando'?'Mandalorian':'Mercenary'):(a&&a.faction);
  const pretty=s=>s.toLowerCase().replace(/(^|[ ,])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
- const SETK='legion_setup';let PREF={};try{PREF=JSON.parse(localStorage.getItem(SETK)||'{}')||{}}catch(e){}
+ const SETK='legion_setup';let PREF={};try{PREF=JSON.parse(localStorage.getItem(SETK)||'{}')||{};if(typeof PREF!=='object'||Array.isArray(PREF))PREF={}}catch(e){PREF={}}
  const savePref=(k,v)=>{PREF[k]=v;try{localStorage.setItem(SETK,JSON.stringify(PREF))}catch(e){}};
  const FACT=[['Empire','Imperio Galáctico','IG','#8fa6c8'],['Rebel','Alianza Rebelde','AR','#ff6a4d'],['Republic','República Galáctica','RG','#f2cf62'],['Separatist','Separatistas','SC','#4fb0ee'],['Mercenary','Mercenarios','MC','#b07cff'],['Mandalorian','Mandalorianos','MD','#d8a93c']];
  const FMTS=[['demo','Demo rápida','4 unidades · para probar','⚡'],['standard','Estándar','800 puntos · partida completa','⚔'],['skirmish','Escaramuza','500 puntos · compacta','🎯'],['recon','Recon','600 puntos · exploración','🛰']];

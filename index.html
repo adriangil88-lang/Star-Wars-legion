@@ -211,7 +211,7 @@ function save(){try{localStorage.setItem('legion_army',JSON.stringify(A));setSt(
 function toastU(msg,label,fn){document.querySelectorAll('.toastx').forEach(x=>x.remove());const d=document.createElement('div');d.className='toastx';d.append(document.createTextNode(msg));const b=document.createElement('button');b.textContent=label;b.onclick=()=>{d.remove();fn()};d.append(b);document.body.append(d);setTimeout(()=>d.remove(),7000)}
 function cfgToggle(open){const t=$('cfgtg'),c=$('cfgbox');if(!t||!c)return;const o=open===undefined?c.classList.contains('fold'):open;c.classList.toggle('fold',!o);t.classList.toggle('open',o);t.setAttribute('aria-expanded',o)}
 document.addEventListener('DOMContentLoaded',()=>{const t=$('cfgtg');if(t)t.onclick=()=>cfgToggle()});
-function load(){try{const s=JSON.parse(localStorage.getItem('legion_army'));if(s)A=s}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem('legion_army'));if(s&&typeof s==='object'&&!Array.isArray(s)&&Array.isArray(s.units))A=s}catch(e){}}
 Promise.all([fetch('data/data.json').then(r=>r.json()),window.PACKS,window.PERSIST_READY]).then(([d])=>{D=d;
  $('fac').innerHTML=Object.entries(FN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
  buildFacs();fillBf();

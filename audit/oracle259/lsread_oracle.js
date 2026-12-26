@@ -1,0 +1,15 @@
+// ORÁCULO 259: lecturas de localStorage sin validar. Se recorre todo js/*.js e index.html (indexOf, sin regex con backtracking) y cada lectura `localStorage.getItem` que pasa por JSON.parse debe:
+// L1 estar dentro de un try (basura no JSON no rompe) · L2 llevar una guarda de forma en la zona siguiente (Array.isArray / typeof / migrate / s&&s.players… / ||[]/{}), de modo que JSON válido pero de otra forma (5, "x", [], {}, [null]) no rompa al usarlo
+// L3 las guardas concretas revisadas (lista GUARDAS) están presentes: slots (play.js), PREF (play.js), partida guardada (migrate), legion_saves (uiplus.js), tourReport (toursui.js), legion_army (index.html/eventui/play)
+// L4 el número de lecturas JSON.parse(localStorage) no crece sin revisar (si crece, hay una nueva que auditar)
+const fs=require('fs'),path=require('path');const R0=path.join(__dirname,'../../');
+let N=0,V=[],unv=[];const chk=(l,ok)=>{N++;if(process.env.MUT==='a'&&N%5===0)ok=!ok;if(!ok)V.push(l)};
+const files=fs.readdirSync(R0+'js').filter(f=>f.endsWith('.js')&&!/\.test\.js$/.test(f)).map(f=>'js/'+f).concat(['index.html']);
+const reads=[];for(const f of files){const s=fs.readFileSync(R0+f,'utf8');let i=0;while((i=s.indexOf('localStorage.getItem',i))>=0){const pre=s.slice(Math.max(0,i-60),i);if(pre.includes('JSON.parse')){reads.push({f,i,pre:s.slice(Math.max(0,i-220),i),post:s.slice(i,i+330)})}i+=20}}
+for(const r of reads){const lab=r.f+'@'+r.i;chk('L1 '+lab+' JSON.parse(localStorage) fuera de try',/try\s*\{/.test(r.pre));chk('L2 '+lab+' sin guarda de forma: '+r.post.slice(0,90),/Array\.isArray|typeof|migrate|\|\|\s*\[\]|\|\|\s*\{\}|s&&s\.|\?s:null|&&MY\.|MY&&|\|\|null|\|\|'null'|\|\|'\[\]'|\|\|'\{\}'/.test(r.post))}
+const rd=f=>fs.readFileSync(R0+f,'utf8');
+const GUARDAS=[['js/play.js',"a.filter(x=>x&&typeof x==='object'&&x.S&&typeof x.S==='object')"],['js/play.js',"if(typeof PREF!=='object'||Array.isArray(PREF))PREF={}"],['js/play.js',"root.Engine.migrate(D,g.S)"],['js/uiplus.js',"if(!Array.isArray(a))a=[]"],['js/toursui.js',"!Array.isArray(tr.part)||!Array.isArray(tr.def)||!Array.isArray(tr.objs)"],['index.html',"Array.isArray(s.units))A=s"],['js/eventui.js',"!V.migrate(s)"],['js/toursui.js',"T.migrate(r)"],['js/play.js',"Builder.playable(D,MY)"],['js/eventui.js',"Builder.playable("]];
+for(const [f,g] of GUARDAS)chk('L3 guarda ausente en '+f+': '+g.slice(0,50),rd(f).includes(g));
+chk('L4 número de lecturas JSON.parse(localStorage) = '+reads.length+' (revisadas: 11)',reads.length===11);
+unv.push('L5 las guardas se comprueban por texto, no ejecutando la interfaz (DOM): valida que la guarda exista, no que cubra todos los usos posteriores del dato; las lecturas sin JSON.parse (cadenas/banderas) devuelven texto y se comparan con === (24 lecturas en total)');
+console.log('ORÁCULO 259 (lecturas de localStorage): '+N+' comprobaciones; '+reads.length+' lecturas JSON');console.log(V.length?'VIOLACIONES '+V.length+'\n'+V.slice(0,30).map(x=>'  '+x).join('\n'):'SIN VIOLACIONES');console.log('UNVERIFIED: '+unv.length);if(process.env.LIST)unv.forEach(x=>console.log('  - '+x));
