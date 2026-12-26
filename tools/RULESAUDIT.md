@@ -1627,3 +1627,6 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 
 ## Oráculo 374 — Experimental Droids en partida (DOC61 p.9-10, imagen)
 `audit/oracle374/expdroids_oracle.js` (~830 comprobaciones/seed; seeds 374/1/2/3 limpias, MUT=a detecta): al inicio de la Fase de Activación se elige hasta 1 Commander aliado, recibe 3 Advantage; solo unidades aliadas Corps/Special Forces/Support con AI a Range 3 (o el propio elegido) pueden gastar Advantage, con los 5 efectos; sin la Battle Force no existe. Sin bugs reales (total 54). UNVERIFIED: (1) «una vez por activación» (x:1) no se ejercita en el oráculo; (2) el icono de la unidad elegida se leyó como Commander.
+
+## Oráculo 375 — Rapid Interdiction Force en partida (DOC61 p.15, imagen)
+`audit/oracle375/rrf_oracle.js` (~1 300 comprobaciones/seed; seeds 375/1/2/3 limpias, MUT=a detecta): Advantage inicial a cada Heavy Droid Trooper/Vehicle, BX-Series Infiltrate, selección tras revelar cartas (menos pips: hasta 3; igual o más: 1; solo unidades sin Advantage), tercer Move, gasto solo al inicio de la activación (±1 Velocidad o Dodge). Sin bugs reales (total 54). UNVERIFIED: (1) el efecto aplicado de ±1 Velocidad/Dodge al resolver el gasto; (2) «BX-Series cuentan como Corps» en construcción de ejército.
