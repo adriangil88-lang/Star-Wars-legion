@@ -1361,3 +1361,6 @@ Worker ejecutado en vm (self/importScripts/fetch simulados): todos los scripts i
 
 ## Oráculo 292 — lógica pura de cards.js y board.js
 Ventajas (ADV) = cartas «condition» standard con la facción exigida por el texto «[X] Only» y advAllowed para 5 facciones × todas las cartas; SECONDARIES = cartas «objective» standard; `formation` para todas las unidades del juego (1–12 miniaturas: líder en el centro, sin solapar peanas, dentro del radio de anillos, muertas apiladas); `board.candidates` (sobre la peana, borde ±0,05" con tolerancia 0,4 y 1,0, derrotadas/no desplegadas/muertas/filtro); `gapUnitTo`. Sin violaciones. Límites: dibujo en canvas y eventos táctiles.
+
+## Oráculo 293 — meta-oráculo de pruebas js
+Ejecuta TODAS las `js/*.test.js` (83, 2 en paralelo, 90 s por prueba): código de salida 0, sin AssertionError/ReferenceError/TypeError/FAIL, salida no vacía. Detectó `board.test.js` roto (el dibujo con fantasmas usaba `window` sin definir tras añadir la animación; arreglo en la prueba, no en el juego). Sin violaciones. UNVERIFIED (>90 s, pesadas): bases, caught, combos, fuzz, fuzz2, newfx, sim. `ONLY=regex` filtra; tarda ≈9 min completo.

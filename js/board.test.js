@@ -9,6 +9,7 @@ assert.deepStrictEqual(B.candidates(D,S,40,20),[ids[2]]);                       
 assert.deepStrictEqual(B.candidates(D,S,60,5),[]);                                        // nada
 assert.deepStrictEqual(B.candidates(D,S,10,10,u=>u.owner===0&&u.uid===ids[1]),[ids[1]]); // filtro de elegibles -> 1 -> directa
 console.log('board ok');
+global.window=global.window||{SWL_NOANIM:1};global.devicePixelRatio=global.devicePixelRatio||1;
 // dibujo con miniaturas fantasma (recolocar en Cohesión) sin excepciones
 {const ctx=new Proxy({},{get:(t,k)=>typeof k==='string'&&k!=='canvas'?(()=>{}):undefined,set:()=>true});const cv={width:800,height:600,getContext:()=>ctx,addEventListener(){},style:{},getBoundingClientRect:()=>({width:800,height:600})};
  const Bd=B.Board||B;const S2=JSON.parse(JSON.stringify(S));const bd=new Bd(cv,D,()=>S2);bd.ghost={uid:ids[0],sel:1,pos:S2.units[ids[0]].minis.map((m,i)=>({x:10+i,y:12,ang:0}))};bd.draw();console.log('board ghost ok')}
