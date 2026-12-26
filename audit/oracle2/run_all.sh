@@ -249,3 +249,4 @@ cd ../oracle235 && node html_oracle.js | tail -3
 cd ../oracle236 && node kwcover_oracle.js | tail -3
 cd ../oracle237 && node faqcards_oracle.js | tail -3
 cd ../oracle238 && node touch_oracle.js | tail -3
+cd ../oracle239 && node contrast_oracle.js | tail -3

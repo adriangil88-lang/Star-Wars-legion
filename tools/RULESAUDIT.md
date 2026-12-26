@@ -1199,3 +1199,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 238 — Zonas táctiles (44 px, iPhone)
 `audit/oracle238/touch_oracle.js` (análisis estático del CSS de index.html y js/*.js): en móvil `button{min-height:44px}`, el HUD (`#hudTools/#hudTabs/#hudMenu`) con mínimo 44 y toda regla de botón con alto <44 debe tener otra regla que la suba. **Fallo #22 (menor):** el botón del aviso emergente (`.toastx button`, «Deshacer»/«Actualizar») medía 36 px → 44 px; y los botones/selectores del menú del HUD (`#hudMenu`, 42 px) no estaban en la regla de mínimo 44 de `uiplus.js` → añadidos. UNVERIFIED: el render real en un iPhone 14 Pro no se mide.
+
+## Oráculo 239 — Contraste WCAG AA de la paleta
+`audit/oracle239/contrast_oracle.js` (19 comprobaciones): luminancia relativa WCAG 2.1 calculada de forma independiente; texto principal y atenuado sobre los 4 fondos (mín. 5,63), avisos (--bad, --ok), acento y texto oscuro del botón principal ≥ 4,5. Sin violaciones. UNVERIFIED: no se evalúan los colores literales de js/*.js ni el texto sobre imágenes.
