@@ -433,6 +433,18 @@ function meleeAfter(D,S,X,uid,tid,r,ev){const pc=r&&r.prevC;if(!pc||!X||!X.melee
 function scatterAsk(S,uid,r){const u=S.units[uid];if(!u||!r||!r.events)return;for(const e of r.events)if(e.t==='scatterOk')push(S,{k:'choice',p:u.owner,eff:'scatter',opts:['place','skip'],data:{uid,tr:e.unit}})}
 function rngNote(S,uid,tid,r){if(r&&r.ranged&&S.cur&&S.cur.uid===uid)(S.cur.rngTgt=S.cur.rngTgt||[]).includes(tid)||S.cur.rngTgt.push(tid)}
 const meleePre=(D,S,X,uid,tr,bm)=>{try{const po=AttackL().poolOptions(D,S,uid,tr,false,false,!!bm);return po&&po.melee&&X&&X.meleeContacts?X.meleeContacts(D,S):null}catch(e){return null}};
+// Restricciones de OBJETIVO de un ataque («cuando una unidad hace un ataque, debe atacar a…, si puede»): Distract, Inconspicuous (FAQ) y Reckless Diversion; valen para TODO ataque (básico y gratuitos), no solo la Acción de ataque.
+let curD=null;const setD=D=>{curD=D};
+function atkBlocked(D,S,uid,tid){const A=S.units[uid],T=S.units[tid];if(!A||!T)return false;const At=AttackL();
+ const alt=id=>{const E_=S.units[id];return E_&&E_.owner!==A.owner&&!E_.defeated&&E_.deployed&&id!==tid&&!!At.autoChoices(D,S,uid,id)};
+ if(CCx().mustTarget(D,S,uid,[tid]))return true;
+ for(const dd of S.distract||[]){if(dd.tgt!==uid||dd.src===tid)continue;const L_=S.units[dd.src];if(L_&&!L_.defeated&&L_.deployed&&At.autoChoices(D,S,uid,dd.src))return true}
+ if(At.hasK(D,T,/^Inconspicuous$/i)&&(T.tokens.suppression||0)>0&&Object.keys(S.units).some(alt))return true;
+ return false}
+function atkOptFilter(S,d){if(!curD||d.k!=='choice'||!Array.isArray(d.opts)||!d.opts.some(o=>/^atk:/.test(o)))return;const uid=d.data&&d.data.uid;if(!uid||!S.units[uid])return;
+ let keep;try{keep=d.opts.filter(o=>{const m=/^atk:(.+)$/.exec(o);return !m||!atkBlocked(curD,S,uid,m[1])})}catch(e){return}
+ if(keep.some(o=>/^atk:/.test(o)))d.opts=keep}
+C.setPushFilter&&C.setPushFilter(atkOptFilter);
 function freeRes(D,S,X,ans,uid,tr,steady,only){const pc=meleePre(D,S,X,uid,tr);const r=freeRes0(D,S,X,ans,uid,tr,steady,only);if(r&&pc)r.prevC=pc;return r}
 function freeRes0(D,S,X,ans,uid,tr,steady,only){if(only){const ch=onlyUpChoices(D,S,uid,tr,only);if(!ch)return null;const r=AttackL().resolve(D,S,X.rnd,uid,tr,ch,{});return r.error?null:r}const fix=ch=>ch&&steady&&X.rangedOnly?X.rangedOnly(D,S,uid,ch):ch;const auto=fix(AttackL().autoChoices(D,S,uid,tr));
  if(Array.isArray(ans.choices)&&ans.choices.length){const ch=fix(ans.choices);if(ch&&ch.length){const r=AttackL().resolve(D,S,X.rnd,uid,tr,ch,{});if(!r.error)return r}}
@@ -966,7 +978,7 @@ function recoverFx(D,S,uid,ev,p){const u=S.units[uid];if(!u||u.defeated)return;c
  if(A.upHas(D,u,'Baron Rudor')){u.tokens.aim++;ev.push({t:'upfx',unit:uid,up:'Baron Rudor',txt:'gana 1 Aim'})}
  if(u.tokens.suppression>0){const L=[];for(let k=u.tokens.suppression;k>=0;k--)L.push('sup'+k);push(S,{k:'choice',p:p!=null?p:u.owner,eff:'recoverN',opts:L,data:{uid}})}
  const rc=A.kwVal(A.ukw(D,u),'Recharge');if(rc&&A.shMax(D,u)){A.shActive(D,u);u.sh=Math.min(A.shMax(D,u),u.sh+rc)}}
-const API={scatterAsk,meleeAfter,rngNote,meleePre,atkPost,killHooks,aimFx,dodgeFx,standbyFx,standbyOk,recoverFx,setFlipPartner,irrSetup,irrActStart,irrOn,ctSetup,ctActStart,ctUnitStart,ctActEnd,ctHas,atReady,trenchCover,trenchDeployOk,bfKill,bfValorStart,bfAsideAct,bfActStart,bfRevealed,bfThirdMove,advSpendOpts,ADVL,bfOrder,bfNominate,bfNoSupp,bfSetup,goRecover,dropFx,bbEndFx,drAdvFx,actPhaseStart,cmdEndAdv,placeCheck,afterNominate,cardOrderTokens,isForceUp,annulGate,impOrdersAsk,onlyUpChoices,upSetup,retinue,orderFx,issueStep,keepTokens,upEndAct,push,primaryAfter,endActivation,cardActions,card,endScore,onPanic,formation,setup,afterPend,afterPools,beginIssue,canBeIssued,afterIssued,startEnd,startActivation,onSuppressed,onDefeated,resolve,autoAnswer,wound,addSupp,setSec,effects,coordMatch,roll3,unitFac,facOf};
+const API={setD,atkBlocked,atkOptFilter,scatterAsk,meleeAfter,rngNote,meleePre,atkPost,killHooks,aimFx,dodgeFx,standbyFx,standbyOk,recoverFx,setFlipPartner,irrSetup,irrActStart,irrOn,ctSetup,ctActStart,ctUnitStart,ctActEnd,ctHas,atReady,trenchCover,trenchDeployOk,bfKill,bfValorStart,bfAsideAct,bfActStart,bfRevealed,bfThirdMove,advSpendOpts,ADVL,bfOrder,bfNominate,bfNoSupp,bfSetup,goRecover,dropFx,bbEndFx,drAdvFx,actPhaseStart,cmdEndAdv,placeCheck,afterNominate,cardOrderTokens,isForceUp,annulGate,impOrdersAsk,onlyUpChoices,upSetup,retinue,orderFx,issueStep,keepTokens,upEndAct,push,primaryAfter,endActivation,cardActions,card,endScore,onPanic,formation,setup,afterPend,afterPools,beginIssue,canBeIssued,afterIssued,startEnd,startActivation,onSuppressed,onDefeated,resolve,autoAnswer,wound,addSupp,setSec,effects,coordMatch,roll3,unitFac,facOf};
 {const _sb=effects.standby;effects.standby=(D,S,X,pd,ans,ev)=>{const had=pd&&pd.data&&S.units[pd.data.sb]&&S.units[pd.data.sb].tokens.standby>0&&ans.choice!=='skip';const r=_sb(D,S,X,pd,ans,ev);if(had&&CCx().pazStandby)CCx().pazStandby(D,S,pd.data.sb,ev);return r}}
 if(typeof module!=='undefined')module.exports=API;else root.CardFx=API;
 })(this);

@@ -31,7 +31,8 @@ function duelFilter(S,d){ // Seize Your Destiny — Dueling Ground: una unidad q
  const bad=t=>!!(S.units[t]&&S.units[t].owner!==U.owner&&Ms.duelProtected(D,S,src,t));
  if(isU){const n0=d.cand.length;d.cand=d.cand.filter(t=>!bad(t));return n0>0&&d.cand.length===0}
  const n0=d.opts.length;d.opts=d.opts.filter(o=>!bad(String(o).replace(/^atk:/,'')));if(d.opts.length===n0)return false;return d.opts.every(o=>o==='skip'||o==='none')}
-function push(S,d){if(duelFilter(S,d))return d;S.pend=S.pend||[];d.id=(S.pendSeq=(S.pendSeq||0)+1);S.pend.push(d);return d}
+let PF=null;const setPushFilter=f=>{PF=f}; // filtro de decisiones empujadas (restricciones de objetivo de ataque: CardFx.atkOptFilter)
+function push(S,d){if(duelFilter(S,d))return d;if(PF)PF(S,d);S.pend=S.pend||[];d.id=(S.pendSeq=(S.pendSeq||0)+1);S.pend.push(d);return d}
 function unshiftMany(S,arr){S.pend=S.pend||[];arr.forEach(d=>d.id=(S.pendSeq=(S.pendSeq||0)+1));S.pend.unshift(...arr)}
 // ---------- colocación ----------
 // Comprueba que una ficha (radio r) pueda colocarse en (x,y). c: {terr:'contested'|'allied'|'alliedOrContested', p, edge:n (distancia mínima a CADA borde),
@@ -66,6 +67,6 @@ function formation(D,u,cx,cy,ang){const def=D.units[u.def],r=(Geo.baseShape(Geo.
   const ring=Math.ceil(k/6),idx=(k-1)%6,a=ang+Math.PI+idx*Math.PI/3+ring*0.3;
   out.push({x:cx+Math.cos(a)*2*r*ring,y:cy+Math.sin(a)*2*r*ring,ang});k++}
  return out}
-const API={alive,rankOf,kwList,hasKw,typeOf,isTrooper,isVehicle,FAC,ADV,SECONDARIES,advAllowed,dist,push,unshiftMany,placeOk,allObjs,samplePlace,formation,leaderShape,mini0,gapUnitTo};
+const API={setPushFilter,alive,rankOf,kwList,hasKw,typeOf,isTrooper,isVehicle,FAC,ADV,SECONDARIES,advAllowed,dist,push,unshiftMany,placeOk,allObjs,samplePlace,formation,leaderShape,mini0,gapUnitTo};
 if(typeof module!=='undefined')module.exports=API;else root.Cards=API;
 })(this);

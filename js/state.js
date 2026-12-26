@@ -147,7 +147,7 @@ const hasCommander=(S,D,p)=>nomTier(D,S,p).length>0;
 // ---------- reductor ----------
 function badCoord(o,d){if(!o||typeof o!=='object'||d>8)return false;for(const k of ['x','y','ang']){const v=o[k];if(v!==undefined&&v!==null&&typeof v!=='number')return true}for(const k in o){if(o[k]&&typeof o[k]==='object'&&badCoord(o[k],d+1))return true}return false}
 function nonFinite(o,d){if(typeof o==='number')return !isFinite(o);if(typeof o==='function')return true;if(o&&typeof o==='object'&&d<12){for(const k in o)if(nonFinite(o[k],d+1))return true}return false}
-function apply(D,S0,a){try{return apply_(D,S0,a)}catch(e){return {error:'acción malformada: '+String(e&&e.message||e).slice(0,80)}}}
+function apply(D,S0,a){CardFx.setD(D);try{return apply_(D,S0,a)}catch(e){return {error:'acción malformada: '+String(e&&e.message||e).slice(0,80)}}}
 function apply_(D,S0,a){if(!a||typeof a!=='object'||Array.isArray(a))return {error:'acción inválida'};if(nonFinite(a,0))return {error:'acción con número no finito'};if(badCoord(a,0))return {error:'acción con coordenada o ángulo no numérico'};if(a.p!==undefined&&a.p!==0&&a.p!==1)return {error:'jugador inválido'};Mission.setD(D);
  // respuesta a una elección del defensor dentro de un ataque: se repite la acción original con la respuesta anotada
  const p0=S0.pend&&S0.pend[0];
