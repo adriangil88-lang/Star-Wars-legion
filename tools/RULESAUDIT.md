@@ -1346,3 +1346,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 287 — Conquista Galáctica / Recon (js/event.js vs docs/conquista.pdf, docs/recon.pdf)
 Tablas de rondas/corte (con corte y suizo completo), puntos de evento 3/1/0, bye = victoria + 900 PD, duración de ronda 150/90 + Block/Surge, fin por tiempo, concesión, desempates, llaves Top 8/16 del PDF, simulación de eventos 4–40 jugadores. Sin violaciones. Límites dentro del oráculo (`LIST=1`): drop/penalizaciones del EO, glifos D/E, plantilla LoS.
+
+## Oráculo 288 — toursui.js con Registers válidos
+Registers por facción (Tours.newRegister + addUnit) en el DOM simulado; paseo aleatorio de 80 clics, estado guardado (JSON, CP/SP finitos, migrate/validate, gasto ≤ CP), reabrir, y todas las vistas con un Register vacío. **Bug #36 corregido:** «Armar ejército» con un Register recién creado (sin unidades) lanzaba una excepción (`cost` de un Dossier inexistente); ahora muestra un aviso. Límites en el oráculo (`LIST=1`): selects/campos de texto y diseño no se ejercitan.
