@@ -1373,3 +1373,6 @@ ARC_FX = 10 arcos con efectos existentes en `arc_effects` (30 distintos), ASSETS
 
 ## Oráculo 296 — js/maps.js (127 mapas del mod)
 MAPS/ORDER coherentes, textura de campo `models3d/t/G_<g>.jpg` y escenario `models3d/maps/<g>/M_<hash>.glb` existentes, 6 500+ piezas con 9–10 campos (tipo, movimiento, cobertura, posición, ángulo, hull de ≥3 vértices con área, altura, extras cmax/g/r), obstáculos no «open», áreas no «impassable». Sin violaciones. Límites en el oráculo (`LIST=1`): piezas totalmente fuera del campo (decorado, p. ej. bl06), 5 alturas negativas en scatter, 3 hulls degenerados, forma real del hull sin fuente independiente.
+
+## Oráculo 297 — models3d (map.json y hq.json)
+Cada modelo `Mxxxx` de unidades y mejoras tiene su `g/Mxxxx.glb`, medidas válidas y texturas existentes (12 ranuras `null` = color liso, saltadas por `if(h)`); los nombres de modelo corresponden a unidades/mejoras de data (4 excepciones listadas: R2-D2 Independent Astromech, Gar Saxon Militant Commando, Cassian Andor, Missile Pod Rocket Droid); hq.json: 5 paquetes consecutivos, 963 archivos con offsets contiguos desde 0, todos con versión local más pequeña; sin modelos huérfanos relevantes. Sin violaciones. Límite: paquetes `.bin` en la rama maxcalidad (no en el repo) y adecuación gráfica de cada modelo.

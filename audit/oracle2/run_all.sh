@@ -306,3 +306,4 @@ cd ../oracle292 && node cards_board_oracle.js | tail -3
 cd ../oracle293 && node alltests_oracle.js | tail -3   # ~9 min; ONLY=regex para filtrar
 cd ../oracle295 && node toursdata_oracle.js | tail -3
 cd ../oracle296 && node maps_oracle.js | tail -3
+cd ../oracle297 && node models3d_oracle.js | tail -3
