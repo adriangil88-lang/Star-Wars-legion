@@ -235,3 +235,4 @@ cd ../oracle221 && node bases_oracle.js | tail -3
 cd ../oracle222 && node los_oracle.js | tail -3
 cd ../oracle223 && node zones_oracle.js | tail -3
 cd ../oracle224 && node zonemap_oracle.js | tail -3
+cd ../oracle225 && node docs_oracle.js | tail -3

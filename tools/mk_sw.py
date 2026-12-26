@@ -25,7 +25,7 @@ TEMPLATE = r'''// Service worker: la app completa funciona sin conexión. GENERA
 //    usando la versión anterior (antes un fallo de red dejaba la caché nueva vacía y borraba la buena).
 //  - DATA (persistente): paquetes pack/*.wasm (cartas, mapas, modelos). NO se borra al actualizar la app;
 //    solo se eliminan los paquetes que ya no figuran en pack/idx2.json.
-const V='@V@',DATA='legion-data';
+const V='@V@',DATA='legion-data',DOCS='legion-docs'; // DOCS: PDF del visor guardados para uso sin conexión; no se borra al actualizar
 const FILES=@FILES@;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function getOk(u){let last;for(let i=0;i<4;i++){try{const r=await fetch(u,{cache:'reload'});if(r.ok)return r;last=new Error(u+' '+r.status)}catch(e){last=e}await sleep(400*(i+1))}throw last}
@@ -37,7 +37,7 @@ async function prune(){try{const r=await (await caches.open(V)).match('pack/idx2
   for(const k in ix)ok.add(ix[k][0]);const d=await caches.open(DATA);
   for(const q of await d.keys()){const n=new URL(q.url).pathname.split('/').pop();if(!ok.has(n))await d.delete(q)}}catch(_){}}
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
-  for(const k of await caches.keys())if(k!==V&&k!==DATA)await caches.delete(k);
+  for(const k of await caches.keys())if(k!==V&&k!==DATA&&k!==DOCS)await caches.delete(k);
   await prune();await self.clients.claim()})())});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
   e.respondWith((async()=>{const hit=await caches.match(r,{ignoreSearch:true});if(hit)return hit;

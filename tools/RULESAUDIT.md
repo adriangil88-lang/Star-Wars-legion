@@ -1157,3 +1157,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 224 — miniatura de despliegue vs mapas
 `audit/oracle224/zonemap_oracle.js` (56 comprobaciones): `battle[].zone` (6×12, 6") frente a `maps[].t` (12×24, 3"): forma, ambos colores, inclusión en el Territorio del mismo color (identidad o giro 180°) y áreas comparables. Sin violaciones. UNVERIFIED (14): 6 miniaturas (Breakthrough, Shifting Priorities, Intercept Signals, Recover the Research, Bunker Assault, Close the Pocket) muestran Azul/Rojo en lados opuestos al mapa (solo visual: ningún código usa `zone`), 8 misiones Blitz sin mapa.
+
+## Oráculo 225 — visor de PDF y caché offline
+`audit/oracle225/docs_oracle.js` (143 comprobaciones): documentos de `js/docs.js` frente a `docs/` (existencia, cabecera %PDF, tamaño, texto extraíble para el buscador, términos del juego en los PDF clave, ningún PDF fuera del desplegable) y caché `legion-docs`. **Fallo real nº 20:** el Service Worker, al activarse cada versión nueva, borraba todas las cachés salvo la propia y `legion-data`, o sea también `legion-docs` (los PDF guardados para uso sin conexión se perdían en cada actualización). Corregido en `tools/mk_sw.py` (DOCS se conserva). UNVERIFIED (1): `docs/xwing_card_TA_20261209.png` es un archivo que no es PDF (¿sobrante de otro proyecto?); no se borra sin permiso.
