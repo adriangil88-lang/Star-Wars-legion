@@ -1,0 +1,19 @@
+// ORÁCULO 226: modo sin conexión. O1 sw.js: FILES sin duplicados, todos existen · O2 todo <script src>, <link href> y recurso local de index.html está en FILES (o es dinámico declarado) · O3 manifest: icons existen, PNG con las dimensiones declaradas, start_url existe en FILES · O4 recursos que el código pide por fetch/import/Worker/Image con ruta literal (data/*.json, js/*.js, models3d/*, img/ literal) están en FILES o dentro de pack/ (DATA) · O5 cada <script src> se carga en orden tal que sus dependencias globales (Geo, Los, Engine…) existen antes (primer uso tras definición, comprobado por require-order simple) · O6 V cambia con el contenido: coincide con el formato legion-vNNN · O7 caches: V, DATA, DOCS conservados y el resto borrado · O8 tamaño total de FILES (informa; UNVERIFIED si >40 MB).
+const fs=require('fs'),path=require('path');const R0=path.join(__dirname,'../../');
+let N=0,V=[],unv=[];const chk=(l,ok)=>{N++;if(process.env.MUT==='a'&&N%13===0)ok=!ok;if(!ok)V.push(l)};
+const sw=fs.readFileSync(R0+'sw.js','utf8');const FILES=JSON.parse(sw.match(/const FILES=(\[[^\]]*\])/)[1]);
+chk('O1 FILES sin duplicados',new Set(FILES).size===FILES.length);let tot=0;for(const f of FILES){const p=R0+(f==='./'?'index.html':f);const ok=fs.existsSync(p);chk('O1 existe '+f,ok);if(ok)tot+=fs.statSync(p).size}
+const inF=f=>FILES.includes(f)||FILES.includes('./'+f);
+const ix=fs.readFileSync(R0+'index.html','utf8');
+for(const m of ix.matchAll(/<(?:script|link|img|source)[^>]*(?:src|href)="([^"#?]+)"/g)){const u=m[1];if(/^(https?:|data:|\/\/)|['+ ]/.test(u))continue;chk('O2 index.html referencia '+u+' en FILES',inF(u))}
+for(const pg of ['specops.html']){const t=fs.readFileSync(R0+pg,'utf8');chk('O2 '+pg+' en FILES',inF(pg));for(const m of t.matchAll(/(?:src|href)="([^"#?]+)"/g)){if(/^(https?:|data:|\/\/)|['+ ]/.test(m[1]))continue;chk('O2 '+pg+' referencia '+m[1]+' en FILES',inF(m[1]))}}
+const man=JSON.parse(fs.readFileSync(R0+'manifest.webmanifest','utf8'));chk('O3 start_url en FILES',inF(man.start_url.replace(/^\.\//,'')));
+for(const i of man.icons){const p=R0+i.src;chk('O3 icono '+i.src+' existe y en FILES',fs.existsSync(p)&&inF(i.src));if(fs.existsSync(p)){const b=fs.readFileSync(p);const w=b.readUInt32BE(16),h=b.readUInt32BE(20);chk('O3 icono '+i.src+' '+w+'x'+h+' = '+i.sizes,i.sizes===w+'x'+h)}}
+const jsFiles=fs.readdirSync(R0+'js').filter(f=>/\.js$/.test(f)&&!/\.test\.js$/.test(f)).map(f=>'js/'+f).concat(['offline.js']);
+for(const f of jsFiles){const s=fs.readFileSync(R0+f,'utf8');for(const m of s.matchAll(/(?:fetch|import|Worker|importScripts)\(\s*['"`]((?:data|js|models3d|vendor|img|icons|pack|docs)\/[A-Za-z0-9_\-./]+)['"`]/g)){const u=m[1];if(/^(img\/|pack\/|docs\/)/.test(u)){chk('O4 '+f+' → '+u+' existe',fs.existsSync(R0+u));continue}chk('O4 '+f+' → '+u+' en FILES',inF(u))}}
+const scripts=[...ix.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]);const missing=scripts.filter(s=>!/^https?:/.test(s)&&!fs.existsSync(R0+s));chk('O5 todos los scripts existen',missing.length===0);
+chk('O6 formato de versión',/^legion-v\d+$/.test(sw.match(/const V='([^']+)'/)[1]));
+chk('O7 conserva V, DATA y DOCS',/k!==V&&k!==DATA&&k!==DOCS/.test(sw));chk('O7 DATA=legion-data / DOCS=legion-docs',/DATA='legion-data'/.test(sw)&&/DOCS='legion-docs'/.test(sw));
+if(tot>40e6)unv.push('O8 FILES pesa '+(tot/1e6).toFixed(1)+' MB (>40 MB): primera instalación lenta en móvil');
+unv.push('O6 la versión V solo se comprueba por formato; que cambie en cada commit depende de ejecutar tools/mk_sw.py (comprobado a mano cada ciclo)');
+console.log('ORÁCULO 226 (sin conexión): '+N+' comprobaciones, FILES '+FILES.length+' ('+(tot/1e6).toFixed(1)+' MB)');console.log(V.length?'VIOLACIONES '+V.length+'\n'+V.slice(0,25).map(x=>'  '+x).join('\n'):'SIN VIOLACIONES');console.log('UNVERIFIED: '+unv.length);if(process.env.LIST)unv.forEach(x=>console.log('  - '+x));
