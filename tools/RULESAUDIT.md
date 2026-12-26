@@ -1196,3 +1196,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 237 — faq.cards vs data.commands
 `audit/oracle237/faqcards_oracle.js` (1607 comprobaciones): las 189 cartas de `faq.json` existen en `data.commands` con mismo nombre, pips e imagen; facción compatible; imágenes en disco e `idx2`; sin duplicados; pips 0..4 en las 237 cartas vigentes. Sin violaciones. UNVERIFIED (2): 95 textos de `faq.cards` (OCR/versión anterior) difieren de `data.json` (el código no usa `faq.cards`; prevalece `data.json`); 2 cartas sin imagen (Assault, Not Out of it Yet; la interfaz muestra el texto).
+
+## Oráculo 238 — Zonas táctiles (44 px, iPhone)
+`audit/oracle238/touch_oracle.js` (análisis estático del CSS de index.html y js/*.js): en móvil `button{min-height:44px}`, el HUD (`#hudTools/#hudTabs/#hudMenu`) con mínimo 44 y toda regla de botón con alto <44 debe tener otra regla que la suba. **Fallo #22 (menor):** el botón del aviso emergente (`.toastx button`, «Deshacer»/«Actualizar») medía 36 px → 44 px; y los botones/selectores del menú del HUD (`#hudMenu`, 42 px) no estaban en la regla de mínimo 44 de `uiplus.js` → añadidos. UNVERIFIED: el render real en un iPhone 14 Pro no se mide.

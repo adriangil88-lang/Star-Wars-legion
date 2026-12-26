@@ -118,7 +118,7 @@ var HC=LSG('swl_hc','0')==='1';function applyHC(){document.body.classList.toggle
 var ONE=LSG('swl_one','0')==='1';function applyOne(){document.body.classList.toggle('one',ONE)}function toggleOne(){ONE=!ONE;LSS('swl_one',ONE?'1':'0');applyOne();labels2()}
 var st2=document.createElement('style');st2.textContent=`
 body.hud #hudBody{zoom:var(--tz,1)}
-body.hud #hudTools button,#hudBtn,body.hud #hudTabs button{min-width:44px;min-height:44px}
+body.hud #hudTools button,#hudBtn,body.hud #hudTabs button,body.hud #hudMenu button,body.hud #hudMenu select{min-width:44px;min-height:44px}
 body.hc{--line:#8fa6d8}body.hc button{border-color:#8fa6d8}body.hc #hudSheet,body.hc #hudMenu{border-color:#fff}
 body.one.hud #hudTools{top:auto;bottom:calc(150px + env(safe-area-inset-bottom));right:8px}
 body.one.hud #hudTop{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));left:8px;right:auto;width:auto;z-index:41}
