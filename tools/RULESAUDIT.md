@@ -1142,3 +1142,6 @@ La app ya funcionaba sin conexión (sw.js + offline.js). Añadido en `offline.js
 
 ## Oráculo 219 — dados
 `audit/oracle219/dice_oracle.js` (71 comprobaciones): caras exactas de los dados de ataque (rojo 5/1/1/1, negro 3/1/1/3, blanco 1/1/1/5) y defensa (rojo 3/1/2, blanco 1/1/4) en `js/dice.js`, 100 000 tiradas por dado dentro de 4σ, subir/bajar color, `rollRedDef`/`rollWhiteDef` de `state.js` (extraídas de la fuente) y chi² del PRNG `rnd(S)`. Sin violaciones. UNVERIFIED (1): las caras oficiales proceden del diseño del juego, no hay OCR de dados en los PDFs.
+
+## Oráculo 220 — geometría de medición
+`audit/oracle220/geometry_oracle.js` (4134 comprobaciones): `rangeBand` (Melee, Range 1–5 en segmentos de 6", más allá) con barrido y fronteras, `withinRange`/`withinHalf` (Half-Range 3"), plantillas de movimiento (75/125/175 mm; con muesca −6 mm, clamp 1..3), `canMoveTo` y contacto de peana. Sin violaciones. UNVERIFIED (1): las longitudes en mm de las herramientas de Speed proceden de la fórmula del mod TTS (el reglamento no da cifras).
