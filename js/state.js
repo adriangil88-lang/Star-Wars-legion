@@ -953,13 +953,13 @@ function doAction(D,S,a,ev,err){
  let cardInfo=null;if(a.t==='card'){if(!S.sec&&!/^m:/.test(a.name))return err('no hay carta de misión');cardInfo=CardFx.card(D,S,mkX(S),a);if(cardInfo.error)return err(cardInfo.error);if(S.cur.done.includes(cardInfo.key))return err('esa acción de carta ya se hizo esta activación');if(S.cur.actions<cardInfo.cost)return err('acciones insuficientes')}
  else if(S.cur.done.includes(a.t)&&!(a.t==='attack'&&(Attack.hasK(D,S.units[a.uid],/^(Double Attack|Ataru Mastery)$/i)||Attack.hasK(D,S.units[a.uid],/^Barrage$/i)&&!S.cur.arsenalUsed)&&S.cur.done.filter(x=>x==='attack').length<2&&!(a.choices||[]).some((c,i,arr)=>arr.findIndex(z=>z.mini===c.mini)!==i)))return err('esa acción ya se hizo esta activación');
  if(a.t==='card'){cardInfo.run(ev)}
- else if(a.t==='aim'){CardCmd.onAim(D,S,a.uid,ev);u.tokens.aim++;if(Attack.upHas(D,u,'Offensive Stance')){u.tokens.aim++;ev.push({t:'upfx',unit:a.uid,up:'Offensive Stance',txt:'gana 2 Aim en vez de 1'})}}
- else if(a.t==='dodge'){u.tokens.dodge++;if(Attack.upHas(D,u,'Defensive Stance')){u.tokens.dodge++;ev.push({t:'upfx',unit:a.uid,up:'Defensive Stance',txt:'gana 2 Dodge en vez de 1'})}}
+ else if(a.t==='aim'){CardFx.aimFx(D,S,a.uid,ev)}
+ else if(a.t==='dodge'){CardFx.dodgeFx(D,S,a.uid,ev)}
  else if(a.t==='recover'){CardFx.recoverFx(D,S,a.uid,ev,a.p)
   // p.23: Recover = quita CUALQUIER número de fichas de Supresión + endereza mejoras agotadas; efectos (Recharge, Reconfigure, Baron Rudor) en CardFx.recoverFx (ruta única)
  }
  else if(a.t==='standby'){if(!/Trooper$|Ground Vehicle$/.test(def.type.trim())&&!Attack.hasK(D,u,/^Hover: /i))return err('Standby solo Trooper o Ground Vehicle');
-  if(S.cur.done.includes('attack'))return err('no Attack + Standby');u.tokens.standby=1;{const rx=Attack.kwVal(Attack.ukw(D,u),'Ready');if(rx){u.tokens.aim+=rx;ev.push({t:'kwtok',unit:a.uid,kw:'Ready',n:rx,tok:'Aim'})}}}
+  if(S.cur.done.includes('attack'))return err('no Attack + Standby');CardFx.standbyFx(D,S,a.uid,ev)}
  else if(a.t==='attack'){
   if(S.cur.done.includes('standby'))return err('no Attack + Standby');
   // p.33 Declarar defensor adicional: a.extra=[{target,choices}] forma reservas adicionales contra unidades distintas con armas/minis no usadas
