@@ -331,3 +331,4 @@ cd ../oracle318 && node snapshot_oracle.js | tail -3
 cd ../oracle319 && node spanish_cov_oracle.js | tail -3
 cd ../oracle320 && node budget_oracle.js | tail -3
 cd ../oracle321 && node los2_oracle.js | tail -3
+cd ../oracle322 && node manifest_oracle.js | tail -3

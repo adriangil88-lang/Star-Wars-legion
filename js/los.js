@@ -54,7 +54,12 @@ function blockedBy(a,b,tr,memo){if(a[2]>=tr.h&&b[2]>=tr.h)return false;if(segOut
  let iv;if(memo){let m=memo.get(tr);if(!m){m=new Map();memo.set(tr,m)}const k=a[0]+','+a[1]+'|'+b[0]+','+b[1];iv=m.get(k);if(iv===undefined){iv=insideIv(a,b,tr.poly);m.set(k,iv)}}else iv=insideIv(a,b,tr.poly);
  const dz=b[2]-a[2];for(let k=0;k<iv.length;k+=2)if(Math.min(a[2]+dz*iv[k],a[2]+dz*iv[k+1])<tr.h)return true;
  return false}
-function overlapsTerrain(m,tr){const s=m.shape;const pts=s.t==='c'?[[s.x,s.y]]:s.pts.concat([[s.x,s.y]]);return pts.some(p=>inPoly(p,tr.poly))}
+function overlapsTerrain(m,tr){const s=m.shape,P=tr.poly; // reglamento p.13: «overlapping» = cualquier parte de la peana solapa la pieza (no solo el centro)
+ if(inPoly([s.x,s.y],P))return true;
+ if(s.t==='c'){let d=Infinity;for(let i=0;i<P.length;i++)d=Math.min(d,G.segDist([s.x,s.y],[s.x,s.y],P[i],P[(i+1)%P.length]));return d<s.r-1e-9}
+ if(s.pts.some(p=>inPoly(p,P))||P.some(p=>inPoly(p,s.pts)))return true;
+ for(let i=0;i<s.pts.length;i++){const a=s.pts[i],b=s.pts[(i+1)%s.pts.length];for(let j=0;j<P.length;j++){if(G.segDist(a,b,P[j],P[(j+1)%P.length])<1e-9)return true}}
+ return false}
 function touches(m,tr){const s=m.shape;if(overlapsTerrain(m,tr))return true;
  // contacto de base con el borde del terreno
  const P=tr.poly;let d=Infinity;for(let i=0;i<P.length;i++)d=Math.min(d,G.segDist([s.x,s.y],[s.x,s.y],P[i],P[(i+1)%P.length]));return d-(s.t==='c'?s.r:0)<=0.05}
