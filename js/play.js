@@ -247,8 +247,8 @@ function NET_NOCONF(){return false}
   try{const sp=m.spec;if(!Array.isArray(sp.units)||!sp.units.length||!Array.isArray(sp.hand))return bad('formato');
    let units;if(fmt){const a=m.army;if(!a||String(a.faction).toUpperCase()!==fac.toUpperCase()||a.format!==fmt)return bad('ejército de otra facción/formato');const c=root.Builder.check(D,a);if(!root.Builder.playable(D,a))return bad((c.errors||[]).join(', ')||'ejército ilegal');units=a.units.map(e=>({id:e.id,upgrades:(e.upgrades||[]).slice(),tours:e.tours}))}
    else{units=sp.units.map(e=>({id:e.id,upgrades:[]}));if(!units.every(e=>Number.isInteger(e.id)&&D.units[e.id]&&String(D.units[e.id].faction).toUpperCase()===fac.toUpperCase()))return bad('unidades de otra facción')}
-   const v=root.AI.validateHand(D,sp.hand,fac,units.map(e=>e.id),(m.army&&m.army.pcards)||[],undefined,(m.army&&m.army.battleForce)||null);if(!v.ok)return bad(v.errors.join(', '));
-   o._guest={faction:fac,units,hand:sp.hand.slice(),assets:((m.army&&m.army.assets)||[]).slice()};netTry()}catch(e){bad(e.message)}}
+   const ga=fmt?m.army:null,gbf=(ga&&ga.battleForce)||null;const v=root.AI.validateHand(D,sp.hand,fac,units.map(e=>e.id),(m.army&&m.army.pcards)||[],undefined,gbf);if(!v.ok)return bad(v.errors.join(', '));
+   o._guest={faction:fac,traitRec:(ga&&ga.traitRec)||null,bf:gbf,creed:(ga&&ga.creedless)||null,traits:(ga&&ga.traits)||null,units,hand:sp.hand.slice(),assets:((m.army&&m.army.assets)||[]).slice(),pcards:((m.army&&m.army.pcards)||[]).slice()};netTry()}catch(e){bad(e.message)}}
  function shareRow(code,kind){const row=$('div','acts');const url=location.origin+location.pathname+'#'+kind+'='+encodeURIComponent(code);const txt=kind==='j'?url:code;
   if(navigator.share)row.append(btn('📤 Compartir',()=>{navigator.share({title:'Star Wars: Legion',text:txt}).catch(()=>{})}));
   row.append(btn('📋 Copiar '+(kind==='j'?'enlace':'código'),()=>{try{navigator.clipboard.writeText(txt);toast('Copiado')}catch(e){const t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();document.execCommand('copy');t.remove();toast('Copiado')}}));return row}
