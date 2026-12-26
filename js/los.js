@@ -62,8 +62,9 @@ function overlapsTerrain(m,tr){const s=m.shape,P=tr.poly; // reglamento p.13: «
  return false}
 function touches(m,tr){const s=m.shape;if(overlapsTerrain(m,tr))return true;
  // contacto de base con el borde del terreno
- const P=tr.poly;let d=Infinity;for(let i=0;i<P.length;i++)d=Math.min(d,G.segDist([s.x,s.y],[s.x,s.y],P[i],P[(i+1)%P.length]));return d-(s.t==='c'?s.r:0)<=0.05}
-function distToTerrain(m,tr){const s=m.shape;if(overlapsTerrain(m,tr))return 0;const P=tr.poly;let d=Infinity;for(let i=0;i<P.length;i++)d=Math.min(d,G.segDist([s.x,s.y],[s.x,s.y],P[i],P[(i+1)%P.length]));return Math.max(0,d-(s.t==='c'?s.r:0))}
+ return distToTerrain(m,tr)<=0.05}
+function distToTerrain(m,tr){const s=m.shape;if(overlapsTerrain(m,tr))return 0;const P=tr.poly;let d=Infinity;if(s.t==='c'){for(let i=0;i<P.length;i++)d=Math.min(d,G.segDist([s.x,s.y],[s.x,s.y],P[i],P[(i+1)%P.length]));return Math.max(0,d-s.r)}
+ for(let k=0;k<s.pts.length;k++){const A=s.pts[k],B=s.pts[(k+1)%s.pts.length];for(let i=0;i<P.length;i++)d=Math.min(d,G.segDist(A,B,P[i],P[(i+1)%P.length]))}return d}
 // bloqueadores aplicables a un par: terreno que bloquea (área ignorada si A o B lo solapan), + vehículos ajenos a ambas unidades
 function relevantBlockers(A,B,W){const out=[];
  for(const t of W.terrain||[]){if(t.blocks===false)continue;if(t.type==='area'&&(overlapsTerrain(A,t)||overlapsTerrain(B,t)))continue;out.push(t)}
@@ -117,6 +118,6 @@ function coverOf(leader,defMinis,W){let n=0,heavy=false;
   if(blockedAll||q.length||area.length){n++;const ts=q.concat(area);if(ts.some(t=>t.cover==='heavy'))heavy=true}}
  const half=n*2>=defMinis.length&&n>0;
  return {obscured:n,total:defMinis.length,cover:half?(heavy?'heavy':'light'):'none'}}
-const API={silHeight,hasLOS,obscured,coverOf,rays};
+const API={silHeight,hasLOS,obscured,coverOf,rays,overlapsTerrain,touches,distToTerrain,overlappingArea};
 if(typeof module!=='undefined')module.exports=API;else root.Los=API;
 })(this);
