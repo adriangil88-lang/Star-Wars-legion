@@ -826,7 +826,7 @@ function bfSetup(D,S){for(let p=0;p<S.players.length;p++){const bf=S.players[p].
   if(bf==='rrf'&&isHeavyDroid(D,u))u.adv=1; // inicio de la primera Fase de Mando: 1 ficha Advantage
   if(bf==='rrf'&&nm==='BX-Series Droid Commandos')add('Infiltrate'); // BX-Series Commando Droids gain Infiltrate
   if(bf==='ohnaka'&&troop)add('Eyes on the Prize: Relentless'); // Trooper units gain Eyes on the Prize: Relentless
-  if(['blizzard','echo','sepinv'].includes(bf)&&(def.kw||[]).includes('Field Commander')){(u.kwLost=u.kwLost||[]).push('Field Commander')} // The Field Commander keyword cannot be used in this army
+  if(['blizzard','echo','sepinv'].includes(bf)&&!(u.kwLost||[]).includes('Field Commander')){(u.kwLost=u.kwLost||[]).push('Field Commander')} // The Field Commander keyword cannot be used in this army
  }}}
 
 
