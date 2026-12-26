@@ -396,3 +396,4 @@ cd ../oracle387 && node hand_rules_oracle.js | tail -3
 cd ../oracle388 && node guestbf_oracle.js | tail -3
 cd ../oracle389 && node cfg_oracle.js | tail -3
 cd ../oracle390 && node persist_oracle.js | tail -3
+cd ../oracle391 && node unitlim_oracle.js | tail -3

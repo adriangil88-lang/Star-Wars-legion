@@ -1,0 +1,650 @@
+[
+{
+"page": 1,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 1,
+"min": 1,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 1,
+"min": 1,
+"max": 3,
+"name": "Heavy"
+},
+{
+"page": 1,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 1,
+"min": 1,
+"max": 3,
+"name": "Corps"
+},
+{
+"page": 1,
+"min": 1,
+"max": 2,
+"name": "Heavy"
+},
+{
+"page": 2,
+"min": 0,
+"max": 2,
+"name": "Stormtroopers Special Forces"
+},
+{
+"page": 2,
+"min": 0,
+"max": 4,
+"name": "Wet Weather Gear Stormtroopers Heavy"
+},
+{
+"page": 2,
+"min": 1,
+"max": 5,
+"name": "Commander and Operative"
+},
+{
+"page": 2,
+"min": 4,
+"max": 7,
+"name": "Corps"
+},
+{
+"page": 2,
+"min": 1,
+"max": 4,
+"name": "Commander and Operative"
+},
+{
+"page": 2,
+"min": 3,
+"max": 5,
+"name": "Corps"
+},
+{
+"page": 3,
+"min": 1,
+"max": 2,
+"name": "Commander and Operative"
+},
+{
+"page": 3,
+"min": 1,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 3,
+"min": 1,
+"max": 4,
+"name": "Special Forces"
+},
+{
+"page": 3,
+"min": 1,
+"max": 2,
+"name": "Support"
+},
+{
+"page": 3,
+"min": 1,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 3,
+"min": 1,
+"max": 4,
+"name": "Special Forces"
+},
+{
+"page": 3,
+"min": 1,
+"max": 2,
+"name": "Support"
+},
+{
+"page": 4,
+"min": 0,
+"max": 2,
+"name": "Stormtroopers Special Forces"
+},
+{
+"page": 4,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 4,
+"min": 3,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 4,
+"min": 0,
+"max": 3,
+"name": "Special Forces"
+},
+{
+"page": 4,
+"min": 1,
+"max": 4,
+"name": "Support"
+},
+{
+"page": 4,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 4,
+"min": 2,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 4,
+"min": 0,
+"max": 3,
+"name": "Special Forces"
+},
+{
+"page": 4,
+"min": 0,
+"max": 3,
+"name": "Support"
+},
+{
+"page": 5,
+"min": 0,
+"max": 2,
+"name": "Rebel Troopers Special Forces"
+},
+{
+"page": 5,
+"min": 0,
+"max": 2,
+"name": "Rebel Commandos Heavy"
+},
+{
+"page": 5,
+"min": 1,
+"max": 5,
+"name": "Commander and Operative"
+},
+{
+"page": 5,
+"min": 3,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 5,
+"min": 1,
+"max": 4,
+"name": "Commander and Operative"
+},
+{
+"page": 5,
+"min": 2,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 7,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 7,
+"min": 3,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 7,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 7,
+"min": 2,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 8,
+"min": 1,
+"max": 4,
+"name": "Commander and Operative"
+},
+{
+"page": 8,
+"min": 3,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 8,
+"min": 1,
+"max": 4,
+"name": "Support"
+},
+{
+"page": 8,
+"min": 1,
+"max": 3,
+"name": "Commander and Operative"
+},
+{
+"page": 8,
+"min": 2,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 8,
+"min": 1,
+"max": 3,
+"name": "Support"
+},
+{
+"page": 9,
+"min": 0,
+"max": 2,
+"name": "B1 Battle Droids. 0-2 B2 Battle Droids Special Forces"
+},
+{
+"page": 9,
+"min": 0,
+"max": 2,
+"name": "BX-Series Droid Commandos"
+},
+{
+"page": 9,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 9,
+"min": 3,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 9,
+"min": 2,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 10,
+"min": 1,
+"max": 2,
+"name": "Stormtroopers"
+},
+{
+"page": 10,
+"min": 1,
+"max": 2,
+"name": "Shoretroopers Special Forces"
+},
+{
+"page": 10,
+"min": 1,
+"max": 2,
+"name": "Commander and Operative"
+},
+{
+"page": 10,
+"min": 3,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 10,
+"min": 1,
+"max": 2,
+"name": "Commander and Operative"
+},
+{
+"page": 10,
+"min": 2,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 11,
+"min": 0,
+"max": 1,
+"name": "TX-225 GAVw Occupier Tank"
+},
+{
+"page": 11,
+"min": 0,
+"max": 1,
+"name": "WLO-5 Speeder Tank"
+},
+{
+"page": 11,
+"min": 0,
+"max": 1,
+"name": "LAAT/le Patrol Transport"
+},
+{
+"page": 11,
+"min": 0,
+"max": 1,
+"name": "LAAT/le Patrol Transport"
+},
+{
+"page": 11,
+"min": 0,
+"max": 1,
+"name": "TX-225 GAVw Occupier Tank"
+},
+{
+"page": 11,
+"min": 0,
+"max": 1,
+"name": "WLO-5 Speeder Tank"
+},
+{
+"page": 11,
+"min": 1,
+"max": 4,
+"name": "Operative"
+},
+{
+"page": 11,
+"min": 1,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 11,
+"min": 1,
+"max": 3,
+"name": "Special Forces"
+},
+{
+"page": 11,
+"min": 1,
+"max": 3,
+"name": "Heavy"
+},
+{
+"page": 11,
+"min": 1,
+"max": 2,
+"name": "Operative"
+},
+{
+"page": 11,
+"min": 1,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 11,
+"min": 1,
+"max": 2,
+"name": "Special Forces"
+},
+{
+"page": 11,
+"min": 1,
+"max": 2,
+"name": "Heavy"
+},
+{
+"page": 13,
+"min": 0,
+"max": 2,
+"name": "Mandalorian Initiates"
+},
+{
+"page": 13,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 13,
+"min": 2,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 13,
+"min": 1,
+"max": 3,
+"name": "Commander and Operative"
+},
+{
+"page": 13,
+"min": 2,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 14,
+"min": 3,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 14,
+"min": 2,
+"max": 4,
+"name": "Heavy"
+},
+{
+"page": 14,
+"min": 2,
+"max": 5,
+"name": "Corps"
+},
+{
+"page": 14,
+"min": 1,
+"max": 3,
+"name": "Heavy"
+},
+{
+"page": 15,
+"min": 1,
+"max": 3,
+"name": "Commander and Operative"
+},
+{
+"page": 15,
+"min": 1,
+"max": 2,
+"name": "Commander and Operative"
+},
+{
+"page": 16,
+"min": 1,
+"max": 2,
+"name": "Commander and Operative"
+},
+{
+"page": 16,
+"min": 4,
+"max": 8,
+"name": "Corps"
+},
+{
+"page": 16,
+"min": 1,
+"max": 2,
+"name": "Heavy"
+},
+{
+"page": 16,
+"min": 1,
+"max": 2,
+"name": "Commander and Operative"
+},
+{
+"page": 16,
+"min": 2,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 17,
+"min": 1,
+"max": 4,
+"name": "Commander"
+},
+{
+"page": 17,
+"min": 2,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 17,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 17,
+"min": 1,
+"max": 4,
+"name": "Corps"
+},
+{
+"page": 18,
+"min": 1,
+"max": 3,
+"name": "Commander"
+},
+{
+"page": 18,
+"min": 4,
+"max": 7,
+"name": "Corps"
+},
+{
+"page": 18,
+"min": 1,
+"max": 3,
+"name": "Commander"
+},
+{
+"page": 18,
+"min": 4,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 19,
+"min": 1,
+"max": 2,
+"name": "Commander and Operative"
+},
+{
+"page": 19,
+"min": 2,
+"max": 6,
+"name": "Special Forces"
+},
+{
+"page": 19,
+"min": 1,
+"max": 3,
+"name": "Corps"
+},
+{
+"page": 19,
+"min": 1,
+"max": 2,
+"name": "Commander and Operative"
+},
+{
+"page": 19,
+"min": 1,
+"max": 4,
+"name": "Special"
+},
+{
+"page": 19,
+"min": 1,
+"max": 2,
+"name": "Corps"
+},
+{
+"page": 20,
+"min": 2,
+"max": null,
+"name": "Wookiee Warriors (Treetop Defenders)"
+},
+{
+"page": 20,
+"min": 0,
+"max": 2,
+"name": "Clone Trooper Infantry Support"
+},
+{
+"page": 20,
+"min": 0,
+"max": 1,
+"name": "BARC Speeder Heavy"
+},
+{
+"page": 20,
+"min": 0,
+"max": 1,
+"name": "Infantry Support Platform"
+},
+{
+"page": 20,
+"min": 0,
+"max": 1,
+"name": "Saber-class Tank Flier"
+},
+{
+"page": 20,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 20,
+"min": 3,
+"max": 6,
+"name": "Corps"
+},
+{
+"page": 20,
+"min": 1,
+"max": 2,
+"name": "Commander"
+},
+{
+"page": 20,
+"min": 2,
+"max": 4,
+"name": "Corps"
+}
+]

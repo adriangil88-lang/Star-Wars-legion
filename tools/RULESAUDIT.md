@@ -1678,3 +1678,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 390 — persistencia y vista remota (sin fallos nuevos)
 `audit/oracle390/persist_oracle.js`: 36 partidas (todas las Battle Forces, ambos lados), 864 comprobaciones: newGame conserva bf/creed/traits/mano/assets del ejército; guardado→migrate sin pérdida; redact conserva bf/creed/traits de ambos, oculta solo la mano rival (misma longitud) y la semilla, y no muta el estado. Selfplay/train/trainworker solo usan ejércitos sin BF (no aplica).
 - UNVERIFIED (2): localStorage real del navegador; reanudación en pleno turno acción a acción.
+
+## Oráculo 391 — máximos/mínimos por unidad de cada Battle Force (sin fallos nuevos)
+`audit/oracle391/unitlim_oracle.js` (+`bf_unitlim_pdf.json`, patrones «0-2 X»/«2+ X» extraídos del PDF DOC61 BattleForces): 20 entradas con max/min en data.json. Comprueba con `Army.validate` que n=max copias no da error y max+1 sí (también mezclando versiones), mínimos (0, min-1, min), y contrasta datos↔PDF en ambos sentidos (89 comprobaciones). Todo coincide.
+- UNVERIFIED (2): custclone «Jedi Knight General (required)» 1-1 (no es patrón numérico); max/min sólo contrastados con el PDF de BF, no con FAQ.
