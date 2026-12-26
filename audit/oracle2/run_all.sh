@@ -264,3 +264,4 @@ cd ../oracle250 && G=1 PER=20 node fuzz_oracle.js | tail -3
 cd ../oracle251 && node saveload_oracle.js | tail -3
 cd ../oracle252 && node netauth_oracle.js | tail -3
 cd ../oracle253 && node flags_oracle.js | tail -3
+cd ../oracle254 && node crossplayer_oracle.js | tail -3
