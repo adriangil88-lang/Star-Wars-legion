@@ -1004,7 +1004,7 @@ function doAction(D,S,a,ev,err){
    if(S.cur&&S.cur.uid===a.uid&&Attack.upHas(D,u,'Clone Captain Rex')&&r.events.some(e=>e.t==='defeated'&&S.units[e.unit]&&S.units[e.unit].owner!==u.owner))S.cur.rexPend=true;
    if(r.events.some(e=>e.t==='defeated'&&S.units[e.unit]&&S.units[e.unit].owner!==u.owner))CardFx.bfKill(D,S,a.uid,ev);
    if(S.adv)for(const e of r.events){if(e.t==='suppress')CardFx.onSuppressed(null,D,S,e.unit,ev);else if(e.t==='defeated')CardFx.onDefeated(null,D,S,e.unit,a.uid,ev)}
-   if(r.events.some(e=>e.t==='scatterOk'))CardFx.push(S,{k:'choice',p:a.p,eff:'scatter',opts:['place','skip'],data:{uid:a.uid,tr:pl.target}})
+   CardFx.scatterAsk(S,a.uid,r);
    CardCmd.afterAttack(D,S,mkX(S),a.p,a.uid,pl.target,r,ev);TFX.afterAttack(D,S,a.uid,r,ev);
    if(Attack.hasK(D,u,/^Swashbuckler$/i)&&!u.defeated&&(r.aimSpent||0)>0){u.tokens.dodge=(u.tokens.dodge||0)+1;ev.push({t:'kwtok',unit:a.uid,kw:'Swashbuckler',n:1,tok:'Dodge'})}
    } // fin del bucle de pools
