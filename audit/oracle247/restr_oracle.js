@@ -9,7 +9,7 @@ for(const u of D.upgrades){if(u.retired)continue;const L=u.name;const m=/^(.{0,2
  if(!u.restr){if(m)orph.push(L);continue}
  chk('R1 '+L+' tiene restr pero su texto no contiene «Only»',!!m||noOnly.push(L)&&true);
  const inc=u.restr.include||{};
- if(inc.unit){const pre=nz(m?m[1]:'');for(const n of inc.unit){chk('R4 '+L+': include.unit «'+n+'» no existe en data.units',unitNames.has(nz(n))||types.has(nz(n))||[...unitNames].some(x=>x.startsWith(nz(n))));if(m&&!pre.includes(nz(n).replace(/,.*/,'').replace(/\s*\(.*\)/,'')))r2.push(L+': «'+n+'» ← «'+(m[1]||'').trim().slice(0,40)+'»')}
+ if(inc.unit){const pre=nz(m?m[1]:'');for(const n of inc.unit){chk('R4 '+L+': include.unit «'+n+'» no existe en data.units',unitNames.has(nz(n))||types.has(nz(n))||[...types].some(t=>t.endsWith(' '+nz(n)))||[...unitNames].some(x=>x.startsWith(nz(n))));if(m&&!pre.includes(nz(n).replace(/,.*/,'').replace(/\s*\(.*\)/,'')))r2.push(L+': «'+n+'» ← «'+(m[1]||'').trim().slice(0,40)+'»')}
   if(m){nOnly++;const parts=nz(m[1]).split(/,| or | and /).map(x=>x.trim()).filter(Boolean);for(const p of parts){const q=p.replace(/^(only )?/,'');if(liveNames.has(q)&&!inc.unit.some(n=>nz(n).replace(/,.*/,'').replace(/\s*\(.*\)/,'')===q||nz(n)===q))uncovered.push(L+': «'+p+'» en el texto pero no en include.unit')}}}
  for(const k of Object.keys(inc)){if(k==='rank')for(const r of [].concat(inc[k]))chk('R5 '+L+' rank «'+r+'»',RANKS.has(r))}
 }
