@@ -334,7 +334,7 @@ function offerAttack(D,S,p,uid,card,left,excl,roundIdx,beamLast){const u=S.units
 CardFx.effects.cmdAtk=(D,S,X,pd,ans,ev)=>{const m=/^atk:(.+)$/.exec(String(ans.choice||''));if(!m)return;const d=pd.data,t=m[1];if(d.roundIdx>=0&&S.cmdRound&&S.cmdRound[d.roundIdx])S.cmdRound[d.roundIdx].used=true;
  const r=withWeapon(D,S,d.uid,d.card,idx=>{const po=Attack.poolOptions(D,S,d.uid,t,false,false,!!d.beamLast);const el=po.ok&&po.eligible.find(e=>e.weapons.includes(idx));if(!el)return null;return Attack.resolve(D,S,X.rnd,d.uid,t,[{mini:el.mini,weapon:idx}],{beam:!!d.beamLast})});
  if(!r||r.error)return;ev.push({t:'cmdfx',card:d.card,unit:d.uid,txt:'ataca con el arma de la carta'},...r.events);
- CardFx.killHooks(D,S,d.uid,r.events,ev);
+ CardFx.killHooks(D,S,d.uid,r,ev);
  for(const e of r.events){if(e.t==='suppress'&&CardFx.onSuppressed&&S.adv)CardFx.onSuppressed(null,D,S,e.unit,ev);else if(e.t==='defeated'&&CardFx.onDefeated&&S.adv)CardFx.onDefeated(null,D,S,e.unit,d.uid,ev)}
  // Beam X del arma de la carta: hasta X ataques adicionales en cadena (Range 1 del último defensor)
  const bw=cardWeapon(D,d.card),bx=bw&&Attack.kwVal(bw.kw,'Beam');

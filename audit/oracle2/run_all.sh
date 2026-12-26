@@ -413,3 +413,4 @@ cd ../oracle404 && GAMES=2 STEPS=400 node fuzz_actions_oracle.js | tail -3
 cd ../oracle405 && node wound_paths_oracle.js | tail -3
 cd ../oracle406 && node killhooks_oracle.js | tail -3
 cd ../oracle407 && node atkpost_oracle.js | tail -3
+cd ../oracle408 && node atkpost2_oracle.js | tail -3

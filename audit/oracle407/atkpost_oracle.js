@@ -16,8 +16,8 @@ else if(UC<0||ci<0)unv.push('Up Close/Clone no encontrados');else{
  const S=E.newGame(D,[{faction:'Republic',units:[{id:ci,upgrades:[UC]}],hand:[]},{faction:'Rebel',units:[{id:D.units.findIndex(u=>u.faction==='REBEL'&&u.rank==='Commander'&&u.img)}],hand:[]}],5,{mission:true,secondary:true});
  const id=S.players[0].units[0],foe=S.players[1].units[0],U=S.units[id],T=S.units[foe];U.deployed=T.deployed=true;
  const place=(u,x,y)=>u.minis.forEach((m,i)=>{m.x=x+i*0.9;m.y=y;m.ang=0});place(U,20,20);place(T,23,20);U.tokens.dodge=0;
- let ev=[];CF.killHooks(D,S,id,[{t:'atkSum',atk:id,def:foe,hits:0,crits:0,ranged:true}],ev);chk('B ataque gratuito Ranged a Range ≤2: Up Close and Personal da 1 Dodge',U.tokens.dodge===1);
- place(T,60,20);U.tokens.dodge=0;ev=[];CF.killHooks(D,S,id,[{t:'atkSum',atk:id,def:foe,ranged:true}],ev);chk('B ataque Ranged a mayor distancia: sin Dodge',U.tokens.dodge===0);
- place(T,23,20);U.tokens.dodge=0;ev=[];CF.killHooks(D,S,id,[{t:'atkSum',atk:id,def:foe,ranged:false}],ev);chk('B ataque Melee: Up Close and Personal no aplica',U.tokens.dodge===0)}
+ let ev=[];CF.killHooks(D,S,id,{events:[{t:'atkSum',atk:id,def:foe,hits:0,crits:0,ranged:true}]},ev);chk('B ataque gratuito Ranged a Range ≤2: Up Close and Personal da 1 Dodge',U.tokens.dodge===1);
+ place(T,60,20);U.tokens.dodge=0;ev=[];CF.killHooks(D,S,id,{events:[{t:'atkSum',atk:id,def:foe,ranged:true}]},ev);chk('B ataque Ranged a mayor distancia: sin Dodge',U.tokens.dodge===0);
+ place(T,23,20);U.tokens.dodge=0;ev=[];CF.killHooks(D,S,id,{events:[{t:'atkSum',atk:id,def:foe,ranged:false}]},ev);chk('B ataque Melee: Up Close and Personal no aplica',U.tokens.dodge===0)}
 console.log('ORÁCULO 407 (efectos «cuando esta unidad ataca» en todas las rutas) : '+N+' comprobaciones');console.log(V.length?'VIOLACIONES '+V.length:'SIN VIOLACIONES');V.slice(0,25).forEach(x=>console.log('  '+x.slice(0,220)));
 console.log('UNVERIFIED: '+(unv.length+2)+' (Despair/Eyes and Ears/Veteran Operators solo por escaneo estático; las mejoras «Attack action» —327th Star Corps, Clone Shock Trooper Pilot, Door Gunners— se limitan a la acción de ataque y no se unifican; '+unv.join(';')+')');

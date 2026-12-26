@@ -17,8 +17,8 @@ if(typeof CF.killHooks!=='function')chk('B CardFx.killHooks no existe (los ataqu
 else if(rex<0||ci<0)unv.push('Rex/Clone no encontrados');else{
  const S=E.newGame(D,[{faction:'Republic',units:[{id:ci,upgrades:[rex]}],hand:[]},{faction:'Rebel',units:[{id:D.units.findIndex(u=>u.faction==='REBEL'&&u.rank==='Commander'&&u.img)}],hand:[]}],5,{mission:true,secondary:true});
  const id=S.players[0].units[0],foe=S.players[1].units[0];S.units[id].deployed=true;S.cur={uid:id,actions:1,done:[],freeGrant:0};
- let ev=[];CF.killHooks(D,S,id,[{t:'defeated',unit:foe}],ev);chk('B Rex: derrotar a una unidad enemiga con un ataque gratuito concede 1 acción gratuita',S.cur.freeGrant===1);
- S.cur.freeGrant=0;ev=[];CF.killHooks(D,S,id,[{t:'defeated',unit:id}],ev);chk('B Rex: derrotar una unidad PROPIA no concede acción',S.cur.freeGrant===0);
- S.cur.freeGrant=0;CF.killHooks(D,S,id,[{t:'down',unit:foe}],ev);chk('B Rex: sin derrota no hay acción',S.cur.freeGrant===0)}
+ let ev=[];CF.killHooks(D,S,id,{events:[{t:'defeated',unit:foe}]},ev);chk('B Rex: derrotar a una unidad enemiga con un ataque gratuito concede 1 acción gratuita',S.cur.freeGrant===1);
+ S.cur.freeGrant=0;ev=[];CF.killHooks(D,S,id,{events:[{t:'defeated',unit:id}]},ev);chk('B Rex: derrotar una unidad PROPIA no concede acción',S.cur.freeGrant===0);
+ S.cur.freeGrant=0;CF.killHooks(D,S,id,{events:[{t:'down',unit:foe}]},ev);chk('B Rex: sin derrota no hay acción',S.cur.freeGrant===0)}
 console.log('ORÁCULO 406 (efectos de «derrotar a una unidad enemiga» en todas las rutas de ataque) : '+N+' comprobaciones');console.log(V.length?'VIOLACIONES '+V.length:'SIN VIOLACIONES');V.slice(0,25).forEach(x=>console.log('  '+x.slice(0,220)));
 console.log('UNVERIFIED: '+(unv.length+2)+' (ataque libre real con Rex/Clan Saxon no ejecutado de extremo a extremo; los ataques de unidades-ficha (cardcmd pid) y overrun quedan fuera por no ser «esta unidad derrota»; '+unv.join(';')+')');
