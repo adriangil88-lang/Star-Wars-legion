@@ -498,3 +498,4 @@ cd ../oracle489 && node grant_oracle.js | tail -3
 cd ../oracle490 && node consumer_oracle.js | tail -3
 cd ../oracle491 && node cardname_oracle.js | tail -3
 cd ../oracle492 && node slots_oracle.js | tail -3
+cd ../oracle493 && node numeric_oracle.js | tail -4

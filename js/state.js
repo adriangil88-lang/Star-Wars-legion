@@ -107,7 +107,7 @@ function applyUpgrades(D,u){const def=D.units[u.def];
   for(const g of txt.matchAll(/(Repair|Treat) (\d): Capacity (\d)/g))(u.caps=u.caps||[]).push({kind:g[1],x:+g[2],cap:+g[3],used:0,name:up.name,up:ui});
   // Cache: X N — fichas sobre la carta que la unidad puede gastar (persisten entre rondas hasta gastarse)
   for(const g of txt.matchAll(/Cache: (Aim|Dodge|Surge) (\d)/g)){const t=g[1].toLowerCase(),n=+g[2];u.cache=u.cache||{};u.cache[t]=(u.cache[t]||0)+n;u.tokens[t]=(u.tokens[t]||0)+n}
-  for(const g of txt.matchAll(/[Tt]his unit loses ([^.]+)\./g)){if(/Affiliation|until/i.test(g[1]))continue;const part=g[1].split(/\s+and gains\s/)[0].trim();(u.kwLost=u.kwLost||[]).push(/^AI(: .+)?$/.test(part)?part:part)}
+  for(const g of txt.matchAll(/(?:[Tt]his unit|\band) loses ([^.]+)\./g)){if(/Affiliation|until/i.test(g[1]))continue;const part=g[1].split(/\s+and gains\s/)[0].trim();(u.kwLost=u.kwLost||[]).push(/^AI(: .+)?$/.test(part)?part:part)}
   if(/^Combat Armor/.test(up.name)){u.defCol='red';u.noSurgeDef=true} // icono verificado en la carta: dado de defensa rojo (relleno) en lugar de blanco (contorno); pierde Surge: block
   // acciones de carta escritas sin «This unit gains» (p. ej. Imperial Probe Droid: «[free action] Observe 1.»); no para Counterpart ni cartas con miniatura propia de contrapartida
   if(!up.cpw&&!/Counterpart:/.test(txt))for(const g of txt.matchAll(/(?:^|\.\s+)\[(free|card) action\] (Observe|Spotter|Bolster|Strategize|Quick Thinking|Take Cover) ?(\d)?\s*\./g)){const k=g[2]+(g[3]?' '+g[3]:'')+(g[1]==='free'?' (free action)':' (action)');if(!(u.kwAdd||(u.kwAdd=[])).includes(k))u.kwAdd.push(k)}
