@@ -1939,3 +1939,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - 3220 comprobaciones (1425 casos), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (sin límite X) detectada. Sin fallo real nuevo (89).
 - Falsos positivos de montaje: wkRound se suma por miniatura → solo unidades de 1 miniatura real (S.units[x].minis.length===1).
 - UNVERIFIED: Critical con Surge tokens del atacante; tabla de surge deducida de resultados; «hasta X» siempre al máximo (automático).
+
+## Oráculo 447 (audit/oracle447/precise_oracle.js): Precise X con Aim
+- Precise es keyword de UNIDAD (kwAdd; wkRound no lo aplica). Cada ficha de Aim relanza ≤2+X dados; la 1ª ficha relanza entre min(2+X,blancos) y min(2+X,blancos+surges); más Precise nunca relanza menos con la misma tirada; Aim final ≤ inicial − gastadas (Marksman/Lethal también consumen).
+- 8660 comprobaciones (2688 casos, 26 atacantes), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (2+X+1 dados) detectada. Sin fallo real nuevo (89).
+- UNVERIFIED: el motor elige qué dados relanzar (blancos/surges antes que impactos); unidades con Precise propio excluidas; Aim clonado.
