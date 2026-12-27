@@ -1950,3 +1950,9 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - 1861 comprobaciones (930 casos, 28 atacantes), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (umbral 12") detectada. Sin fallo real nuevo (89).
 - Falso positivo de montaje: unidades de peana grande (WLO-5 Speeder Tank) están a Range 1 aunque el centro esté a 10"; se usa el gap real.
 - UNVERIFIED: límite exacto de 6"; el «puede» lo aplica siempre el motor; Assault con líder distinto de la miniatura que dispara.
+
+## Oráculo 449 (audit/oracle449/spray_oracle.js): Spray
+- Spray (arma, wkRound en atacantes de 1 miniatura) contra defensor de 1–4 miniaturas en LOS: nº de dados = base × miniaturas defensoras vivas; colores ×n; sin Spray el nº de dados no depende de las miniaturas.
+- 613 comprobaciones (204 casos, 30 atacantes), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (tope 2 miniaturas) detectada. Sin fallo real nuevo (89).
+- Falso positivo de montaje: con defensores a ~6" (frontera de banda) Hondo Ohnaka cambia de arma elegible (arma melee-1); se colocan los defensores a 9–12".
+- UNVERIFIED: LOS parcial (necesita terreno); miniatura que dispara en unidades multi-miniatura; Spray + Arsenal/Cumbersome. Uncanny Luck X: sin evento de dados tras relanzar → no verificable metamórficamente (limitación del montaje).
