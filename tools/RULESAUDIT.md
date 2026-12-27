@@ -1991,3 +1991,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Legalidad de la acción por tipo (6 unidades por tipo: Trooper/Ground Vehicle y Hover: Ground/Air sí; el resto no), ficha=1 sin acumular, Standby→Attack y Attack→Standby rechazados, reacción tras acción enemiga a ≤Range 2 y LOS (sí a ~8", no a ~14", no sin ficha; Sentinel hasta Range 3), la decide el dueño de la ficha, skip la conserva, atacar la consume, otra acción propia la retira.
 - 198 comprobaciones (69 casos), SIN VIOLACIONES; MUT=a 6; mutaciones del motor (Sentinel sin 18", Attack→Standby permitido, rango fijo 18") detectadas. Sin fallo real nuevo (89). Nota: Repulsor con Hover: Ground SÍ puede hacer Standby (FAQ), no es fallo.
 - UNVERIFIED: reacción Move del Standby; LOS bloqueada por terreno/vehículos; Standby con Withdraw y Hover; fichas Standby de cartas.
+
+## Oráculo 457 (audit/oracle457/impact_oracle.js): Impact X + Armor X
+- Atacantes IG-11, WLO-5 Speeder Tank, Iden Versio, Chewbacca (arma con Impact) × defensores con y sin Armor (Stormtroopers, AT-RT, X-34, TX-225, IG-88, K-2SO), 2 distancias × 8 semillas, sin terreno ni tokens: impacto convertido = min(I, impactos) solo si el defensor tiene Armor; Armor cancela min(A, impactos restantes); impactos/críticos finales de atkSum coinciden; sin Armor no hay evento armor.
+- 1263 comprobaciones (336 ataques), SIN VIOLACIONES; MUT=a 13; mutaciones del motor (Impact−1, Armor+1) detectadas (30 y 20). Sin fallo real nuevo (89).
+- UNVERIFIED: Impact desde mejoras/cartas; Weak Point+Impact, Primitive, Ram; ataques con Dodge/Cover/Shield descartados.
