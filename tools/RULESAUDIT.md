@@ -2021,3 +2021,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Terreno ninguno/ligero/pesado × Cover X (0–2) × Sharpshooter X (0–2) × 3 semillas: cobertura final = max(0, min(2, terreno+Cover X) − Sharpshooter X) (tope 2 antes de reducir, p.12); coverCancel ≤ impactos y 0 si no hay cobertura. Blast (Vader, Mace Windu, Yoda): el arma con Blast ignora la cobertura; sin Blast o con Immune: Blast la conserva.
 - 199 comprobaciones (117 ataques), SIN VIOLACIONES; MUT=a 3; mutaciones del motor (tope 3, Sharpshooter+1, Blast ignorado / Blast sin Immune) detectadas (30, 30, 18, 18). Sin fallo real nuevo (89).
 - UNVERIFIED: obscurecimiento parcial; Low Profile/Jink/Dug In/Smoke/Supresión ≥ Coraje (+1); dados de la reserva de Cobertura; Blast con armas de área (Charge/Advantage).
+
+## Oráculo 463 (audit/oracle463/cardaction_oracle.js): Quick Thinking y Calculate Odds
+- Quick Thinking (Iden Versio, Shaak Ti): +1 Aim +1 Dodge propios, 1 acción, no se repite en la activación, otras unidades intactas. Calculate Odds (K-2SO, Tagge): candidatas = aliadas Trooper a ≤12" con LOS (sí a ~8", no a ~14", no vehículo aliado, no enemigas, no el lanzador); el elegido gana +1 Aim +1 Dodge +1 Supresión; 1 acción; el lanzador y la unidad lejana intactos.
+- 145 comprobaciones (16 acciones), SIN VIOLACIONES; MUT=a 7; mutaciones del motor (alcance 18", sin Dodge en Quick Thinking, sin Supresión en Calculate Odds) detectadas (8, 8, 8). Sin fallo real nuevo (89).
+- UNVERIFIED: acciones gratuitas (free action) de mejoras; LOS bloqueada por terreno; Calculate Odds sobre Droid/Emplacement; Logistical Prowess (Calculate Odds sobre sí mismo).
