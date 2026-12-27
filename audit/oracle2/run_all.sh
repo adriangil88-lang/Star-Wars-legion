@@ -430,3 +430,4 @@ cd ../oracle421 && node noninterf_oracle.js | tail -3
 cd ../oracle422 && node kwcov_oracle.js | tail -3
 cd ../oracle423 && node gapkw_oracle.js | tail -3
 cd ../oracle424 && node upgkw_oracle.js | tail -3
+cd ../oracle425 && node upgfx_oracle.js | tail -3
