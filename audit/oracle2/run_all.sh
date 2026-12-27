@@ -469,3 +469,4 @@ cd ../oracle460 && node arsenal_oracle.js | tail -3
 cd ../oracle461 && node pools_oracle.js | tail -3
 cd ../oracle462 && node cover_oracle.js | tail -3
 cd ../oracle463 && node cardaction_oracle.js | tail -3
+cd ../oracle464 && node storyteller_oracle.js | tail -3
