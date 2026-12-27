@@ -1810,3 +1810,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 418 — deshacer solo acciones sin azar (sin fallos nuevos)
 `audit/oracle418/undo_oracle.js`: `play.js` solo permite deshacer si `Engine.usedChance(S0,R)` es falso. El oráculo aplica cada acción de 3 partidas IA vs IA (1500 acciones, 1048 marcadas sin azar; también semilla 1777) sobre una copia con otra semilla `S.rng` y exige estado idéntico (salvo `rng`) y mismos eventos en las marcadas sin azar. Resultado: sin violaciones (ninguna acción deshacible depende del azar); `MUT=a` detectado.
 - UNVERIFIED (2): solo acciones que propone la IA; el deshacer real (`JSON.stringify(S)` en play.js) no se prueba a nivel de interfaz.
+
+## Oráculo 419 — información oculta en red y migración (sin fallos nuevos)
+`audit/oracle419/redact_oracle.js`: en 3 partidas IA vs IA (3000 vistas redactadas, semillas 611 y 2201) verifica `Engine.redact(S,v)`: mano del rival toda a -1 y misma longitud, carta jugada oculta durante la selección, semilla a 0, mano propia intacta, `S` no mutado; no interferencia (cambiar mano/carta jugada/semilla del rival no cambia la vista del invitado); el registro visible no contiene el nombre de la carta oculta; los eventos crudos de una `selectCard` aún no revelada no contienen su nombre ni id; `migrate(D,S)` idempotente. Resultado: sin violaciones; `MUT=a` detectado.
+- UNVERIFIED (2): no se evalúa el texto UI (`evText`) enviado por red, solo los eventos crudos de `selectCard`; las decisiones pendientes del rival (`S.pend`) no se auditan aquí.
