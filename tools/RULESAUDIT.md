@@ -1971,3 +1971,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Recover: con S fichas de Supresión se ofrecen sup_S..sup_0 (cualquier número, incl. 0); elegir sup_n deja S−n; sin Supresión no hay pregunta; cuesta 1 acción; otras unidades intactas. Recharge X (Droidekas, Shielded 4): Escudos = min(4, h+X); sin Recharge no cambia.
 - 157 comprobaciones (12 preguntas), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (Recharge +1) detectada. Sin fallo real nuevo (89).
 - UNVERIFIED: enderezar mejoras agotadas; Reconfigure/Baron Rudor; Recover con Danger Sense/Inconspicuous.
+
+## Oráculo 453 (audit/oracle453/panic_oracle.js): Supresión y Pánico al inicio de la Activación
+- Con 45 unidades Rebel/Imperio y Supresión 0–8 (Supresión final = tras el Rally): acciones = 0 y pánico si ≥2×Coraje; 1 acción si ≥Coraje (los Droid Trooper no pierden acción); 2 si no; Coraje no numérico nunca suprimida ni en pánico; el Rally no sube ni deja negativa la Supresión.
+- 2049 comprobaciones (720 activaciones), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (umbral de pánico +1) detectada. Sin fallo real nuevo (89).
+- UNVERIFIED: efectos del Pánico (movimiento forzado); unidades con Danger Sense/Inconspicuous/Indomitable/Fearless/Enrage; Coraje modificado por cartas/misión.
