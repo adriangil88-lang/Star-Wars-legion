@@ -1923,3 +1923,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - 1761 comprobaciones (320 ataques), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (cancela 1 impacto de más) detectada. Sin fallo real nuevo (89).
 - UNVERIFIED: un solo par atacante/defensor; orden con Dodge/Armor/Cover; Vibrosword melee; reposición de Escudos.
 - Revisado sin cambios: Uncanny Luck relanza automáticamente blancos y surges no convertibles (óptimo, sin pérdida de libertad útil).
+
+## Oráculo 444 (audit/oracle444/dangersense_oracle.js): Danger Sense X al defender
+- Metamórfico con mismo RNG: dados de defensa = baseline + min(X, Supresión) (X=1..3, Supresión 0..4); sin Supresión no hay extra; impactos/críticos del ataque idénticos.
+- 1981 comprobaciones (900 ataques), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (+1 dado) detectada. Sin fallo real nuevo (89).
+- UNVERIFIED: Danger Sense sin valor numérico; interacción con Despair/Superior Equipment/Come and Prove It; un solo par atacante/defensor.
