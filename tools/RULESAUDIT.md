@@ -1928,3 +1928,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Metamórfico con mismo RNG: dados de defensa = baseline + min(X, Supresión) (X=1..3, Supresión 0..4); sin Supresión no hay extra; impactos/críticos del ataque idénticos.
 - 1981 comprobaciones (900 ataques), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (+1 dado) detectada. Sin fallo real nuevo (89).
 - UNVERIFIED: Danger Sense sin valor numérico; interacción con Despair/Superior Equipment/Come and Prove It; un solo par atacante/defensor.
+
+## Oráculo 445 (audit/oracle445/vicious_oracle.js): Vicious X
+- Compara reserva base vs Vicious (mismos atacantes/RNG, colores del evento roll): mismo nº de dados, ningún dado mejora más de 1 paso (p.33), mejorados = min(no rojos, X·Supresión), blancos antes que negros, sin Supresión sin cambios.
+- 937 comprobaciones (288 casos), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (+1 dado mejorado) detectada. Sin fallo real nuevo (89).
+- UNVERIFIED: reservas mixtas multi-arma; interpretación «Vicious = un efecto» (un dado una sola mejora, aunque haya varias fichas); la elección «puede» la toma siempre el motor.

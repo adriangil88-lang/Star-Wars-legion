@@ -450,3 +450,4 @@ cd ../oracle441 && node observation_oracle.js | tail -3
 cd ../oracle442 && node rallyskip_oracle.js | tail -3
 cd ../oracle443 && node shielded_oracle.js | tail -3
 cd ../oracle444 && node dangersense_oracle.js | tail -3
+cd ../oracle445 && node vicious_oracle.js | tail -3
