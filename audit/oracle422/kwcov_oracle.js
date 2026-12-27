@@ -11,7 +11,7 @@ function walk(d,o=[]){for(const f of fs.readdirSync(d,{withFileTypes:true})){con
 const tst=[...fs.readdirSync(R0+'js').filter(f=>/\.test\.js$/.test(f)).map(f=>R0+'js/'+f),...walk(R0+'audit').filter(f=>!/oracle422/.test(f))].map(rd).join('\n');
 const base=s=>String(s).replace(/\s*\(.*\)\s*$/,'').replace(/:.*$/,'').replace(/\s+(\d+|X)\s*$/,'').trim();
 const kws=new Map();for(const u of D.units)for(const x of (u.kw||[])){const b=base(x);if(b)kws.set(b,(kws.get(b)||0)+1)}
-const KG=[];const GAP=['Scouting Party','Advanced Targeting','Vaapad Mastery','Wheel Mode'];let uncodeKw=[],untestKw=[];
+const KG=[];const GAP=[];let uncodeKw=[],untestKw=[];
 for(const [b,n] of kws){const inE=eng.includes(b)||eng.includes(b.replace(/'/g,'.'))||eng.includes(b.replace(/'.*/,'.')),inT=tst.includes(b);chk('A palabra clave «'+b+'» ('+n+' unidades) no aparece en el código del motor',inE);if(!inT&&GAP.includes(b)){KG.push(b)}else chk('B palabra clave «'+b+'» ('+n+' unidades) no aparece en ningún test/oráculo (y no está en la lista de huecos conocidos)',inT);if(!inE)uncodeKw.push(b);if(!inT)untestKw.push(b)}
 let noRef=[],tot=0;for(const up of D.upgrades){if(!up.txt||!up.name)continue;if(up.retired)continue;tot++;const nm=up.name.replace(/\s*\(.*\)\s*$/,'').trim();if(nm.length<4)continue;const inE=eng.includes(nm);if(!inE)noRef.push(up.name)}
 console.log('ORÁCULO 422 (cobertura de palabras clave y mejoras) : '+N+' comprobaciones, '+kws.size+' palabras clave, '+tot+' mejoras con texto');
