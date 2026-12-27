@@ -1986,3 +1986,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Rebel Troopers con kwAdd Relentless/Steady/ninguno; enemigo a ~14" o a >18"; Move real. Verifica: sin keyword no hay oferta; Relentless/Steady ofrecen `atk:enemigo` solo si está al alcance; `steady` marcado solo en Steady; el Move cuesta 1 acción y el ataque gratuito/skip no gasta ninguna; cada Move concede su oferta; Aim no concede; aceptar resuelve el ataque (con sus preguntas) y no repite la oferta; Charge sin keyword/sin contacto no ofrece.
 - 269 comprobaciones, SIN VIOLACIONES; MUT=a 9; mutaciones del motor (Steady ignorado; sin comprobar objetivo atacable) detectadas (7 y 25). Sin fallo real nuevo (89).
 - UNVERIFIED: Charge con contacto real y solo-melee; Steady con armas melee+distancia mezcladas; ataque gratuito de mejoras/cartas; LOS parcial/cobertura.
+
+## Oráculo 456 (audit/oracle456/standby_oracle.js): Standby (p.15/25/38/42 + FAQ Hover/Sentinel)
+- Legalidad de la acción por tipo (6 unidades por tipo: Trooper/Ground Vehicle y Hover: Ground/Air sí; el resto no), ficha=1 sin acumular, Standby→Attack y Attack→Standby rechazados, reacción tras acción enemiga a ≤Range 2 y LOS (sí a ~8", no a ~14", no sin ficha; Sentinel hasta Range 3), la decide el dueño de la ficha, skip la conserva, atacar la consume, otra acción propia la retira.
+- 198 comprobaciones (69 casos), SIN VIOLACIONES; MUT=a 6; mutaciones del motor (Sentinel sin 18", Attack→Standby permitido, rango fijo 18") detectadas. Sin fallo real nuevo (89). Nota: Repulsor con Hover: Ground SÍ puede hacer Standby (FAQ), no es fallo.
+- UNVERIFIED: reacción Move del Standby; LOS bloqueada por terreno/vehículos; Standby con Withdraw y Hover; fichas Standby de cartas.
