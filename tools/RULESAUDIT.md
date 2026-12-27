@@ -2011,3 +2011,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Unidades de 1 miniatura con Arsenal 2/3 y ≥2 armas a distancia (WLO-5, TX-225, AT-ST, Persuader…) y 6 unidades sin Arsenal con ≥2 armas: k = 1..X+1 armas distintas de la misma miniatura vía At.resolve. k ≤ X → ataque válido y dados por color = suma exacta de las armas; k > X → rechazado; arma repetida → rechazada; sin Arsenal solo 1 arma por miniatura.
 - 115 comprobaciones (114 pruebas), SIN VIOLACIONES; MUT=a 3; mutaciones del motor (límite Arsenal+1, permitir arma repetida) detectadas (12 y 26). Sin fallo real nuevo (89).
 - UNVERIFIED: Arsenal X con X variable (Hondo «Arsenal X»); varias Attack Pools de la misma unidad con armas repartidas entre defensores; Arsenal en unidades de varias miniaturas.
+
+## Oráculo 461 (audit/oracle461/pools_oracle.js): defensores adicionales y Gunslinger
+- Unidades de varias miniaturas con armas de nombre distinto vs 2 unidades enemigas (E.apply attack con extra): dos reservas con minis/armas distintas válidas (evento extraPool, 2 atkSum); misma miniatura en dos reservas, mismo defensor dos veces, reserva adicional vacía y arma del mismo nombre en dos reservas (p.34) → error. Gunslinger (Han, IG-11, Sabine, Rex): 1 arma ya aportada válida; arma no aportada, 2 armas, dos Gunslinger y unidad sin Gunslinger → error.
+- 45 comprobaciones (14 escenarios), SIN VIOLACIONES; MUT=a 2; mutaciones del motor (quitar «una miniatura una reserva», «Gunslinger una vez», «defensor distinto») detectadas (2, 9, 2). Sin fallo real nuevo (89). Nota: el motor SÍ prohíbe el mismo nombre de arma en dos reservas (regla p.34), correcto.
+- UNVERIFIED: Beam X (solo en mejoras); Gunslinger con arma melee/Engaged; Han Solo Reckless Smuggler.
