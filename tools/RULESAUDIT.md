@@ -1981,3 +1981,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - 40 unidades de 2–8 miniaturas (umbral = campo `w` del dato), 3 semillas, Heridas de 1 en 1 con elecciones aleatorias entre las opciones del motor: el líder (minis[0]) no recibe Heridas con otras vivas; la miniatura parcialmente herida continúa hasta morir (≤1 parcial); la elegida está entre las opciones y viva; Heridas totales = min(n, suma de umbrales); derrotada ⇔ caen todas.
 - 2818 comprobaciones (120 unidades), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (el líder entra en el grupo de elección) detectada. Sin fallo real nuevo (89).
 - UNVERIFIED: Counterpart/Mixed/Focused on the Kill y umbrales distintos por miniatura; Heridas por Ranged con LOS parcial; n>1 en una sola llamada.
+
+## Oráculo 455 (audit/oracle455/free_oracle.js): ataque gratuito tras Move (Relentless / Steady / Charge)
+- Rebel Troopers con kwAdd Relentless/Steady/ninguno; enemigo a ~14" o a >18"; Move real. Verifica: sin keyword no hay oferta; Relentless/Steady ofrecen `atk:enemigo` solo si está al alcance; `steady` marcado solo en Steady; el Move cuesta 1 acción y el ataque gratuito/skip no gasta ninguna; cada Move concede su oferta; Aim no concede; aceptar resuelve el ataque (con sus preguntas) y no repite la oferta; Charge sin keyword/sin contacto no ofrece.
+- 269 comprobaciones, SIN VIOLACIONES; MUT=a 9; mutaciones del motor (Steady ignorado; sin comprobar objetivo atacable) detectadas (7 y 25). Sin fallo real nuevo (89).
+- UNVERIFIED: Charge con contacto real y solo-melee; Steady con armas melee+distancia mezcladas; ataque gratuito de mejoras/cartas; LOS parcial/cobertura.

@@ -460,3 +460,4 @@ cd ../oracle451 && node ready_oracle.js | tail -3
 cd ../oracle452 && node recover_oracle.js | tail -3
 cd ../oracle453 && node panic_oracle.js | tail -3
 cd ../oracle454 && node wounds_oracle.js | tail -3
+cd ../oracle455 && node free_oracle.js | tail -3
