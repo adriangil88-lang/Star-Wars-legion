@@ -2016,3 +2016,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Unidades de varias miniaturas con armas de nombre distinto vs 2 unidades enemigas (E.apply attack con extra): dos reservas con minis/armas distintas válidas (evento extraPool, 2 atkSum); misma miniatura en dos reservas, mismo defensor dos veces, reserva adicional vacía y arma del mismo nombre en dos reservas (p.34) → error. Gunslinger (Han, IG-11, Sabine, Rex): 1 arma ya aportada válida; arma no aportada, 2 armas, dos Gunslinger y unidad sin Gunslinger → error.
 - 45 comprobaciones (14 escenarios), SIN VIOLACIONES; MUT=a 2; mutaciones del motor (quitar «una miniatura una reserva», «Gunslinger una vez», «defensor distinto») detectadas (2, 9, 2). Sin fallo real nuevo (89). Nota: el motor SÍ prohíbe el mismo nombre de arma en dos reservas (regla p.34), correcto.
 - UNVERIFIED: Beam X (solo en mejoras); Gunslinger con arma melee/Engaged; Han Solo Reckless Smuggler.
+
+## Oráculo 462 (audit/oracle462/cover_oracle.js): Cobertura, Cover X, Sharpshooter X, Blast
+- Terreno ninguno/ligero/pesado × Cover X (0–2) × Sharpshooter X (0–2) × 3 semillas: cobertura final = max(0, min(2, terreno+Cover X) − Sharpshooter X) (tope 2 antes de reducir, p.12); coverCancel ≤ impactos y 0 si no hay cobertura. Blast (Vader, Mace Windu, Yoda): el arma con Blast ignora la cobertura; sin Blast o con Immune: Blast la conserva.
+- 199 comprobaciones (117 ataques), SIN VIOLACIONES; MUT=a 3; mutaciones del motor (tope 3, Sharpshooter+1, Blast ignorado / Blast sin Immune) detectadas (30, 30, 18, 18). Sin fallo real nuevo (89).
+- UNVERIFIED: obscurecimiento parcial; Low Profile/Jink/Dug In/Smoke/Supresión ≥ Coraje (+1); dados de la reserva de Cobertura; Blast con armas de área (Charge/Advantage).
