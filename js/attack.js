@@ -408,7 +408,7 @@ val=Math.max(0,Math.min(2,val)-cvRed); // p.12: los efectos que mejoran la Cober
  let pierce=kwVal(kws,'Pierce')||0;if(po.melee&&aK.includes('Duelist')&&aimSpent-mkSpent>0)pierce+=1;
  {const lx=kwVal(kws,'Lethal');if(lx!==null&&A.tokens.aim>0&&!upHas(D,A,'Defensive Stance')){const n=Math.min(lx||1,A.tokens.aim);A.tokens.aim-=n;lethSpent+=n;pierce+=n;ev.push({t:'lethal',n})}}
  if(!makashi&&hasK(D,B,/^Impervious$/))pierce=Math.max(0,pierce-1);
- if(!makashi&&(hasK(D,B,/^Immune: Pierce$/)||(po.melee&&bK.includes('Duelist')&&dodged>0)||(po.melee&&hasK(D,B,/^Immune: Melee Pierce/))))pierce=0;
+ if(!makashi&&(hasK(D,B,/^Immune: Pierce$/)||(po.melee&&bK.includes('Duelist')&&dodgeSpentN>0)||(po.melee&&hasK(D,B,/^Immune: Melee Pierce/))))pierce=0;
  const amStart=liveMinis(D,A).slice(); // minis atacantes al empezar la resolución: Deflect/Guardian simultáneos no anulan la LOS del ataque
  let guardWounds=0;
  if((ranged||po.melee)&&(hits>0||crits>0)&&opts.guardian!==false){for(const g of guardians(D,S,defId,po,!ranged)){const G=S.units[g.id],dG=D.units[G.def];const protUp=crits>0&&upReady(D,G,'Protector'),prot=protUp||(crits>0&&g.div); // Protector: con Guardian X puede cancelar resultados de crítico como si fueran impactos (agota la carta)

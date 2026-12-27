@@ -1869,3 +1869,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 432 — Duelist y Aim de Marksman (`audit/oracle432/duelist_oracle.js`)
 - FAQ Duelist: Pierce 1 en ataque Melee si se gasta Aim «durante el paso de Relanzar dados». **Fallo real #87**: el Aim gastado por Marksman (paso Convertir surges, «en lugar de relanzar») activaba Duelist. Corregido en `js/attack.js` (`aimSpent-mkSpent>0`). Metamórfico mismo RNG con/sin Duelist (3 unidades, Aim 0..2, ±Marksman, 50 semillas): pre-fix 30 violaciones, post-fix 0 en 601 comprobaciones; MUT=a 20.
 - UNVERIFIED: solo 3 unidades Duelist y defensor Stormtroopers; efecto defensivo de Duelist (Dodge → Immune: Pierce) no probado; Lethal+Duelist no probado.
+
+## Oráculo 433 — Duelist defensivo (`audit/oracle433/duelistdef_oracle.js`)
+- FAQ Duelist: al defender contra Melee, «si GASTA al menos 1 ficha de Dodge» gana Immune: Pierce. **Fallo real #88**: el motor exigía que la esquiva hubiera CANCELADO impactos (`dodged>0`); gastar Dodge sin impactos que cancelar (solo críticos) no daba Immune: Pierce. Corregido en `js/attack.js` (`dodgeSpentN>0`). Metamórfico (mismo RNG, defensor con/sin Duelist, Wookiee Warriors y Mandalorian Warriors vs Luke con Pierce 2, Dodge 1..2, gasta 0..2, 80 semillas): pre-fix 1 violación (0 casos estrictos en 32 sin impactos), post-fix 0 (12 estrictos) en 962 comprobaciones; MUT=a 30.
+- UNVERIFIED: solo 2 unidades Duelist y atacante Luke; Makashi/Jar'Kai Mastery no probados aquí; Dodge de unidades aliadas (clones) no probado.
