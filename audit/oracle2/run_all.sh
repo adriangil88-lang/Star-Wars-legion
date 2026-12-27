@@ -434,3 +434,4 @@ cd ../oracle425 && node upgfx_oracle.js | tail -3
 cd ../oracle426 && for s in 0 40 80 120 160 200; do START=$s END=$((s+40)) node cmdcards_oracle.js | head -2; done
 cd ../oracle427 && node weapkw_oracle.js | tail -3
 cd ../oracle428 && node lokdurd_oracle.js | tail -3
+cd ../oracle429 && node suppress_oracle.js | tail -3

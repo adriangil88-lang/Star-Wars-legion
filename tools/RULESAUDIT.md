@@ -1853,3 +1853,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 428 — Lok Durd (`audit/oracle428/lokdurd_oracle.js`)
 - AAT Battle Tank + Lok Durd: acción gratuita ofrecida sin gastar acciones, carta agotada tras usarla, pierde AI: Attack, el ataque de esa activación mete Suppressive (sin usarla, no), `S.cur.wkw` no persiste tras la activación, sin la mejora no se ofrece. 15 comprobaciones, sin violaciones; MUT=a 3; mutación del motor (anular `wkw`) → 2 violaciones.
 - UNVERIFIED: una sola semilla/escenario; el efecto de Suppressive sobre la Supresión del defensor no se prueba; «Bounty» Programming está retirada (no se prueba).
+
+## Oráculo 429 — Supresión tras el ataque / Suppressive (`audit/oracle429/suppress_oracle.js`)
+- Metamórfico con el mismo RNG (160 ataques, 5 parejas): sin Suppressive la Supresión ganada es 0/1; con Suppressive = base + (base>0?1:0); melee nunca suprime; defensor Vehicle no gana Supresión; enteros ≥0. 402 comprobaciones, sin violaciones; MUT=a 23; mutación del motor (anular Suppressive) → 30 violaciones.
+- UNVERIFIED: Overwhelm, Courage «-», Boil/Shien Mastery/Garrison, Unconcerned no probados; solo 5 parejas; Suppressive inyectado vía `wkRound`.
