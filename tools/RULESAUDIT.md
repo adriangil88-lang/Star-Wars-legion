@@ -2164,3 +2164,12 @@ UNVERIFIED: modificadores activos («you may», «when», «during»: Ryder Azad
 ## Oráculo 494 (keywords de cartas de mando: texto ⇔ motor)
 `audit/oracle494/cmdkw_oracle.js` (197 comprobaciones, 237 cartas, 112 keywords concedidas por texto; MUT=a 15): extracción independiente (insensible a mayúsculas: el texto usa «SHARPSHOOTER 2», «gain» plural) de las keywords que concede cada carta de mando; K1 deben figurar junto al nombre de la carta en el motor (tabla SPEC kw, o código propio verificado a mano: allowlist CUSTOM con Evasive Action, A Simple Man, We Do What We Do, Explosions!, Size Matters Sometimes, Yes My Master, I'll Do it Myself!, Unity Wins Wars); K2 toda keyword de SPEC figura en el texto; R1 comportamiento: al revelarse, la unidad nombrada gana la keyword. **FALLO REAL #104: «This Is Where the Fun Begins» (Anakin) solo tenía su efecto Divulge (Prepared Position); «gains Jump 2 this Round» no se concedía nunca.** Corregido con entrada SPEC reveal (`kw:['Jump 2']`). Mutaciones detectadas: quitar Inspire 2 de Fearsome Oration/General Skywalker, Jump 3, sin Jump 2.
 UNVERIFIED: «During Anakin's next Activation he can make up to 2 Attack actions» (el motor no limita los ataques por Activación, por lo que no hay nada que habilitar); keywords concedidas «this game» por Divulge solo se verifican por nombre de carta; tokens (Aim/Dodge…) de cartas de mando no barridos.
+
+## Oráculo 495 (fichas de cartas de mando: texto ⇔ motor)
+`audit/oracle495/cmdtok_oracle.js` — 245 comprobaciones, 233 cartas (4 sin automatizar por decisión del usuario excluidas), 165 concesiones de ficha por texto (Aim/Dodge/Surge/Standby/Observation/Suppression).
+- T1: cada tipo y cantidad que el texto concede con «gain(s)» figura en la tabla `tok` de SPEC (o, si la carta no tiene `tok`, en código propio cercano al nombre/flag).
+- T2: cada ficha de la tabla SPEC (incluido `chooseNow`) figura en el texto con cantidad ≥.
+- R1: `CC.onReveal` entrega exactamente las fichas de cada `reveal:[{who,tok}]` (15 casos) y coinciden con el texto.
+- Mutaciones de motor detectadas: Revenge Is Not the Jedi Way dodge 3→2, Moff Gideon sin Dodge, Hold at Any Cost sin Standby, Crack Shot sin Suppression opcional, Moment of Consideration standby 2, For the Cause aim. MUT=a: 22 violaciones.
+- Resultado: SIN fallos nuevos (104 fallos reales en total; sin cambios en js).
+- UNVERIFIED: cartas con código propio se aceptan por identificador del flag + tipo de ficha cercano; cantidades «hasta N»/«por cada» sin comprobar.
