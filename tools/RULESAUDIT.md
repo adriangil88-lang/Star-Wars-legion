@@ -1885,3 +1885,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 436 — Armor X / Impact X / Ram X (`audit/oracle436/armor_oracle.js`)
 - Cálculo esperado de hits/crits finales (atkSum) a partir de la MISMA tirada sin modificadores: Ram (X impactos→críticos si se movió), Impact (solo con Armor), Armor X cancela hasta X impactos (nunca críticos; sin X, todos). Lando Calrissian vs Stormtroopers, Armor 1/2/sin X × Impact 0/1/2, Ram 1/2 en melee (con y sin Armor 1), 60 semillas: 781 comprobaciones, 660 ataques, sin violaciones; MUT=a detecta; mutación del motor (Impact +1) detectada.
 - UNVERIFIED: un solo atacante/defensor; Ram con base con muesca (Vehículo) y movimiento completo a Velocidad no probados; Impact + Weak Point y Primitive no probados.
+
+## Oráculo 437 — Dodge / Outmaneuver / Nimble (`audit/oracle437/dodge_oracle.js`)
+- Metamórfico (Lando vs Stormtroopers con Dodge 1..3, gasta 0..3, ±Outmaneuver/Nimble, 60 semillas; 1620 ataques, 8101 comprobaciones): cada Dodge cancela 1 impacto; solo con Outmaneuver cancela también críticos (tras los impactos); fichas finales = d-n (+1 con Nimble si n≥1); `dodgeSpent`=n; gastar Dodge nunca aumenta las heridas. Sin violaciones; MUT=a detecta; mutación del motor (Dodge cancela críticos sin Outmaneuver) detectada.
+- UNVERIFIED: un solo par atacante/defensor; Dodge de unidades aliadas (clones), Offensive Stance y High Velocity no probados; Nimble solo con el Dodge del paso Aplicar Esquiva, no con otros gastos de Dodge.
