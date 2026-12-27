@@ -1806,3 +1806,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 417 — fichas y límites del tablero (sin fallos nuevos)
 `audit/oracle417/fichas_limites_oracle.js`: tras cada acción de 3 partidas IA vs IA (1500 acciones; también semilla 1203) todas las fichas numéricas de cada unidad son enteras ≥ 0 y toda miniatura viva desplegada está dentro del campo 72×36 con ángulo finito. Resultado: sin violaciones; `MUT=a` detectado.
 - UNVERIFIED (2): solo estados que visita la IA; campo fijo 72×36 (no se comprueban formatos Escaramuza/Recon 36×36 ni topes máximos de fichas por regla).
+
+## Oráculo 418 — deshacer solo acciones sin azar (sin fallos nuevos)
+`audit/oracle418/undo_oracle.js`: `play.js` solo permite deshacer si `Engine.usedChance(S0,R)` es falso. El oráculo aplica cada acción de 3 partidas IA vs IA (1500 acciones, 1048 marcadas sin azar; también semilla 1777) sobre una copia con otra semilla `S.rng` y exige estado idéntico (salvo `rng`) y mismos eventos en las marcadas sin azar. Resultado: sin violaciones (ninguna acción deshacible depende del azar); `MUT=a` detectado.
+- UNVERIFIED (2): solo acciones que propone la IA; el deshacer real (`JSON.stringify(S)` en play.js) no se prueba a nivel de interfaz.
