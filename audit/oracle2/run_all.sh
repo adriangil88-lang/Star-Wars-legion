@@ -427,3 +427,4 @@ cd ../oracle418 && node undo_oracle.js | tail -3
 cd ../oracle419 && node redact_oracle.js | tail -3
 cd ../oracle420 && node pend_oracle.js | tail -3
 cd ../oracle421 && node noninterf_oracle.js | tail -3
+cd ../oracle422 && node kwcov_oracle.js | tail -3
