@@ -1933,3 +1933,9 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Compara reserva base vs Vicious (mismos atacantes/RNG, colores del evento roll): mismo nº de dados, ningún dado mejora más de 1 paso (p.33), mejorados = min(no rojos, X·Supresión), blancos antes que negros, sin Supresión sin cambios.
 - 937 comprobaciones (288 casos), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (+1 dado mejorado) detectada. Sin fallo real nuevo (89).
 - UNVERIFIED: reservas mixtas multi-arma; interpretación «Vicious = un efecto» (un dado una sola mejora, aunque haya varias fichas); la elección «puede» la toma siempre el motor.
+
+## Oráculo 446 (audit/oracle446/critical_oracle.js): Critical X
+- Metamórfico (mismo RNG) base vs Critical X inyectado por wkRound, 24 atacantes de 1 miniatura: mismas caras; con S surges: críticos +min(X,S) si la tabla de surge del arma no es «crítico»; impactos −min(X,S) si la tabla era «impacto»; sin cambio si ya convertía a crítico o no hay surges.
+- 3220 comprobaciones (1425 casos), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (sin límite X) detectada. Sin fallo real nuevo (89).
+- Falsos positivos de montaje: wkRound se suma por miniatura → solo unidades de 1 miniatura real (S.units[x].minis.length===1).
+- UNVERIFIED: Critical con Surge tokens del atacante; tabla de surge deducida de resultados; «hasta X» siempre al máximo (automático).
