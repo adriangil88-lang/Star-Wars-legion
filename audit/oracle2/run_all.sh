@@ -503,3 +503,4 @@ cd ../oracle494 && node cmdkw_oracle.js | tail -3
 cd ../oracle495 && node cmdtok_oracle.js | tail -3
 cd ../oracle496 && node handpip_oracle.js | tail -3
 cd ../oracle497 && node evenif_oracle.js | tail -3
+cd ../oracle498 && node miniup_oracle.js | tail -3

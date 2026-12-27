@@ -116,7 +116,7 @@ function applyUpgrades(D,u){const def=D.units[u.def];
   for(const tx_ of [txt].concat(up.cpw?['This unit gains '+txt.split(/\.\s+/).filter(x=>x&&!/^(Counterpart:|\[Counterpart|\[counterpart)/i.test(x.trim())).map(x=>x.trim().replace(/\.$/,'')).join(', ')+'.']:[]))for(const g of tx_.matchAll(/((?<=^|[.\]]\s*))[Tt]his unit (?:gains|has) ([^.]+)\./g)){for(let k of (()=>{const ai=[];const rest=g[2].replace(/AI: ([A-Za-z]+(?:,\s*[A-Za-z]+)*)/g,(m_)=>{ai.push(m_);return ''});return ai.concat(rest.split(/,\s*(?:and\s+)?|\s+and\s+/).filter(x=>x.trim()))})()){const pre=/^\[([^\]]+)\]\s*/.exec(k.trim());k=k.replace(/^\s*\[[^\]]+\]\s*/,'').trim();if(KWOK.test(k)){
      // acciones de carta concedidas: mismo formato que en las cartas de unidad ("X (action)" / "X (free action)")
      if(pre&&/action/i.test(pre[1])&&/^(Jump|Observe|Spotter|Bolster|Strategize|Calculate Odds|Quick Thinking|Take Cover|Master Storyteller|Distract)/.test(k))k+=/free/i.test(pre[1])?' (free action)':' (action)';
-     (u.kwAdd=u.kwAdd||[]).push(k);if(add.length&&!/has this keyword even if/i.test(txt))(u.kwUp=u.kwUp||[]).push({k,up:ui})}}}}}
+     (u.kwAdd=u.kwAdd||[]).push(k);if(add.length&&!/has (?:this keyword|these rules) even if/i.test(txt))(u.kwUp=u.kwUp||[]).push({k,up:ui})}}}}}
 // ---------- creación ----------
 function newGame(D,specs,seed,opts){opts=opts||{};
  const S={v:1,rng:seed>>>0,round:1,phase:'command',sub:'select',format:opts.format||'standard',blue:opts.blue||0,priority:null,turn:null,
