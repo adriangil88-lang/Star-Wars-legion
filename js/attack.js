@@ -299,7 +299,7 @@ function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.s
  const marks=aK.includes('Marksman');
  const noAim_=upHas(D,A,'Defensive Stance');
  const CCl=req('./cardcmd.js')||root.CardCmd;const lockA=CCl.tokLocked(D,S,atkId),lockB=CCl.tokLocked(D,S,defId)||CCl.noEscapeDef(D,S,atkId,defId)||CCl.focusLock(D,S,atkId,defId)||(upHas(D,A,'Focused on the Kill')&&(B.tokens.bounty||0)>0);
- let aim=(marks||noAim_||lockA)?0:Math.min(A.tokens.aim-lethalRes,opts.aim===undefined?A.tokens.aim:opts.aim),aimSpent=0,mkSpent=0;
+ let aim=(marks||noAim_||lockA)?0:Math.min(A.tokens.aim-lethalRes,opts.aim===undefined?A.tokens.aim:opts.aim),aimSpent=0,mkSpent=0,lethSpent=0;
  // p.33 paso 3: el atacante decide, ficha a ficha y viendo el resultado anterior, si gasta Aim y qué dados relanza (hasta 2+Precise distintos)
  // Clairvoyance (atacante): gasta la carta en el paso de relanzar: relanza TODOS los dados de ataque; después no puede modificar más la tirada (sin Aim, Observation, Squadron Leader, Mission Objective ni Marksman)
  let clair=false;if(upReady(D,A,'Clairvoyance')&&askDef('upClair',['no','use'],{txt:'Clairvoyance: has sacado '+dice.map(d=>d.face).join(', ')+'. ¿Gastar la carta para relanzar TODOS tus dados de ataque? (después no puedes modificar más la tirada)',optl:{use:'Gastar y relanzar todos',no:'No'}},true)==='use'){upExhaust(A,'Clairvoyance',true);dice.forEach((d,i)=>{dice[i]=Dice.rollDie(rnd,'atk',d.color)});clair=true;aim=0;ev.push({t:'upfx',unit:atkId,up:'Clairvoyance',txt:'se gasta: relanza todos los dados de ataque'});ev.push({t:'roll',dice:dice.map(d=>d.face),re:true})}
@@ -406,7 +406,7 @@ val=Math.max(0,Math.min(2,val)-cvRed); // p.12: los efectos que mejoran la Cober
   if(prov){const n=Math.min(2,hits);hits-=n;ev.push({t:'backup',unit:defId,by:prov,n})}}
 // Guardian X (ataque a distancia): cada Guardian disponible cancela hasta X impactos y tira un dado de defensa por cada uno
  let pierce=kwVal(kws,'Pierce')||0;if(po.melee&&aK.includes('Duelist')&&aimSpent>0)pierce+=1;
- {const lx=kwVal(kws,'Lethal');if(lx!==null&&A.tokens.aim>0&&!upHas(D,A,'Defensive Stance')){const n=Math.min(lx||1,A.tokens.aim);A.tokens.aim-=n;pierce+=n;ev.push({t:'lethal',n})}}
+ {const lx=kwVal(kws,'Lethal');if(lx!==null&&A.tokens.aim>0&&!upHas(D,A,'Defensive Stance')){const n=Math.min(lx||1,A.tokens.aim);A.tokens.aim-=n;lethSpent+=n;pierce+=n;ev.push({t:'lethal',n})}}
  if(!makashi&&hasK(D,B,/^Impervious$/))pierce=Math.max(0,pierce-1);
  if(!makashi&&(hasK(D,B,/^Immune: Pierce$/)||(po.melee&&bK.includes('Duelist')&&dodged>0)||(po.melee&&hasK(D,B,/^Immune: Melee Pierce/))))pierce=0;
  const amStart=liveMinis(D,A).slice(); // minis atacantes al empezar la resolución: Deflect/Guardian simultáneos no anulan la LOS del ataque
@@ -490,7 +490,7 @@ val=Math.max(0,Math.min(2,val)-cvRed); // p.12: los efectos que mejoran la Cober
  if(wounds>0&&!B.defeated&&upHas(D,B,'Anger')){B.tokens.aim=(B.tokens.aim||0)+1;ev.push({t:'upfx',unit:defId,up:'Anger',txt:'gana 1 Aim'})}
  if(ranged&&!A.defeated){const am2=liveMinis(D,A);for(const id in S.units){const V=S.units[id];if(id===defId||V.owner!==B.owner||V.defeated||!V.deployed||!upHas(D,V,'Terror')||isEngaged(D,S,V))continue;const vm=liveMinis(D,V);if(vm.some(x=>am2.some(y=>Geo.gap(x.shape,y.shape)<=12.001))&&am2.some(m=>Los.hasLOS(vm[0],m,po.W))){A.tokens.suppression=(A.tokens.suppression||0)+1;ev.push({t:'upfx',unit:atkId,up:'Terror',txt:'gana 1 Supresión'})}}}
  if(po.melee&&hasK(D,B,/^Djem So Mastery$/i)&&!A.defeated&&dice.some(d=>d.face==='blank')){woundUnit(D,A,1,ev,defId,askAtk,'j');ev.push({t:'upfx',unit:defId,up:'Djem So Mastery',txt:'el atacante sufre 1 Herida (la tirada de ataque tenía Blank)'})}
- return {events:ev,wounds,ranged,aimSpent,dodgeSpent:dodgeSpentN}}
+ return {events:ev,wounds,ranged,aimSpent:aimSpent+lethSpent,dodgeSpent:dodgeSpentN}}
 // ¿puede la unidad con Standby (eid) reaccionar a la unidad xid? (<= Range 2 y LOS de cualquier miniatura)
 function standbyOk(D,S,eid,xid,gapMax,noLos){gapMax=gapMax||(ukw(D,S.units[eid]).includes('Sentinel')?18.001:12.001);const E=S.units[eid],X=S.units[xid];const W={terrain:S.terrain,blockers:[]};
  for(const id in S.units){const o=S.units[id];if(!o.deployed||o.defeated)continue;if(/Ground Vehicle$/.test(D.units[o.def].type.trim())||hasK(D,o,/^Hover: Ground$/i))W.blockers.push(...liveMinis(D,o).map(m=>({...m,h:undefined})))}
