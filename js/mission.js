@@ -38,7 +38,7 @@ function panicCourage(D,u,S){const c=(u.courDash?'-':cbase(D,u));if(c===null||c=
    let rngC=(V.upgrades||[]).some(i=>D.upgrades[i]&&D.upgrades[i].name==='Inspiring Presence')?24.001:((dv.kw||[]).concat(V.kwAdd||[])).some(k=>/^Disgraced$/i.test(k))?12.001:18.001; // Disgraced (Tours): solo se usa su Coraje a Range 2 /* Inspiring Presence: Range 4 */
   if(S.players[u.owner].bf==='remnant')rngC=Math.min(rngC,12.001); // Imperial Remnant: no puede usarse el Coraje de una unidad aliada a más de Range 2
    if(!V.minis.some(x=>!x.dead&&Geo.gap(ls,Geo.baseShape(Geo.baseKey(dv),x.x,x.y,x.ang))<=rngC))continue;
-   let vc=(V.courDash?'-':cbase(D,V));if(fc&&(V.rank||dv.rank)!=='Commander')vc=2;if(cvOk&&!fc&&(V.rank||dv.rank)!=='Commander')vc=+cvk[1];if(vc===null||vc===undefined||vc===''||vc==='-')return Infinity;if(vc>best)best=vc}}}
+   let vc=(V.courDash?'-':cbase(D,V));if(fc&&(V.rank||dv.rank)!=='Commander')vc=2;if(cvOk&&!fc)vc=+cvk[1]; /* FAQ Command Vehicle X: se trata como Commander con Coraje X aunque su rango ya sea Commander con Coraje nulo (Obi-Wan, Jedi Knight, Grievous) */if(vc===null||vc===undefined||vc===''||vc==='-')return Infinity;if(vc>best)best=vc}}}
  return best}
 function panicked(D,u,S){ // atajo exacto: el Coraje efectivo solo sube respecto al base (o es Infinity/null), así que con supresión < 2×base no hay Pánico sin recorrer las unidades aliadas
  const c0=(u.courDash?'-':cbase(D,u));if(c0===null||c0===undefined||c0===''||c0==='-')return false;if(u.tokens.suppression<2*(c0+(u.cbonus||0)))return false;
