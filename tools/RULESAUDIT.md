@@ -1961,3 +1961,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Armas Long Shot de alcance 1-2/1-3 (Lando, Luke, Din Djarin, Jyn Erso, Shoretroopers) en banda máx+1 y máx+2: sin Long Shot no alcanzan; con Long Shot y ≥1 Aim alcanzan banda máx+1 y gastan EXACTAMENTE 1 Aim (evento longShot); banda máx+2 nunca; sin Aim no hay alcance; el Aim gastado no relanza (Aim final = inicial − 1 − relanzados; ≤ si el atacante tiene Marksman/Lethal).
 - 601 comprobaciones (192 casos), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (gasta 2 Aim) detectada. Sin fallo real nuevo (89).
 - UNVERIFIED: el gasto lo decide opts.longShot (UI); armas Long Shot de cartas de mejora; alcance 5+.
+
+## Oráculo 451 (audit/oracle451/ready_oracle.js): acciones básicas Aim/Dodge/Standby y Ready X
+- Aim +1 Aim; Dodge +1 Dodge; Standby ficha=1 y +X Aim solo con Ready X (nada sin Ready, nada con Aim/Dodge); cada acción cuesta 1; otras unidades intactas; sin acciones no se puede actuar.
+- 256 comprobaciones (45 acciones), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (Ready +1 Aim) detectada. Sin fallo real nuevo (89).
+- UNVERIFIED: reacción de Standby; Recover; Ready desde cartas de mejora.
