@@ -1912,3 +1912,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Corrección (js/attack.js): pregunta `obs` ficha a ficha («use»/«no»; noAsk/IA-por-defecto = «use», comportamiento anterior).
 - 877 comprobaciones, SIN VIOLACIONES tras el arreglo; MUT=a → 21 violaciones; con el motor antiguo → 30 violaciones (detecta el fallo). Tests core, batería larga y combos (1400 probadas, 0 fallos) en verde. sw legion-v739.
 - UNVERIFIED: orden Aim/Observation; un solo par atacante/defensor; el dado a relanzar lo fija el motor (blanco antes que surge).
+
+## Oráculo 442 (audit/oracle442/rallyskip_oracle.js): Rally con Danger Sense X / Inconspicuous
+- Sin keyword no hay elección; con ella, si el dado quitó r>0, opciones exactas rm_r..rm_{r-X} (Danger Sense) o rm_r..rm_0 (Inconspicuous); elegir rm_n deja Supresión = S−n; otras unidades intactas.
+- 1367 comprobaciones (198 elecciones), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (límite inferior +1) detectada. Sin fallo real nuevo (89).
+- UNVERIFIED: Danger Sense ante otras quitas de Supresión (cartas, Inspire, Take Cover); dados extra de defensa; Graffiti/Indomitable.

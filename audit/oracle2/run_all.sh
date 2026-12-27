@@ -447,3 +447,4 @@ cd ../oracle438 && node cardact_oracle.js | tail -3
 cd ../oracle439 && node endact_oracle.js | tail -3
 cd ../oracle440 && node observe_oracle.js | tail -3
 cd ../oracle441 && node observation_oracle.js | tail -3
+cd ../oracle442 && node rallyskip_oracle.js | tail -3
