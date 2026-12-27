@@ -2182,3 +2182,9 @@ UNVERIFIED: «During Anakin's next Activation he can make up to 2 Attack actions
 - P4: `decidePriority` usa el pip impreso, no handPip.
 - Mutaciones detectadas: handPool sin handPip, priority con handPip, handPip de At Last 3→2; MUT=a: 60 violaciones. Sin fallos nuevos (104 en total, sin cambios en js).
 - UNVERIFIED: «Sorry About the Mess» tiene pip impreso 0 en los datos (sin caja de pips visible en el recorte de la carta): su prioridad con 0 pips no está verificada contra la carta física.
+
+## Oráculo 497 («even if/though … slot» y «must equip at least»)
+`audit/oracle497/evenif_oracle.js` — 696 comprobaciones (7 excepciones de ranura, 2 «must equip»).
+- E1/E2/E3: una mejora con «Units may equip this card even if they do not have a X slot» (Dug In, Strike and Fade, Hit the Dirt, Imperial March, Door Gunners) o con «<Nombre> units can equip this card even though…» (Portable Scanner, Electrobinoculars: B1 Battle Droids) la admite el validador en unidades elegibles sin ranura, rechaza las no elegibles y solo concede UNA ranura. M1: Comms Technician exige ≥1 Comms.
+- **Fallo #105**: `js/army.js` línea ~99 solo reconocía «even if they do not have a»; Portable Scanner y Electrobinoculars dicen «even **though**», así que los B1 Battle Droids no podían equiparlos (error de ranuras). Corregido con `even (?:if|though)`; y como el texto nominal («B1 Battle Droids units can equip…») no es general, la ranura extra solo se concede a la unidad nombrada (sin eso, al ampliar la regex cualquier unidad sin Gear la habría obtenido: mutación detectada por E2).
+- Mutaciones detectadas: sin «though», sin filtro nominal, must-equip 1→2. MUT=a: 40 violaciones.

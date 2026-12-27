@@ -96,7 +96,7 @@ function validate(D,army,opts){
   if(e.tours&&e.tours.slots)for(const k in e.tours.slots)extra[k]=(extra[k]||0)+e.tours.slots[k]; // Tours of Duty: ranuras extra por Condecoración (Advanced Drill, Forward Patrol, Extra Equipment, Flexible Response)
   if(u.name==='IG-11'&&ups.some(i=>D.upgrades[i]&&D.upgrades[i].name==='"Nanny" Programming')){extra.Counterpart=(extra.Counterpart||0)+1} // IG-11 puede equipar «Nanny» (Programming) aunque su ficha no muestre ranura Programming
   if(bf&&bf.id==='custclone'&&army.traits&&army.traits.vet==='Reinforced'&&u.rank==='Corps'&&/Trooper$/.test(String(u.type).trim()))extra.Personnel=(extra.Personnel||0)+1; // Reinforced: +1 icono Personnel a los Trooper Corps aliados
-  for(const uid of ups){const up=D.upgrades[uid];if(up&&/even if they do not have a/i.test(up.txt||'')&&!((u.upgrades||{})[up.type]>0)&&!extra['_'+up.type]){extra[up.type]=(extra[up.type]||0)+1;extra['_'+up.type]=1}}
+  for(const uid of ups){const up=D.upgrades[uid];if(up&&/even (?:if|though) they do not have a/i.test(up.txt||'')&&(()=>{const sp=/(?:^|\.\s+)(?!Units\b)((?:[A-Z0-9][\w-]*\s?)+?) units? (?:can|may) equip this card even (?:if|though)/.exec(up.txt||'');return !sp||u.name===sp[1].trim()})()&&!((u.upgrades||{})[up.type]>0)&&!extra['_'+up.type]){extra[up.type]=(extra[up.type]||0)+1;extra['_'+up.type]=1}}
   if(army.battleForce==='ohnaka'&&u.name==='Hondo Ohnaka')extra.Command=(extra.Command||0)+1; // Ohnaka Gang: Hondo gana el icono de mejora Command
   for(const t in used){const cap=((u.upgrades||{})[t]||0)+(extra[t]||0);if(used[t]>cap)errs.push(`${u.name}: ranuras ${t} ${used[t]}/${cap}`)}
   const names=ups.map(i=>D.upgrades[i]&&D.upgrades[i].name);if(new Set(names).size<names.length)errs.push(u.name+': mejora repetida');
