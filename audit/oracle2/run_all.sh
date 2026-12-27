@@ -479,3 +479,4 @@ cd ../oracle470 && node vaapad_oracle.js | tail -3
 cd ../oracle471 && node vod_oracle.js | tail -3
 cd ../oracle472 && node wfof_oracle.js | tail -3
 cd ../oracle473 && node tokenact_oracle.js | tail -3
+cd ../oracle474 && node repaircard_oracle.js | tail -3

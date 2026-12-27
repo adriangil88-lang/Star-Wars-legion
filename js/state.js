@@ -79,6 +79,7 @@ function flipUp(D,u,name){const j=flipPartner(D,name);const pos=(u.upgrades||[])
  const sp=x=>/reduces its maximum Speed by 1/i.test(x.txt||'')?-1:0;u.speedAdd=(u.speedAdd||0)-sp(oldU)+sp(nu);if(u.upx&&u.upx[name]){u.upx[nu.name]=u.upx[name];delete u.upx[name]}
  return nu.name}
 function applyUpgrades(D,u){const def=D.units[u.def];
+ for(const k of def.kw||[]){const g=/^(Repair|Treat) (\d): Capacity (\d)(?: \((free )?action\))?$/.exec(k);if(g&&!(u.caps||[]).some(c=>c.name===k))(u.caps=u.caps||[]).push({kind:g[1],x:+g[2],cap:+g[3],used:0,name:k,up:null,free:!!g[4]})} // Repair/Treat X: Capacity Y impresa en la carta de unidad (R2-D2, Geonosian Warriors): Card action (cuesta 1 acción) o Free Card action
  for(const ui of u.upgrades||[]){const up=D.upgrades[ui];if(!up)continue;const txt=up.txt||'';
   const add=[];const m=/Add (\d+) [^.]*?miniatures?/.exec(txt);if(m){for(let k=0;k<+m[1];k++){add.push(u.minis.length);u.minis.push({x:null,y:null,ang:0,wounds:0,up:ui})}}
   if(up.cpw){add.push(u.minis.length);u.minis.push({x:null,y:null,ang:0,wounds:0,up:ui,cp:true,wt:up.cpw,small:/(^|[.\]] )Small\./.test(up.txt||'')})} // Counterpart: miniatura añadida a la unidad con el umbral de Heridas de su carta
@@ -860,7 +861,7 @@ function capCands(D,S,uid,c){const U=S.units[uid];const um=U.minis.map((m,i)=>m.
   const need=Attack.woundsOn(V)>0||(c.kind==='Repair'?(V.tokens.ion>0||V.tokens.vdmg>0):V.tokens.poison>0)||V.minis.some(m=>m.dead&&!m.old);if(!need)return false;
   if(id!==uid&&!V.minis.some((m,i)=>!m.dead&&um.some(s=>Geo.gap(s,Attack.miniShape(D,V,i).shape)<=6.001)))return false;if(id!==uid&&!Attack.standbyOk(D,S,uid,id,99))return false;return true})}
 function ucardActions(D,S,uid){const U=S.units[uid];if(!U||U.defeated||!U.deployed)return [];const out=[];
- for(const c of U.caps||[]){if(c.used>=c.cap)continue;if(/Add \d+ /.test(D.upgrades[c.up].txt||'')&&!U.minis.some(m=>m.up===c.up&&!m.dead))continue;if(!capCands(D,S,uid,c).length)continue;if(!out.some(o=>o.key==='cap:'+c.name))out.push({name:c.kind+' '+c.x+' ('+c.name+')',x:c.x,free:true,key:'cap:'+c.name,cap:c.name})}
+ for(const c of U.caps||[]){if(c.used>=c.cap)continue;if(c.up!==null&&/Add \d+ /.test(D.upgrades[c.up].txt||'')&&!U.minis.some(m=>m.up===c.up&&!m.dead))continue;if(!capCands(D,S,uid,c).length)continue;if(!out.some(o=>o.key==='cap:'+c.name))out.push({name:c.kind+' '+c.x+' ('+c.name+')',x:c.x,free:c.free!==false,key:'cap:'+c.name,cap:c.name})}
  for(const nm in UPACT){const sp=UPACT[nm];if(!(sp.exhaust===false&&!sp.expend?Attack.upHas(D,U,nm):Attack.upReady(D,U,nm)))continue;if(sp.f0&&!sp.f0(D,U,S))continue;if(sp.tgt&&!sp.mv&&!upActCands(D,S,uid,sp).length)continue;if(sp.cost&&(S.cur&&S.cur.uid===uid)&&S.cur.actions<sp.cost&&sp.free===false)continue;out.push({name:nm,x:1,cost:sp.cost||1,free:sp.free!==false,key:'up:'+nm,up:true,twice:!!sp.twice})}
  for(const k of Attack.ukw(D,U)){const m=/^(Observe|Spotter|Bolster|Strategize|Calculate Odds|Quick Thinking|Take Cover|Master Storyteller)(?: (\d+))?(?:: [^(]+)? \((free )?(?:card )?action\)$/i.exec(k);if(m)out.push({name:m[1],x:m[2]?+m[2]:1,free:!!m[3],key:'ucard:'+m[1]})}
  if(Attack.hasK(D,U,/^Hard Break$/i)&&U.deployed&&!U.defeated)out.push({name:'Hard Break',x:1,free:false,key:'ucard:Hard Break'}); // Card action o Free Card action: gira la peana del líder hasta 90° a izquierda o derecha, sin mover su centro
@@ -914,7 +915,7 @@ function doUcard(D,S,a,ev,err){
  {const nD=S.cur.done.filter(k=>k===sp.key).length;if(nD&&!(sp.twice&&nD<2)&&!(U.cardDup&&(sp.free?U.cardDup.free:U.cardDup.cost)&&nD<2))return err('esa acción ya se hizo esta activación')}if(!sp.free&&S.cur.actions<(sp.cost||1)&&!S.cur.freeGrant)return err('sin acciones suficientes');
  const t=U.tokens;
  if(sp.cap){const c=U.caps.find(x=>x.name===sp.cap&&x.used<x.cap);const cand=capCands(D,S,a.uid,c);c.used++;ev.push({t:'upfx',unit:a.uid,up:c.name,txt:'usa '+c.kind+' '+c.x+' ('+c.used+'/'+c.cap+')'});
-  CardFx.push(S,{k:'units',p:a.p,eff:'capTgt',cand,min:1,max:1,data:{kind:c.kind,x:c.x,name:c.name,src:a.uid}});S.cur.done.push(sp.key);return {state:S,events:ev}}
+  CardFx.push(S,{k:'units',p:a.p,eff:'capTgt',cand,min:1,max:1,data:{kind:c.kind,x:c.x,name:c.name,src:a.uid}});if(!sp.free)spendAct(S,1);S.cur.done.push(sp.key);return {state:S,events:ev}}
  if(sp.up){const A_=UPACT[sp.name];if(A_.expend)Attack.upExhaust(U,sp.name,true);else if(A_.exhaust!==false)Attack.upExhaust(U,sp.name);if(!sp.free)spendAct(S,sp.cost||1);ev.push({t:'upfx',unit:a.uid,up:sp.name,txt:'usa la acción de la carta'+(A_.expend?' (se gasta)':A_.exhaust!==false?' (se agota)':'')});
   if(CardFx.isForceUp(D,sp.name)&&CardFx.annulGate(D,S,a.uid,sp.name,{k:'upAct',uid:a.uid,name:sp.name},ev)){S.cur.done.push(sp.key);return {state:S,events:ev}}
   runUpAct(D,S,a.uid,sp.name,ev);
