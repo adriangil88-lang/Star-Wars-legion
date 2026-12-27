@@ -465,3 +465,4 @@ cd ../oracle456 && node standby_oracle.js | tail -3
 cd ../oracle457 && node impact_oracle.js | tail -3
 cd ../oracle458 && node ram_oracle.js | tail -3
 cd ../oracle459 && node weakprimitive_oracle.js | tail -3
+cd ../oracle460 && node arsenal_oracle.js | tail -3

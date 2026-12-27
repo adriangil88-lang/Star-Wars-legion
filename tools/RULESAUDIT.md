@@ -2006,3 +2006,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Primitive (Ewok Slingers, Wicket) vs AT-ST/TX-225 (Armor) y Stormtroopers (sin Armor): tras Impact todos los críticos pasan a impactos y luego Armor corta; sin Armor no actúa; control sin Primitive conserva críticos. Weak Point (AT-ST Rear 1, TX-225 Sides 1, WLO-5 Rear 2) con el atacante en 4 lados del defensor: impacto = min(X, impactos) solo dentro del arco; Rear = 1 lado, Sides = 2 opuestos.
 - 249 comprobaciones, SIN VIOLACIONES; MUT=a 4–8; mutaciones del motor (Primitive sin poner críticos a 0; Weak Point Sides +1) detectadas (30 y 8). Sin fallo real nuevo (89). Lección de banco: con un solo dado la mutación pasaba desapercibida → ataques con todas las minis elegibles.
 - UNVERIFIED: Weak Point parcialmente dentro del arco / 45°; Front y arcos combinados (Saber-Class Rear,Sides); área (Charge/Advantage token).
+
+## Oráculo 460 (audit/oracle460/arsenal_oracle.js): Arsenal X
+- Unidades de 1 miniatura con Arsenal 2/3 y ≥2 armas a distancia (WLO-5, TX-225, AT-ST, Persuader…) y 6 unidades sin Arsenal con ≥2 armas: k = 1..X+1 armas distintas de la misma miniatura vía At.resolve. k ≤ X → ataque válido y dados por color = suma exacta de las armas; k > X → rechazado; arma repetida → rechazada; sin Arsenal solo 1 arma por miniatura.
+- 115 comprobaciones (114 pruebas), SIN VIOLACIONES; MUT=a 3; mutaciones del motor (límite Arsenal+1, permitir arma repetida) detectadas (12 y 26). Sin fallo real nuevo (89).
+- UNVERIFIED: Arsenal X con X variable (Hondo «Arsenal X»); varias Attack Pools de la misma unidad con armas repartidas entre defensores; Arsenal en unidades de varias miniaturas.
