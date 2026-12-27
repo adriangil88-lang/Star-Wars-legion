@@ -1893,3 +1893,11 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 438 — Acciones de carta de palabra clave (`audit/oracle438/cardact_oracle.js`)
 - Spotter X, Take Cover X, Bolster X, Strategize X, Calculate Odds, Quick Thinking: candidatos == aliados a Range 2, máx = min(X, candidatos), fichas ganadas exactas en elegidos y ninguna en no elegidos/fuera de rango/enemigo, Supresión propia de Strategize, coste de acciones (`(action)` 1, `(free action)` 0). 187 comprobaciones, sin violaciones; MUT=a 11; mutación del motor (Spotter da 2 Aim) detectada.
 - UNVERIFIED: una sola disposición geométrica; no se prueba el límite exacto de Range 2 (12") ni el LOS de Calculate Odds; Observe/Repair/Self-Destruct/Hunter no cubiertos.
+
+## Oráculo 439 (audit/oracle439/endact_oracle.js): efectos de fin de activación y Tactical
+- Regenerate X (480 ejecuciones, X=1..3, 1..4 Heridas): quita 0..min(X,heridas), evento coherente, frecuencia de éxito ≈1/3 (dado blanco), sin Regenerate no quita nada.
+- Inspire X: elegibles = aliados distintos a Range 2 con Supresión (no la propia, no enemigos, no lejanos); total quitado = min(X, disponibles); «skip» no quita nada.
+- Tactical X: gana X Aim tras Movimiento; sin Tactical, ninguno.
+- Resultado: 989 comprobaciones, SIN VIOLACIONES; MUT=a → 30 violaciones; mutación del motor (Inspire quita 2 por elección) detectada. Sin fallo real nuevo (88).
+- Nota de montaje: todas las unidades necesitan Orden, si no acaba la ronda y se recupera Supresión (falso positivo inicial).
+- UNVERIFIED: Tactical solo con Movimiento Estándar corto (no Jump/Charge/Move de carta); Inspire con una geometría; Regenerate no probado en unidades multi-miniatura.
