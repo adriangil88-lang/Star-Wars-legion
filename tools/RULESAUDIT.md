@@ -1849,3 +1849,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 427 — armas melee/distancia que ganan palabra clave por mejora (`audit/oracle427/weapkw_oracle.js`)
 - Jedi Guardian (Doctrine) → melee +Lethal 1; Jedi Training, Master Duelist → melee +Critical 1; IG-100 MagnaGuard Pilot → a distancia +Scatter. Se espía qué palabras entran en la reserva en ataque melee y a distancia, con y sin la mejora (control). 29 comprobaciones, sin violaciones; MUT=a 7; mutación del motor (quitar `po.melee` de Jedi Guardian) → 2 violaciones (detectada).
 - UNVERIFIED: Lok Durd (Suppressive hasta fin de Activación) y «Bounty» Programming (Pierce/Suppressive según tipo de objetivo) no probados; solo se comprueba la entrada en la reserva, no el efecto sobre los dados.
+
+## Oráculo 428 — Lok Durd (`audit/oracle428/lokdurd_oracle.js`)
+- AAT Battle Tank + Lok Durd: acción gratuita ofrecida sin gastar acciones, carta agotada tras usarla, pierde AI: Attack, el ataque de esa activación mete Suppressive (sin usarla, no), `S.cur.wkw` no persiste tras la activación, sin la mejora no se ofrece. 15 comprobaciones, sin violaciones; MUT=a 3; mutación del motor (anular `wkw`) → 2 violaciones.
+- UNVERIFIED: una sola semilla/escenario; el efecto de Suppressive sobre la Supresión del defensor no se prueba; «Bounty» Programming está retirada (no se prueba).
