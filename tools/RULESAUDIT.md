@@ -1976,3 +1976,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Con 45 unidades Rebel/Imperio y Supresión 0–8 (Supresión final = tras el Rally): acciones = 0 y pánico si ≥2×Coraje; 1 acción si ≥Coraje (los Droid Trooper no pierden acción); 2 si no; Coraje no numérico nunca suprimida ni en pánico; el Rally no sube ni deja negativa la Supresión.
 - 2049 comprobaciones (720 activaciones), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (umbral de pánico +1) detectada. Sin fallo real nuevo (89).
 - UNVERIFIED: efectos del Pánico (movimiento forzado); unidades con Danger Sense/Inconspicuous/Indomitable/Fearless/Enrage; Coraje modificado por cartas/misión.
+
+## Oráculo 454 (audit/oracle454/wounds_oracle.js): asignación de Heridas (p.35)
+- 40 unidades de 2–8 miniaturas (umbral = campo `w` del dato), 3 semillas, Heridas de 1 en 1 con elecciones aleatorias entre las opciones del motor: el líder (minis[0]) no recibe Heridas con otras vivas; la miniatura parcialmente herida continúa hasta morir (≤1 parcial); la elegida está entre las opciones y viva; Heridas totales = min(n, suma de umbrales); derrotada ⇔ caen todas.
+- 2818 comprobaciones (120 unidades), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (el líder entra en el grupo de elección) detectada. Sin fallo real nuevo (89).
+- UNVERIFIED: Counterpart/Mixed/Focused on the Kill y umbrales distintos por miniatura; Heridas por Ranged con LOS parcial; n>1 en una sola llamada.
