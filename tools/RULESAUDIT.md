@@ -2195,3 +2195,9 @@ UNVERIFIED: «During Anakin's next Activation he can make up to 2 Attack actions
 - Mutaciones detectadas: volver a la regex antigua (Pyke), nunca registrar kwUp (17 violaciones: Weequay…). MUT=a: 13.
 - Herramienta auxiliar `variant_oracle.js` (LIST=70): lista de regex de texto de army.js/state.js con redacciones hermanas que no capturan (triage manual; fuentes: Ryder Azadi «increase or decrease», Platoon Commander «gains Surge… while Engaged» ya conocidos).
 - UNVERIFIED: el resto de la frase de los Squads («in cohesion if within Range 1 of the leader», «cannot be Deployed or issued Orders using the Transport keyword») no se ha barrido en este oráculo.
+
+## Oráculo 499 (cohesión de las mejoras Squad)
+`audit/oracle499/squadcoh_oracle.js` — 69 comprobaciones sobre las 17 mejoras Squad («This unit is in cohesion if all miniatures are within Range 1 of the unit leader instead of within Range 1/2»). Mide con `E.apply` de Movimiento real: con Squad, minis a 0,8·Range 1 del líder → sin error; a 1,2·Range 1 → error; sin Squad a 0,8 → error (norma general Range 1/2), a 0,3 → sin error.
+- **Fallo #107**: el motor no implementaba esa frase en ninguna parte: `Geo.cohesionOk` exigía siempre Range 1/2, así que las unidades con una mejora Squad no podían dejar las miniaturas entre Range 1/2 y Range 1 del líder (17 violaciones antes del arreglo). Corregido: `Geo.cohesionOk(leader,others,full)` + `Geo.cohFull(D,U)` (detecta la frase en las mejoras equipadas) y se usa en `state.js` (Movimiento, avance tras cuerpo a cuerpo) y `cardfx.js` (colocación/despliegue por carta y reposición de miniaturas).
+- Mutaciones: código antiguo (17 violaciones), Range 3 en vez de 1 (17), MUT=a (7).
+- UNVERIFIED: no se prueba la cohesión tras Scatter, Reinforcements, Medic ni el despliegue inicial; tampoco la frase «cannot be Deployed or issued Orders using the Transport keyword (unless same Affiliation)» de los Squads (solo existe «Unit with Transport Only» en army.js:51).

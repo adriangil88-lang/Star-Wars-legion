@@ -648,12 +648,12 @@ function meleeAdvance(D,S,uid,prev,ev){const U=S.units[uid];if(!U||U.defeated||!
   for(const E of enemies)E.minis.forEach((em,j)=>{if(em.dead)return;const es=Attack.miniShape(D,E,j).shape;if(es.t!=='c')return;
    for(let k=0;k<36;k++){const a=k*Math.PI/18,d=probe.r+es.r+0.01;const x=es.x+Math.cos(a)*d,y=es.y+Math.sin(a)*d;const sh=Geo.baseShape(key,x,y,0);
     if(!Geo.inField(sh,S.format))continue;if(all.some(o=>!(o.u===uid&&o.i===i)&&Geo.overlap(sh,o.sh)))continue;
-    if(needNear&&!Geo.withinHalf(Geo.baseShape(key,U.minis[L].x,U.minis[L].y,0),sh))continue;
+    if(needNear&&!(Geo.cohFull(D,U)?Geo.withinRange(Geo.baseShape(key,U.minis[L].x,U.minis[L].y,0),sh,1):Geo.withinHalf(Geo.baseShape(key,U.minis[L].x,U.minis[L].y,0),sh)))continue;
     const dd=Math.hypot(x-m.x,y-m.y);if(dd<bd){bd=dd;best={x,y}}}});
   if(best){m.x=best.x;m.y=best.y;return true}return false};
  const sh0=Attack.miniShape(D,U,L).shape;if(!touchesEnemy(sh0)){if(place(L,false))ev.push({t:'meleeAdvance',unit:uid,mini:L})}
  const lsh=Attack.miniShape(D,U,L).shape;
- for(const i of live){if(i===L)continue;const sh=Attack.miniShape(D,U,i).shape;if(Geo.withinHalf(lsh,sh)&&touchesEnemy(sh))continue;if(place(i,true))ev.push({t:'meleeAdvance',unit:uid,mini:i})}}
+ for(const i of live){if(i===L)continue;const sh=Attack.miniShape(D,U,i).shape;if((Geo.cohFull(D,U)?Geo.withinRange(lsh,sh,1):Geo.withinHalf(lsh,sh))&&touchesEnemy(sh))continue;if(place(i,true))ev.push({t:'meleeAdvance',unit:uid,mini:i})}}
 // Spur: keyword propio o aura de Frontal Assault (Trooper a Range 2 de la unidad con la mejora, o ella misma)
 function canSpur(D,S,uid){const u=S.units[uid];if(!u||u.defeated)return false;return Attack.hasK(D,u,/^Spur$/i)||(/Trooper$/.test((D.units[u.def].type||'').trim())&&[uid].concat(withinAllies(D,S,uid,12)).some(i=>S.units[i]&&!S.units[i].defeated&&Attack.upHas(D,S.units[i],'Frontal Assault')))}
 // Overrun X (Nov-2026, legion.takras.net/overrun_x): si la Velocidad de la unidad es >1, puede reducirla en 1 en ese Move; tras moverse elige una unidad enemiga a Half-Range (3") de su líder y la ataca con UNA sola arma Overrun (ni a distancia ni cuerpo a cuerpo); máx. X por activación y una por acción Move. Un ataque Overrun no es una acción de ataque.
@@ -763,7 +763,7 @@ function doMove(D,S,a,ev,err){
    if(Math.hypot(dx,dy)>0.05){const dir=Math.atan2(dy,dx)+(a.reverse?Math.PI:0);if(!Geo.notchedOk(m0.ang||0,dir,aF,speeder))return err(speeder&&!a.reverse?'Speeder/Mobile: sin giro previo, solo el codo de la herramienta':a.reverse?'Reverse: la herramienta sale de la muesca trasera (giro previo máx. 90°)':'peana con muesca: giro previo máx. 90° y la peana acaba alineada con la herramienta')}
    else if(Math.abs(Geo.wrapA(aF-(m0.ang||0)))>0.02)return err('para girar sin moverse use Pivot');
    if(!live.every(i=>Math.abs(Geo.wrapA((a.pos[i].ang||0)-aF))<0.02))return err('peanas con muesca: todas las miniaturas con la orientación del líder')}}
- if(!Geo.cohesionOk(leader,live.slice(1).map(i=>shapes[i])))return err('cohesión');
+ if(!Geo.cohesionOk(leader,live.slice(1).map(i=>shapes[i]),Geo.cohFull(D,u)))return err('cohesión');
  for(let q1=0;q1<live.length;q1++)for(let q2=q1+1;q2<live.length;q2++)if(Geo.overlap(shapes[live[q1]],shapes[live[q2]]))return err('solape entre miniaturas de la misma unidad'); // las peanas no pueden quedar solapadas
  for(const o of S.objs||[])if(o.bane&&!o.revealed&&live.some(i=>Geo.overlap(shapes[i],{t:'c',x:o.x,y:o.y,r:o.r||0.5})))return err('no puede terminar solapando una ficha Bane')
  // sin solapes con otras unidades

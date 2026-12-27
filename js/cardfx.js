@@ -402,7 +402,7 @@ function vmCheck(D,S,pd,ans,yh){const u=S.units[pd.uid];const li=u.minis.findInd
  if(!pos.every((q,i)=>u.minis[i].dead||(q.x>1&&q.y>1&&q.x<W-1&&q.y<H-1)))return 'fuera del campo';
  const sh=pos.map((q,i)=>u.minis[i].dead?null:Geo.baseShape(key,q.x,q.y,q.ang));const T=Terr();
  if(Math.abs(T.elev({terrain:S.terrain||[]},sh[li])-T.elev({terrain:S.terrain||[]},Geo.baseShape(key,L.x,L.y,L.ang)))>2.001)return 'más de Height 1 de diferencia';
- if(!Geo.cohesionOk(sh[li],sh.filter((x,i)=>x&&i!==li)))return 'cohesión';
+ if(!Geo.cohesionOk(sh[li],sh.filter((x,i)=>x&&i!==li),Geo.cohFull(D,u)))return 'cohesión';
  for(const id in S.units){if(id===pd.uid)continue;const o=S.units[id];if(!o.deployed)continue;for(const m of o.minis){if(m.dead)continue;const t=Geo.baseShape(Geo.baseKey(D.units[o.def]),m.x,m.y,m.ang);if(sh.some(z=>z&&Geo.overlap(z,t)))return 'solape'}}
  if(yh){for(const id in S.units){const o=S.units[id];if(o.owner===u.owner||o.defeated||!o.deployed)continue;for(const m of o.minis){if(m.dead)continue;const t=Geo.baseShape(Geo.baseKey(D.units[o.def]),m.x,m.y,m.ang);if(sh.some(z=>z&&Geo.gap(z,t)<=12.001))return 'a Range 2 de una unidad enemiga'}}}
  return null}
@@ -714,7 +714,7 @@ const effects={
    ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'quita '+rm+' ficha(s)'})}
   else{let n=d.x,rs=0;const li=V.minis.findIndex(m=>!m.dead),L=V.minis[li],key=Geo.baseKey(D.units[V.def]);const occ=()=>{const o=[];for(const id in S.units){const O=S.units[id];if(O.defeated||!O.deployed)continue;O.minis.forEach(mm=>{if(!mm.dead)o.push(Geo.baseShape(Geo.baseKey(D.units[O.def]),mm.x,mm.y,mm.ang))})}return o};
    for(const m of V.minis){if(n<=0)break;if(!m.dead||m.old)continue;const R=(Geo.baseShape(key,0,0,0).r||1)*2+0.1;let placed=false;const tries=[[m.x,m.y]];for(let ring=1;ring<=2;ring++)for(let k=0;k<12;k++)tries.push([L.x+Math.cos(k*Math.PI/6)*R*ring,L.y+Math.sin(k*Math.PI/6)*R*ring]);
-    for(const [x,y] of tries){if(x===null||x===undefined)continue;const sh=Geo.baseShape(key,x,y,L.ang||0);if(!Geo.inField(sh,S.format))continue;if(!Geo.withinHalf(Geo.baseShape(key,L.x,L.y,L.ang||0),sh))continue;if(occ().some(o=>Geo.overlap(sh,o)))continue;m.dead=false;m.x=x;m.y=y;m.ang=L.ang||0;m.wounds=Math.max(0,w-1);placed=true;break}
+    for(const [x,y] of tries){if(x===null||x===undefined)continue;const sh=Geo.baseShape(key,x,y,L.ang||0);if(!Geo.inField(sh,S.format))continue;if(!(Geo.cohFull(D,V)?Geo.withinRange(Geo.baseShape(key,L.x,L.y,L.ang||0),sh,1):Geo.withinHalf(Geo.baseShape(key,L.x,L.y,L.ang||0),sh)))continue;if(occ().some(o=>Geo.overlap(sh,o)))continue;m.dead=false;m.x=x;m.y=y;m.ang=L.ang||0;m.wounds=Math.max(0,w-1);placed=true;break}
     if(placed){n--;rs++}}
    ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'restaura '+rs+' miniatura(s)'})}},
  upAct:(D,S,X,pd,ans,ev)=>{const nm=pd.data.name,ef=pd.data.ef;for(const id of ans.uids||[]){const V=S.units[id];if(!V||V.defeated)continue;

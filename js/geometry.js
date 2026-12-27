@@ -54,7 +54,9 @@ function notchedOk(ang0,dir,angF,noRot){const E=0.02;return Math.abs(wrapA(angF-
 function notchedFacing(ang0,dir,noRot){const d=wrapA(dir-ang0);if(noRot)return Math.abs(d)<=Math.PI/4+1e-9?wrapA(2*dir-ang0):null;if(Math.abs(d)<=Math.PI/2)return dir;if(Math.abs(d)>3*Math.PI/4+1e-9)return null;const h0=ang0+Math.sign(d)*Math.PI/2;return wrapA(2*dir-h0)}
 function canMoveTo(startShape,endShape,speed,mod,notched){const L=templateLen(Math.max(1,speed+(mod||0)),notched);return gap(startShape,endShape)<=L+EPS}
 // Cohesión: cada miniatura a <= Half-Range del líder
-function cohesionOk(leader,others){return others.every(o=>withinHalf(leader,o))}
+function cohesionOk(leader,others,full){return others.every(o=>full?withinRange(leader,o,1):withinHalf(leader,o))}
+// Mejoras Squad: «This unit is in cohesion if all miniatures are within Range 1 of the unit leader instead of within Range 1/2»
+const cohFull=(D,U)=>!!U&&(U.upgrades||[]).some(i=>D.upgrades[i]&&/in cohesion if all miniatures (?:in the unit )?are within Range 1 of the unit leader/i.test(D.upgrades[i].txt||''));
 // penetración real (>0.02"): el contacto de bases NO cuenta como solape
 // Cruce de segmentos con la misma tolerancia de contacto que los círculos (0.02"): un extremo a menos de 0.02" de la recta del otro
 // segmento es contacto, no cruce (evita que el ruido de coma flotante rechace bases polígonales exactamente en contacto).
@@ -75,6 +77,6 @@ function overlap(A,B){const E=0.02;
  for(let i=0;i<A.pts.length;i++)for(let j=0;j<B.pts.length;j++)if(crossSeg(A.pts[i],A.pts[(i+1)%A.pts.length],B.pts[j],B.pts[(j+1)%B.pts.length]))return true;
  const deep=(P,Q)=>P.some(p=>inPoly(p,Q)&&pointPolyDist(p,Q)===0&&Math.min(...Q.map((q,k)=>segDist(p,p,q,Q[(k+1)%Q.length])))>E);
  return deep(A.pts,B.pts)||deep(B.pts,A.pts)}
-const API={wrapA,notchedOk,notchedFacing,overlap,baseKey,SEG,HALF,SPEED_LEN,FIELD,BASES,baseShape,gap,inContact,rangeBand,withinRange,withinHalf,inField,templateLen,canMoveTo,cohesionOk,segDist,polyDist};
+const API={wrapA,notchedOk,notchedFacing,overlap,baseKey,SEG,HALF,SPEED_LEN,FIELD,BASES,baseShape,gap,inContact,rangeBand,withinRange,withinHalf,inField,templateLen,canMoveTo,cohesionOk,cohFull,segDist,polyDist};
 if(typeof module!=='undefined')module.exports=API;else root.Geo=API;
 })(this);
