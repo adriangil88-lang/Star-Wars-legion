@@ -484,3 +484,4 @@ cd ../oracle475 && node shield_oracle.js | tail -3
 cd ../oracle476 && node ion_oracle.js | tail -3
 cd ../oracle477 && node poison_immob_oracle.js | tail -3
 cd ../oracle478 && node cover_oracle.js | tail -3
+cd ../oracle479 && node detent_oracle.js | tail -3

@@ -114,14 +114,14 @@ function validate(D,army,opts){
  // palabras clave de construcción: Detachment, Entourage, Special Issue, Heavy Weapon Team, Equip
  const nk=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');const kwOf=(u,re)=>(u.kw||[]).map(k=>re.exec(k)).filter(Boolean);const exMax={};
  {const L=army.units.map(e=>D.units[e.id]).filter(Boolean);const noDetU=u=>bf&&bf.id==='blizzard'&&u.name==='Imperial Probe Droid'; // Blizzard Force: los Imperial Probe Droid no tienen Detachment
-  const isDet=u=>!noDetU(u)&&kwOf(u,/^Detachment: (.+)$/i).length>0;const freeHosts=L.map((u,i)=>isDet(u)?null:i).filter(i=>i!==null);const usedHost=new Set();
+  const isDet=u=>!noDetU(u)&&kwOf(u,/^Detachment: (.+)$/i).length>0;const freeHosts=L.map((u,i)=>isDet(u)?null:i).filter(i=>i!==null);const usedHost=new Set();const entUsed=new Set();
   army.units.forEach(e=>{const u=D.units[e.id];if(!u)return;
    if(bf&&bf.id==='remnant'&&kwOf(u,/^Detachment: (.+)$/i).length)errs.push(`${u.name}: Imperial Remnant no puede incluir destacamentos`);
    for(const m of (noDetU(u)?[]:kwOf(u,/^Detachment: (.+)$/i))){const t=nk(m[1]);if(/icon$/.test(t)){const hi=freeHosts.find(i=>!usedHost.has(i)&&!isMerc(L[i])); // «Detachment: <icono de facción>»: necesita otra unidad de esa Facción (no Mercenary) sin Detachment
     if(hi===undefined)errs.push(`${u.name}: Detachment requiere otra unidad «${m[1]}» sin Detachment (una por cada destacamento)`);else{usedHost.add(hi);exMax[u.rank]=(exMax[u.rank]||0)+1}continue}
     const h=freeHosts.find(i=>!usedHost.has(i)&&(nk(L[i].name)===t||nk(L[i].name).includes(t)||t.includes(nk(L[i].name))||nk(L[i].type)===t));
     if(h===undefined)errs.push(`${u.name}: Detachment requiere otra unidad «${m[1]}» sin Detachment (una por cada destacamento)`);else{usedHost.add(h);exMax[u.rank]=(exMax[u.rank]||0)+1}}
-   for(const m of kwOf(u,/^Entourage: (.+)$/i)){const t=nk(m[1]);const v=L.find(x=>x!==u&&(nk(x.name)===t||nk(x.name).includes(t)||t.includes(nk(x.name))));if(v)exMax[v.rank]=(exMax[v.rank]||0)+1}
+   for(const m of kwOf(u,/^Entourage: (.+)$/i)){const t=nk(m[1]);const vi=L.findIndex((x,qi)=>x!==u&&!entUsed.has(qi)&&(nk(x.name)===t||nk(x.name).includes(t)||t.includes(nk(x.name))));if(vi>=0){entUsed.add(vi);exMax[L[vi].rank]=(exMax[L[vi].rank]||0)+1}} // FAQ Entourage: por cada unidad con Entourage, UNA unidad indicada no cuenta su Rango (la misma unidad no se exime dos veces)
    for(const m of kwOf(u,/^Associate: (.+)$/i)){const t=nk(m[1]);if(L.some(x=>x!==u&&(nk(x.name)===t||nk(x.name).includes(t)||t.includes(nk(x.name)))))exMax[u.rank]=(exMax[u.rank]||0)+1} // Associate: no cuenta su Rango para el máximo si el ejército incluye la unidad indicada
    for(const k_ of ((e.tours&&e.tours.kw)||[])){const m_=/^Flexible Response (\d+)$/i.exec(k_);if(m_&&(e.upgrades||[]).length<+m_[1])errs.push(`${u.name}: Flexible Response, debe equipar ${m_[1]} mejoras`)}
    if(e.tours&&e.tours.aeu)exMax[u.rank]=(exMax[u.rank]||0)+1; // Authorized Extraordinary Use (Tours): esta unidad no cuenta para el máximo de su Rango
