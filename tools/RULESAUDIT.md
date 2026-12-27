@@ -1996,3 +1996,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Atacantes IG-11, WLO-5 Speeder Tank, Iden Versio, Chewbacca (arma con Impact) × defensores con y sin Armor (Stormtroopers, AT-RT, X-34, TX-225, IG-88, K-2SO), 2 distancias × 8 semillas, sin terreno ni tokens: impacto convertido = min(I, impactos) solo si el defensor tiene Armor; Armor cancela min(A, impactos restantes); impactos/críticos finales de atkSum coinciden; sin Armor no hay evento armor.
 - 1263 comprobaciones (336 ataques), SIN VIOLACIONES; MUT=a 13; mutaciones del motor (Impact−1, Armor+1) detectadas (30 y 20). Sin fallo real nuevo (89).
 - UNVERIFIED: Impact desde mejoras/cartas; Weak Point+Impact, Primitive, Ram; ataques con Dodge/Cover/Shield descartados.
+
+## Oráculo 458 (audit/oracle458/ram_oracle.js): Ram X
+- Fifth Brother (Ram 2) y Luke Skywalker Creature (Ram 1), bases sin muesca, vs Rebel Troopers sin Armor, sin terreno ni puntos de interés: sin Move → ninguna conversión; Move completo o parcial → min(X, impactos) pasan a críticos; impactos/críticos finales de atkSum coinciden. Moves reales vía E.apply con speed declarada y ataque posterior en la misma activación.
+- 121 comprobaciones (60 ataques), SIN VIOLACIONES; MUT=a 2; mutaciones del motor (Ram exige Move completo también sin muesca; X+1) detectadas (30 y 30). Sin fallo real nuevo (89).
+- UNVERIFIED: base CON muesca (General Grievous, Ground Vehicle: exige Standard Move completo a su Speed) no probada (el contacto melee del vehículo grande no se reproduce en el banco); Ram de mejoras/cartas; dos Moves en la activación.
