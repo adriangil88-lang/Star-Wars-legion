@@ -92,7 +92,7 @@ function validate(D,army,opts){
    if(!upgradeAllowed(up,u,ups.some(i=>D.upgrades[i]&&D.upgrades[i].name==='"Nanny" Programming'),ups.map(i=>D.upgrades[i]&&D.upgrades[i].name),bf&&bf.id,army.creedless))errs.push(`${u.name}: «${up.name}» no permitida (restricción)`);
   }
   const extra={};for(const uid of ups){const up=D.upgrades[uid];if(!up)continue;const T=String(up.txt||'');const cond=/If this unit is a Corps unit, it gains/.test(T);if(cond&&u.rank!=='Corps')continue;
-   const SL='(Heavy Weapon|Squad Leader|[A-Z][a-z]+)';for(const m of T.matchAll(new RegExp('gains (?:[^.]*? and )?(?:1|a) '+SL+'\\??(?:\\/[A-Z][a-z]+\\??)?(?: and (?:1|a) '+SL+')? upgrade (?:icon|slot)','g'))){for(const k of [m[1],m[2]])if(k)extra[k]=(extra[k]||0)+1}} // ranuras concedidas por otras mejoras
+   const SL='(Heavy Weapon|Squad Leader|[A-Z][a-z]+)';for(const m of T.matchAll(new RegExp('gains (?:[^.]*? and )??(?:1|a) '+SL+'\\??(?:\\/[A-Z][a-z]+\\??)?(?: and (?:1|a) '+SL+')? upgrade (?:icon|slot)','g'))){for(const k of [m[1],m[2]])if(k)extra[k]=(extra[k]||0)+1}} // ranuras concedidas por otras mejoras
   if(e.tours&&e.tours.slots)for(const k in e.tours.slots)extra[k]=(extra[k]||0)+e.tours.slots[k]; // Tours of Duty: ranuras extra por Condecoración (Advanced Drill, Forward Patrol, Extra Equipment, Flexible Response)
   if(u.name==='IG-11'&&ups.some(i=>D.upgrades[i]&&D.upgrades[i].name==='"Nanny" Programming')){extra.Counterpart=(extra.Counterpart||0)+1} // IG-11 puede equipar «Nanny» (Programming) aunque su ficha no muestre ranura Programming
   if(bf&&bf.id==='custclone'&&army.traits&&army.traits.vet==='Reinforced'&&u.rank==='Corps'&&/Trooper$/.test(String(u.type).trim()))extra.Personnel=(extra.Personnel||0)+1; // Reinforced: +1 icono Personnel a los Trooper Corps aliados
