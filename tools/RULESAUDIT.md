@@ -1802,3 +1802,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 416 — serializabilidad e invariantes del estado (sin fallos nuevos)
 `audit/oracle416/state_invariants_oracle.js`: tras cada acción de 3 partidas IA vs IA (1500 acciones, ~2 M de valores revisados; también semilla 905) el estado no contiene NaN/Infinity/undefined/funciones/objetos no planos/ciclos, es idempotente a JSON (guardado, red y deshacer), ninguna unidad aparece en dos listas de jugador, `defeated` ⇔ todas las miniaturas muertas, una unidad viva desplegada tiene alguna miniatura viva con posición, heridas de miniatura enteras ≥ 0 y acciones restantes ≥ 0. Resultado: sin violaciones (un aviso inicial fue falso positivo del oráculo: las miniaturas muertas conservan x,y). `MUT=a` detectado.
 - UNVERIFIED (2): solo estados que visita la IA; no se compara contra el máximo de heridas de la carta ni la geometría/peanas.
+
+## Oráculo 417 — fichas y límites del tablero (sin fallos nuevos)
+`audit/oracle417/fichas_limites_oracle.js`: tras cada acción de 3 partidas IA vs IA (1500 acciones; también semilla 1203) todas las fichas numéricas de cada unidad son enteras ≥ 0 y toda miniatura viva desplegada está dentro del campo 72×36 con ángulo finito. Resultado: sin violaciones; `MUT=a` detectado.
+- UNVERIFIED (2): solo estados que visita la IA; campo fijo 72×36 (no se comprueban formatos Escaramuza/Recon 36×36 ni topes máximos de fichas por regla).

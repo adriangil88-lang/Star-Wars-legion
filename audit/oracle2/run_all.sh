@@ -422,3 +422,4 @@ cd ../oracle413 && node scatter_oracle.js | tail -3
 cd ../oracle414 && node targetrestr_oracle.js | tail -3
 cd ../oracle415 && node determinism_oracle.js | tail -3
 cd ../oracle416 && node state_invariants_oracle.js | tail -3
+cd ../oracle417 && node fichas_limites_oracle.js | tail -3
