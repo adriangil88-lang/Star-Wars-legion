@@ -482,3 +482,4 @@ cd ../oracle473 && node tokenact_oracle.js | tail -3
 cd ../oracle474 && node repaircard_oracle.js | tail -3
 cd ../oracle475 && node shield_oracle.js | tail -3
 cd ../oracle476 && node ion_oracle.js | tail -3
+cd ../oracle477 && node poison_immob_oracle.js | tail -3
