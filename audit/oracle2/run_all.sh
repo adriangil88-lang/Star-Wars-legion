@@ -489,3 +489,4 @@ cd ../oracle480 && node selfdestruct_oracle.js | tail -3
 cd ../oracle481 && node spray_oracle.js | tail -3
 cd ../oracle482 && node guardpierce_oracle.js | tail -3
 cd ../oracle483 && node guardqual_oracle.js | tail -3
+cd ../oracle484 && node retinue_oracle.js | tail -3
