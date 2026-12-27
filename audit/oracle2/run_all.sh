@@ -492,3 +492,4 @@ cd ../oracle483 && node guardqual_oracle.js | tail -3
 cd ../oracle484 && node retinue_oracle.js | tail -3
 cd ../oracle485 && node coordinate_oracle.js | tail -3
 cd ../oracle486 && node direct_oracle.js | tail -3
+cd ../oracle487 && node compel_oracle.js | tail -3
