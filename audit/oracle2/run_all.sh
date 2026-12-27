@@ -437,3 +437,4 @@ cd ../oracle428 && node lokdurd_oracle.js | tail -3
 cd ../oracle429 && node suppress_oracle.js | tail -3
 cd ../oracle430 && node overwhelm_oracle.js | tail -3
 cd ../oracle431 && node aimspend_oracle.js | tail -3
+cd ../oracle432 && node duelist_oracle.js | tail -3
