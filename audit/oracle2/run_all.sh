@@ -473,3 +473,4 @@ cd ../oracle464 && node storyteller_oracle.js | tail -3
 cd ../oracle465 && node favored_oracle.js | tail -3
 cd ../oracle466 && node fieldcmd_oracle.js | tail -3
 cd ../oracle467 && node cmdvehicle_oracle.js | tail -3
+cd ../oracle468 && node panic_oracle.js | tail -3
