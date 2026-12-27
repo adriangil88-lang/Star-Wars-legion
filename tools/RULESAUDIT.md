@@ -1966,3 +1966,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Aim +1 Aim; Dodge +1 Dodge; Standby ficha=1 y +X Aim solo con Ready X (nada sin Ready, nada con Aim/Dodge); cada acción cuesta 1; otras unidades intactas; sin acciones no se puede actuar.
 - 256 comprobaciones (45 acciones), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (Ready +1 Aim) detectada. Sin fallo real nuevo (89).
 - UNVERIFIED: reacción de Standby; Recover; Ready desde cartas de mejora.
+
+## Oráculo 452 (audit/oracle452/recover_oracle.js): acción Recover y Recharge X
+- Recover: con S fichas de Supresión se ofrecen sup_S..sup_0 (cualquier número, incl. 0); elegir sup_n deja S−n; sin Supresión no hay pregunta; cuesta 1 acción; otras unidades intactas. Recharge X (Droidekas, Shielded 4): Escudos = min(4, h+X); sin Recharge no cambia.
+- 157 comprobaciones (12 preguntas), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (Recharge +1) detectada. Sin fallo real nuevo (89).
+- UNVERIFIED: enderezar mejoras agotadas; Reconfigure/Baron Rudor; Recover con Danger Sense/Inconspicuous.

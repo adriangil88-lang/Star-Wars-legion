@@ -457,3 +457,4 @@ cd ../oracle448 && node assault_oracle.js | tail -3
 cd ../oracle449 && node spray_oracle.js | tail -3
 cd ../oracle450 && node longshot_oracle.js | tail -3
 cd ../oracle451 && node ready_oracle.js | tail -3
+cd ../oracle452 && node recover_oracle.js | tail -3
