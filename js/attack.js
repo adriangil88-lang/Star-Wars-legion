@@ -299,7 +299,7 @@ function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.s
  const marks=aK.includes('Marksman');
  const noAim_=upHas(D,A,'Defensive Stance');
  const CCl=req('./cardcmd.js')||root.CardCmd;const lockA=CCl.tokLocked(D,S,atkId),lockB=CCl.tokLocked(D,S,defId)||CCl.noEscapeDef(D,S,atkId,defId)||CCl.focusLock(D,S,atkId,defId)||(upHas(D,A,'Focused on the Kill')&&(B.tokens.bounty||0)>0);
- let aim=(marks||noAim_||lockA)?0:Math.min(A.tokens.aim-lethalRes,opts.aim===undefined?A.tokens.aim:opts.aim),aimSpent=0;
+ let aim=(marks||noAim_||lockA)?0:Math.min(A.tokens.aim-lethalRes,opts.aim===undefined?A.tokens.aim:opts.aim),aimSpent=0,mkSpent=0;
  // p.33 paso 3: el atacante decide, ficha a ficha y viendo el resultado anterior, si gasta Aim y qué dados relanza (hasta 2+Precise distintos)
  // Clairvoyance (atacante): gasta la carta en el paso de relanzar: relanza TODOS los dados de ataque; después no puede modificar más la tirada (sin Aim, Observation, Squadron Leader, Mission Objective ni Marksman)
  let clair=false;if(upReady(D,A,'Clairvoyance')&&askDef('upClair',['no','use'],{txt:'Clairvoyance: has sacado '+dice.map(d=>d.face).join(', ')+'. ¿Gastar la carta para relanzar TODOS tus dados de ataque? (después no puedes modificar más la tirada)',optl:{use:'Gastar y relanzar todos',no:'No'}},true)==='use'){upExhaust(A,'Clairvoyance',true);dice.forEach((d,i)=>{dice[i]=Dice.rollDie(rnd,'atk',d.color)});clair=true;aim=0;ev.push({t:'upfx',unit:atkId,up:'Clairvoyance',txt:'se gasta: relanza todos los dados de ataque'});ev.push({t:'roll',dice:dice.map(d=>d.face),re:true})}
@@ -336,7 +336,7 @@ function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.s
  if(marks&&!clair&&!lockA){let t=Math.max(0,A.tokens.aim+(upHas(D,A,'Veteran Operators')?(A.voAim||0):0)-lethalRes),n=0;// Marksman: 1 Aim cambia blank->hit o hit->crit; 2 Aim blank->crit
   for(const d of dice){if(t<=0)break;if(d.face==='blank'){d.face='hit';t--;n++}}
   for(const d of dice){if(t<=0)break;if(d.face==='hit'){d.face='crit';t--;n++}}
-  if(n){{const fromU=Math.min(n,A.tokens.aim);A.tokens.aim-=fromU;if(n>fromU){A.voAim-=(n-fromU);ev.push({t:'upfx',unit:atkId,up:'Veteran Operators',txt:'Marksman gasta '+(n-fromU)+' ficha(s) de Aim de la carta'})}}aimSpent+=n;ev.push({t:'marksman',n});hits=dice.filter(d=>d.face==='hit').length;crits=dice.filter(d=>d.face==='crit').length}}
+  if(n){{const fromU=Math.min(n,A.tokens.aim);A.tokens.aim-=fromU;if(n>fromU){A.voAim-=(n-fromU);ev.push({t:'upfx',unit:atkId,up:'Veteran Operators',txt:'Marksman gasta '+(n-fromU)+' ficha(s) de Aim de la carta'})}}aimSpent+=n;mkSpent+=n;ev.push({t:'marksman',n});hits=dice.filter(d=>d.face==='hit').length;crits=dice.filter(d=>d.face==='crit').length}}
  const rolledHit=hits+crits>0;
  // 5. cobertura (solo a distancia): valor 0/1/2 con Suppressed +1, Cover X, Sharpshooter X; Blast la ignora; Unconcerned no se beneficia
  if(ranged&&upHas(D,B,'Duck And Cover')&&askDef('upDuck',['no','sup'],{txt:'Duck And Cover: ¿ganar 1 ficha de Supresión antes de aplicar Cobertura?',optl:{sup:'Ganar 1 Supresión',no:'No'}})==='sup'){B.tokens.suppression=(B.tokens.suppression||0)+1;ev.push({t:'upfx',unit:defId,up:'Duck And Cover',txt:'gana 1 Supresión'})}
@@ -484,7 +484,7 @@ val=Math.max(0,Math.min(2,val)-cvRed); // p.12: los efectos que mejoran la Cober
     B.tokens.immobilize=(B.tokens.immobilize||0)+1;ev.push({t:'upfx',unit:defId,up:'Tow Cable',txt:'Pivot y gana 1 Immobilize'})}
    }
   const ctGar=S.players[B.owner]&&S.players[B.owner].bf==='custclone'&&CFX().ctHas(S,B.owner,'Garrison')&&wounds===0&&S.mission&&(B.minis.every(m=>m.dead||Mission.inAllied(S,B.owner,m.x,m.y))||Mission.contestingPoi(D,S,defId)); // Garrison: sin Heridas y en Territorio aliado / contestando un POI => sin Supresión
-  if(ranged&&rolledHit&&!ctGar&&!(upHas(D,B,'Boil')&&wounds===0)&&!(hasK(D,B,/^Shien Mastery$/i)&&wounds===0)&&dB.courage!=='-'&&dB.courage!==null&&!enraged(D,B)&&!/Vehicle$/.test(dB.type.trim())){let n=1;if(kws.includes('Suppressive'))n++;if(kws.includes('Overwhelm')&&aimSpent>0)n++;
+  if(ranged&&rolledHit&&!ctGar&&!(upHas(D,B,'Boil')&&wounds===0)&&!(hasK(D,B,/^Shien Mastery$/i)&&wounds===0)&&dB.courage!=='-'&&dB.courage!==null&&!enraged(D,B)&&!/Vehicle$/.test(dB.type.trim())){let n=1;if(kws.includes('Suppressive'))n++;if(kws.includes('Overwhelm')&&aimSpent-mkSpent>0)n++;
    for(let i=0;i<n;i++){B.tokens.suppression++;B.tokens.standby=0;ev.push({t:'suppress',unit:defId})}}}
  if(kws.includes('Scatter')&&!B.defeated&&/Trooper$/.test(dB.type.trim())&&dB.size==='small'&&B.minis.filter(m=>!m.dead).length>1)ev.push({t:'scatterOk',unit:defId});
  if(wounds>0&&!B.defeated&&upHas(D,B,'Anger')){B.tokens.aim=(B.tokens.aim||0)+1;ev.push({t:'upfx',unit:defId,up:'Anger',txt:'gana 1 Aim'})}

@@ -1857,3 +1857,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 429 — Supresión tras el ataque / Suppressive (`audit/oracle429/suppress_oracle.js`)
 - Metamórfico con el mismo RNG (160 ataques, 5 parejas): sin Suppressive la Supresión ganada es 0/1; con Suppressive = base + (base>0?1:0); melee nunca suprime; defensor Vehicle no gana Supresión; enteros ≥0. 402 comprobaciones, sin violaciones; MUT=a 23; mutación del motor (anular Suppressive) → 30 violaciones.
 - UNVERIFIED: Overwhelm, Courage «-», Boil/Shien Mastery/Garrison, Unconcerned no probados; solo 5 parejas; Suppressive inyectado vía `wkRound`.
+
+## Oráculo 430 — Overwhelm y Marksman (`audit/oracle430/overwhelm_oracle.js`)
+- FAQ Overwhelm: la Supresión adicional exige gastar Aim «durante el paso de Relanzar dados». FAQ Marksman: sus fichas se gastan en Convertir Surges «en lugar de relanzar». **Fallo real #85**: el motor contaba el Aim gastado por Marksman como Aim de relanzar y daba la Supresión extra de Overwhelm (pre-fix: 30 violaciones, p. ej. Paz Vizsla con Marksman, Aim 1 → Supresión 2). Corregido en `js/attack.js` (variable `mkSpent`; Overwhelm usa `aimSpent-mkSpent>0`). Post-fix 0 violaciones, 1801 comprobaciones (3 unidades × con/sin Marksman × Aim 0..2 × 60 semillas); MUT=a 30.
+- UNVERIFIED: solo 3 unidades con Overwhelm y defensores Trooper corrientes; Overwhelm combinado con Suppressive, Courage «-», Boil/Shien Mastery no probado.
