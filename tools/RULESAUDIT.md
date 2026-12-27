@@ -1917,3 +1917,9 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Sin keyword no hay elección; con ella, si el dado quitó r>0, opciones exactas rm_r..rm_{r-X} (Danger Sense) o rm_r..rm_0 (Inconspicuous); elegir rm_n deja Supresión = S−n; otras unidades intactas.
 - 1367 comprobaciones (198 elecciones), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (límite inferior +1) detectada. Sin fallo real nuevo (89).
 - UNVERIFIED: Danger Sense ante otras quitas de Supresión (cartas, Inspire, Take Cover); dados extra de defensa; Graffiti/Indomitable.
+
+## Oráculo 443 (audit/oracle443/shielded_oracle.js): Shielded X
+- Metamórfico Lando vs Droidekas (Shielded 4), respuesta shield0=k: impactos+críticos finales = base−min(k,base); fichas activas 4−n; gastadas = n; críticos no aumentan; opciones 0..min(4, impactos+críticos); k=0 no gasta.
+- 1761 comprobaciones (320 ataques), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (cancela 1 impacto de más) detectada. Sin fallo real nuevo (89).
+- UNVERIFIED: un solo par atacante/defensor; orden con Dodge/Armor/Cover; Vibrosword melee; reposición de Escudos.
+- Revisado sin cambios: Uncanny Luck relanza automáticamente blancos y surges no convertibles (óptimo, sin pérdida de libertad útil).
