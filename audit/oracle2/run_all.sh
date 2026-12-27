@@ -477,3 +477,4 @@ cd ../oracle468 && node panic_oracle.js | tail -3
 cd ../oracle469 && node wheel_oracle.js | tail -3
 cd ../oracle470 && node vaapad_oracle.js | tail -3
 cd ../oracle471 && node vod_oracle.js | tail -3
+cd ../oracle472 && node wfof_oracle.js | tail -3
