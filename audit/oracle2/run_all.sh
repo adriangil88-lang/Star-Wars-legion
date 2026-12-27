@@ -439,3 +439,4 @@ cd ../oracle430 && node overwhelm_oracle.js | tail -3
 cd ../oracle431 && node aimspend_oracle.js | tail -3
 cd ../oracle432 && node duelist_oracle.js | tail -3
 cd ../oracle433 && node duelistdef_oracle.js | tail -3
+cd ../oracle434 && node pierce_oracle.js | tail -3
