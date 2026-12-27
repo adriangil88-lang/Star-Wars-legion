@@ -1956,3 +1956,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - 613 comprobaciones (204 casos, 30 atacantes), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (tope 2 miniaturas) detectada. Sin fallo real nuevo (89).
 - Falso positivo de montaje: con defensores a ~6" (frontera de banda) Hondo Ohnaka cambia de arma elegible (arma melee-1); se colocan los defensores a 9–12".
 - UNVERIFIED: LOS parcial (necesita terreno); miniatura que dispara en unidades multi-miniatura; Spray + Arsenal/Cumbersome. Uncanny Luck X: sin evento de dados tras relanzar → no verificable metamórficamente (limitación del montaje).
+
+## Oráculo 450 (audit/oracle450/longshot_oracle.js): Long Shot
+- Armas Long Shot de alcance 1-2/1-3 (Lando, Luke, Din Djarin, Jyn Erso, Shoretroopers) en banda máx+1 y máx+2: sin Long Shot no alcanzan; con Long Shot y ≥1 Aim alcanzan banda máx+1 y gastan EXACTAMENTE 1 Aim (evento longShot); banda máx+2 nunca; sin Aim no hay alcance; el Aim gastado no relanza (Aim final = inicial − 1 − relanzados; ≤ si el atacante tiene Marksman/Lethal).
+- 601 comprobaciones (192 casos), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (gasta 2 Aim) detectada. Sin fallo real nuevo (89).
+- UNVERIFIED: el gasto lo decide opts.longShot (UI); armas Long Shot de cartas de mejora; alcance 5+.
