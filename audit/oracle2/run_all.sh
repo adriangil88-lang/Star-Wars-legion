@@ -496,3 +496,4 @@ cd ../oracle487 && node compel_oracle.js | tail -3
 cd ../oracle488 && node latent_oracle.js | tail -3
 cd ../oracle489 && node grant_oracle.js | tail -3
 cd ../oracle490 && node consumer_oracle.js | tail -3
+cd ../oracle491 && node cardname_oracle.js | tail -3
