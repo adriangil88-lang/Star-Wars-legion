@@ -1881,3 +1881,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 435 — Makashi Mastery y Jar'Kai Mastery (`audit/oracle435/jarkai_makashi_oracle.js`)
 - Metamórfico (Lando Calrissian melee vs Stormtroopers, 50 semillas, 951 comprobaciones): Makashi «sí» con Pierce n contra Immune: Pierce / Impervious / Immune: Melee Pierce == Pierce n-1 sin inmunidad; «no» == sin Makashi; sin Pierce no cambia nada. Jar'Kai con k Dodge gasta min(k, 2·blancos+impactos) y sube la puntuación hits+2·crits exactamente ese nº. Sin violaciones; MUT=a 23; mutación del motor (tope de Jar'Kai sin el factor 2) → 30 violaciones.
 - UNVERIFIED: un solo atacante/defensor; Jar'Kai combinado con Marksman/Duelist y Makashi con Pierce de Duelist/Lethal no probados.
+
+## Oráculo 436 — Armor X / Impact X / Ram X (`audit/oracle436/armor_oracle.js`)
+- Cálculo esperado de hits/crits finales (atkSum) a partir de la MISMA tirada sin modificadores: Ram (X impactos→críticos si se movió), Impact (solo con Armor), Armor X cancela hasta X impactos (nunca críticos; sin X, todos). Lando Calrissian vs Stormtroopers, Armor 1/2/sin X × Impact 0/1/2, Ram 1/2 en melee (con y sin Armor 1), 60 semillas: 781 comprobaciones, 660 ataques, sin violaciones; MUT=a detecta; mutación del motor (Impact +1) detectada.
+- UNVERIFIED: un solo atacante/defensor; Ram con base con muesca (Vehículo) y movimiento completo a Velocidad no probados; Impact + Weak Point y Primitive no probados.
