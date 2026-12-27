@@ -1906,3 +1906,9 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Candidatos = enemigos a ≤18" (Range 3), ninguno aliado ni la propia unidad; max 1; el elegido gana exactamente X Observación (X=1..3) y nadie más; cuesta 1 acción.
 - 27 comprobaciones, SIN VIOLACIONES; MUT=a → 3 violaciones; mutación del motor (Observación +X+1) detectada. Sin fallo real nuevo (88).
 - UNVERIFIED: línea de visión con terreno/miniaturas, límite exacto de 18", efecto de la ficha de Observación al atacar.
+
+## Oráculo 441 (audit/oracle441/observation_oracle.js): fichas de Observation al atacar — FALLO REAL #89
+- FAQ Observe: el atacante PUEDE gastar CUALQUIER NÚMERO de fichas de Observation del defensor al relanzar. El motor gastaba todas automáticamente (sin elección), contra la regla de libertad de elección del jugador.
+- Corrección (js/attack.js): pregunta `obs` ficha a ficha («use»/«no»; noAsk/IA-por-defecto = «use», comportamiento anterior).
+- 877 comprobaciones, SIN VIOLACIONES tras el arreglo; MUT=a → 21 violaciones; con el motor antiguo → 30 violaciones (detecta el fallo). Tests core, batería larga y combos (1400 probadas, 0 fallos) en verde. sw legion-v739.
+- UNVERIFIED: orden Aim/Observation; un solo par atacante/defensor; el dado a relanzar lo fija el motor (blanco antes que surge).
