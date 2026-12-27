@@ -12,7 +12,7 @@ for(let g=0;g<G;g++){const r=AI.mk((SEED+g)*7919);let S;try{S=E.newGame(D,[specO
  const rr=[AI.mk(SEED+g+1),AI.mk(SEED+g+2)];
  for(let n=0;n<STEPS&&S.phase!=='over';n++){let a=null;for(const p of [S.turn===null?0:S.turn,1-(S.turn===null?0:S.turn)]){try{a=AI.choose(D,S,p,'easy',rr[p])}catch(e){a=null}if(a)break}if(!a)break;
   const s0=J(S);const p=a.p,o=1-p;
-  const c=JSON.parse(s0);c.players[o].hand=c.players[o].hand.map((x,i)=>(x+13+i*3)%50);
+  const c=JSON.parse(s0);{const Po=c.players[o];const used=new Set([...Po.hand,...Po.discard,Po.played]);const fr=[];for(let i=0;i<60&&fr.length<Po.hand.length;i++)if(!used.has(i))fr.push(i);Po.hand=Po.hand.map((x,i)=>(x===Po.played||fr[i]===undefined)?x:fr[i])}
   const R1=E.apply(D,JSON.parse(s0),a),R2=E.apply(D,c,a);acts++;
   if(R1.error)break;
   if(!R2.error){const v1=J(E.redact(R1.state,p)),v2=J(E.redact(R2.state,p));
@@ -22,4 +22,4 @@ for(let g=0;g<G;g++){const r=AI.mk((SEED+g)*7919);let S;try{S=E.newGame(D,[specO
   else chk('NIe'+a.t,'la acción «'+a.t+'» deja de ser válida al cambiar solo la mano oculta del rival',false);
   S=R1.state}}
 console.log('ORÁCULO 421 (no interferencia dinámica de la mano oculta) : '+N+' comprobaciones, '+games+' partidas, '+acts+' acciones, '+diffs+' diferencias');console.log(V.length?'VIOLACIONES '+V.length:'SIN VIOLACIONES');V.slice(0,25).forEach(x=>console.log('  '+x));
-console.log('UNVERIFIED: 2 (solo se cambia la mano del rival con ids de mando válidos al azar; no el contenido del mazo/pool; solo acciones propuestas por la IA)');
+console.log('UNVERIFIED: 2 (solo se cambia la mano del rival por ids que no están en su mano, descarte ni carta jugada (sin duplicar cartas) y conservando la carta jugada, que sigue en la mano hasta el fin de ronda; no el contenido del mazo/pool; solo acciones propuestas por la IA)');
