@@ -2173,3 +2173,12 @@ UNVERIFIED: «During Anakin's next Activation he can make up to 2 Attack actions
 - Mutaciones de motor detectadas: Revenge Is Not the Jedi Way dodge 3→2, Moff Gideon sin Dodge, Hold at Any Cost sin Standby, Crack Shot sin Suppression opcional, Moment of Consideration standby 2, For the Cause aim. MUT=a: 22 violaciones.
 - Resultado: SIN fallos nuevos (104 fallos reales en total; sin cambios en js).
 - UNVERIFIED: cartas con código propio se aceptan por identificador del flag + tipo de ficha cercano; cantidades «hasta N»/«por cada» sin comprobar.
+
+## Oráculo 496 (pips de las cartas de mando y construcción de la mano)
+`audit/oracle496/handpip_oracle.js` — 708 comprobaciones.
+- P1: texto «treat this card as though it has N pips» ⇔ `handPip` (9 cartas); el resto sin handPip distinto y pip impreso ∈ {1,2,3}.
+- P2: `AI.handPool` asigna `handPip||pip` en las 5 facciones (215 asignaciones).
+- P3: `AI.validateHand` acepta la carta especial en el hueco de N pips y la rechaza en otro (8 manos).
+- P4: `decidePriority` usa el pip impreso, no handPip.
+- Mutaciones detectadas: handPool sin handPip, priority con handPip, handPip de At Last 3→2; MUT=a: 60 violaciones. Sin fallos nuevos (104 en total, sin cambios en js).
+- UNVERIFIED: «Sorry About the Mess» tiene pip impreso 0 en los datos (sin caja de pips visible en el recorte de la carta): su prioridad con 0 pips no está verificada contra la carta física.
