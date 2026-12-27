@@ -1901,3 +1901,8 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Resultado: 989 comprobaciones, SIN VIOLACIONES; MUT=a → 30 violaciones; mutación del motor (Inspire quita 2 por elección) detectada. Sin fallo real nuevo (88).
 - Nota de montaje: todas las unidades necesitan Orden, si no acaba la ronda y se recupera Supresión (falso positivo inicial).
 - UNVERIFIED: Tactical solo con Movimiento Estándar corto (no Jump/Charge/Move de carta); Inspire con una geometría; Regenerate no probado en unidades multi-miniatura.
+
+## Oráculo 440 (audit/oracle440/observe_oracle.js): Observe X (acción)
+- Candidatos = enemigos a ≤18" (Range 3), ninguno aliado ni la propia unidad; max 1; el elegido gana exactamente X Observación (X=1..3) y nadie más; cuesta 1 acción.
+- 27 comprobaciones, SIN VIOLACIONES; MUT=a → 3 violaciones; mutación del motor (Observación +X+1) detectada. Sin fallo real nuevo (88).
+- UNVERIFIED: línea de visión con terreno/miniaturas, límite exacto de 18", efecto de la ficha de Observación al atacar.

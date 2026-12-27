@@ -445,3 +445,4 @@ cd ../oracle436 && node armor_oracle.js | tail -3
 cd ../oracle437 && node dodge_oracle.js | tail -3
 cd ../oracle438 && node cardact_oracle.js | tail -3
 cd ../oracle439 && node endact_oracle.js | tail -3
+cd ../oracle440 && node observe_oracle.js | tail -3
