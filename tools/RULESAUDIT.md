@@ -1944,3 +1944,9 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 - Precise es keyword de UNIDAD (kwAdd; wkRound no lo aplica). Cada ficha de Aim relanza ≤2+X dados; la 1ª ficha relanza entre min(2+X,blancos) y min(2+X,blancos+surges); más Precise nunca relanza menos con la misma tirada; Aim final ≤ inicial − gastadas (Marksman/Lethal también consumen).
 - 8660 comprobaciones (2688 casos, 26 atacantes), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (2+X+1 dados) detectada. Sin fallo real nuevo (89).
 - UNVERIFIED: el motor elige qué dados relanzar (blancos/surges antes que impactos); unidades con Precise propio excluidas; Aim clonado.
+
+## Oráculo 448 (audit/oracle448/assault_oracle.js): Assault X
+- Assault X (arma, wkRound en atacantes de 1 miniatura): con el defensor a Range 1 del líder (gap real de po.gapLeader, excluida la banda 4.5–7.5") se mejoran min(X, no rojos) dados (blancos antes que negros, ningún dado más de 1 paso); fuera, colores idénticos a la base; mismo nº de dados.
+- 1861 comprobaciones (930 casos, 28 atacantes), SIN VIOLACIONES; MUT=a → violaciones; mutación del motor (umbral 12") detectada. Sin fallo real nuevo (89).
+- Falso positivo de montaje: unidades de peana grande (WLO-5 Speeder Tank) están a Range 1 aunque el centro esté a 10"; se usa el gap real.
+- UNVERIFIED: límite exacto de 6"; el «puede» lo aplica siempre el motor; Assault con líder distinto de la miniatura que dispara.
