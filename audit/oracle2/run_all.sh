@@ -443,3 +443,4 @@ cd ../oracle434 && node pierce_oracle.js | tail -3
 cd ../oracle435 && node jarkai_makashi_oracle.js | tail -3
 cd ../oracle436 && node armor_oracle.js | tail -3
 cd ../oracle437 && node dodge_oracle.js | tail -3
+cd ../oracle438 && node cardact_oracle.js | tail -3

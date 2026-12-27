@@ -1889,3 +1889,7 @@ Sin verificar (límite): a224 (trincheras/Prepared Positions), RRF (Advantage po
 ## Oráculo 437 — Dodge / Outmaneuver / Nimble (`audit/oracle437/dodge_oracle.js`)
 - Metamórfico (Lando vs Stormtroopers con Dodge 1..3, gasta 0..3, ±Outmaneuver/Nimble, 60 semillas; 1620 ataques, 8101 comprobaciones): cada Dodge cancela 1 impacto; solo con Outmaneuver cancela también críticos (tras los impactos); fichas finales = d-n (+1 con Nimble si n≥1); `dodgeSpent`=n; gastar Dodge nunca aumenta las heridas. Sin violaciones; MUT=a detecta; mutación del motor (Dodge cancela críticos sin Outmaneuver) detectada.
 - UNVERIFIED: un solo par atacante/defensor; Dodge de unidades aliadas (clones), Offensive Stance y High Velocity no probados; Nimble solo con el Dodge del paso Aplicar Esquiva, no con otros gastos de Dodge.
+
+## Oráculo 438 — Acciones de carta de palabra clave (`audit/oracle438/cardact_oracle.js`)
+- Spotter X, Take Cover X, Bolster X, Strategize X, Calculate Odds, Quick Thinking: candidatos == aliados a Range 2, máx = min(X, candidatos), fichas ganadas exactas en elegidos y ninguna en no elegidos/fuera de rango/enemigo, Supresión propia de Strategize, coste de acciones (`(action)` 1, `(free action)` 0). 187 comprobaciones, sin violaciones; MUT=a 11; mutación del motor (Spotter da 2 Aim) detectada.
+- UNVERIFIED: una sola disposición geométrica; no se prueba el límite exacto de Range 2 (12") ni el LOS de Calculate Odds; Observe/Repair/Self-Destruct/Hunter no cubiertos.
