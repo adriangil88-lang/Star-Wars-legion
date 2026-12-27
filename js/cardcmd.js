@@ -21,6 +21,7 @@ const TOK={immobilize:'Inmovilización',observation:'Observation',aim:'Aim',dodg
 // issued: al recibir una Orden con la carta. reveal: al revelarse (fichas/keywords a la unidad nombrada). who: nombre de unidad.
 const SPEC={
  'Diversionary Tactics':{issued:[{tok:{dodge:1,observation:1}}]},
+ 'This Is Where the Fun Begins':{reveal:[{who:'Anakin Skywalker',kw:['Jump 2']}]},
  'Fearsome Oration':{issued:[{who:'Imperial Agent',kw:['Demoralize 2','Inspire 2']}]},
  'Flow of the Force':{issued:[{recover:true,tok:{aim:1,dodge:1,standby:1}}]},
  'Exterminate':{track:true,issued:[{who:'Super Tactical Command Droid',kw:['Demoralize 2']}]},
