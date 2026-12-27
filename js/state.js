@@ -159,7 +159,7 @@ function apply_(D,S0,a){if(!a||typeof a!=='object'||Array.isArray(a))return {err
  catch(e){if(!e||!e.ask)throw e;const q=e.ask;const S1=JSON.parse(JSON.stringify(S0));S1.pend=S1.pend||[];
   S1.pend.unshift({k:'choice',p:q.p,eff:'atkAsk',opts:q.opts,data:Object.assign({a,key:q.key,kind:q.kind},q.data)});
   return {state:S1,events:q.events.filter(x=>!x.seen).concat([{t:'atkAsk',kind:q.kind,unit:q.data.unit,p:q.p}])}}
- aidCheck(D,S0,r.state);teamCheck(D,S0,r.state,r.events);acnCheck(D,S0,r.state,r.events);Mission.afterAction(D,S0,r.state,r.events);CardFx.dropFx(D,r.state,mkX(r.state),r.events);CardFx.drAdvFx(D,r.state,mkX(r.state),r.events);CardCmd.tokWatch(D,S0,r.state,r.events);CardCmd.questionCheck&&CardCmd.questionCheck(D,S0,r.state,r.events);
+ aidCheck(D,S0,r.state);teamCheck(D,S0,r.state,r.events);acnCheck(D,S0,r.state,r.events);vodCheck(D,r.state,r.events);Mission.afterAction(D,S0,r.state,r.events);CardFx.dropFx(D,r.state,mkX(r.state),r.events);CardFx.drAdvFx(D,r.state,mkX(r.state),r.events);CardCmd.tokWatch(D,S0,r.state,r.events);CardCmd.questionCheck&&CardCmd.questionCheck(D,S0,r.state,r.events);
  if(r.state.phase!=='over'&&r.state.phase!=='setup'&&r.state.phase!=='deploy'){const lf=r.state.players.map((_,i)=>alive(r.state,i).length);if(lf[0]===0||lf[1]===0){r.state.phase='over';r.state.sub=null;r.state.winner=lf[0]?0:(lf[1]?1:null);r.events.push({t:'gameOver',winner:r.state.winner})}} // p.5: si en cualquier momento solo un jugador tiene unidades sin derrotar, la partida termina
  delete r.state.atkAns;r.events=r.events.filter(x=>!x.seen);return r}
 
@@ -168,6 +168,9 @@ function acnCheck(D,S0,S,ev){if(!S||!S.units||!S0.units)return;const eq=Object.k
  for(const w of Object.keys(S.units)){const U=S.units[w],U0=S0.units[w];if(!U||!U0||!Attack.upHas(D,U,'Adaptive Combat Network'))continue;if(!(Attack.woundsOn(U)>Attack.woundsOn(U0)||(U.defeated&&!U0.defeated)))continue;
   for(const y of eq){if(y===w||S.units[y].owner!==U.owner||!Attack.upReady(D,S.units[y],'Adaptive Combat Network'))continue;
    CardFx.push(S,{k:'choice',p:U.owner,eff:'acnUse',opts:['use','skip'],data:{uid:y,src:w,txt:'Adaptive Combat Network: '+D.units[U.def].name+' sufre Heridas. ¿Agotar la carta de '+D.units[S.units[y].def].name+' para que gane 1 Aim?',optl:{use:'Agotar la carta y ganar 1 Aim',skip:'No usar'}}})}}}
+/* Victory or Death (FAQ): cuando una unidad aliada con la keyword sufre 1+ Heridas de un ataque enemigo, tras resolver el ataque puede ganar 1 Supresión; si lo hace, puede ganar 1 Aim o 1 Dodge. Se pregunta al jugador (supp = solo la Supresión). */
+function vodCheck(D,S,ev){if(!S||!S.units||!ev)return;const seen={};for(const e of ev){if(e.t!=='atkSum'||!(e.wounds>0)||seen[e.def])continue;const U=S.units[e.def],A=S.units[e.atk];if(!U||!A||U.owner===A.owner||U.defeated||!U.deployed||!Attack.hasK(D,U,/^Victory or Death$/i))continue;seen[e.def]=1;
+  CardFx.push(S,{k:'choice',p:U.owner,eff:'vod',opts:['skip','aim','dodge','supp'],data:{uid:e.def,txt:'Victory or Death: '+D.units[U.def].name+' ha sufrido Heridas de un ataque. ¿Ganar 1 Supresión (y entonces 1 Aim o 1 Dodge)?',optl:{skip:'No',aim:'Ganar 1 Supresión y 1 Aim',dodge:'Ganar 1 Supresión y 1 Dodge',supp:'Ganar solo 1 Supresión'}}})}}
 /* Aid: Afiliación/tipo (p.46): cada ficha de Aim, Dodge o Surge que gane la unidad puede ir a otra unidad aliada indicada a Range 2 y en LOS; la unidad con Aid gana 1 Supresión. Elige el jugador ficha a ficha. */
 /* Teamwork: Nombre — si una de las dos unidades gana Aim/Dodge estando a Range 2 de la otra, la otra gana 1 ficha del mismo tipo (automático, se anuncia) */
 function teamCheck(D,S0,S,ev){if(!S||!S.units||!S0.units||S.over)return;const gains=[];
