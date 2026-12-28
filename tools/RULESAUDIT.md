@@ -2415,3 +2415,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a (cada 7º) 2; army.js comprobación de afiliación desactivada 9; exención de C/O quitada: equivalente (los C/O siempre pertenecen a su propio conjunto de afiliaciones). js restaurado, diff vacío.
 - UNVERIFIED: unidades sin afiliación fija (Creedless por nombre), afiliación por mejora (effAff), Guns for Hire, Children of the Watch / Veterans / Tools of the Trade (reglas de juego/puntos), pocos casos (16).
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 541 (puntos de Mandalorian Clans: Children of the Watch, Veterans, Tools of the Trade)
+- `audit/oracle541/mandopts_oracle.js`: puntos esperados con aritmética propia sobre los puntos de data (rules_fr de la BF mando): P1 CotW −5 al Personnel único de Initiates; P2 sin CotW (Gar Saxon) sin descuento; P3 Veterans −5 GALAAR-15 Carbines en Warriors (y sin Veterans, 0); P4 Tools of the Trade: la 1ª copia de Jetpack Rockets gratis y la 2ª completa (y sin Tools, completo).
+- Resultado: SIN VIOLACIONES (8 comprobaciones; un caso por regla).
+- Mutaciones: MUT=a (cada 3º) 2; army.js descuento CotW eliminado 1; descuento Veterans −4 en vez de −5 1; Tools of the Trade sin gratuidad 1. js restaurado, diff vacío.
+- UNVERIFIED: opciones Creedless Rapid Deployment/Guns for Hire/Feats of Valor/Rule the Skies; combinaciones de 2 opciones; Flame Projector y Whipcord Launcher no encajan en Initiates/Warriors (solo Jetpack Rockets ejercida); pocos casos.
+- Bugs reales: 0 nuevos (total 114).
