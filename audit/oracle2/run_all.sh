@@ -612,3 +612,4 @@ cd ../oracle603 && node lowprofile_oracle.js | tail -3
 cd ../oracle604 && node dfa_oracle.js | tail -3
 cd ../oracle605 && node pincer_oracle.js | tail -3
 cd ../oracle606 && node boring_oracle.js | tail -3
+cd ../oracle607 && node vaapadred_oracle.js | tail -3
