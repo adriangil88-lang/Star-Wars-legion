@@ -607,3 +607,4 @@ cd ../oracle598 && node rockhound_oracle.js | tail -3
 cd ../oracle599 && node suppression_oracle.js | tail -3
 cd ../oracle600 && node suppressive_oracle.js | tail -3
 cd ../oracle601 && node antipers_oracle.js | tail -3
+cd ../oracle602 && node generator_oracle.js | tail -3
