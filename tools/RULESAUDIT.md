@@ -2675,3 +2675,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 10 comprobaciones, SIN VIOLACIONES: con todos los dados en Surge, Stormtroopers (Surge: hit) y Rebel Commandos (Surge: crit) convierten todo sin gastar fichas de Surge (0 y 2); Rebel Troopers (sin Surge) convierte solo tantos Surge como fichas gasta (0/1/3) y descarta el resto; Critical 1 (Iden Versio, Chewbacca) da 1 Crítico y el resto Impactos. Sin bugs nuevos.
 - Mutaciones detectadas: fichas de Surge sin gastar; Critical X sin tope; Surge: crit convertido a hit; gasto de fichas aunque la unidad ya convierta. MUT=a detecta.
 - UNVERIFIED: Critical X sin Surge (DF-90 Mortar), Critical acumulativo con varias armas, Jedi Hunter, Platoon Commander, Fragmentation Grenades, Idiot's Array, fichas de aliados, Aim/Marksman antes de convertir.
+
+## Oráculo 585 (Uncanny Luck, Deflect con daño al atacante)
+- 28 comprobaciones, SIN VIOLACIONES: Uncanny Luck (Lando X=2, Han Solo X=3, Cad Bane X=3) relanza hasta X dados de defensa (Blank y, sin Surge de defensa, también Surge): heridas = max(0, k−X) para k=1..4 impactos; Deflect (Ahsoka Tano Rebelde): el atacante sufre 1 Herida si la defensa contiene Surge; Shien Mastery (Ahsoka Republicana): 1 Herida por cada Surge; sin Surge, ninguna. Sin bugs nuevos.
+- Mutaciones detectadas: Uncanny Luck siempre 1; sin relanzar Surge; Shien Mastery ignorada; sin Herida por Deflect. MUT=a (MOD=3) detecta.
+- UNVERIFIED: Uncanny Luck X variable (Hondo), orden Blank/Surge, Immune: Deflect, Deflect con Pierce/Engaged/handDefl, Clair.
