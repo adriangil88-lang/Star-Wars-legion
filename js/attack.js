@@ -159,7 +159,7 @@ function guardians(D,S,defId,po,melee){const B=S.units[defId];if(!/Trooper$/.tes
   const div=!isC3(G)&&/Trooper$/.test(D.units[G.def].type.trim())&&isC3(B)&&Object.keys(S.units).some(i2=>{const C=S.units[i2];return i2!==id&&i2===defId&&C.owner===G.owner&&!C.defeated&&C.deployed&&isC3(C)&&R1(G,C)});
   if(div)x+=2;
   if(!x)continue;if(tfx(G,'Compromised'))continue;if(melee&&G.guardMelee!==S.round)continue;
-  const c=courOf(D,G);if(c!=='-'&&c!==null&&c!==undefined&&(G.tokens.suppression||0)>=c)continue;
+  const c=courOf(D,G);if(c!=='-'&&c!==null&&c!==undefined&&(G.tokens.suppression||0)>=c+(G.cbonus||0))continue;
   if(R1(G,B))out.push({id,x,div})}return out}
 // Ejecuta el ataque con una elección de armas {mini,weapon}[]; opts: {aim:n(fichas para relanzar)}
 // Elecciones del defensor dentro del ataque (Dodge, bajas): si falta la respuesta se lanza {ask}; state.apply descarta la ejecución,

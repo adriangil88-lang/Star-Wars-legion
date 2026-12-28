@@ -3011,3 +3011,7 @@ UNVERIFIED: Coraje «-», borde exacto de 12" entre peanas, efecto completo de c
 ## Oráculo 654 (You Serve Your Master Well: candidatos enemigos) — BUG #124
 `audit/oracle654/ysmw_oracle.js` (11 comprobaciones; MUT=a detecta; 5 mutaciones de motor detectadas). **Bug #124 corregido** (`js/state.js` `ysmCands`): el enemigo «Suppressed» se evaluaba como `tokens.suppression>0`; ahora `CardCmd.sState(D,S,id).sup` (fichas ≥ Coraje propio + Tours + cbonus), igual que #118. Range 1, Trooper no Commander/Operative comprobados.
 UNVERIFIED: efecto (3 Supresión, Move/Attack aliado gratuito), objetivo aliado; We Must Wait and Watch dice «non-Suppressed or non-Panicked» (ambiguo; el motor exige no Suppressed, que incluye Panicked).
+
+## Oráculo 655 (Guardian X: Suppressed real) — BUG #125
+`audit/oracle655/guardian_oracle.js` (10 comprobaciones; MUT=a detecta; 4 mutaciones de motor detectadas). **Bug #125 corregido** (`js/attack.js` `guardians`): la comprobación «no puede usar Guardian si está Suppressed» ignoraba `cbonus` (`tokens>=Coraje`); ahora `>=Coraje+cbonus` (Coraje con Tours ya lo incluía `courOf`). Barrido de `tokens.suppression` en js/: el resto son usos de «tiene ficha(s)» legítimos.
+UNVERIFIED: cancelación de impactos/dados, Guardian con calificador, Divine Influence, Heridas por blanco; Tip of the Spear/Luke (mejora)/Ki-Adi: textos «Suppression token» (no Suppressed), correctos con `>0`.
