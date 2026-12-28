@@ -2665,3 +2665,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 31 comprobaciones, SIN VIOLACIONES: Pyke Syndicate Foot Soldiers (X=2), Rebel Pathfinders (X=3), Cassian Andor (X=3), Ki-Adi-Mundi (X=1) y Rebel Troopers (control) con Supresión 0–4: dados de defensa = impactos + min(X, Supresión) (contados por llamadas a rnd); valores X de los datos comprobados. Sin bugs nuevos.
 - Mutaciones detectadas: sin tope X; tope fijo 2; bonus fijo 1. MUT=a (MOD=3) detecta.
 - UNVERIFIED: Danger Sense en melee, con Cobertura, Despair/Superior Equipment/Come and Prove It, Dodge/Outmaneuver.
+
+## Oráculo 583 (Deflect, Block, Nimble)
+- 11 comprobaciones, SIN VIOLACIONES: Deflect (Ahsoka Tano): Surge de defensa = Block solo contra ataques a distancia (en melee no); Block (Seventh Sister): Surge = Block solo tras esquivar (Dodge); Nimble (Rebel Troopers): tras gastar ≥1 Dodge gana 1 (quedan n−gastados+1; con 0 Dodge no gana); controles sin esas palabras clave (Rebel Pathfinders, Imperial Special Forces) no convierten. Sin bugs nuevos (el control inicial Pyke tenía surge_def = block en datos).
+- Mutaciones detectadas: Deflect también en melee; Nimble +2; Block sin esquivar; Nimble sin gastar. MUT=a detecta.
+- UNVERIFIED: Immune: Deflect, Deflect con Pierce/Handdefl, Nimble con Outmaneuver, Uncanny Luck, Dodge de aliados (Clones).
