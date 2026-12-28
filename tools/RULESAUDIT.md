@@ -2501,3 +2501,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 36; Inspire 1 (10); Shielded omitido (15); Rapid Response solo Commander (1); Self-Sufficient sin +1 (2); Go Where the Money Is fijo Agile (1); Headhunters con Scout extra (5). js restaurado.
 - UNVERIFIED: efecto de combate de cada palabra clave (otros oráculos); Rasgos de arco con texto distinto de «This unit gains».
 - Bugs reales: 0 nuevos (total 116).
+
+## Oráculo 553 (Tours en partida: Depleted, Embittered, Feared Not Respected, Unity — js/tfx.js)
+- `audit/oracle553/tfxgame_oracle.js`: llama a `TFX.settleFx/refresh` sobre estados reales de `newGame`. Depleted («gains Wound 1») en las 163 unidades con Umbral de Herida numérico: exactamente 1 Herida, derrotada solo si su total de Heridas es 1, una sola vez, y ninguna sin Depleted. Embittered (otra aliada derrotada a Range 3 → 2 Supresión; no a 26"/34", no si es enemiga, no se cuenta dos veces). Feared Not Respected (aliadas a Range 1 con Indomitable; no a 11"/14"; no la propia ni las enemigas). Unity (Clone Trooper: Coraje +1 con otra Clone Trooper a Range 1, no a 11"/14").
+- Resultado: SIN VIOLACIONES (682 comprobaciones). Excluida Han & Chewie (Umbral «-», Counterpart).
+- Mutaciones: MUT=a 18; Depleted repetible 159; herida +1 162; Embittered Range 2 (1) y 1 Supresión (2); Feared Range 2 (2); Unity +2 (2) y Range 2 (1). Dos mutaciones de Range no se detectaban con las distancias iniciales; se añadieron sondas 11"/16"/26". js restaurado.
+- UNVERIFIED: Counterpart con Umbral «-»; dados blancos de Embittered; Unity VR3; Pánico con Feared (oráculos 354-357).
+- Bugs reales: 0 nuevos (total 116).
