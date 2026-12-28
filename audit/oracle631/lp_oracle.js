@@ -17,6 +17,8 @@ function run(o){D.units[RT].atk_surge=o.surgeOn?S0[0]:null;D.units[LE].atk_surge
 const L9=9,H=0.1,BK=0.99,B=0.01;
 const Y=(o)=>Object.assign({fac:'Rebel',atk:L9,w:"Luke's Blaster",def:72,init:[H],re:Array(20).fill(BK)},o);
 const cases=[
+ ['Low Profile sin Cobertura: sin efecto → 4 impactos',Y({}),{hits:4}],
+ ['Concussive sin Cobertura: sin efecto → 4',Y({def:103,wk:'Concussive'}),{hits:4}],
  ['Control: Stormtroopers (sin Low Profile) con Cobertura 2 y dados de cobertura en blanco → 4 impactos',Y({def:103,kwD:['Cover 2']}),{hits:4}],
  ['Low Profile (Scout Troopers 72 Gear 90) con Cobertura 2: 1 bloqueo automático → 3 impactos',Y({kwD:['Cover 2']}),{hits:3}],
  ['Low Profile con Cobertura 2 y todos los dados bloquean → 0',Y({kwD:['Cover 2'],re:Array(20).fill(B)}),{hits:0}],
@@ -24,11 +26,11 @@ const cases=[
  ['Control: sin Low Profile con 1 impacto y Cobertura 2 en blanco → 1',Y({def:103,kwD:['Cover 2'],init:[0.99,0.99,0.99,H]}),{hits:1}],
  ['Concussive del atacante con Cobertura 2 y dados en blanco → +1 impacto = 5',Y({def:103,kwD:['Cover 2'],wk:'Concussive'}),{hits:5}],
  ['Concussive + Low Profile con Cobertura 2: +1 impacto y −1 automático → 4',Y({kwD:['Cover 2'],wk:'Concussive'}),{hits:4}]];
-for(const[nm,o,ex] of cases){const WW=D.units[9].weapons.find(w=>w.n==="Luke's Blaster");const wk0=WW.kw.slice();if(o.wk)WW.kw=wk0.concat(o.wk);const x=run(o);WW.kw=wk0;tick('Q');
+for(const[nm,o,ex] of cases){const WW=D.units[9].weapons.find(w=>w.n==="Luke's Blaster");const wk0=WW.kw.slice();if(o.wk)WW.kw=wk0.concat(o.wk);const KA=D.units[o.atk||RT].kw.slice(),KD=D.units[o.def||ST].kw.slice();const x=run(o);D.units[o.atk||RT].kw=KA;D.units[o.def||ST].kw=KD;WW.kw=wk0;tick('Q');
  if(ex.err){chk(nm+': esperado error '+ex.err+' motor '+JSON.stringify(x.err||'sin error'),x.err===ex.err);continue}
  if(x.err){chk(nm+' '+x.err,false);continue}
  let ok=true;for(const k in ex)if(k==='ok')continue;else if(x[k]!==ex[k])ok=false;chk(nm+': esperado '+JSON.stringify(ex)+' motor '+JSON.stringify({hits:x.hits,crits:x.crits}),ok)}
 D.units[RT].atk_surge=S0[0];D.units[LE].atk_surge=S0[1];
-chk('cobertura '+JSON.stringify(cnt),cnt.Q===7);
+chk('cobertura '+JSON.stringify(cnt),cnt.Q===9);
 console.log('ORÁCULO 631 (Low Profile / Concussive): '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,10).forEach(x=>console.log('  '+x.slice(0,360)));
-console.log('UNVERIFIED: el arnés siempre da Cobertura pesada al defensor (no se puede probar el caso sin Cobertura: Low Profile/Concussive sin efecto), Concussive como arma propia (ninguna unidad lo trae en el JSON: solo keyword inyectada), Low Profile con Rock Hound/Hit the Dirt/Dug In/Lying in Wait, Cobertura por terreno, Concussive con Sharpshooter.');
+console.log('UNVERIFIED: Concussive como arma propia (ninguna unidad lo trae en el JSON: solo keyword inyectada), Low Profile con Rock Hound/Hit the Dirt/Dug In/Lying in Wait, Cobertura por terreno, Concussive con Sharpshooter.');
