@@ -3027,3 +3027,7 @@ UNVERIFIED: Battle-Shaken para Vehicle/unidad de 1 miniatura (herida al inicio d
 ## Oráculo 658 (acciones tras el Rally: Pánico / Suppressed / Droid) — sin fallos
 `audit/oracle658/actions_oracle.js` (301 comprobaciones; barrido de 2 unidades × 6 semillas × 5 fichas × 5 combinaciones Tours/cbonus; esperado calculado fuera del motor con las fichas restantes = fichas − `removed` del evento Rally; cobertura 158 Pánico / 36 Suppressed / 106 normal; MUT=a 100 violaciones; 6 mutaciones de motor detectadas: sin cbonus, Droid pierde acción, `>` en vez de `>=` en Suppressed y en Pánico, Pánico a 1× Coraje, Coraje de carta sin Tours). Panicked → 0 acciones, Suppressed → 1 acción (Droid Trooper no pierde acción), Coraje efectivo = carta+Tours+cbonus.
 UNVERIFIED: Pánico por Commander cercano, Enraged, Indomitable, dados exactos del Rally, Vehicle / Coraje «-».
+
+## Oráculo 659 (Dauntless: Suppressed sin Pánico tras el Rally) — sin fallos
+`audit/oracle659/dauntless_oracle.js` (376 comprobaciones; 3 unidades × 5 semillas × 5 fichas × 5 combinaciones Tours/cbonus; cobertura 56 ofrecidos / 319 no; MUT=a 125 violaciones; 4 mutaciones de motor detectadas: sin cbonus, sin condición de no-Pánico, sin condición Suppressed, sin keyword Dauntless). Esperado calculado fuera del motor con las fichas restantes tras el Rally. Nota: Rebel Pathfinders (Danger Sense 3) abre antes un choice de Danger Sense, por eso el oráculo usa Clan Wren Veterans.
+UNVERIFIED: Compel/Frontline Commander (Dauntless otorgado), efecto del Move gratuito, interacción Danger Sense + Dauntless.
