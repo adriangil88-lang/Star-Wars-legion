@@ -781,7 +781,7 @@ function atkBlocked(D,S,atkId,defId){const A=S.units[atkId],B=S.units[defId];if(
  const PA=S.players[A.owner];if(PA.played!==null&&D.commands[PA.played].name==='The Phantom Menace'&&nM(A))return 'The Phantom Menace: Maul no puede hacer ataques esta Ronda';
  const PB=S.players[B.owner];if(PB.played!==null&&D.commands[PB.played].name==='The Phantom Menace'&&nM(B)&&gapU(D,A,B)>12.001)return 'The Phantom Menace: solo pueden atacar a Maul las unidades enemigas a Range 2';return null}
 // You Hide Your Fear Well: cada vez que una unidad enemiga Suppressed a Range 1 de Seventh Sister gasta Aim para repetir dados, repite 1 dado menos
-function aimPenalty(D,S,atkId){const A=S.units[atkId];if(!A||!(A.tokens.suppression>0))return 0;const Q=S.players[1-A.owner];if(Q.played===null||D.commands[Q.played].name!=='You Hide Your Fear Well')return 0;
+function aimPenalty(D,S,atkId){const A=S.units[atkId];if(!A||!sState(D,S,atkId).sup)return 0;const Q=S.players[1-A.owner];if(Q.played===null||D.commands[Q.played].name!=='You Hide Your Fear Well')return 0;
  return byName(D,S,1-A.owner,'Seventh Sister').some(id=>S.units[id].deployed&&gapU(D,A,S.units[id])<=6.001)?1:0}
 // ---------- Merciless Munitions: fichas de Carga (Arm X / Detonate X) ----------
 const MMN='Merciless Munitions',Los=req('./los.js')||root.Los;

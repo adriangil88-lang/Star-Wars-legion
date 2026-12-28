@@ -648,3 +648,4 @@ cd ../oracle639 && node boring_oracle.js | tail -3
 cd ../oracle640 && node engaged_oracle.js | tail -3
 cd ../oracle641 && node duel_oracle.js | tail -3
 cd ../oracle642 && node phantom_oracle.js | tail -3
+cd ../oracle643 && node atkblock_oracle.js | tail -3
