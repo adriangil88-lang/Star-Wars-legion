@@ -2465,3 +2465,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 109; CRIT con HIT cuenta como solo-CRIT 56; escapar +2 XP 8; nº de dados con +1 de más 224; el Paragon puede ser baja 138; Battle-Shaken repetible 1; tickTraits a 3 partidas 3. js restaurado.
 - UNVERIFIED: War Weary/Resilient/Dedicated/medevac/noCas; Contratiempos de arco repetidos (SB_TWICE); mapeo icono→cara del dado «DEDUCIDO» en data; efectos en partida de los Rasgos.
 - Bugs reales: 1 nuevo (total 115).
+
+## Oráculo 548 (Tours of Duty: opciones del Casualty Check y traducción Register→ejército)
+- `audit/oracle548/toursopt_oracle.js`: A) casualtyCheck con medevac (sin Casualty Check, Dossier intacto), noCas (SURGE no baja: +2 Exp y Setback), Resilient (relanza 1 SURGE con 2+ dados; con 1 dado no actúa), Dedicated to the Cause (hasta 2), War Weary (D.tours.arc_effects: reroll de blancos o +1 dado), con todas las combinaciones de 2 dados y extras conocidos; B) `armyEntries`: cada Commendation/High Commendation «Gana X [y Y].» produce exactamente esas palabras clave (11 + 5 con 2 palabras), ranuras de Advanced Drill/Forward Patrol/Extra Equipment/Flexible Response, Flexible Response X = Personnel impresas + 1, Battle-Fatigue N → `fatigue`=N, Battle-Shaken → `shaken`.
+- Resultado: SIN VIOLACIONES (111 comprobaciones; falso positivo del oráculo corregido: un dossier sin Setbacks tiene 0, no 1).
+- Mutaciones: MUT=a 6; Dedicated relanza 1 → 1; Resilient sin exigir 2 dados → 4; War Weary relanza HIT en vez de blancos → 8; noCas +1 XP → 1; medevac ignorado → 4; Personal Shields sin Shielded → 1; Extra Equipment sin Comms → 1; fatigue fijo a 1 → 1. js restaurado, diff vacío.
+- UNVERIFIED: Resilient/Dedicated con el dado añadido por War Weary (¿cuenta n antes o después?); qué dado relanzar (el motor relanza SURGE, la mejor decisión); Self-Sufficient/Go Where the Money Is/Hopeful/Feats of Valor/Field Modifications; Contratiempos de arco (SB_TWICE).
+- Bugs reales: 0 nuevos (total 115).
