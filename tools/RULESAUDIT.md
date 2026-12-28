@@ -2570,3 +2570,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 5 comprobaciones, SIN VIOLACIONES: Crosshair sola convierte el surge del dado rojo en crítico; otra arma sola no; dos armas en la misma miniatura se rechazan (Arsenal 1). Sin bugs nuevos.
 - Mutaciones: quitar el Critical 1 detectada; `every`→`some` equivalente (una sola arma por miniatura). MUT=a detecta.
 - UNVERIFIED: Precise 1 de Crosshair; Complete the Mission, Death Before Defeat, Rule with Respect, Courageous Counterattack.
+
+## Oráculo 564 (Precise X y fichas de Aim)
+- 13 comprobaciones, SIN VIOLACIONES: cada Aim relanza hasta 2+X dados (tope: tamaño de la reserva) con Imperial Death Troopers (Precise 2), Stormtroopers (Precise 1) y Rebel Troopers (sin Precise); con 1 o 2 Aim (cualquier nº de Aim, 1 evento por ficha), sin Aim no hay relanzado; reserva de 1 miniatura. Sin bugs nuevos.
+- Mutaciones detectadas: quitar Precise; Precise máx 1; máx 1 Aim por ataque. MUT=a detecta.
+- UNVERIFIED: Precise +1 de CONTACT, CONTACT!; Precise de Crosshair; Aim de clones (aimAl); aimPenalty; elección de dados (solo fallos).
