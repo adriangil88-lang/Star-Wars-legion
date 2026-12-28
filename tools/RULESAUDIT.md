@@ -3062,3 +3062,7 @@ UNVERIFIED: efectos de onSuppressed en sí; un evento por acción de ganancia (a
 ## Oráculo 667 (The Jedi Shall Fall) — BUG #140
 `audit/oracle667/jsf_oracle.js` (4 casos; MUT=a detecta; 1 mutación de motor detectada (+1 Dodge de más)). **Bug #140 corregido** (`js/cardcmd.js` `atkMods`): Asajj ganaba 1 Dodge por cada Supresión pedida aunque «no pudiera ser Suprimida» (noSupp); ahora el Dodge = Supresión realmente ganada. Mutaciones equivalentes (no detectables): `dodge+=n` en lugar de `+=g_` y `g_>=0` (addSupp es todo o nada, así que g_ es 0 o n).
 UNVERIFIED: Asajj con Coraje «-» o Vehículo; que se ofrezca la pregunta aunque no pueda ganar Supresión.
+
+## Oráculo 668 (Insolence?! We are Pirates!) — BUG #141 (+#142 por lectura)
+`audit/oracle668/insolence_oracle.js` (5 casos; MUT=a detecta; 2 mutaciones de motor detectadas). **Bug #141 corregido** (`js/cardcmd.js` `atkMods`): «Hondo no está Suprimido» se calculaba solo con el Coraje de la carta + bono, ignorando el Coraje de Tours; ahora usa `sState` (Coraje efectivo). **#142 (por lectura)**: el Surge: Hit solo se concede si Hondo realmente gana la Supresión. Mutación equivalente (no alcanzable con los datos): quitar esa condición, porque noSupp nunca coincide con la carta Insolence.
+UNVERIFIED: Pánico de Hondo, alcance entre peanas, LOS, Hondo atacante.
