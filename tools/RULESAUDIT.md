@@ -3151,3 +3151,7 @@ UNVERIFIED: el motor no endereza de forma genérica las cartas agotadas en la Fa
 ## Oráculo 689 (Twin Blaster Cannons/Missile Pods, enderezado al inicio de Activación) — sin bugs nuevos
 `audit/oracle689/twin_oracle.js` (9 casos: ataque real de un ISP con y sin la mitad de dados (6→3 y 4→2) y con dados IMPARES (5→3, redondeo hacia arriba, con `D` clonado); Plo Koon (Squad Leader), Mission Objective y Force Absorb agotados se enderezan al inicio de la Activación y gastados no). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas (la de floor solo se detecta con dados impares: se añadió ese caso).
 UNVERIFIED: valores de keyword (Critical 2→1) dentro del arma reducida, Gunslinger efectivo, Force Enhanced Defense (requiere Shielded).
+
+## Oráculo 690 (Twin Missile Pods: keywords reducidos) — sin bugs nuevos
+`audit/oracle690/twinkw_oracle.js` (4 casos con `D` clonado y defensor con Armor 1, dados forzados a impacto: red8 Impact 4 → sin la mitad Impact 4, con la mitad red4 Impact 2; impar red5 Impact 3 → red3 Impact 2 (ceil); Impact 1 → Impact 1). SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (no reducir keywords, floor en keywords, floor en dados).
+UNVERIFIED: Gunslinger efectivo, keywords sin número (Fixed: Front), Critical X y Pierce X reducidos, Force Enhanced Defense (Shielded).
