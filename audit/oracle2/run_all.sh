@@ -638,3 +638,4 @@ cd ../oracle629 && node yoda_oracle.js | tail -3
 cd ../oracle630 && node immuneblast_oracle.js | tail -3
 cd ../oracle631 && node lp_oracle.js | tail -3
 cd ../oracle632 && node sharp_oracle.js | tail -3
+cd ../oracle633 && node lw_oracle.js | tail -3
