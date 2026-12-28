@@ -615,3 +615,4 @@ cd ../oracle606 && node boring_oracle.js | tail -3
 cd ../oracle607 && node vaapadred_oracle.js | tail -3
 cd ../oracle608 && node idiot_oracle.js | tail -3
 cd ../oracle609 && node sneaky_oracle.js | tail -3
+cd ../oracle610 && node observation_oracle.js | tail -3
