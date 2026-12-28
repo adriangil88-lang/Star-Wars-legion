@@ -512,3 +512,4 @@ cd ../oracle503 && node mech_oracle.js | tail -3
 cd ../oracle504 && node counterpart_oracle.js | tail -3
 cd ../oracle505 && node orderfilter_oracle.js | tail -3
 cd ../oracle506 && node req_oracle.js | tail -3
+cd ../oracle507 && node names_oracle.js | tail -3
