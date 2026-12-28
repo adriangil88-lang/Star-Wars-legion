@@ -2715,3 +2715,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 9 comprobaciones, SIN VIOLACIONES: Vader (Vader's Lightsaber, Pierce 3, melee) y Kallus (Lethal 1 con Aim 1, a distancia) contra Grievous y Luke Skywalker (Immune: Pierce) → Pierce 0 (también la de Lethal); contra Stormtroopers y Rebel Troopers → Pierce completa (3 / 1). Sin bugs nuevos (fallo inicial del oráculo: Luke también es Immune: Pierce).
 - Mutaciones detectadas: Immune: Pierce desactivado; Immune: Pierce solo en melee. MUT=a (MOD=3) detecta.
 - UNVERIFIED: Immune: Melee Pierce, Impervious, Makashi Mastery, Immune: Pierce vs Pierce de Guardian, Immune: Pierce con Armor.
+
+## Oráculo 593 (Impervious, Immune: Melee Pierce, Duelist)
+- 10 comprobaciones, SIN VIOLACIONES: Vader (Pierce 3 melee) contra Mandalorian Hunter y BX-Series (Impervious) → Pierce 2; contra Kallus (Immune: Melee Pierce) en melee → 0, y Pierce 1 a distancia de Chewbacca contra Kallus se mantiene (1); Chewbacca contra Impervious → 0; Duelist (Wookiee Warriors): con Dodge gastado en melee → 0, sin Dodge → 3, a distancia con Dodge → 1. Sin bugs nuevos.
+- Mutaciones detectadas: Impervious −2; Immune: Melee Pierce también a distancia; Duelist sin exigir Dodge; Duelist también a distancia. MUT=a (MOD=3) detecta.
+- UNVERIFIED: Makashi Mastery (pregunta al jugador), Duelist con defensa roja (Thrawn, Mandalorian Warriors), Impervious con Pierce de Guardian, Impervious/Immune con Armor e Impact, Duelist con Dodge de carta.
