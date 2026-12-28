@@ -3090,3 +3090,7 @@ UNVERIFIED: Force Drain (dados), Whipcord Launcher del aditamento, objetivo con 
 ## Oráculo 674 (Force Drain) — sin bugs nuevos
 `audit/oracle674/forcedrain_oracle.js` (6 casos con `CardFx.effects.upAct` y rnd controlado: 3/2/1/0 hits, crit y surge no cuentan, Pánico → Veneno + cura de 1 Herida (también sin Heridas que quitar), Suprimido sin Pánico → Inmovilización, Vehículo sin Supresión). SIN VIOLACIONES; MUT=a detecta; 5 mutaciones de motor detectadas (crit como hit, 2 Veneno, sin cura, Inmovilización también con Pánico, solo 2 dados).
 UNVERIFIED: objetivo realmente Engaged en partida, inmunidad al Veneno.
+
+## Oráculo 675 (acciones de aditamento con dado rojo) — sin bugs nuevos
+`audit/oracle675/dieacts_oracle.js` (12 casos: Rebel Marksman crit/surge, Stormtrooper Marksman hit/surge, Din's Amban Rifle crit/hit; cada cara; la tabla `on` sale del propio motor vía `ucard` y el esperado del TEXTO de cada carta). SIN VIOLACIONES; MUT=a detecta; 4 mutaciones de motor detectadas (Rebel Marksman con hit, Stormtrooper con crit, dado rojo con 4 hit, sin Supresión). Dado rojo: 5 hit, 1 crit, 1 surge, 1 blank (comprobado en cardfx.js).
+UNVERIFIED: Supresión sobre Vehículo, Herida con varias miniaturas (woundPick), elección Marksman del jugador (pendiente del usuario).
