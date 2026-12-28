@@ -535,3 +535,4 @@ cd ../oracle526 && G=8 node armyvalidate_oracle.js | tail -3
 cd ../oracle527 && G=24 node hand_oracle.js | tail -3
 cd ../oracle528 && G=3 node formats_oracle.js | tail -3
 cd ../oracle529 && node detachment_oracle.js | tail -3
+cd ../oracle530 && node upgrades_oracle.js | tail -3

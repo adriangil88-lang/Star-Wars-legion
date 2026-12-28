@@ -2338,3 +2338,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 3; army.js sin error «Detachment requiere» (línea por nombre) 16; sin exMax 2 (solo P2 de K-2SO la detecta: cobertura X1/X2 = 1 caso); sin `!usedHost.has` (un anfitrión para varios destacamentos) 8. js restaurado, diff vacío.
 - UNVERIFIED: Detachment con icono (Imperial Probe Droid) y BF Blizzard/Remnant no mutados; anfitrión por nombre aproximado; Mandalorian Warriors (Mercenary); X1/X2 solo ejercido con K-2SO (rango Operative máx 1).
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 530 (mejoras en Army.validate: ranuras, repetidas, puntos)
+- `audit/oracle530/upgrades_oracle.js`: ejércitos de 1 unidad con mejoras «genéricas» (sin restr, sin bullet, sin texto de ranuras/«even if»); U1 cap+1 mejoras del tipo → error de ranuras, U2 cap mejoras → sin error, U3 mejora repetida → error, U4 puntos = unidad + mejoras, U5 id inexistente, U6 tipo sin ranura en la unidad → error, U7 retirada.
+- Resultado: SIN VIOLACIONES (CAP=500: 1368 comprobaciones; U1 361, U2 361, U4 361, U3 70, U6 212).
+- Mutaciones: MUT=a 7; army.js `used[t]>cap+1` 161; sin «mejora repetida» 20; sin error «Mejora inexistente» 1. js restaurado, diff vacío.
+- UNVERIFIED: mejoras con restr/bullet (únicas, de facción/unidad) no mutadas; precios especiales (Mandalorian, Jyn, Tenacity); ranuras concedidas por otras mejoras y tours; ejércitos multi-unidad; U3 solo con unidades de ≥2 ranuras del mismo tipo.
+- Bugs reales: 0 nuevos (total 114).
