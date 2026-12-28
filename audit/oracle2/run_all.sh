@@ -538,3 +538,4 @@ cd ../oracle529 && node detachment_oracle.js | tail -3
 cd ../oracle530 && node upgrades_oracle.js | tail -3
 cd ../oracle531 && node restr_oracle.js | tail -3
 cd ../oracle532 && CAP=40 node restr2_oracle.js | tail -3
+cd ../oracle533 && CAP=40 node restr3_oracle.js | tail -3

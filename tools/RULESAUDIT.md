@@ -2359,3 +2359,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 1; army.js regla de rango desactivada 1; regla de tipo desactivada 12; alineamiento no mercenario desactivado 11. js restaurado, diff vacío.
 - UNVERIFIED: restr include faction/title/kw/def/or/aff/override y exclude; combinaciones de varias claves; Battle Forces (alias de tipo/alineamiento mercenario); muestras de rango y ranura (1 caso cada una).
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 533 (restricciones de varias claves AND)
+- `audit/oracle533/restr3_oracle.js`: evalúa cada clave de `restr` por separado (faction, title, kw, def, type, rank, slot, unit, exclude.type); unidad válida cumple todas → sin «no permitida»; unidad que incumple exactamente UNA clave (causa única) → «no permitida».
+- Resultado: SIN VIOLACIONES (CAP=40: 83 comprobaciones; A1 40; A2 42: type 20, faction 13, unit 4, rank 3, slot 1, kw 1).
+- Mutaciones: MUT=a 1; army.js `m.faction` desactivada 13; `m.kw` desactivada 1; `m.unit` desactivada 4. js restaurado, diff vacío.
+- UNVERIFIED: or/aff/override; mejoras con bullet (Shaak Ti, Fox, Wedge…) y excepciones «even if» (Imperial March, Hit the Dirt); title/def/exclude.type sin caso A2 (solo en mejoras con excepción de texto); Mercenary y Battle Forces; kw/slot con 1 caso.
+- Bugs reales: 0 nuevos (total 114).
