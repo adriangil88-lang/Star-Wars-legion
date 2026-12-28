@@ -2927,3 +2927,7 @@ UNVERIFIED: Rock Hound desde otras fuentes de Tours (Condecoración/Contratiempo
 ## Oráculo 635 (fichas de Humo) — sin fallos
 `audit/oracle635/smoke_oracle.js` (16 comprobaciones, 15 casos; MUT=a 5 violaciones; mutaciones de motor: sin el Humo cerca del atacante → 1; sin el Humo cerca del defensor → 2; radio 3 → 2; radio 12 → 1; solo +1 total → 2; Humo también contra Vehículos → 1; todas detectadas): +1 Cobertura por ficha a ≤ Range 1 del defensor Trooper o del atacante Trooper (cada ficha una sola vez), 1 ficha → Cobertura 1 (el surge no bloquea), 2 y 3 fichas → tope 2, fichas lejanas sin efecto, suma con Cover 1 de keyword (=2), Sharpshooter 1 la anula, Unconcerned no la usa, y contra un Vehículo no suma.
 UNVERIFIED: Humo con Rock Hound, colocación de la ficha de Humo por la granada.
+
+## Oráculo 636 (Cobertura por Supresión) — sin fallos
+`audit/oracle636/suppcov_oracle.js` (11 comprobaciones, 10 casos; MUT=a 3 violaciones; mutaciones de motor: umbral estricto (>) → 2; umbral −1 → 1; +2 en vez de +1 → 2; umbral sin cbonus → 1; las otras dos — tope val<3 y val<1 — son equivalentes en el arnés: el tope 2 se aplica después y la Cobertura de terreno previa no existe sin piezas de terreno): Suppressed (Supresión ≥ Coraje+cbonus) da Cobertura 1 a distancia (20 no, 21 sí), se suma a Cover X hasta el tope 2, Sharpshooter 1 la reduce (incluida la combinación 1+1−1, y min(2,3)−1), Unconcerned no se beneficia.
+UNVERIFIED: Suppressed con Coraje «-», Suppressed con Cobertura de terreno previa (val<2), con Humo/Rock Hound.
