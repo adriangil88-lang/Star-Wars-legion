@@ -3106,3 +3106,7 @@ UNVERIFIED: Pirate Captain (unidad Pyke), Emergency Transponder, rango de 12" de
 ## Oráculo 678 (Pirate Captain) — sin bugs nuevos
 `audit/oracle678/pirate_oracle.js` (4 casos: quita 1 Supresión o gana 1 Dodge sobre Pyke Foot Soldiers y Capo; rechazo sobre no-Pyke). SIN VIOLACIONES; MUT=a detecta; mutación de motor (filtro Pyke eliminado) detectada.
 UNVERIFIED: Emergency Transponder (requiere activación desde reserva), rango de Pryce/Shriv/Fox, LOS.
+
+## Oráculo 679 (Whipcord Launcher, aditamento) — sin bugs nuevos
+`audit/oracle679/whipcord_oracle.js` (5 casos: 2 Inmovilización y 2 Supresión sobre Rebel Troopers a 5" y a 5,9", sobre Luke, 0 Supresión sobre Vehículo, rechazo a 9"; acción gratuita: no gasta acciones). SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (rango 12", 1 Inmovilización, Supresión cruda sin addSupp).
+UNVERIFIED: LOS bloqueada, expensión persistente entre Rondas.
