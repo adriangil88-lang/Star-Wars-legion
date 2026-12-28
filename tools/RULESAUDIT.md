@@ -3240,3 +3240,7 @@ UNVERIFIED: Jar'Kai y Duelist con fichas bloqueadas (lockA/lockB), Duelist defen
 **BUG 145**: Lethal X gastaba la ficha de Aim aunque la unidad tuviera fichas bloqueadas (Duel of the Fates / No Escape): faltaba `!lockA` en el bloque de Lethal. Corregido en attack.js.
 SIN VIOLACIONES tras corregir (sin el arreglo 1 violación); MUT=a detecta; mutaciones detectadas: Surge bloqueado, Jar'Kai bloqueado, Marksman bloqueado, Offensive Stance (maxAll), Aim bloqueado; equivalentes: quitar Offensive Stance de maxD (solo se usa cuando maxAll>0).
 UNVERIFIED: defensor bloqueado (lockB: Maul atacando a una unidad suya; no probado, la mutación de dTot no se detecta), No Escape (engagedLock, issuedWith), Standby bloqueado, focusLock (Focused on the Kill), fichas clonadas.
+
+## Oráculo 711 (Duel of the Fates con el DEFENSOR bloqueado: Maul atacando) — sin bugs nuevos
+`audit/oracle711/lockb_oracle.js`: 6 casos con Maul (id 225) como atacante y la carta jugada por su jugador contra una unidad Trooper rebelde en contacto: sin carta el defensor gasta 2 Dodge o 2 fichas Surge; con Duel of the Fates no puede gastar Dodge (ni con respuesta inválida, ni con Outmaneuver) ni fichas Surge. SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (lockB en Dodge, lockB en Surge, lockB=false); 1 equivalente (la negación de lockB cuando el atacante no está bloqueado).
+UNVERIFIED: No Escape (engagedLock, issuedWith), Standby bloqueado, focusLock (Focused on the Kill), fichas bloqueadas en unidades clonadas aliadas, Guardian/Deflect con fichas.
