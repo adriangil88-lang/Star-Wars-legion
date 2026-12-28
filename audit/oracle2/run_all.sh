@@ -690,3 +690,4 @@ cd ../oracle681 && node issued_oracle.js | tail -3
 cd ../oracle682 && node wld_oracle.js | tail -3
 cd ../oracle683 && node wldfx_oracle.js | tail -3
 cd ../oracle684 && node transponder_oracle.js | tail -3
+cd ../oracle685 && node startact_oracle.js | tail -3
