@@ -2600,3 +2600,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 13 comprobaciones, SIN VIOLACIONES: Han Solo (Pierce 2), Moff Gideon e Iden Versio (Pierce 1) contra Bo-Katan Kryze y Mandalorian Resistance (Impervious: Pierce −1, mín. 0), Luke Skywalker (Immune: Pierce: 0) y Rebel Troopers (control). Heridas = min(impactos, Pierce efectivo). Sin bugs nuevos (coincide con el texto de la FAQ).
 - Mutaciones detectadas: Impervious sin efecto; Immune: Pierce sin efecto. MUT=a detecta.
 - UNVERIFIED: Makashi Mastery, Immune: Melee Pierce, Duelist+Dodge, Guardian X con Pierce, Impervious con Lethal.
+
+## Oráculo 570 (Primitive contra Armor)
+- 8 comprobaciones, SIN VIOLACIONES: con dados forzados a crítico, el arma Primitive de Wicket los convierte en impactos y Armor 2 (X-34 Landspeeder, AT-RT) los cancela; Iden Versio (sin Primitive) hace tantas heridas como críticos; sin Armor (Rebel Troopers) ambos hacen tantas heridas como dados. Sin bugs nuevos.
+- Mutaciones detectadas: Primitive anulada; Armor cancelando también críticos. MUT=a detecta.
+- UNVERIFIED: Primitive con Impact, Ram X, Weak Point, escudos.

@@ -575,3 +575,4 @@ cd ../oracle566 && node pierce_oracle.js | tail -3
 cd ../oracle567 && node armor_oracle.js | tail -3
 cd ../oracle568 && node dodgesurge_oracle.js | tail -3
 cd ../oracle569 && node impervious_oracle.js | tail -3
+cd ../oracle570 && node primitive_oracle.js | tail -3
