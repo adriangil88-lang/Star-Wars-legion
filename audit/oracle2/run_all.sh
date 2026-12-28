@@ -685,3 +685,4 @@ cd ../oracle676 && node banepadme_oracle.js | tail -3
 cd ../oracle677 && node allyacts_oracle.js | tail -3
 cd ../oracle678 && node pirate_oracle.js | tail -3
 cd ../oracle679 && node whipcord_oracle.js | tail -3
+cd ../oracle680 && node master_oracle.js | tail -3

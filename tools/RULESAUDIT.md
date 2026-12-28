@@ -3110,3 +3110,7 @@ UNVERIFIED: Emergency Transponder (requiere activación desde reserva), rango de
 ## Oráculo 679 (Whipcord Launcher, aditamento) — sin bugs nuevos
 `audit/oracle679/whipcord_oracle.js` (5 casos: 2 Inmovilización y 2 Supresión sobre Rebel Troopers a 5" y a 5,9", sobre Luke, 0 Supresión sobre Vehículo, rechazo a 9"; acción gratuita: no gasta acciones). SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (rango 12", 1 Inmovilización, Supresión cruda sin addSupp).
 UNVERIFIED: LOS bloqueada, expensión persistente entre Rondas.
+
+## Oráculo 680 (Master Of Evil) — sin bugs nuevos
+`audit/oracle680/master_oracle.js` (6 casos: Vader gana 1 Dodge al revelar; no hay Supresión antes de su Activación; al inicio de su próxima Activación cada Trooper enemigo a Range 2 (~5", ~9") gana 3 Supresión, a ~16" 0, Vehículo 0, aliado 0; solo dispara una vez; no dispara con la Activación de otra unidad). SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (d:6, 2 fichas, own:1). Mutación equivalente documentada: quitar `only:'trooper'` (addSupp ya excluye Vehículos, todos con Coraje «-»).
+UNVERIFIED: LOS no requerida (texto), Vader Operative 107, Vader derrotado antes de su Activación.
