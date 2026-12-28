@@ -507,3 +507,4 @@ cd ../oracle498 && node miniup_oracle.js | tail -3
 cd ../oracle499 && node squadcoh_oracle.js | tail -3
 cd ../oracle500 && node transport_oracle.js | tail -3
 cd ../oracle501 && node tough_oracle.js | tail -3
+cd ../oracle502 && node squadtoo_oracle.js | tail -3

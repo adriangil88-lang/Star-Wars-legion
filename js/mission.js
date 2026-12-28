@@ -44,6 +44,8 @@ function panicked(D,u,S){ // atajo exacto: el Coraje efectivo solo sube respecto
  const c0=(u.courDash?'-':cbase(D,u));if(c0===null||c0===undefined||c0===''||c0==='-')return false;if(u.tokens.suppression<2*(c0+(u.cbonus||0)))return false;
  const c=panicCourage(D,u,S);return c!==null&&u.tokens.suppression>=2*c}
 function leaderShape(D,u){const i=u.minis.findIndex(m=>!m.dead);if(i<0)return null;const m=u.minis[i];return Geo.baseShape(Geo.baseKey(D.units[u.def]),m.x,m.y,m.ang)}
+// FAQ: I'm Part of the Squad Too -> el líder Contesta a Range 1 en lugar de Half-Range (solo mientras la miniatura de la mejora siga viva, como Counterpart)
+function squadToo(D,u){return (u.upgrades||[]).some(i=>{const x=D.upgrades[i];if(!x||!/I.m Part of the Squad Too/i.test(x.txt||''))return false;if(u.upx&&u.upx[x.name]==='D')return false;if((/Add \d+ /.test(x.txt||'')||x.cpw)&&!u.minis.some(m=>m.up===i&&!m.dead))return false;return true})}
 // unidades que Contestan una POI (líder a <= Half-Range y no Panicked)
 function contesting(D,S,poi){const res=[[],[]];
  for(const id in S.units){const u=S.units[id];if(!u.deployed||u.defeated||panicked(D,u,S)||(!u.incogLost&&((D.units[u.def].kw||[]).concat(u.kwAdd||[])).some(k=>/^Incognito$/.test(k))))continue;const sh=leaderShape(D,u);if(!sh)continue;
@@ -55,7 +57,7 @@ function contesting(D,S,poi){const res=[[],[]];
    if(Geo.gap(sh,{t:'c',x:poi.x,y:poi.y,r:POI_R})>12.001)continue;
    const At=(typeof require!=='undefined')?require('./attack.js'):root.Attack;const li=u.minis.findIndex(x=>!x.dead);const lm=At.miniShape(D,u,li);const W=At.worldOf(D,S);
    if(Los.hasLOS(lm,{shape:{t:'c',x:poi.x,y:poi.y,r:POI_R},x:poi.x,y:poi.y},W))res[u.owner].push(id);continue}
-  if(Geo.gap(sh,{t:'c',x:poi.x,y:poi.y,r:POI_R})<=Geo.HALF+0.001)res[u.owner].push(id)}
+  if(Geo.gap(sh,{t:'c',x:poi.x,y:poi.y,r:POI_R})<=(squadToo(D,u)?Geo.SEG:Geo.HALF)+0.001)res[u.owner].push(id)}
  return res}
 const securedBy=c=>c[0].length>c[1].length?0:c[1].length>c[0].length?1:null;
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
