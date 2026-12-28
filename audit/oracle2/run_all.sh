@@ -668,3 +668,4 @@ cd ../oracle659 && node dauntless_oracle.js | tail -3
 cd ../oracle660 && node nosupp_oracle.js | tail -3
 cd ../oracle661 && node terror_oracle.js | tail -3
 cd ../oracle662 && node guardsupp_oracle.js | tail -3
+cd ../oracle663 && node selfsupp_oracle.js | tail -3
