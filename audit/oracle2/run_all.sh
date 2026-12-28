@@ -710,3 +710,4 @@ cd ../oracle701 && node def_oracle.js | tail -3
 cd ../oracle702 && node reroll_oracle.js | tail -3
 cd ../oracle703 && node cancel_oracle.js | tail -3
 cd ../oracle704 && node aim_oracle.js | tail -3
+cd ../oracle705 && node obs_oracle.js | tail -3
