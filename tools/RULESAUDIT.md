@@ -2560,3 +2560,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 11 comprobaciones, SIN VIOLACIONES: Enhanced Combat Subroutines (Super Tactical Command Droid) da Lethal 1 (con Aim gasta 1 y suma Pierce; sin Aim o con la mejora destruida no) e IG-100 MagnaGuard Pilot (TSMEU-6 Wheel Bikes) da Scatter a distancia (scatterOk contra Trooper pequeño; no contra Vehículo). Controles negativos incluidos. Sin bugs nuevos.
 - Mutaciones detectadas: quitar Lethal 1 de ECS; desactivar Scatter de IG-100. MUT=a detecta.
 - UNVERIFIED: High-Speed Tracking (no hay unidad Flying Vehicle en data), Master Duelist / Jedi Guardian (melee), Complete the Mission, Reluctant Hero.
+
+## Oráculo 562 (Reluctant Hero: Critical por fichas de Supresión)
+- 7 comprobaciones, SIN VIOLACIONES: con dados forzados (3 surges) los críticos = min(Supresión, 3) y el resto de surges pasan a hit; sin la mejora, destruida o con 0 Supresión, 0 críticos. Sin bugs nuevos.
+- Mutaciones detectadas: Critical fijo 1; conversión de Critical desactivada. MUT=a detecta.
+- UNVERIFIED: «1 of its Attack Pools» con varias reservas; Master Duelist / Jedi Guardian (Jedi Knight sin armas en data), Complete the Mission, High-Speed Tracking.

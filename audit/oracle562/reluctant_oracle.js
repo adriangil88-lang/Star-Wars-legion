@@ -1,0 +1,16 @@
+// ORÁCULO 562: Reluctant Hero (Rebel Agent, mejora 258): «1 of its Attack Pools gains Critical 1 for each Suppression token it has» → los surges de la reserva se convierten en crítico hasta tantos como fichas de Supresión (Critical X convierte X surges en críticos ANTES de aplicar el surge del atacante: hit). Dados forzados (negro surge 0.55, blancos surge 0.3) para ver hits/crits en el evento afterSurge; sin la mejora, con la mejora destruida (upx D) o con 0 Supresión no hay críticos; sin ataque a distancia no se comprueba (arma melee: UNVERIFIED).
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),At=require(J+'attack.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const AG=D.units.findIndex(u=>u.name==='Rebel Agent'&&u.img&&!u.dup_of),ST=D.units.findIndex(u=>u.name==='Stormtroopers'&&u.img&&!u.dup_of),RH=D.upgrades.findIndex(u=>u.name==='Reluctant Hero');
+const seq=v=>{let i=0;return()=>i<v.length?v[i++]:0.99};
+function run(sup,has,dead){const S=E.newGame(D,[{faction:'Rebel',units:[{id:AG}],hand:[]},{faction:'Empire',units:[{id:ST}],hand:[]}],777);const[a,b]=Object.keys(S.units);S.units[a].deployed=S.units[b].deployed=true;S.terrain=[];S.units[a].minis.forEach((m,i)=>{m.x=10;m.y=6+i*1.2});S.units[b].minis.forEach((m,i)=>{m.x=18;m.y=7+i*1.5});
+ if(has)S.units[a].upgrades=[RH];if(dead)S.units[a].upx={'Reluctant Hero':'D'};S.units[a].tokens.suppression=sup;S.round=1;S.cur={uid:a,actions:2,done:[]};
+ const po=At.poolOptions(D,S,a,b);const ch=po.eligible.filter(e=>e.weapons.length).map(e=>({mini:e.mini,weapon:e.weapons.find(w=>D.units[AG].weapons[w].rng!=='melee')})).filter(c=>c.weapon!==undefined);
+ try{const r=At.resolve(D,S,seq([0.55,0.3,0.3]),a,b,ch,{noAsk:true,autoWound:true});const rl=r.events.find(e=>e.t==='roll');const af=r.events.find(e=>e.t==='afterSurge');return{n:rl&&rl.col.length,cols:rl&&rl.col.join(','),af,err:r.error}}catch(e){return{err:String(e)}}}
+for(const [sup,has,dead] of [[0,true,false],[1,true,false],[2,true,false],[3,true,false],[2,false,false],[2,true,true]]){const x=run(sup,has,dead);tick('R');
+ if(!x.af){chk('Reluctant Hero sup='+sup+' mejora='+has+' destruida='+dead+': hay afterSurge ('+x.err+')',false);continue}
+ const exp=has&&!dead?Math.min(sup,3):0;chk('Reluctant Hero sup='+sup+' mejora='+has+' destruida='+dead+': críticos='+exp+' (dados '+x.cols+'; hay '+x.af.crits+'/hits '+x.af.hits+')',x.n===3&&x.af.crits===exp&&x.af.hits===3-exp)}
+chk('cobertura R='+cnt.R,cnt.R>=6);
+console.log('ORÁCULO 562 (Reluctant Hero: Critical = fichas de Supresión antes del surge de ataque): '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,10).forEach(x=>console.log('  '+x.slice(0,300)));
+console.log('UNVERIFIED: «1 of its Attack Pools» con varias reservas (la implementación aplica a la reserva única); Master Duelist, Jedi Guardian (melee, Jedi Knight sin armas en data), Complete the Mission, High-Speed Tracking; efecto con la mejora y Suppression al atacar en melee');
