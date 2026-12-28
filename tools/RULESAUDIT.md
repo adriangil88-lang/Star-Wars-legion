@@ -3114,3 +3114,7 @@ UNVERIFIED: LOS bloqueada, expensión persistente entre Rondas.
 ## Oráculo 680 (Master Of Evil) — sin bugs nuevos
 `audit/oracle680/master_oracle.js` (6 casos: Vader gana 1 Dodge al revelar; no hay Supresión antes de su Activación; al inicio de su próxima Activación cada Trooper enemigo a Range 2 (~5", ~9") gana 3 Supresión, a ~16" 0, Vehículo 0, aliado 0; solo dispara una vez; no dispara con la Activación de otra unidad). SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (d:6, 2 fichas, own:1). Mutación equivalente documentada: quitar `only:'trooper'` (addSupp ya excluye Vehículos, todos con Coraje «-»).
 UNVERIFIED: LOS no requerida (texto), Vader Operative 107, Vader derrotado antes de su Activación.
+
+## Oráculo 681 (Covert Observation, Marked For Elimination, Blast Off!) — sin bugs nuevos
+`audit/oracle681/issued_oracle.js` (8 casos con `CC.onIssue`: Covert Observation 1 Supresión a cada unidad enemiga con Orden (Vehículo 0, sin carta rival 0); Marked For Elimination Gar Saxon 2 Aim, candidatos = enemigos Commander/Operative, elegido gana 4 Observation y 2 Supresión, otra unidad sin efecto; Blast Off! R2-D2 1 Dodge y 1 Supresión, otra unidad 0). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas.
+UNVERIFIED: Covert Observation con Órdenes de keywords (Coordinate/Direct), Gar Saxon 226, R2-D2 150, Jump 1/Disengage/Speed de Blast Off!.
