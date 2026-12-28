@@ -566,3 +566,4 @@ cd ../oracle557 && node tfxparagon_oracle.js | tail -3
 cd ../oracle558 && node tfxassets_oracle.js | tail -3
 cd ../oracle559 && node toursuses_oracle.js | tail -3
 cd ../oracle560 && node kwpush_oracle.js | tail -3
+cd ../oracle561 && node kweffect_oracle.js | tail -3

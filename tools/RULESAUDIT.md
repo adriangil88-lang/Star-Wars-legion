@@ -2555,3 +2555,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 22 comprobaciones, SIN VIOLACIONES. Cada `kws.push('X')` de resolve() tiene un consumidor posterior sobre `kws` (Critical, Lethal, Scatter, Ram, Pierce, Blast, Suppressive, Impact…) o aplica a mano `upgrade(colors,…)` si buildPool la consume sobre `wk` (Anti-Materiel, Anti-Personnel, Assault, Sniper Team). Special Munitions, Tank Hunting Munitions y Overcharged Blaster Packs verificados. Sin bugs nuevos (tras #117 no queda otro caso del patrón).
 - Mutaciones detectadas: quitar el upgrade de Special Munitions; empuje sin consumidor. MUT=a detecta.
 - UNVERIFIED: efecto numérico de cada palabra clave añadida; empujes con nombre dinámico (kws.push(k), kws.push(...m.kws)) no analizables estáticamente.
+
+## Oráculo 561 (efecto numérico de palabras clave añadidas tras buildPool)
+- 11 comprobaciones, SIN VIOLACIONES: Enhanced Combat Subroutines (Super Tactical Command Droid) da Lethal 1 (con Aim gasta 1 y suma Pierce; sin Aim o con la mejora destruida no) e IG-100 MagnaGuard Pilot (TSMEU-6 Wheel Bikes) da Scatter a distancia (scatterOk contra Trooper pequeño; no contra Vehículo). Controles negativos incluidos. Sin bugs nuevos.
+- Mutaciones detectadas: quitar Lethal 1 de ECS; desactivar Scatter de IG-100. MUT=a detecta.
+- UNVERIFIED: High-Speed Tracking (no hay unidad Flying Vehicle en data), Master Duelist / Jedi Guardian (melee), Complete the Mission, Reluctant Hero.
