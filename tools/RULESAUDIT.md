@@ -3066,3 +3066,7 @@ UNVERIFIED: Asajj con Coraje «-» o Vehículo; que se ofrezca la pregunta aunqu
 ## Oráculo 668 (Insolence?! We are Pirates!) — BUG #141 (+#142 por lectura)
 `audit/oracle668/insolence_oracle.js` (5 casos; MUT=a detecta; 2 mutaciones de motor detectadas). **Bug #141 corregido** (`js/cardcmd.js` `atkMods`): «Hondo no está Suprimido» se calculaba solo con el Coraje de la carta + bono, ignorando el Coraje de Tours; ahora usa `sState` (Coraje efectivo). **#142 (por lectura)**: el Surge: Hit solo se concede si Hondo realmente gana la Supresión. Mutación equivalente (no alcanzable con los datos): quitar esa condición, porque noSupp nunca coincide con la carta Insolence.
 UNVERIFIED: Pánico de Hondo, alcance entre peanas, LOS, Hondo atacante.
+
+## Oráculo 669 (atkMods: dados añadidos por cartas de mando) — sin bugs nuevos
+`audit/oracle669/atkmods_oracle.js` (16 casos: I Am No Jedi, You Underestimate My Power, Rule with Respect, We Are Mandalorians, Call Me Captain; esperado a mano del texto de cada carta). SIN VIOLACIONES; MUT=a detecta; 7 mutaciones de motor detectadas (máx 3→4, máx 5→6, 6→5 dados, Range 1→2, sin límite de una vez por Activación, Rule with Respect cuerpo a cuerpo, Mandalorian sin Range). Barrido «Coraje a mano»: todas las comprobaciones de Suprimido en js/ usan courOf/cbase (incluye Tours) tras el arreglo #141: sin más casos.
+UNVERIFIED: Let the Executions Begin (Poggle), Bring It Down / Combined Arms / Ruthless Tactics, alcance entre peanas exacto, LOS bloqueada.

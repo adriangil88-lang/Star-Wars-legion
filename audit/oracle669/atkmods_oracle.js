@@ -1,0 +1,23 @@
+// ORÁCULO 669: dados añadidos por cartas de mando en Form Attack Pool (CardCmd.atkMods): I Am No Jedi (1 blanco por Dodge, máx 3), You Underestimate My Power (6 blancos si el defensor tiene Orden boca abajo), Rule with Respect (1 negro, Boba con Orden boca arriba, Range 1 y LOS, no cuerpo a cuerpo), We Are Mandalorians (X negros, X = Supresión de otras Mandalorian aliadas a Range 2, máx 5), Call Me Captain (3 rojos una vez por Activación). Esperado calculado a mano del texto de cada carta. Plantilla 668.
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),CC=require(J+'cardcmd.js'),CX=require(J+'cardfx.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const CI=n=>D.commands.findIndex(c=>c.name===n);
+function setup(card,fac,mine,theirs,o){const S=E.newGame(D,[{faction:fac,units:mine.map(id=>({id})),hand:[CI(card)]},{faction:'Empire',units:theirs.map(id=>({id})),hand:[]}],5);
+ for(const id of Object.keys(S.units))S.units[id].deployed=true;S.players[0].played=CI(card);S.round=1;return S}
+function place(S,id,x,y,ang){S.units[id].minis.forEach((m,i)=>{m.x=x;m.y=y+i*1.5;m.ang=ang||0})}
+function mods(S,a,t,melee,ask){CX.setD(D);const ev=[];const r=CC.atkMods(D,S,a,t,{melee:!!melee},ev,ask||((k,o)=>o[0]));return r}
+const cn=(r,c)=>(r&&r.add||[]).filter(x=>x===c).length;
+// I Am No Jedi
+for(const[d,ex] of [[0,0],[1,1],[3,3],[5,3]]){tick('Q');const S=setup('I Am No Jedi','Republic',[116],[103]);const[a]=S.players[0].units,[t]=S.players[1].units;place(S,a,30,30);place(S,t,40,30,Math.PI);S.units[a].tokens.dodge=d;chk('I Am No Jedi con '+d+' Dodge: '+ex+' blancos, motor '+cn(mods(S,a,t),'white'),cn(mods(S,a,t),'white')===ex)}
+// You Underestimate My Power
+for(const[nm,ord,ex] of [['defensor con Orden boca abajo',{rank:'Corps',faceup:false},6],['con Orden boca arriba',{rank:'Corps',faceup:true},0],['sin Orden',null,0]]){tick('Q');const S=setup('You Underestimate My Power','Republic',[157],[103]);const[a]=S.players[0].units,[t]=S.players[1].units;place(S,a,30,30);place(S,t,40,30,Math.PI);S.units[t].order=ord;const r=mods(S,a,t);chk('You Underestimate My Power '+nm+': '+ex+' blancos, motor '+cn(r,'white'),cn(r,'white')===ex)}
+// Rule with Respect: Boba(53 Rebel) + aliado Rebel Troopers(47)
+for(const[nm,dx,fu,mel,ex] of [['aliado a ~4" de Boba, Orden boca arriba',4,true,false,1],['aliado a ~9" (fuera de Range 1)',9,true,false,0],['Boba con Orden boca abajo',4,false,false,0],['ataque cuerpo a cuerpo',4,true,true,0]]){tick('Q');const S=setup('Rule with Respect','Rebel',[53,47],[103]);const[b,a]=S.players[0].units,[t]=S.players[1].units;place(S,b,30,30);place(S,a,30+dx,30);place(S,t,30+dx+8,30,Math.PI);S.units[b].order={rank:'Operative',faceup:fu};const r=mods(S,a,t,mel);chk('Rule with Respect '+nm+': '+ex+' negros, motor '+cn(r,'black'),cn(r,'black')===ex)}
+// We Are Mandalorians (Mercenary): atacante 223, otras 233 y 214
+for(const[nm,s1,s2,d2,ex] of [['3+4 Supresión (máx 5)',3,4,4,5],['1+1',1,1,4,2],['una de ellas a ~18" (fuera de Range 2)',3,4,18,3],['sin Supresión',0,0,4,0]]){tick('Q');const S=setup('We Are Mandalorians','Mercenary',[223,233,214],[103]);const[a,m1,m2]=S.players[0].units,[t]=S.players[1].units;place(S,a,30,30);place(S,m1,34,30);place(S,m2,30+d2,34);place(S,t,45,30,Math.PI);S.units[m1].tokens.suppression=s1;S.units[m2].tokens.suppression=s2;S.cmdDyn=[{card:'We Are Mandalorians',p:0,issued:[a]}];const r=mods(S,a,t);chk('We Are Mandalorians '+nm+': '+ex+' negros, motor '+cn(r,'black'),cn(r,'black')===ex)}
+// Call Me Captain
+{tick('Q');const S=setup('Call Me Captain','Republic',[132,116],[103]);const[rx,a]=S.players[0].units,[t]=S.players[1].units;place(S,rx,30,30);place(S,a,33,36);place(S,t,40,33,Math.PI);S.units[rx].order={rank:'Commander',faceup:true};S.cur={uid:a,actions:2,done:[]};const r1=mods(S,a,t),r2=mods(S,a,t);chk('Call Me Captain: 1.er ataque 3 rojos, 2.º de la misma Activación 0: motor '+cn(r1,'red')+'/'+cn(r2,'red'),cn(r1,'red')===3&&cn(r2,'red')===0)}
+chk('cobertura '+JSON.stringify(cnt),cnt.Q===4+3+4+4+1);
+console.log('ORÁCULO 669 (atkMods: dados añadidos): '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,10).forEach(x=>console.log('  '+x.slice(0,300)));
+console.log('UNVERIFIED: Let the Executions Begin (Poggle), Bring It Down/Combined Arms/Ruthless Tactics, alcance entre peanas, LOS bloqueada.');
