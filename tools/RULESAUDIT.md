@@ -2366,3 +2366,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 1; army.js `m.faction` desactivada 13; `m.kw` desactivada 1; `m.unit` desactivada 4. js restaurado, diff vacío.
 - UNVERIFIED: or/aff/override; mejoras con bullet (Shaak Ti, Fox, Wedge…) y excepciones «even if» (Imperial March, Hit the Dirt); title/def/exclude.type sin caso A2 (solo en mejoras con excepción de texto); Mercenary y Battle Forces; kw/slot con 1 caso.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 534 (Battle Forces: unidades y rangos)
+- `audit/oracle534/bf_oracle.js`: para 11 BF no mercenarias (212, 501, blizzard, echo, expdroids, remnant, rrf, sepinv, stormbn, tempest, wookiee) en standard y skirmish: base mínima desde `units_en` + `ranks_std/ranks_skirmish` (P1 válida), B1 unidad ajena a la BF → error, B2 máximo de rango +1 → «Rango X», B3 sin un rango con mínimo → «Rango X».
+- Resultado: SIN VIOLACIONES (85 comprobaciones; 21 bases; B1/B2/B3 21 cada una; 1 sin base: wookiee/skirmish por «mínimo 2 Wookiee Warriors»). Falsos positivos: unidades de rango distinto a su clave, BF con cmdop (hay que añadir 1 Commander), Detachment (exMax) en los conteos de rango, facción de la copia (AT-RT Rebel vs Republic).
+- Mutaciones: MUT=a 1; army.js error «no está permitida en la Battle Force» desactivado 2; `bf.ranks_std` forzado también en skirmish 2. Mutar `bfAllows` es equivalente para validate (solo lo usa el constructor; `bf.test.js` ya cruza ambos). js restaurado, diff vacío.
+- UNVERIFIED: BF mercenarias (mando/ohnaka/shadow), custclone, a224, irreg, brighttree; reglas especiales de BF (Special Issue, Flexible Response, cmdop con máximo combinado, remnant «máx 1 Stormtroopers»); fliers_en; Recon por BF.
+- Bugs reales: 0 nuevos (total 114).
