@@ -3330,3 +3330,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 9 casos con ataque real: Saber Throw (Jedi Knight, Obi-Wan: dados = mitad redondeando arriba del arma Melee elegida por color; la reserva gana sus keywords: Pierce 1, Critical 2; sin armas Melee → error; solo candidatas Melee) y Master Duelist (armas Melee ganan Critical 1, no las de distancia, no sin la mejora; se suma a Critical del arma).
 - Bugs reales: 0. `MUT=a` y 7 mutaciones del motor detectadas.
 - UNVERIFIED: Saber Throw con 2+ armas Melee (elección entre ellas), Master Duelist con Block/Outmaneuver (lo cubre el oráculo del lote 74), tope por LOS.
+
+## Oráculo 729 (reserva de ataque: Frenzied Gunner, Battlemind, On the Hunt, Guild Member, "Bounty" Programming)
+- 20 casos con ataque real: Frenzied Gunner (dado rojo de defensa: blank→+1 blanco, block→+1 negro, surge→+1 rojo; solo a distancia; opcional), Battlemind (agotar y mejorar 2 dados; «no» no agota), On the Hunt (Aim si el defensor Trooper tiene heridas), Guild Member (atacante: +1 Aim contra Bounty; defensor: +1 Esquiva contra atacante con Bounty), "Bounty" Programming (Corps con Bounty → Pierce 1; Special Forces → Suppressive; sin Bounty nada).
+- Bugs reales: 0. `MUT=a` y 11 mutaciones del motor detectadas.
+- UNVERIFIED: Battlemind de un Trooper aliado a Range 1, Battlemind cancelado (annulCheck), tope por LOS.

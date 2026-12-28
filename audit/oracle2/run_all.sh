@@ -734,3 +734,4 @@ cd ../oracle725 && node eff_oracle.js | tail -3
 cd ../oracle726 && node deflect_oracle.js | tail -3
 cd ../oracle727 && node hand_oracle.js | tail -3
 cd ../oracle728 && node saber_oracle.js | tail -3
+cd ../oracle729 && node pool_oracle.js | tail -3
