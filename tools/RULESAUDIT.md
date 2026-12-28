@@ -2443,3 +2443,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 22; Downtrodden contado por tarjeta en vez de por N 8; Paragon = primer añadido 20; reassign del Paragon permitido 8; Active Recruiting +100 8; validateArmy sin Paragon 4; facción sin comprobar 4; nombre solo al Paragon 4. js restaurado, diff vacío.
 - UNVERIFIED: otras peticiones de ayuda (medical_supplies, strategic_asset, special_training, supplies_provisions, reinforcements: parcial en 21/42/261); `costPlus` de Activos; Dossiers `free` de la interfaz; Paragon tras Casualty.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 545 (Tours of Duty: peticiones de ayuda — Medical Supplies, Special Training, Strategic Asset, Reinforcements, Supplies and Provisions)
+- `audit/oracle545/toursaid_oracle.js` (dados forzados BLOCK / sin BLOCK): M Medical Supplies (coste = max(1,VR) SP, quita 1 instancia, un dado rojo por Setback restante y cada BLOCK quita 1 más; sin Setbacks o sin SP no hace nada ni cobra); T Special Training (1 SP, solo con VR máx alcanzado, tope VR5, +1 VR máx, una vez por sesión, 3 facciones × Corps/Commander/Operative); S Strategic Asset (8 Activos con su coste de `data.tours.strategic_assets`, máx 1 en el Register y 2 para Request Assistance/Requisition Special Equipment, costPlus, sin SP nada, Activo inexistente); P Reinforcements (coste max(1,VR), solo Heavy Weapon/Personnel) y Supplies and Provisions (1 SP, 0 con ctx.free, nunca HW/Personnel).
+- Resultado: SIN VIOLACIONES (151 comprobaciones).
+- Mutaciones: MUT=a 11; coste de Medical siempre 1 → 12; solo el 1.er dado cuenta → 8; tope VR5 con `>5` → 3; sin exigir VR máx → 6; 3 copias de Assistance → 2; costPlus ignorado → 8; Reinforcements 1 SP fijo → 8; Supplies sin ctx.free → 2. js restaurado, diff vacío.
+- UNVERIFIED: efectos en partida de los Strategic Assets; el registro `used` por secuencia lo lleva la UI; `ctx.setback` con índice elegido; una sola facción/rango en Medical/Reinforcements.
+- Bugs reales: 0 nuevos (total 114).
