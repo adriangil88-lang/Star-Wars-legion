@@ -3122,3 +3122,8 @@ UNVERIFIED: Covert Observation con Órdenes de keywords (Coordinate/Direct), Gar
 ## Oráculo 682 (Wookiee Life Debt) — sin bugs nuevos
 `audit/oracle682/wld_oracle.js` (9 casos con `CC.wldAsk`: Han & Chewie objetivo gana 1 Supresión y Armor 1; Luke/Leia a Range 1 de Han & Chewie ganan 1 Supresión y Armor 1 y Han & Chewie Guardian 2; Luke a ~12", otras unidades, sin Chewbacca en el campo, sin la carta: sin pregunta; respuesta «no»: nada). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas.
 UNVERIFIED: limpieza real de Armor/Guardian tras el ataque (wldClean no exportado), Chewbacca como mejora, Han & Chewie con Coraje «-», efecto real de Armor 1/Guardian 2 en la tirada.
+
+## Oráculo 683 (efectos reales de Wookiee Life Debt) — sin bugs nuevos
+`audit/oracle683/wldfx_oracle.js` (5 casos: tras aceptar, Luke Armor 1 y Han & Chewie Guardian 2; `tokWatch` limpia los temporales; en 40 semillas pareadas Armor 1 nunca aumenta las Heridas y las reduce en algún caso; un ataque real a Luke con la carta jugada dispara WLD una vez y Luke gana Supresión). SIN VIOLACIONES; MUT=a detecta; 4 mutaciones de motor detectadas (sin limpieza, Armor sin registrar, Armor ignorado en attack.js, sin wldAsk en el ataque).
+Nota de diseño: Armor se aplica antes que Guardian (si Armor cancela el impacto, Guardian no actúa); la comparación pareada se aísla de Guardian (Han/Chewbacca no desplegados) para no mezclar efectos.
+UNVERIFIED: Guardian 2 de Han & Chewie efectivo en At.resolve con la carta (solo se comprueba el keyword y el evento), Armor con Pierce, limpieza si el ataque no llega a resolverse.
