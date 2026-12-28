@@ -2345,3 +2345,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 7; army.js `used[t]>cap+1` 161; sin «mejora repetida» 20; sin error «Mejora inexistente» 1. js restaurado, diff vacío.
 - UNVERIFIED: mejoras con restr/bullet (únicas, de facción/unidad) no mutadas; precios especiales (Mandalorian, Jyn, Tenacity); ranuras concedidas por otras mejoras y tours; ejércitos multi-unidad; U3 solo con unidades de ≥2 ranuras del mismo tipo.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 531 (mejoras con restr include.unit y bullets)
+- `audit/oracle531/restr_oracle.js`: A1 mejora con `restr.include.unit` en unidad de la lista → sin «no permitida»; A2 en unidad fuera de la lista (con ranura del tipo) → «no permitida»; B1–B4 mejoras genéricas con bullet: • en 2 unidades → «única», •• en 3 → «limitada», •• en 2 y • en 1 sin error; B5/B6 igual para mejoras de unidad con bullet (copias de la misma unidad).
+- Resultado: SIN VIOLACIONES (239 comprobaciones: A1 80, A2 80, B1 3, B2 1, B3 1, B4 3, B5 63, B6 7).
+- Mutaciones: MUT=a 4; army.js tope de bullets +1 → 74; error «no permitida» eliminado → 80. js restaurado, diff vacío.
+- UNVERIFIED: restr include faction/type/rank/alignment/kw/slot/title/or/aff/override y exclude; pocas mejoras genéricas con bullet (B1–B4 con 1–3 casos); Battle Forces y excepciones A224/irreg de bullets.
+- Bugs reales: 0 nuevos (total 114).
