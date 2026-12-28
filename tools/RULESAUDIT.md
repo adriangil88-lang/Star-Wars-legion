@@ -3175,3 +3175,7 @@ UNVERIFIED: Shielded acumulado con el propio de la unidad (1+1=2); restricción 
 ## Oráculo 695 (Armor X con Impact y Pierce) — sin bugs nuevos
 `audit/oracle695/armor_oracle.js`: 5 casos de ataque real (6 dados de ataque forzados a impacto, defensa forzada a blanco o bloqueo): Armor 2 → 6 impactos a 4; Armor 2 + Impact 3 → 1 impacto + 3 críticos (Impact antes de Armor); Armor 1 + Impact 1 + Pierce 2 → 4/1/5 heridas; Armor 5 > impactos → cut 4, 2 críticos pasan; Armor 2 + Pierce 2 con 4 bloqueos → 2 bloqueos, 2 heridas. SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (corte de Armor +1, Impact sin crítico, Pierce +1); una cuarta (`crits-=0`) era un no-op equivalente.
 UNVERIFIED: orden Armor/Guardian.
+
+## Oráculo 696 (Ram X e Ion X) — sin bugs nuevos
+`audit/oracle696/ramion_oracle.js`: 12 casos de ataque real con dados forzados. Ram: con/sin movimiento, Ram limitado por impactos, orden Ram→Impact→Armor, no muescado (Soldado) usa `moved`, Vehículo muescado exige `fullMove`. Ion: quita min(Ion, impactos+críticos, escudos), 0 sin escudos activos. SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas (Ram +1, Ram sin movimiento para no muescados, notched moved/fullMove cruzados, Ion sin límite de impactos). Equivalente: `shActive>0 → >=0` (con 0 escudos n=min(ix,..,0)=0).
+UNVERIFIED: Ram X con Vehículo muescado (fullMove); Ion sobre Shielded de unidad aliada.
