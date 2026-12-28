@@ -661,3 +661,4 @@ cd ../oracle652 && node chieftain_oracle.js | tail -3
 cd ../oracle653 && node annul_oracle.js | tail -3
 cd ../oracle654 && node ysmw_oracle.js | tail -3
 cd ../oracle655 && node guardian_oracle.js | tail -3
+cd ../oracle656 && node panicend_oracle.js | tail -3

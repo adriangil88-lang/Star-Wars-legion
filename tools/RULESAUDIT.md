@@ -3015,3 +3015,7 @@ UNVERIFIED: efecto (3 Supresión, Move/Attack aliado gratuito), objetivo aliado;
 ## Oráculo 655 (Guardian X: Suppressed real) — BUG #125
 `audit/oracle655/guardian_oracle.js` (10 comprobaciones; MUT=a detecta; 4 mutaciones de motor detectadas). **Bug #125 corregido** (`js/attack.js` `guardians`): la comprobación «no puede usar Guardian si está Suppressed» ignoraba `cbonus` (`tokens>=Coraje`); ahora `>=Coraje+cbonus` (Coraje con Tours ya lo incluía `courOf`). Barrido de `tokens.suppression` en js/: el resto son usos de «tiene ficha(s)» legítimos.
 UNVERIFIED: cancelación de impactos/dados, Guardian con calificador, Divine Influence, Heridas por blanco; Tip of the Spear/Luke (mejora)/Ki-Adi: textos «Suppression token» (no Suppressed), correctos con `>0`.
+
+## Oráculo 656 (Pánico: fichas quitadas al final de la Activation) — BUG #126 (+#127 por lectura)
+`audit/oracle656/panicend_oracle.js` (6 comprobaciones; MUT=a detecta; 5 mutaciones de motor detectadas). **Bug #126** (`js/state.js` endActivation): una unidad que no actuó por Pánico quita fichas iguales a su Coraje (carta+Tours) pero ignoraba `cbonus`; ahora Coraje+cbonus. **#127** (por lectura, mismo patrón) Battle-Shaken (Tours): «más fichas que su Coraje» ahora compara con Coraje+cbonus (`doRally`; sin prueba directa).
+UNVERIFIED: Battle-Shaken sin prueba directa, Pánico por Commander cercano (el Coraje de Commander no cuenta para quitar fichas), Coraje «-».
