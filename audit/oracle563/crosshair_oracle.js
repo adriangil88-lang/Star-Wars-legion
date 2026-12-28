@@ -1,0 +1,15 @@
+// ORÁCULO 563: Crosshair (The Bad Batch, mejora 73): «While an Attack Pool contains only this weapon, the Attack Pool gains Critical 1» (+ Precise 1 a la unidad). Con dado rojo forzado a surge (0.8) en la reserva de solo Crosshair: afterSurge crits=1 (el surge se convierte en crítico antes del surge del atacante); con la reserva de otra arma (1-2) la reserva no gana Critical (el surge de ataque de la unidad hace hit); con Crosshair + otra arma en la misma reserva tampoco. El dado de Crosshair es rojo (red1) y el de la otra arma se lee de los datos.
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),At=require(J+'attack.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const BB=125,CH=D.upgrades.findIndex(u=>u.name==='Crosshair'),ST=D.units.findIndex(u=>u.name==='Stormtroopers'&&u.img&&!u.dup_of);
+function run(wsel,rndv){const S=E.newGame(D,[{faction:'Republic',units:[{id:BB,upgrades:[CH]}],hand:[]},{faction:'Empire',units:[{id:ST}],hand:[]}],777);const[a,b]=Object.keys(S.units);S.units[a].deployed=S.units[b].deployed=true;S.terrain=[];S.units[a].minis.forEach((m,i)=>{m.x=10;m.y=6+i*1.2});S.units[b].minis.forEach((m,i)=>{m.x=18;m.y=7+i*1.5});S.round=1;S.cur={uid:a,actions:2,done:[]};
+ const W=At.weaponsOf(D,S.units[a]);const idx=W.findIndex(w=>w.upName==='Crosshair'),oth=W.findIndex(w=>w.rng==='1-2');const ch=wsel==='ch'?[{mini:0,weapon:idx}]:wsel==='oth'?[{mini:0,weapon:oth}]:[{mini:0,weapon:idx},{mini:0,weapon:oth}];
+ try{const r=At.resolve(D,S,()=>rndv,a,b,ch,{noAsk:true,autoWound:true});if(r.error)return{err:r.error};return{af:r.events.find(e=>e.t==='afterSurge'),col:r.events.find(e=>e.t==='roll').col.join(',')}}catch(e){return{err:String(e)}}}
+{const x=run('ch',0.8);tick('C');chk('Crosshair sola: surge→crítico (afterSurge '+JSON.stringify(x.af)+' dados '+x.col+' '+x.err+')',!!x.af&&x.af.crits===1&&x.af.hits===0&&x.col==='red')}
+{const x=run('oth',0.8);tick('C');chk('Otra arma sola: sin Critical de Crosshair ('+JSON.stringify(x.af)+' '+x.err+')',!!x.af&&x.af.crits===0)}
+{const x=run('both',0.8);tick('C');chk('Dos armas en la misma miniatura se rechaza (Arsenal 1): '+JSON.stringify(x),!x.af&&/demasiadas armas/.test(x.err||''))}
+{const x=run('ch',0.99);tick('C');chk('Crosshair sola sin surge (blanco): 0 críticos',!!x.af&&x.af.crits===0&&x.af.hits===0)}
+chk('cobertura C='+cnt.C,cnt.C>=4);
+console.log('ORÁCULO 563 (Crosshair: Critical 1 solo si la reserva contiene solo esa arma): '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,10).forEach(x=>console.log('  '+x.slice(0,300)));
+console.log('UNVERIFIED: Precise 1 de Crosshair; la reserva doble Crosshair+otra con más de una miniatura (puede formarse una reserva solo de Crosshair aparte); Complete the Mission, Death Before Defeat, Rule with Respect, Courageous Counterattack');

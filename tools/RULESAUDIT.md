@@ -2565,3 +2565,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 7 comprobaciones, SIN VIOLACIONES: con dados forzados (3 surges) los críticos = min(Supresión, 3) y el resto de surges pasan a hit; sin la mejora, destruida o con 0 Supresión, 0 críticos. Sin bugs nuevos.
 - Mutaciones detectadas: Critical fijo 1; conversión de Critical desactivada. MUT=a detecta.
 - UNVERIFIED: «1 of its Attack Pools» con varias reservas; Master Duelist / Jedi Guardian (Jedi Knight sin armas en data), Complete the Mission, High-Speed Tracking.
+
+## Oráculo 563 (Crosshair: Critical 1 con reserva solo de esa arma)
+- 5 comprobaciones, SIN VIOLACIONES: Crosshair sola convierte el surge del dado rojo en crítico; otra arma sola no; dos armas en la misma miniatura se rechazan (Arsenal 1). Sin bugs nuevos.
+- Mutaciones: quitar el Critical 1 detectada; `every`→`some` equivalente (una sola arma por miniatura). MUT=a detecta.
+- UNVERIFIED: Precise 1 de Crosshair; Complete the Mission, Death Before Defeat, Rule with Respect, Courageous Counterattack.
