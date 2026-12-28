@@ -619,3 +619,4 @@ cd ../oracle610 && node observation_oracle.js | tail -3
 cd ../oracle611 && node frag_oracle.js | tail -3
 cd ../oracle612 && node gas_oracle.js | tail -3
 cd ../oracle613 && node impact_oracle.js | tail -3
+cd ../oracle614 && node weak_oracle.js | tail -3
