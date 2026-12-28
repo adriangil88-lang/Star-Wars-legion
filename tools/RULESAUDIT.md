@@ -3118,3 +3118,7 @@ UNVERIFIED: LOS no requerida (texto), Vader Operative 107, Vader derrotado antes
 ## Oráculo 681 (Covert Observation, Marked For Elimination, Blast Off!) — sin bugs nuevos
 `audit/oracle681/issued_oracle.js` (8 casos con `CC.onIssue`: Covert Observation 1 Supresión a cada unidad enemiga con Orden (Vehículo 0, sin carta rival 0); Marked For Elimination Gar Saxon 2 Aim, candidatos = enemigos Commander/Operative, elegido gana 4 Observation y 2 Supresión, otra unidad sin efecto; Blast Off! R2-D2 1 Dodge y 1 Supresión, otra unidad 0). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas.
 UNVERIFIED: Covert Observation con Órdenes de keywords (Coordinate/Direct), Gar Saxon 226, R2-D2 150, Jump 1/Disengage/Speed de Blast Off!.
+
+## Oráculo 682 (Wookiee Life Debt) — sin bugs nuevos
+`audit/oracle682/wld_oracle.js` (9 casos con `CC.wldAsk`: Han & Chewie objetivo gana 1 Supresión y Armor 1; Luke/Leia a Range 1 de Han & Chewie ganan 1 Supresión y Armor 1 y Han & Chewie Guardian 2; Luke a ~12", otras unidades, sin Chewbacca en el campo, sin la carta: sin pregunta; respuesta «no»: nada). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas.
+UNVERIFIED: limpieza real de Armor/Guardian tras el ataque (wldClean no exportado), Chewbacca como mejora, Han & Chewie con Coraje «-», efecto real de Armor 1/Guardian 2 en la tirada.
