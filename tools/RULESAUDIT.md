@@ -2873,5 +2873,5 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 
 ## Oráculo 624 (Clairvoyance del atacante)
 - 8 comprobaciones, SIN VIOLACIONES (Luke 9 + Clairvoyance 349, Luke's Blaster contra Stormtroopers): al usarla relanza los 4 dados de ataque (impactos/críticos nuevos) y expende la carta; rechazada no cambia nada; los surges de la nueva tirada se convierten con el surge normal de la unidad; tras usarla no se gasta Aim aunque haya fichas (quedan 2, aimSpent 0); sin Clairvoyance sí se gasta Aim; expendida no se ofrece; relanza aunque la tirada fuera buena. Sin bugs nuevos.
-- Mutaciones (7): 4 detectadas (+1 con el caso de Aim respondido); no detectadas y equivalentes sin clones de Aim: quitar `clair` de la condición de `aimAl`, quitar `clair=true`, y `==='use'` por `!=='no'` (la lista solo tiene use/no).
+- Mutaciones (7): 4 detectadas (+1 con el caso de Aim con blancos restantes); no detectadas y equivalentes sin clones de Aim: quitar `clair` de la condición de `aimAl`, quitar `clair=true`, y `==='use'` por `!=='no'` (la lista solo tiene use/no).
 - UNVERIFIED: Clairvoyance con Observation/Squadron Leader/Marksman/Mission Objective, con Lethal/Precise, en melee ofensivo, recuperación de la carta, Down on Their Luck.

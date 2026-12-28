@@ -20,7 +20,7 @@ const cases=[
  ['Clairvoyance atacante (Luke 9): usa → relanza los 4 dados (rojo 0.1 impacto, negros 0.1,0.1 impactos, 0.4 crítico) = 3 impactos + 1 crítico; carta expendida',Z({ans:{upClair:'use'}}),{hits:3,crits:1,xa:1}],
  ['Clairvoyance rechazada: se quedan los 4 blancos/en blanco → 0 impactos, carta no expendida',Z({ans:{upClair:'no'}}),{hits:0,crits:0,upxA:'{}'}],
  ['Clairvoyance relanza y convierte surges como siempre: rojo surge 0.8, negros surge 0.55 ×2 (Luke 9 surge→impacto) + negro impacto 0.1 → 4 impactos',Z({ans:{upClair:'use'},re:[0.8,0.55,0.55,0.1,BK,BK,BK,BK]}),{hits:4,crits:0}],
- ['Clairvoyance con 2 Aim: tras usarla no se puede modificar más → no se gasta Aim (quedan 2, aimSpent 0)',Z({aim:2,ans:{upClair:'use',aim0_:'b'}}),{hits:3,crits:1,aimLeft:2,aimSpent:0}],
+ ['Clairvoyance con 2 Aim: tras usarla no se puede modificar más → no se gasta Aim (quedan 2, aimSpent 0)',Z({aim:2,ans:{upClair:'use',aim0_:'b'},re:[0.1,BK,BK,BK,0.1,0.1,BK,BK,BK]}),{hits:1,crits:0,aimLeft:2,aimSpent:0}],
  ['Sin Clairvoyance (rechaza) con 1 Aim: se gasta el Aim relanzando 2 dados en blanco → [blank,blank,hit,hit]→ 4 impactos, aimSpent 1',Z({aim:1,ans:{upClair:'no',aim0_:'b'},init:[BK,BK,0.1,0.1],re:[0.1,0.1,BK,BK,BK,BK]}),{hits:4,aimLeft:0}],
  ['Clairvoyance ya expendida: no se ofrece, queda la tirada original (0 impactos)',Z({upx:{Clairvoyance:'X'},ans:{upClair:'use'}}),{hits:0,crits:0}],
  ['Clairvoyance relanza aunque la tirada ya fuera buena (todos impactos → ahora todo blanco): 0 impactos',Z({ans:{upClair:'use'},init:[0.1,0.1,0.1,0.1],re:[BK,BK,BK,BK,BK,BK,BK,BK]}),{hits:0,crits:0}]];
