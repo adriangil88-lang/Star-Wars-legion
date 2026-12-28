@@ -623,3 +623,4 @@ cd ../oracle614 && node weak_oracle.js | tail -3
 cd ../oracle615 && node primitive_oracle.js | tail -3
 cd ../oracle616 && node pierce_oracle.js | tail -3
 cd ../oracle617 && node lethal_oracle.js | tail -3
+cd ../oracle618 && node ram_oracle.js | tail -3
