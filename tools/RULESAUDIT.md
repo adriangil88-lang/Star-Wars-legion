@@ -3023,3 +3023,7 @@ UNVERIFIED: Battle-Shaken sin prueba directa, Pánico por Commander cercano (el 
 ## Oráculo 657 (Battle-Shaken con Coraje efectivo) — sin fallos; verifica #127
 `audit/oracle657/shaken_oracle.js` (6 comprobaciones; MUT=a 2 violaciones; mutaciones detectadas: quitar cbonus, quitar Tours.shaken, usar Coraje de carta sin Tours, limitar a >9 minis). Prueba directa de la corrección #127 (Battle-Shaken: «más fichas que su Coraje» con Coraje carta+Tours+cbonus) vía `activate`→Rally. Mutación equivalente no detectable: `>` por `>=` (exigiría que el Rally no quite ninguna de 12 fichas, p≈2⁻¹²).
 UNVERIFIED: Battle-Shaken para Vehicle/unidad de 1 miniatura (herida al inicio de la 1ª Activation Phase), dados exactos del Rally.
+
+## Oráculo 658 (acciones tras el Rally: Pánico / Suppressed / Droid) — sin fallos
+`audit/oracle658/actions_oracle.js` (301 comprobaciones; barrido de 2 unidades × 6 semillas × 5 fichas × 5 combinaciones Tours/cbonus; esperado calculado fuera del motor con las fichas restantes = fichas − `removed` del evento Rally; cobertura 158 Pánico / 36 Suppressed / 106 normal; MUT=a 100 violaciones; 6 mutaciones de motor detectadas: sin cbonus, Droid pierde acción, `>` en vez de `>=` en Suppressed y en Pánico, Pánico a 1× Coraje, Coraje de carta sin Tours). Panicked → 0 acciones, Suppressed → 1 acción (Droid Trooper no pierde acción), Coraje efectivo = carta+Tours+cbonus.
+UNVERIFIED: Pánico por Commander cercano, Enraged, Indomitable, dados exactos del Rally, Vehicle / Coraje «-».
