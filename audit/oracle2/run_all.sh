@@ -738,3 +738,4 @@ cd ../oracle729 && node pool_oracle.js | tail -3
 cd ../oracle730 && node brains_oracle.js | tail -3
 cd ../oracle731 && node cmd_oracle.js | tail -3
 cd ../oracle732 && node swift_oracle.js | tail -3
+cd ../oracle733 && node stl_oracle.js | tail -3

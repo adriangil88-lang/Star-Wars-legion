@@ -369,7 +369,6 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   if(S.sub!=='acting'||S.turn!==a.p)return err('estado');
   {const u1=S.units[S.cur.uid],Pq=S.players[u1.owner];if(Pq.played!==null&&D.commands[Pq.played].name==='Anti-Capture Protocols'&&u1.deployed&&!u1.defeated&&cardKey(D.units[u1.def].name)==='IG11'&&!S.cur.done.includes('ucard:Self-Destruct')){const sd=ucardActions(D,S,S.cur.uid).find(o=>o.name==='Self-Destruct');if(sd&&(sd.free||S.cur.actions>0||S.cur.freeGrant))return err('Anti-Capture Protocols: IG-11 debe hacer la acción Self-Destruct 4 durante su Activación')}}
   if((a.t==='attack'||a.t==='standby')&&S.cur&&S.cur.wdDone&&!S.cur.retreatWd&&!/Creature|Heavy/.test((D.units[S.units[a.uid].def]||{}).type||''))return err('no puede combinar Withdraw con ataque o Standby en la misma activación');
-  if(a.t==='attack'&&S.cur.mcNoRe&&(S.cur.attacked||[]).includes(a.target))return err('Mechanical Carnage: no puede atacar de nuevo a una unidad a la que ya atacó este Turno');
   if(S.cur.aiList&&S.cur.actions>0&&!S.cur.needRally){if(aiFeasible(D,S))return err('AI: la unidad debe hacer una de estas acciones: '+S.cur.aiList.join(', '));S.cur.aiList=null}
   {const u0=S.units[S.cur.uid];if(!S.cur.comp&&u0.deployed&&!u0.defeated&&!S.cur.panicked&&Attack.hasK(D,u0,/^(Speeder( \d+)?|Mobile)$/i)&&D.units[u0.def].speed-(u0.tokens.immobilize||0)>=1){ // movimiento obligatorio no hecho: se resuelve recto (completo; si no cabe, parcial)
     const li=u0.minis.findIndex(m=>!m.dead),m0=u0.minis[li],a0=m0.ang||0,L=Geo.templateLen(D.units[u0.def].speed,true);let done=false;
@@ -957,6 +956,7 @@ function doAction(D,S,a,ev,err){
  const u=S.units[a.uid],def=D.units[u.def];
  if(!u.deployed)return err('la unidad debe Desplegar con un Move antes de hacer otra acción');
  if((a.t==='attack'||a.t==='standby')&&S.cur.wdDone&&!S.cur.retreatWd&&!/Creature|Heavy/.test(def.type||''))return err('no puede combinar Withdraw con ataque o Standby en la misma activación'); // p.30
+ if(a.t==='attack'&&S.cur.mcNoRe&&(S.cur.attacked||[]).includes(a.target))return err('Mechanical Carnage: no puede atacar de nuevo a una unidad a la que ya atacó este Turno'); // texto de la mejora: hasta el final del Turno no ataca a una unidad ya atacada (antes la comprobación estaba en endActivation y nunca se ejecutaba)
  let cardInfo=null;if(a.t==='card'){if(!S.sec&&!/^m:/.test(a.name))return err('no hay carta de misión');cardInfo=CardFx.card(D,S,mkX(S),a);if(cardInfo.error)return err(cardInfo.error);if(S.cur.done.includes(cardInfo.key))return err('esa acción de carta ya se hizo esta activación');if(S.cur.actions<cardInfo.cost)return err('acciones insuficientes')}
  else if(S.cur.done.includes(a.t)&&!(a.t==='attack'&&(Attack.hasK(D,S.units[a.uid],/^(Double Attack|Ataru Mastery)$/i)||Attack.hasK(D,S.units[a.uid],/^Barrage$/i)&&!S.cur.arsenalUsed)&&S.cur.done.filter(x=>x==='attack').length<2&&!(a.choices||[]).some((c,i,arr)=>arr.findIndex(z=>z.mini===c.mini)!==i)))return err('esa acción ya se hizo esta activación');
  if(a.t==='card'){cardInfo.run(ev)}

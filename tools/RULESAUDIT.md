@@ -3354,3 +3354,10 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - Bugs reales: 0. `MUT=a` y 12 mutaciones del motor detectadas; equivalente: quitar `A.defeated` en swiftDodge (byName ya filtra derrotadas).
 - Ojo (comportamiento a verificar en futuros oráculos): una miniatura de vehículo aliado situada sobre la línea de ataque eleva la Cobertura de ligera a pesada en el arnés (se evitó colocando el aliado fuera de la línea).
 - UNVERIFIED: Tactical Download (fichas de la carta, Inmovilización), Kraken «una vez por turno», Swift Protector con Guardian 2 de Ahsoka, tope por LOS.
+
+## Oráculo 733 (Strike Team Leader y Mechanical Carnage [mejora de IG-11]; nivel de estado)
+- `audit/oracle733/stl_oracle.js`: 33 comprobaciones a partir del texto de las cartas 180 y 495. Cubre candidatas en Setup (solo Special Forces aliadas de la misma Facción o Afiliación, opcional), elección guardada, Aim o Dodge al inicio de la Fase de Activación a ≤ Range 2 (con líder vivo, desplegado y con la carta), Advantage inicial, Self-Destruct 4, gasto de Advantage al inicio de la Activación (+1 acción), restricción de no repetir objetivo en el Turno y +1 Advantage al derrotar a una unidad con Bounty.
+- **BUG REAL 147**: Mechanical Carnage añadía Self-Destruct 4 dos veces (applyUpgrades al crear la partida y upSetup) → ahora solo una (`cardfx.js` upSetup).
+- **BUG REAL 148**: la restricción «no puede atacar a una unidad a la que ya atacó este Turno» estaba en el caso `endActivation` de `state.js` (código muerto, nunca se ejecutaba) → movida a `doAction`.
+- Mutaciones: 13 del motor, todas detectadas (una necesitó casos de límite de Range 2). `MUT=a MOD=3` → 10 violaciones.
+- UNVERIFIED: Advantage de Mechanical Carnage se pone en Setup (equivalente al inicio de la primera Fase de Mando); la restricción solo mira el objetivo principal (no defensores adicionales); Backup de la SF elegida al líder (solo comprobado por lectura).
