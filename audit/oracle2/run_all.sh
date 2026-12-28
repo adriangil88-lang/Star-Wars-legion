@@ -720,3 +720,4 @@ cd ../oracle711 && node lockb_oracle.js | tail -3
 cd ../oracle712 && node supp_oracle.js | tail -3
 cd ../oracle713 && node after_oracle.js | tail -3
 cd ../oracle714 && node wound_oracle.js | tail -3
+cd ../oracle715 && node focus_oracle.js | tail -3

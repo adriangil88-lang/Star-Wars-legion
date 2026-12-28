@@ -3257,3 +3257,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 41 casos sobre `woundOptions`/`woundUnit`/`replaceLeader`: candidatas (no líder, más heridas, empate, nc, Tough, Counterpart, última no-Counterpart), asignación con y sin elección, Heridas sobrantes, derrota de unidad, nuevo líder (ignora Counterpart), Yoda (solo si cae miniatura), Waxer (1 Surge, 1 vez por Turno), eventos down/defeated.
 - Bugs reales: 0. Autopruebas `MUT=a` y 18 mutaciones del motor detectadas; 1 equivalente (`nc.slice(0,1)` cuando solo queda el líder).
 - UNVERIFIED: Focused on the Kill (sin muerte), Wrecker/Omega, Resilient/Regeneration/Danger Sense, Heavy Weapon Team, `m.wt` propio, minis de mejora (Add) y `upHas` con miniatura muerta.
+
+## Oráculo 715 (Wrecker/Omega, umbral propio, Focused on the Kill)
+- 22 casos: Wrecker/Omega en `woundOptions` (vivo, muerto, ausente, Counterpart no Omega), `wt` propio, IG-88 con wt 999, `focusEnd` (umbral, minis muertas, ya derrotada, sin focusWt) y `focusLock` (Bounty, focusWt, carta permanente).
+- Bugs reales: 0. `MUT=a` y 8 mutaciones del motor detectadas.
+- UNVERIFIED: focusEnd dentro de una Fase Final real; interacción de Focused on the Kill con Guardian.
