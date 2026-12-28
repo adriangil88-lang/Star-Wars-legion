@@ -2745,3 +2745,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 9 comprobaciones, SIN VIOLACIONES: Chewbacca Republicano (4 impactos) contra Rebel Troopers con Rock Hound (Tours): Humo 1 pasa a Cobertura pesada (surge cuenta), relanza hasta 2 dados blank de la reserva (respuesta «use»; con «no» no relanza; solo 2 aunque haya 4 blanks), sin Cobertura no aplica; sin Rock Hound los surge no cuentan en Cobertura ligera. Sin bugs nuevos.
 - Mutaciones detectadas (5): sin +1 de Cobertura; relanza 3; relanza 1; sin relanzar; relanza surge. MUT=a (MOD=3) detecta.
 - UNVERIFIED: Rock Hound con Cobertura de terreno, Low Profile+Rock Hound, popup Rock Hound.
+
+## Oráculo 599 (Supresión: Overwhelm, Boil, Shien Mastery)
+- 10 comprobaciones, SIN VIOLACIONES: Guerilla Troopers (Stolen Blasters, Overwhelm, 1 dado) contra Stormtroopers: impacto sin Aim → 1 Supresión; Aim 1 sin gastar → 1; Aim gastado en relanzar y sale impacto → 2 (1 + Overwhelm); sin impacto tirado → 0 (también si el relanzamiento falla). Boil (con su miniatura añadida): impacto bloqueado → 0, con Herida → 1. Plo Koon (Shien Mastery): bloqueado → 0, con Herida → 1. Sin bugs nuevos (fallo inicial del oráculo: Boil requiere su miniatura).
+- Mutaciones detectadas (5 de 6): Overwhelm sin exigir Aim gastado; Boil nunca; Shien nunca; Boil con ≤1 Herida; Overwhelm +2. La sexta (Overwhelm usando aimSpent sin restar Aim de Marksman) es equivalente con Guerilla Troopers (sin Marksman).
+- UNVERIFIED: Overwhelm con Aim de Marksman, Suppressive+Overwhelm, Overwhelm contra Vehículo, Boil+Guardian, Shien Mastery con Deflect, Courage «-».
