@@ -3167,3 +3167,7 @@ UNVERIFIED: Gunslinger efectivo de las armas Twin, Force Enhanced Defense.
 ## Oráculo 693 (Gunslinger ganado por armas Twin) — sin bugs nuevos
 `audit/oracle693/gunslinger_oracle.js`: ataque real vía E.apply (activate + decide 'use'/'skip' + attack con `extra:[{gun:true}]`) para Twin Missile Pods y Twin Blaster Cannons (ISP): sin reducir se rechaza el defensor adicional ("no tiene Gunslinger"); reducida gana kwAdd Gunslinger y se acepta con 1 arma; con 2 armas en la reserva Gunslinger se rechaza. SIN VIOLACIONES; MUT=a detecta; 2 mutaciones de motor detectadas (quitar comprobación de Gunslinger; quitar límite de 1 arma).
 UNVERIFIED: que el arma reducida se use con sus dados reducidos en ambos ataques; Force Enhanced Defense.
+
+## Oráculo 694 (Force Enhanced Defense) — sin bugs nuevos
+`audit/oracle694/shield_oracle.js`: 7 casos con activación real + decide: Shielded con/sin la mejora (Luke 0→1; Clone Commandos 1→2), pregunta solo con la mejora y con fichas inactivas, 'use' voltea exactamente 1, 'skip' no voltea, sin pregunta con todas activas. SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (preguntar siempre, voltear 2, preguntar sin la mejora).
+UNVERIFIED: Shielded acumulado con el propio de la unidad (1+1=2); restricción Force de la mejora.
