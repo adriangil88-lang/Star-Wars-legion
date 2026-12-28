@@ -633,3 +633,4 @@ cd ../oracle624 && node clairA_oracle.js | tail -3
 cd ../oracle625 && node immune_oracle.js | tail -3
 cd ../oracle626 && node supp_oracle.js | tail -3
 cd ../oracle627 && node overwhelm_oracle.js | tail -3
+cd ../oracle628 && node upgdice_oracle.js | tail -3
