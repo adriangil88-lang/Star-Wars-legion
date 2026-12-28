@@ -2635,3 +2635,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 45 comprobaciones, SIN VIOLACIONES: Lando, Jyn Erso (1-2) y Shoretroopers (1-3) con Long Shot, y Stormtroopers (sin Long Shot) como control, a ±0.1″ de las fronteras de banda con y sin ls: elegible ⇔ banda ≤ max + (ls y arma con Long Shot ? 1 : 0). En resolve: el ataque fuera de alcance solo vale con Aim ≥ 1 y longShot activo, gasta exactamente 1 Aim y emite el evento longShot; sin Aim, sin opción o sin arma Long Shot falla sin gastar Aim. Sin bugs nuevos.
 - Mutaciones detectadas: Long Shot extiende cualquier arma; no se gasta Aim. MUT=a detecta.
 - UNVERIFIED: Long Shot con Range+ (tope 4), armas melee-N (Agent Kallus), varias armas, Aim obtenido en la misma activación, sin LOS.
+
+## Oráculo 577 (Engaged y ataques a distancia)
+- 10 comprobaciones, SIN VIOLACIONES: control sin contacto (armas a distancia elegibles); atacante Engaged (Stormtroopers: sin armas a distancia; Weequay Pirates con Versatile: sí); objetivo Engaged por otra unidad del bando atacante (no atacable a distancia); atacante en contacto con el objetivo (solo armas melee). Con precondiciones isEngaged comprobadas. Sin bugs nuevos.
+- Mutaciones detectadas: sin restricción de atacante Engaged; sin restricción de objetivo Engaged; Versatile ignorado. MUT=a (MOD=3) detecta.
+- UNVERIFIED: Versatile con objetivo Engaged, Immune: Melee, Engaged por Counterpart/Small, fichas de orden, contacto parcial desde minis no líder.
