@@ -2720,3 +2720,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 10 comprobaciones, SIN VIOLACIONES: Vader (Pierce 3 melee) contra Mandalorian Hunter y BX-Series (Impervious) → Pierce 2; contra Kallus (Immune: Melee Pierce) en melee → 0, y Pierce 1 a distancia de Chewbacca contra Kallus se mantiene (1); Chewbacca contra Impervious → 0; Duelist (Wookiee Warriors): con Dodge gastado en melee → 0, sin Dodge → 3, a distancia con Dodge → 1. Sin bugs nuevos.
 - Mutaciones detectadas: Impervious −2; Immune: Melee Pierce también a distancia; Duelist sin exigir Dodge; Duelist también a distancia. MUT=a (MOD=3) detecta.
 - UNVERIFIED: Makashi Mastery (pregunta al jugador), Duelist con defensa roja (Thrawn, Mandalorian Warriors), Impervious con Pierce de Guardian, Impervious/Immune con Armor e Impact, Duelist con Dodge de carta.
+
+## Oráculo 594 (Makashi Mastery)
+- 13 comprobaciones, SIN VIOLACIONES: Count Dooku (Dooku's Lightsaber, Pierce 2) con respuesta «no»: Grievous y Luke 0, Mandalorian Hunter (Impervious) 1, Stormtroopers 2; con «yes» (reduce Pierce en 1): Pierce 1 contra todos (Immune: Pierce, Immune: Melee Pierce, Impervious y Duelist con Dodge ignorados); a distancia (Force Lightning) Makashi no aplica (Stormtroopers 1, Mandalorian Hunter 0). Respuestas inyectadas vía S.atkAns. Sin bugs nuevos.
+- Mutaciones detectadas: no reduce Pierce; makashi=false; Impervious ignora Makashi; Makashi también a distancia. MUT=a (MOD=3) detecta.
+- UNVERIFIED: Shaak Ti, Makashi con Pierce 1, Makashi con Armor/Impact, contra Guardian; el popup askDef no se verifica aquí.
