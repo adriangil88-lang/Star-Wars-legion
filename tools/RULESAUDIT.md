@@ -3304,3 +3304,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 26 casos con ataque real: bloqueos de dados rojos, críticos, Pierce X (anula bloqueos, tope 0), Danger Sense X (+dados hasta la Supresión; sin número = toda), fichas de Surge del defensor (por defecto el máximo útil, elegir menos/0, tope por surges, surge→block innato), Katarn Pattern Armor (heridas >1 → 1, no en melee, se gasta X), Emergency Stims (aplaza hasta 2, se agota, no con 0 heridas).
 - Bugs reales: 0. `MUT=a` y 16 mutaciones del motor detectadas; equivalente/no testeable: `A.owner!==B.owner` en Emergency Stims (fuego amigo no modelado en el arnés).
 - UNVERIFIED: Despair, Superior Equipment, Vaapad Mastery, Come and Prove It, Full of Surprises, Down on Their Luck, Soresu/Obi-Wan/Clairvoyance en defensa, Deflect del defensor (Shien), tope por LOS (losCap), Stims aplazadas al final de la Activación.
+
+## Oráculo 724 (defensa: Clairvoyance, Soresu Mastery, Obi-Wan mejora, Uncanny Luck, Superior Equipment, Despair)
+- 19 casos con ataque real: Clairvoyance defensa (opcional, relanza TODOS aunque fueran buenos, se gasta, anula Uncanny Luck y Soresu), Soresu Mastery (solo a distancia, una vez), Obi-Wan mejora (solo a distancia, se agota), Uncanny Luck, Superior Equipment (hasta 2 blancos→rojos, solo a distancia), Despair (peor 1 dado rojo; solo trabado/melee).
+- Bugs reales: 0. `MUT=a` y 11 mutaciones del motor detectadas.
+- UNVERIFIED: Vaapad Mastery, Come and Prove It, Full of Surprises, Down on Their Luck, Deflect del defensor (Shien), tope por LOS, Despair+Superior Equipment combinados, mejora Obi-Wan sin miniatura añadida.
