@@ -2300,3 +2300,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 6; state.js l.983 sin rechazo de objetivo aliado → 7 violaciones; attack.js l.71 `ok:true` (sin comprobación de alcance) → 1 violación (A6, «ningún arma en alcance»). Restaurado, `git diff --stat js` vacío.
 - Nota de cobertura: pocos ataques por partida (6–32); el umbral se fija por tanda.
 - UNVERIFIED: sin línea de visión bloqueada (no hay clasificador de LOS independiente); sin objetivos en alcance pero fuera del Range del arma concreta; sin ataques fuera del turno de acción; sin Mercenary/Battle Forces.
+
+## Oráculo 524 (economía de acciones)
+`audit/oracle524/actions_oracle.js` (env `G`, `SO`, `MUT=a`): reglamento «Make Actions» (2 acciones por activación, 1 si Suppressed; solo Move puede repetirse). Tras cada acción aceptada en una activación sin decisión pendiente se prueban sobre clones acciones imposibles: E1 repetir aim/dodge/standby/recover o la misma attack, E2 cualquier aim/dodge/standby/recover con `S.cur.actions<=0`, E3 acciones sin activación en curso, E4 el rival actuando; más invariantes R1 (`S.cur.actions` entero en 0..2) y R2 (sin acción no-Move duplicada en `done`, salvo cartas/mejoras). 5 tandas (9 partidas): ~19 600 comprobaciones sobre ~8 000 variantes y ~1 600 estados de activación, SIN VIOLACIONES.
+- Mutaciones: MUT=a 42; state.js l.961 sin rechazo de acción repetida → 11 violaciones (E1 recover); state.js l.955 sin rechazo «sin acciones» → 165 (E2). Restaurado, `git diff --stat js` vacío.
+- UNVERIFIED: acciones extra por cartas/mejoras (R2 las tolera si la unidad lleva mejoras); Move repetido y tope de 2 Move con geometría; Double Attack/Barrage/Beam; sin Mercenary/Battle Forces.
