@@ -2265,3 +2265,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Cosmético: keywords sin valor duplicadas (p.ej. Infiltrate en BLOCK BY BLOCK / CAUGHT IN THE ACT) no tienen efecto (solo se suman los X, p.45).
 - Mutaciones: MUT=a 3428; solape de peanas anulado en state.js 132 (restaurado).
 - UNVERIFIED: una partida por misión (semilla fija); sin Mercenary/Battle Forces; estados con S.pend no se comprueban para fichas.
+
+## Oráculo 518 (cohesión de escuadra con distancia independiente)
+`audit/oracle518/cohesion_oracle.js` (env `G`, `SO` semilla, `MUT=a`, `MUTCOH=1`): tras cada acción, si el líder (1ª miniatura viva) cambia de posición y no hay decisión pendiente, toda miniatura viva de su unidad debe quedar a ≤ Half-Range (3") borde a borde del líder (6" con las mejoras Squad de «Range 1»). Distancia calculada en el propio oráculo (polígonos, círculos de 48 lados), sin `Geo.gap`. Unidades en Melee exentas (reglamento p.23-24 y Melee). 4 tandas (G=3, 4 semillas): ~870 comprobaciones sobre ~540 movimientos de líder, SIN VIOLACIONES; hueco máximo observado fuera de Melee 0,24".
+- Mutaciones: MUT=a 2; MUTCOH (seguidor desplazado 9" tras un move) 1; en el motor `HALF=3→5` y quitar el rechazo `cohesión` de state.js l.768 son EQUIVALENTES (la IA y la colocación ya dejan las minis pegadas: no hay violación), restaurado.
+- UNVERIFIED: caso «no puede colocarse en Cohesión» (se pondría lo más cerca posible) no se distingue de un fallo; no se mide tras Scatter/Reinforcements/Medic ni en despliegue inicial salvo que el líder cambie; ninguna partida con mejora Squad Range 1 (0 muestras); sin Mercenary/Battle Forces.
