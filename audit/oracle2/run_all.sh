@@ -693,3 +693,4 @@ cd ../oracle684 && node transponder_oracle.js | tail -3
 cd ../oracle685 && node startact_oracle.js | tail -3
 cd ../oracle686 && node captain_oracle.js | tail -3
 cd ../oracle687 && node tactician_oracle.js | tail -3
+cd ../oracle688 && node ready_oracle.js | tail -3
