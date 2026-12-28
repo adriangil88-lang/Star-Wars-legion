@@ -3272,3 +3272,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 29 casos con ataque real (arnés de 713 + Chewbacca aliado): cancelación hasta X, elección del jugador (0/1/máx), dados de defensa del Guardian y heridas por blancos, Supresión +1, pérdida de Standby, Pierce contra los dados del Guardian (y Pierce restante contra el defensor), fichas de Surge del Guardian, impacto+crítico sin Protector, Coraje/Supresión, melee con `guardMelee`, defensor con Guardian propio.
 - Bugs reales: 0. `MUT=a` y 12 mutaciones del motor detectadas; 1 equivalente (quitar `if(hits<=0&&!prot)continue`: `mxG` ya es 0).
 - UNVERIFIED: Protector/Divine Influence (críticos), Deflect del Guardian, Boil, No One Threatens Our Family, ctGar.
+
+## Oráculo 718 (Guardian X: Protector, Deflect, Boil)
+- 16 casos con ataque real (arnés de 717): Protector (cancelar críticos como impactos, se agota solo si cancela críticos, agotado no actúa, solo-críticos con/sin Protector, máximo X), Deflect del Guardian (surge→bloqueo, 1 herida al atacante por evento, Immune: Deflect), Boil (Guardian 1 sin Supresión) frente a Guardian 1 normal.
+- Bugs reales: 0. `MUT=a` y 9 mutaciones del motor detectadas.
+- UNVERIFIED: Divine Influence (C-3PO), No One Threatens Our Family, ctGar, Protector listo en la Fase Final, Boil en defensa a distancia.
