@@ -665,3 +665,4 @@ cd ../oracle656 && node panicend_oracle.js | tail -3
 cd ../oracle657 && node shaken_oracle.js | tail -3
 cd ../oracle658 && node actions_oracle.js | tail -3
 cd ../oracle659 && node dauntless_oracle.js | tail -3
+cd ../oracle660 && node nosupp_oracle.js | tail -3
