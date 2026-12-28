@@ -2620,3 +2620,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 221 comprobaciones, SIN VIOLACIONES: 74-Z Speeder Bikes (Blaster Cannon), TSMEU-6 Wheel Bikes (Double Laser Cannon) y STAP Riders (Dual Blaster Cannons) con 4 orientaciones y 16 posiciones del defensor a 7″: el arma Fixed: Front es elegible para todas las miniaturas con el defensor a ≤30° del frente y no lo es a ≥75° (lados, trasera); las armas sin Fixed siempre. Nota de triage: `m.ang` del motor está en RADIANES (el primer intento con grados parecía un bug de arcos y era un error del oráculo). Sin bugs nuevos.
 - Mutaciones detectadas: Fixed siempre elegible; arco Rear en vez de Front. MUT=a detecta.
 - UNVERIFIED: ancho exacto 90° del arco y medida desde el notch (30°–75°), Fixed: Front en Overrun, Fixed: Sides/Rear.
+
+## Oráculo 574 (Weak Point X)
+- 97 comprobaciones, SIN VIOLACIONES: AT-ST (Weak Point 1: Rear, Armor 5), A-A5 Speeder Truck (Weak Point 2: Rear, Armor 5) y TX-225 Occupier (Weak Point 1: Sides, Armor 5) atacados por Stormtroopers (sin Impact, 3 impactos) desde 12 ángulos y 3 orientaciones del defensor (ang en radianes): impacto = min(WP, 3) solo si el atacante está claramente en un arco listado (frente ±30°, lados 60–120°, trasera ≥150°), Armor cancela min(Armor, 3−impacto) y las heridas coinciden. Sin bugs nuevos.
+- Mutaciones detectadas: WP siempre 1; arco Rear fijo para todos. MUT=a detecta.
+- UNVERIFIED: transición de arcos, Weak Point con Impact del arma, unidades con varios arcos.
