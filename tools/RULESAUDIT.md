@@ -2387,3 +2387,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a (cada 7º) 5; army.js error Special Issue desactivado 22; Flexible Response exige X−1 mejoras 1 (F3). js restaurado, diff vacío.
 - UNVERIFIED: «Equip: N slots» sin fuente que defina si es obligatorio; «Equip: <nombre>» (IG-11, Mandalorian Resistance); Entourage; Heavy Weapon Team; BF mercenarias; F2/F3 con pocas unidades (3) y mejoras genéricas elegidas por tipo.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 537 (Heavy Weapon Team y Entourage)
+- `audit/oracle537/hwt_entourage_oracle.js`: H1 HWT sin mejora Heavy Weapon → error, H2 con su Heavy Weapon sin error, H3 con mejora de otro tipo sigue con error; Entourage (FAQ: una X por cada unidad con Entourage no cuenta su rango; skirmish): N1 máx+1 copias de X con E sin error de rango, N2 máx+2 con error, N3 sin E máx+1 con error; N4 (dos E, una X) sin muestras.
+- Resultado: SIN VIOLACIONES (36 comprobaciones: H1 4, H2 3, H3 4, N1/N2/N3 8 cada una).
+- Mutaciones: MUT=a (cada 7º) 5; army.js HWT desactivado 8; Entourage sin exMax 8; «misma X eximida dos veces» (`!entUsed.has`) equivalente con los datos actuales (no hay dos unidades con el mismo Entourage en una facción; Ursa Wren Rebel/Mercenary son facciones distintas). js restaurado, diff vacío.
+- UNVERIFIED: Entourage con X Commander/Operative/única; Grievous con 2 X; N4 sin muestras; BF mercenarias; HWT con mejoras fuera de la lista de unidad.
+- Bugs reales: 0 nuevos (total 114).
