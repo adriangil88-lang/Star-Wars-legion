@@ -2529,3 +2529,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones (9) detectadas: MUT=a 18 (MOD=3); Greedy +2 en vez de +3 (2), umbral de verdes (4), decisión sin Supresión (1), quita 2 (2); Legendary Range 3 (1) y sin exigir Supresión (1); Brothers Range 3 (3), sin quitar la ficha (2), +2 a la aliada (2). js restaurado.
 - UNVERIFIED: Greedy con POI Contestada en misión real; Legendary «solo Paragon VR3»; Brothers en Vehicles.
 - Bugs reales: 0 nuevos (total 116).
+
+## Oráculo 557 (Tours: cartas del Paragon y Fighting Retreat — js/tfx.js onCardPlayed/bestOfUs/tfxBest/tfxSO/tfxToken/tfxRetreat/endRound)
+- `audit/oracle557/tfxparagon_oracle.js`: «The Best of Us» (se ofrece solo al Paragon del jugador que la juega, 5 opciones, 2 distintas: las 20 parejas ordenadas de {2 Aim, 2 Dodge, Relentless, Coraje «-», quitar 2 Heridas} con fichas, palabra clave, Coraje y Heridas exactos), caducidad en `endRound` (Relentless y Coraje restaurado, `tfxRound` limpio), «Standing Orders (Paragon)» (move/aim/dodge/skip; Mov. Vel. 1), «Objective Complete!» (aim/dodge/surge, +1 del elegido) y «Fighting Retreat» (3 dados blancos esperados calculados aquí con el generador del estado; 1 Herida por bloqueo o surge; «no» no tira).
+- Resultado: SIN VIOLACIONES (266 comprobaciones).
+- Mutaciones (10) detectadas: MUT=a 88 (MOD=3); 1 Aim (8) y 1 Dodge (8); sin excluir el efecto ya usado (20); cura 1 (8); Coraje no restaurado (8); `tfxRound` sin limpiar (14); Relentless sin caducar (8); 2 dados (6); solo bloqueos (9); Standing Orders sin movimiento (4). js restaurado.
+- UNVERIFIED: 2º efecto de Objective Complete! (token en Agenda aliada → 1 Experience y 1 SP) sin automatizar; Standing Orders «vuelve a la mano»; Fighting Retreat Withdraw tras atacar y «Trooper VR3».
+- Bugs reales: 0 nuevos (total 116).
