@@ -3163,3 +3163,7 @@ UNVERIFIED: Gunslinger efectivo de las armas Twin, Critical X reducido, Force En
 ## Oráculo 692 (Critical X reducido a la mitad) — sin bugs nuevos
 `audit/oracle692/critical_oracle.js`: 5 casos con dados forzados a surge (rnd=0.8): Critical 4→2, impar 3→2 (floor daría 1), 1→1, 5→3 limitado por 2 surges. SIN VIOLACIONES; MUT=a detecta; mutaciones de motor detectadas (floor en keywords; Critical sin decremento).
 UNVERIFIED: Gunslinger efectivo de las armas Twin, Force Enhanced Defense.
+
+## Oráculo 693 (Gunslinger ganado por armas Twin) — sin bugs nuevos
+`audit/oracle693/gunslinger_oracle.js`: ataque real vía E.apply (activate + decide 'use'/'skip' + attack con `extra:[{gun:true}]`) para Twin Missile Pods y Twin Blaster Cannons (ISP): sin reducir se rechaza el defensor adicional ("no tiene Gunslinger"); reducida gana kwAdd Gunslinger y se acepta con 1 arma; con 2 armas en la reserva Gunslinger se rechaza. SIN VIOLACIONES; MUT=a detecta; 2 mutaciones de motor detectadas (quitar comprobación de Gunslinger; quitar límite de 1 arma).
+UNVERIFIED: que el arma reducida se use con sus dados reducidos en ambos ataques; Force Enhanced Defense.

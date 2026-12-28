@@ -698,3 +698,4 @@ cd ../oracle689 && node twin_oracle.js | tail -3
 cd ../oracle690 && node twinkw_oracle.js | tail -3
 cd ../oracle691 && node pierce_oracle.js | tail -3
 cd ../oracle692 && node critical_oracle.js | tail -3
+cd ../oracle693 && node gunslinger_oracle.js | tail -3
