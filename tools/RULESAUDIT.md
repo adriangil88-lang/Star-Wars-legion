@@ -2450,3 +2450,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 11; coste de Medical siempre 1 → 12; solo el 1.er dado cuenta → 8; tope VR5 con `>5` → 3; sin exigir VR máx → 6; 3 copias de Assistance → 2; costPlus ignorado → 8; Reinforcements 1 SP fijo → 8; Supplies sin ctx.free → 2. js restaurado, diff vacío.
 - UNVERIFIED: efectos en partida de los Strategic Assets; el registro `used` por secuencia lo lleva la UI; `ctx.setback` con índice elegido; una sola facción/rango en Medical/Reinforcements.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 546 (Tours of Duty: secuencia post-batalla — awardSP, awardXP, endArc, reinforcementBonus)
+- `audit/oracle546/tourspost_oracle.js`: SP (6 caras del dado rojo × ganar/perder × Spread Thin: 2 base, BLOCK +1, SURGE +1 solo si ganó, Spread Thin −1); refuerzos (+50 por punto de Reputación del rival por encima de la propia, rep 0-4 × 0-4); endArc (agendas 0-3 cumplidas: +1 Rep, y con las 3 +1 Rep y +3 SP; progreso a 0); awardXP (Corps/Commander/Operative en los bordes de la tabla Exp→VR 0/4/5/12/13/24/25/39/40/49/50, combinaciones participar/objetivo/Most Feared +3, tope de XP en VR máximo, `vrEarned`, lista de subidas de VR) y reparto entre unidades.
+- Resultado: SIN VIOLACIONES (555 comprobaciones).
+- Mutaciones: MUT=a 50; SURGE sin exigir victoria 2; BLOCK sin efecto 12; Spread Thin −2 12; refuerzos ×100 10; endArc +2 SP 1; sin +1 Rep extra 1; Feared +2 52; sin tope de XP 42; objetivo +0 49. js restaurado, diff vacío.
+- UNVERIFIED: el tope de XP en VR máximo no consta literal en `data.tours` (se espera por la tabla Exp→VR y el VR máx; oráculo 21 lo cubrió con el reglamento); bonus de Paragon Command Cards (`opts.bonus`) y Played Out; reputación al ganar/perder; Special Training con XP.
+- Bugs reales: 0 nuevos (total 114).
