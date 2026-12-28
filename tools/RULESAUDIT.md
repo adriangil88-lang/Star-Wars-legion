@@ -3102,3 +3102,7 @@ UNVERIFIED: número a quitar de Bane (ctrlN), candidatos a Range 2 con LOS, Padm
 ## Oráculo 677 (aditamentos sobre aliados: Pryce, Shriv, Fox, Call to Arms) — sin bugs nuevos
 `audit/oracle677/allyacts_oracle.js` (7 casos con `ucard` + `decide`: Pryce +1 Aim +1 Supresión (0 Supresión si Coraje «-»), Shriv +1 Dodge y elección de ganar o no 1 Supresión, Fox +1 Surge y elección de quitar o no 1 Supresión, Call to Arms Supresión propia y Charge). SIN VIOLACIONES; MUT=a detecta; 5 mutaciones de motor detectadas (Pryce sin Supresión, 2 Dodge en Shriv, Aim en vez de Surge en Fox, Call to Arms sin Supresión, Supresión cruda sin addSupp en Pryce — esta última detectada por la rama Coraje «-»).
 UNVERIFIED: Pirate Captain (unidad Pyke), Emergency Transponder, rango de 12" de Pryce/Shriv/Fox, LOS.
+
+## Oráculo 678 (Pirate Captain) — sin bugs nuevos
+`audit/oracle678/pirate_oracle.js` (4 casos: quita 1 Supresión o gana 1 Dodge sobre Pyke Foot Soldiers y Capo; rechazo sobre no-Pyke). SIN VIOLACIONES; MUT=a detecta; mutación de motor (filtro Pyke eliminado) detectada.
+UNVERIFIED: Emergency Transponder (requiere activación desde reserva), rango de Pryce/Shriv/Fox, LOS.

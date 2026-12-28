@@ -683,3 +683,4 @@ cd ../oracle674 && node forcedrain_oracle.js | tail -3
 cd ../oracle675 && node dieacts_oracle.js | tail -3
 cd ../oracle676 && node banepadme_oracle.js | tail -3
 cd ../oracle677 && node allyacts_oracle.js | tail -3
+cd ../oracle678 && node pirate_oracle.js | tail -3
