@@ -2645,3 +2645,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 36 comprobaciones, SIN VIOLACIONES: Incognito (Rebel Commandos, Scout Troopers, Arc Troopers, K-2SO; control Rebel Troopers) solo atacable a Range 1 (hueco 5.9 sí, 6.1 y 12 no, con motivo «Incognito») salvo incogLost; Jink 0/1/2 y Wheel Mode bloquean/permiten el ataque correctamente. Sin bugs nuevos. (Fallos iniciales eran del oráculo: facción Republic y gapLeader ausente cuando el ataque se rechaza → hueco calculado con Geo.gap.)
 - Mutaciones detectadas: umbral Incognito band>2; Jink solo >1; sin comprobación incogLost. MUT=a detecta.
 - UNVERIFIED: cuándo se pierde Incognito, Incognito con Beam/Overrun, Chewbacca vehículo, Wheel Mode con melee, Jink con Overrun, fichas de orden.
+
+## Oráculo 579 (Supresión por ataques a distancia)
+- 10 comprobaciones, SIN VIOLACIONES: ataque a distancia con impactos tirados da 1 Supresión (aunque la defensa los cancele todos); sin impactos tirados 0; Suppressive (Bossk, Mortar Rifle) da 2; ataque melee 0; X-34 Landspeeder (Vehículo), Darth Vader y Imperial Dark Troopers (Valor «-») no ganan Supresión. Sin bugs nuevos.
+- Mutaciones detectadas: Supresión solo si hay heridas; sin bonus Suppressive; sin exclusión de Valor «-»; sin exigir ataque a distancia. MUT=a detecta.
+- UNVERIFIED: Overwhelm, Boil, Shien Mastery, Garrison, Enraged, Duck And Cover, Guardian X, Counterpart.
