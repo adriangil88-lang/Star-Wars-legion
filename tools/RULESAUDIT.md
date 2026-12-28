@@ -2331,3 +2331,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 3; army.js máximo de rango desactivado 61; `pts>limit` desactivado 16; mínimo de rango desactivado 72 (js restaurado, diff vacío).
 - UNVERIFIED: FORMATS.standard.max=1000 vs 800 del reglamento (default 800); R+Corps solo ejercida donde hay Corps distintos suficientes (sobre todo Imperio); Detachment no mutado; Flier; Grand Army/Battle Force como formato; mejoras en los ejércitos base.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 529 (Detachment: anfitrión, duplicados y exención de rango)
+- `audit/oracle529/detachment_oracle.js`: para las 8 unidades con «Detachment: <nombre>» (no icono) se busca el anfitrión por nombre en data y se prueba en Recon: P1/P2 anfitrión+destacamento sin error de Detachment ni de rango (el destacamento no cuenta al máximo de su rango), D1 destacamento sin anfitrión → error, D2 dos destacamentos con un anfitrión → error, X1/X2 rango lleno (máx) con destacamento válido y un extra más → error de rango.
+- Resultado: SIN VIOLACIONES (35 comprobaciones, 8 destacamentos evaluados). Falso positivo: «debe equipar» (Heavy Weapon Team / Equip obligatorio) se ignora como causa ajena.
+- Mutaciones: MUT=a 3; army.js sin error «Detachment requiere» (línea por nombre) 16; sin exMax 2 (solo P2 de K-2SO la detecta: cobertura X1/X2 = 1 caso); sin `!usedHost.has` (un anfitrión para varios destacamentos) 8. js restaurado, diff vacío.
+- UNVERIFIED: Detachment con icono (Imperial Probe Droid) y BF Blizzard/Remnant no mutados; anfitrión por nombre aproximado; Mandalorian Warriors (Mercenary); X1/X2 solo ejercido con K-2SO (rango Operative máx 1).
+- Bugs reales: 0 nuevos (total 114).
