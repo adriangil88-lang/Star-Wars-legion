@@ -628,3 +628,4 @@ cd ../oracle619 && node duelist_oracle.js | tail -3
 cd ../oracle620 && node defsurge_oracle.js | tail -3
 cd ../oracle621 && node dodge_oracle.js | tail -3
 cd ../oracle622 && node deflect_oracle.js | tail -3
+cd ../oracle623 && node reroll_oracle.js | tail -3
