@@ -1,0 +1,32 @@
+// ORÁCULO 527: mano de cartas de Mando. (A) Para muchos ejércitos variados (Rebel/Empire/Republic/Separatist, 4-6 unidades, con y sin mejora), la mano de AI.buildHand cumple con clasificador propio las reglas del reglamento («exactamente siete cartas: dos de 1 pip, dos de 2 pip, dos de 3 pip, sin duplicados y siempre Standing Orders de 4 pips»): H1 7 cartas, H2 pips 2/2/2 + Standing Orders (o la versión Paragon, nunca ambas), H3 sin duplicados (por índice y por nombre), H4 cada carta es de la facción del ejército o Generic (o Paragon con Standing Orders Paragon), H5 cartas que nombran una unidad (campo `units` = «NOMBRE» o «NOMBRE & N UNITS») exigen una unidad con ese nombre en el ejército, H6 ninguna carta retirada. (B) AI.validateHand sobre manos válidas devuelve 0 errores (control) y sobre manos MUTADAS devuelve errores: M1 sin Standing Orders, M2 carta duplicada, M3 6 cartas, M4 8 cartas, M5 3 cartas de 1 pip y 1 de 3, M6 carta de otra facción, M7 carta con unidad nombrada ausente del ejército, M8 índice inexistente / no entero.
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),AI=require(J+'ai.js');
+const G=+process.env.G||24,MUT=process.env.MUT==='a';let nchk=0,viol=[],nh=0,nm=0;const cnt={};const chk=(m,ok)=>{nchk++;if(MUT&&nchk%50===0)ok=!ok;if(!ok)viol.push(m)};const JS=x=>JSON.stringify(x);
+const FAC=['Rebel','Empire','Republic','Separatist'];
+const SO=D.commands.findIndex(c=>c.name==='Standing Orders'),PSO=D.commands.findIndex(c=>c.name==='Standing Orders (Paragon)');
+function mkArmy(g,fi,r){const F=FAC[fi%4];const pool=D.units.map((u,i)=>({u,i})).filter(x=>x.u.faction.toUpperCase()===F.toUpperCase()&&x.u.img&&x.u.dup_of==null&&!x.u.retired);
+ const by=rk=>pool.filter(x=>x.u.rank===rk);const pick=(a,k)=>a.length?a[(g*7+k*5)%a.length]:null;
+ const sel=[pick(by('Commander'),1),pick(by('Operative'),2),pick(by('Corps'),3),pick(by('Corps'),4),pick(by('Corps'),8),pick(by('Special Forces'),5),pick(by(['Support','Heavy'][g%2]),6)].filter(Boolean);
+ const ids=[...new Set(sel.map(x=>x.i))];return {F,ids}}
+const nameOnly=u=>{const t=String(u||'').trim();if(!t||/^NO UNITS$/i.test(t))return null;const m=/^([A-Z0-9' .,\-"!?]+?)(?: & \d+ [A-Z ]*UNITS?)?$/.exec(t);if(!m)return null;const n=m[1].trim();if(/(^|\s)(UNITS?|COMMANDERS?|OPERATIVES?|CORPS|TROOPERS?|SUPPORT|HEAVY|SPECIAL FORCES|VEHICLES?|DROIDS?|CLONE|MANDALORIAN|JEDI|SITH|INFANTRY|OR|AND|ALLIED|ENEMY|TROOPER)(\s|$)/.test(n)||/^\d/.test(n))return null;return n};
+const effPip=c=>{const m=/(?:While|When) building a Command Hand, treat this card as though it has (\d) pips?/i.exec(c.txt||'');return m?+m[1]:+c.pip};
+const key=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+for(let g=1;g<=G;g++){const r=AI.mk(g*13+1);const {F,ids}=mkArmy(g,g,r);let hand;try{hand=AI.buildHand(D,F,r,ids)}catch(e){chk('A0 g'+g+' buildHand lanza: '+e.message,false);continue}nh++;const tag=F+'#'+g+' '+JS(hand);const cs=hand.map(i=>D.commands[i]);
+ chk('H1 '+tag+' 7 cartas',hand.length===7);const hasPS=hand.includes(PSO),hasS=hand.includes(SO);chk('H2a '+tag+' Standing Orders (una sola variante)',hasS!==hasPS);
+ const pc={1:0,2:0,3:0};cs.forEach((c,k)=>{if(hand[k]!==SO&&hand[k]!==PSO&&pc[effPip(c)]!==undefined)pc[effPip(c)]++});chk('H2 '+tag+' pips 2/2/2 '+JS(pc),pc[1]===2&&pc[2]===2&&pc[3]===2);
+ chk('H3 '+tag+' sin duplicados',new Set(hand).size===7&&new Set(cs.map(c=>c.name)).size===7);
+ chk('H4 '+tag+' facciones '+cs.map(c=>c.faction).join(),cs.every(c=>c.faction===F||c.faction==='Generic'||(c.factions&&c.factions.includes(F))||(c.faction==='Paragon'&&hand.includes(PSO))));
+ for(const c of cs){const n=nameOnly(c.units);if(n){chk('H5 '+tag+' «'+c.name+'» exige '+n,ids.some(i=>key(D.units[i].name).includes(key(n))||key(n).includes(key(D.units[i].name))))}}
+ chk('H6 '+tag+' sin cartas retiradas: '+cs.filter(c=>c.retired).map(c=>c.name).join(),cs.every(c=>!c.retired));
+ let v;try{v=AI.validateHand(D,hand,F,ids)}catch(e){chk('B0 '+tag+' validateHand lanza: '+e.message,false);continue}
+ const vv=v&&(v.errs||v.errors||v);const nerr=Array.isArray(vv)?vv.length:(v&&v.ok===false?1:0);chk('B1 '+tag+' validateHand acepta la mano de buildHand: '+JS(vv).slice(0,160),nerr===0);
+ const mut=(k,h)=>{nm++;cnt[k]=(cnt[k]||0)+1;let w,th=null;try{w=AI.validateHand(D,h,F,ids)}catch(e){th=e.message}if(th){if(k==='M8'){cnt.M8throw=(cnt.M8throw||0)+1;return}chk(k+' '+tag+' lanza: '+th,false);return}const ww=w&&(w.errs||w.errors||w);const n2=Array.isArray(ww)?ww.length:(w&&w.ok===false?1:0);chk(k+' '+tag+' mano ilegal ACEPTADA '+JS(h),n2>0)};
+ if(hasS){mut('M1',hand.filter(i=>i!==SO).concat([hand.find(i=>i!==SO&&D.commands[i].pip!==4)]))}
+ mut('M2',hand.slice(0,6).concat([hand[1]]));mut('M3',hand.slice(0,6));mut('M4',hand.concat([D.commands.find(c=>c.faction===F&&!hand.includes(c.i)).i]));
+ {const ones=D.commands.filter(c=>c.faction===F&&effPip(c)===1&&!hand.includes(c.i)&&!c.retired&&+c.pip===1);const three=hand.find(i=>+D.commands[i].pip===3&&i!==SO);if(ones.length&&three!==undefined)mut('M5',hand.map(i=>i===three?ones[0].i:i))}
+ {const other=D.commands.find(c=>c.faction!==F&&c.faction!=='Generic'&&c.faction!=='Paragon'&&+c.pip===1&&!hand.includes(c.i));const one=hand.find(i=>+D.commands[i].pip===1&&i!==SO);if(other&&one!==undefined)mut('M6',hand.map(i=>i===one?other.i:i))}
+ {const need=D.commands.find(c=>c.faction===F&&nameOnly(c.units)&&!ids.some(i=>key(D.units[i].name).includes(key(nameOnly(c.units)))||key(nameOnly(c.units)).includes(key(D.units[i].name)))&&!hand.includes(c.i));const pp=need&&hand.find(i=>+D.commands[i].pip===+need.pip&&i!==SO);if(need&&pp!==undefined)mut('M7',hand.map(i=>i===pp?need.i:i))}
+ mut('M8',hand.slice(0,6).concat([99999]));mut('M8',hand.slice(0,6).concat(['x']))}
+chk("cobertura: "+nh+" manos y "+nm+" mutaciones",nh>=Math.min(12,G)&&nm>=Math.min(60,G*8));
+console.log('ORÁCULO 527 (mano de cartas de Mando): '+nchk+' comprobaciones, '+nh+' manos, '+nm+' mutaciones '+JS(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,10).forEach(x=>console.log('  '+x.slice(0,380)));
+console.log('UNVERIFIED: manos con Battle Force/Mercenary/Paragon desbloqueado; cartas que requieren subtítulos/Battle Forces (campo req) no se clasifican; H5 solo para cartas cuyo campo units es un nombre; mustInclude («this card must be included») no se comprueba de forma independiente');
