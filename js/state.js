@@ -89,7 +89,7 @@ function applyUpgrades(D,u){const def=D.units[u.def];
   const j=add[0];const t=u.minis[0];u.minis[0]=u.minis[j];u.minis[j]=t;add[0]=0}
   for(const w of up.weapons||[]){const dice=upDice(w[2]);if(!dice||/legacy/i.test(w[0]))continue;
    (u.xw=u.xw||[]).push({n:w[0],rng:w[1],dice,kw:(w[3]||'').split(/,\s*/).filter(Boolean),up:ui,upName:up.name,ex:up.wex||null,cycle:/(^|\s)Cycle\./.test(txt),minis:add.length?add.slice():null,one:!add.length&&/^(Grenades|Gear)$/.test(up.type)})} // p.17: arma de mini añadida solo la usa esa mini; Armament/Crew/Generator/Ordnance/Hardpoint cualquier mini; Grenades solo 1 mini por ataque (Gear: no especificado -> 1 mini)
-  if(up.type==='Force')(u.forceUps=u.forceUps||[]).push(up.name);if(up.name==='Jedi Training, Force Adept')u.faAdept=true; // Force Adept: gastar (expend) mejoras de Fuerza -> agotarlas
+  if(up.type==='Force')(u.forceUps=u.forceUps||[]).push(up.name);if(['Heavy Weapon','Armament','Ordnance'].includes(up.type))(u.bmUps=u.bmUps||[]).push(up.name);if(up.name==='Battlemaster')u.battlemaster=true;if(up.name==='Jedi Training, Force Adept')u.faAdept=true; // Force Adept: gastar (expend) mejoras de Fuerza -> agotarlas
   // Sidearm / Noncombatant en la miniatura añadida; Coraje y Velocidad modificados por la carta
   {const sd=/Sidearm: ([A-Za-z, ]+)\./.exec(txt);if(sd)(add.length?add:[0]).forEach(i=>{u.minis[i].sidearm=sd[1].toLowerCase();u.minis[i].sideUp=ui});if(/(^|\s)Noncombatant\./.test(txt)&&add.length)add.forEach(i=>{u.minis[i].nc=true});
    if(/Increase this unit's Courage by 1|courage is increased by 1|increases its \[courage icon\] by 1|increases its Courage(?: value)? by 1/i.test(txt))u.cbonus=(u.cbonus||0)+1;

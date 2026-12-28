@@ -743,3 +743,4 @@ cd ../oracle734 && node deadcode_oracle.js | tail -3
 cd ../oracle735 && node build_oracle.js | tail -3
 cd ../oracle736 && node only_oracle.js | tail -3
 cd ../oracle737 && node gains_oracle.js | tail -3
+cd ../oracle738 && node battlemaster_oracle.js | tail -3

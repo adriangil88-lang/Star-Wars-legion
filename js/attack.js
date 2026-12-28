@@ -184,7 +184,7 @@ function squadronCount(D,S,atkId){const A=S.units[atkId];if(!A||!A.squadron)retu
 const courOf=(D,u)=>u.courDash?'-':cbase(D,u); // Coraje de la unidad (la carta Cassian Andor (Black Ops) lo cambia a "-")
 function upHas(D,u,name){if(u.upx&&u.upx[name]==='D')return false;return (u.upgrades||[]).some(i=>{const x=D.upgrades[i];if(!x||x.name!==name)return false;if((/Add \d+ /.test(x.txt||'')||x.cpw)&&!u.minis.some(m=>m.up===i&&!m.dead))return false;return true})}
 function upReady(D,u,name){return upHas(D,u,name)&&!(u.upx&&u.upx[name])}
-function upExhaust(u,name,expend){if(expend&&u.faAdept&&(u.forceUps||[]).includes(name))expend=false;(u.upx=u.upx||{})[name]=expend?'X':'x'}
+function upExhaust(u,name,expend){if(expend&&u.faAdept&&(u.forceUps||[]).includes(name))expend=false;if(expend&&u.battlemaster&&!u.bmUsed&&(u.bmUps||[]).includes(name)){expend=false;u.bmUsed=true}(u.upx=u.upx||{})[name]=expend?'X':'x'}
 function upRecover(u){if(u.upx)for(const k in u.upx)if(u.upx[k]==='x')delete u.upx[k]}
 function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.seq++;const ANS=S.atkAns||{};
  const askDef=(kind,optsL,data,byAtk)=>{const key=kind+seq;if(ANS[key]!==undefined&&optsL.includes(ANS[key])){ev.forEach(x=>x.seen=1);return ANS[key]}if(opts.noAsk||optsL.length<2||(opts.autoWound&&/^w[du]/.test(kind)))return optsL[0];throw {ask:{key,kind,p:S.units[byAtk?atkId:defId].owner,opts:optsL,data:Object.assign({unit:byAtk?atkId:defId,by:atkId,target:defId},data),events:ev}}};
