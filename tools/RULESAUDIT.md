@@ -3183,3 +3183,7 @@ UNVERIFIED: Ram X con Vehículo muescado (fullMove); Ion sobre Shielded de unida
 ## Oráculo 697 (Primitive, Armor sin número, Weak Point X) — sin bugs nuevos
 `audit/oracle697/prim_oracle.js`: 9 casos de ataque real con dados forzados. Primitive convierte críticos en impactos solo si el defensor tiene Armor (Impact 2 + Armor 1: con Primitive 5h/0c, sin él 3h/2c; Impact 3 + Armor 2 impar → 4h); «Armor» sin número cancela todos los impactos; Weak Point 2 aporta Impact 2 equivalente solo si el atacante está en el arco indicado (Rear/Front, ambos lados con ISP ang 0/π). SIN VIOLACIONES; MUT=a detecta; 5 mutaciones de motor detectadas (Primitive sin crits=0, Armor sin número, Weak Point fijo en 1, Weak Point sin sumar, arco invertido).
 UNVERIFIED: geometría exacta de arcos Weak Point con minis no circulares; Primitive sin Armor.
+
+## Oráculo 698 (Lethal X, Impervious, Immune: Pierce) — sin bugs nuevos
+`audit/oracle698/lethal_oracle.js`: 8 casos de ataque real: Lethal gasta min(X, Apuntar) y suma ese Pierce (2 de 3 → 2, quedan 1; X 3 con 1 → 1; sin Apuntar → 0); Pierce 1 + Lethal 2 = 3; Impervious resta 1 al Pierce total (3→2, 3+2→4); Immune: Pierce lo deja en 0 (con y sin Lethal). SIN VIOLACIONES; MUT=a detecta; 5 mutaciones de motor detectadas (Lethal suma 1, no gasta Apuntar, no limita por fichas, Impervious −2, Immune sin anular).
+UNVERIFIED: Lethal gasta Apuntar aunque el defensor sea Immune: Pierce (el motor sí lo gasta); Lethal con Defensive Stance; Impervious con Pierce de Guardian.
