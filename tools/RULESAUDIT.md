@@ -3094,3 +3094,7 @@ UNVERIFIED: objetivo realmente Engaged en partida, inmunidad al Veneno.
 ## Oráculo 675 (acciones de aditamento con dado rojo) — sin bugs nuevos
 `audit/oracle675/dieacts_oracle.js` (12 casos: Rebel Marksman crit/surge, Stormtrooper Marksman hit/surge, Din's Amban Rifle crit/hit; cada cara; la tabla `on` sale del propio motor vía `ucard` y el esperado del TEXTO de cada carta). SIN VIOLACIONES; MUT=a detecta; 4 mutaciones de motor detectadas (Rebel Marksman con hit, Stormtrooper con crit, dado rojo con 4 hit, sin Supresión). Dado rojo: 5 hit, 1 crit, 1 surge, 1 blank (comprobado en cardfx.js).
 UNVERIFIED: Supresión sobre Vehículo, Herida con varias miniaturas (woundPick), elección Marksman del jugador (pendiente del usuario).
+
+## Oráculo 676 (I'm in Control de Cad Bane, Our Fate is in Your Hands de Padmé) — sin bugs nuevos
+`audit/oracle676/banepadme_oracle.js` (9 casos con `CardFx.effects.ctrlTgt`/`fateSupp`: Bane da 1 Supresión y 1 Inmovilización solo a Troopers ENEMIGAS sin Inmovilización y que realmente ganan Supresión; aliada solo Supresión; Vehículo y Coraje «-» nada. Padmé: quita lo pedido (máx lo que tiene), gana igual Supresión y Dodge con tope de 2 fichas de Dodge en total). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas.
+UNVERIFIED: número a quitar de Bane (ctrlN), candidatos a Range 2 con LOS, Padmé con noSupp, Danger Sense 2.
