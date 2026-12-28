@@ -522,3 +522,4 @@ cd ../oracle513 && node orderpool_oracle.js | tail -3
 cd ../oracle514 && node roundleak2_oracle.js | tail -3
 cd ../oracle515 && node variedarmy_oracle.js | tail -3
 cd ../oracle516 && node rare_oracle.js | tail -3
+cd ../oracle517 && FROM=0 COUNT=4 node mission_oracle.js | tail -3
