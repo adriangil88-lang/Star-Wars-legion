@@ -578,3 +578,4 @@ cd ../oracle569 && node impervious_oracle.js | tail -3
 cd ../oracle570 && node primitive_oracle.js | tail -3
 cd ../oracle571 && node ram_oracle.js | tail -3
 cd ../oracle572 && node stack_oracle.js | tail -3
+cd ../oracle573 && node fixedfront_oracle.js | tail -3

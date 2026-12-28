@@ -2615,3 +2615,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 37 comprobaciones, SIN VIOLACIONES: Rebel Sleeper Cell (6 minis, Impact 1) y B2 Super Battle Droids (3 minis) contra X-34 Landspeeder y AT-RT (Armor 2), con 1, 2 y todas las miniaturas y 1, 3 y n impactos: Impact = k·I (Rules Reference p.35), impactos convertidos, Armor cancelado y heridas coinciden. Sin bugs nuevos.
 - Mutaciones detectadas: Impact sin acumular; kwVal toma el máximo en vez de sumar. MUT=a detecta.
 - UNVERIFIED: acumulación de Pierce/Critical/Lethal entre armas distintas (Arsenal 2), Fixed: Front y Weak Point, keywords de unidad acumulativas (Jump X).
+
+## Oráculo 573 (Fixed: Front)
+- 221 comprobaciones, SIN VIOLACIONES: 74-Z Speeder Bikes (Blaster Cannon), TSMEU-6 Wheel Bikes (Double Laser Cannon) y STAP Riders (Dual Blaster Cannons) con 4 orientaciones y 16 posiciones del defensor a 7″: el arma Fixed: Front es elegible para todas las miniaturas con el defensor a ≤30° del frente y no lo es a ≥75° (lados, trasera); las armas sin Fixed siempre. Nota de triage: `m.ang` del motor está en RADIANES (el primer intento con grados parecía un bug de arcos y era un error del oráculo). Sin bugs nuevos.
+- Mutaciones detectadas: Fixed siempre elegible; arco Rear en vez de Front. MUT=a detecta.
+- UNVERIFIED: ancho exacto 90° del arco y medida desde el notch (30°–75°), Fixed: Front en Overrun, Fixed: Sides/Rear.
