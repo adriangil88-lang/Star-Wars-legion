@@ -3267,3 +3267,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 30 casos: Range 1 (gap ≤6) y LOS (muro), Guardian derrotado/no desplegado/enemigo, defensor con Guardian propio, tipo Trooper, dos Guardians, melee (`guardMelee` solo de esta ronda), Supresión ≥ Coraje (+cbonus), calificadores (Separatist unit, Commander unit), Compromised (Tours).
 - Bugs reales: 0. `MUT=a` y 14 mutaciones del motor detectadas (cuatro tras añadir casos de gap, LOS, Compromised y bando).
 - UNVERIFIED: Divine Influence, Guardian de Clan Wren (armyAff), resolución del Guardian (ctGar, cancelar impactos), gap por miniatura en unidades multi-mini.
+
+## Oráculo 717 (resolución de Guardian X en el ataque)
+- 29 casos con ataque real (arnés de 713 + Chewbacca aliado): cancelación hasta X, elección del jugador (0/1/máx), dados de defensa del Guardian y heridas por blancos, Supresión +1, pérdida de Standby, Pierce contra los dados del Guardian (y Pierce restante contra el defensor), fichas de Surge del Guardian, impacto+crítico sin Protector, Coraje/Supresión, melee con `guardMelee`, defensor con Guardian propio.
+- Bugs reales: 0. `MUT=a` y 12 mutaciones del motor detectadas; 1 equivalente (quitar `if(hits<=0&&!prot)continue`: `mxG` ya es 0).
+- UNVERIFIED: Protector/Divine Influence (críticos), Deflect del Guardian, Boil, No One Threatens Our Family, ctGar.
