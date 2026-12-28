@@ -2380,3 +2380,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a (cada 7º) 6; army.js tope `x.max`+1 16; `x.min` desactivado 3; regla Remnant «máximo 1» desactivada 2; Remnant destacamentos desactivado 1. js restaurado, diff vacío.
 - UNVERIFIED: BF mando/custclone (min/max con Children of the Watch, Jedi Knight General); unidades únicas; ¿los Detachment cuentan al máximo de la BF?; Blizzard (Operations Commander prohibido, Probe Droid sin Detachment).
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 536 (Special Issue y Flexible Response)
+- `audit/oracle536/special_oracle.js`: S1 unidad «Special Issue: X» sin BF → error; S2 en la BF exacta → sin error; S3 en otra BF de su facción → error; F1 «Flexible Response X» sin mejoras → error; F2 con X mejoras sin error; F3 con X−1 → error.
+- Resultado: SIN VIOLACIONES (39 comprobaciones: S1/S2/S3 11 cada una, F1 3, F2 1, F3 1). Descartado: «Equip: N slots» (el motor lo trata como ranuras extra, no obligatorio; se retiró E1/E2 por falso positivo).
+- Mutaciones: MUT=a (cada 7º) 5; army.js error Special Issue desactivado 22; Flexible Response exige X−1 mejoras 1 (F3). js restaurado, diff vacío.
+- UNVERIFIED: «Equip: N slots» sin fuente que defina si es obligatorio; «Equip: <nombre>» (IG-11, Mandalorian Resistance); Entourage; Heavy Weapon Team; BF mercenarias; F2/F3 con pocas unidades (3) y mejoras genéricas elegidas por tipo.
+- Bugs reales: 0 nuevos (total 114).
