@@ -540,3 +540,4 @@ cd ../oracle531 && node restr_oracle.js | tail -3
 cd ../oracle532 && CAP=40 node restr2_oracle.js | tail -3
 cd ../oracle533 && CAP=40 node restr3_oracle.js | tail -3
 cd ../oracle534 && node bf_oracle.js | tail -3
+cd ../oracle535 && node bfcount_oracle.js | tail -3

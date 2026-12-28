@@ -2373,3 +2373,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 1; army.js error «no está permitida en la Battle Force» desactivado 2; `bf.ranks_std` forzado también en skirmish 2. Mutar `bfAllows` es equivalente para validate (solo lo usa el constructor; `bf.test.js` ya cruza ambos). js restaurado, diff vacío.
 - UNVERIFIED: BF mercenarias (mando/ohnaka/shadow), custclone, a224, irreg, brighttree; reglas especiales de BF (Special Issue, Flexible Response, cmdop con máximo combinado, remnant «máx 1 Stormtroopers»); fliers_en; Recon por BF.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 535 (topes por unidad en Battle Force + reglas de Imperial Remnant)
+- `audit/oracle535/bfcount_oracle.js`: cada entrada `units_en[].min/max` de las BF (no mando/custclone): C1 máx+1 copias → «máximo n en la Battle Force»; C2 máx copias sin error; C3 sin la unidad con mín → «mínimo»; C4 mín copias sin error. Remnant (rules_fr): R1 destacamento → error, R2 2×Stormtroopers sin uno de cada → «máximo 1», R3 uno de cada + 2º Stormtroopers sin error, R4 2×Shoretroopers.
+- Resultado: SIN VIOLACIONES (43 comprobaciones: C1 16, C2 16, C3 3, C4 3, R1–R4). Falso positivo: unidades con Detachment (BX-Series Droid Commandos) excluidas de C1/C2 (¿cuenta el destacamento al máx. de la BF? sin verificar).
+- Mutaciones: MUT=a (cada 7º) 6; army.js tope `x.max`+1 16; `x.min` desactivado 3; regla Remnant «máximo 1» desactivada 2; Remnant destacamentos desactivado 1. js restaurado, diff vacío.
+- UNVERIFIED: BF mando/custclone (min/max con Children of the Watch, Jedi Knight General); unidades únicas; ¿los Detachment cuentan al máximo de la BF?; Blizzard (Operations Commander prohibido, Probe Droid sin Detachment).
+- Bugs reales: 0 nuevos (total 114).
