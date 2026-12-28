@@ -3314,3 +3314,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 20 casos con ataque real: Vaapad (dados = heridas, tope 3, rojos solo con Mace Windu + This Party's Over trabado, blancos si no), Come and Prove It (+1 dado a Fifth Brother/Seventh Sister, no a otros; Esquiva de Seventh Sister solo con orden boca arriba), Full of Surprises (Luke: +valor−Supresión dados blancos, mínimo 0), Down on Their Luck (relanza 1 bloqueo, solo si hay).
 - Bugs reales: 0. `MUT=a` y 10 mutaciones del motor detectadas (una produce excepción, también detectada).
 - UNVERIFIED: Deflect del defensor (Shien), tope por LOS, Down on Their Luck con varios bloqueos.
+
+## Oráculo 726 (Deflect del defensor, Shien Mastery, Unexpected, but not Unwelcome)
+- 15 casos con ataque real: Deflect (1 herida al atacante si el defensor saca surge; solo a distancia; no con Immune: Deflect; sin surge no hay herida), Shien Mastery (1 herida por cada surge; sin Deflect no actúa), Unexpected but not Unwelcome (Seventh Sister, hasta 2 Supresión y 1 Aim por cada una; solo con la carta jugada, orden boca abajo, objetivo Corps/Special Forces).
+- Bugs reales: 0. `MUT=a` y 9 mutaciones del motor detectadas (la del rango se detectó tras añadir casos Operative/Support).
+- UNVERIFIED: tope por LOS, Deflect y conversión de surge a bloqueo, Deflect con Dodge de The Hand Thing.

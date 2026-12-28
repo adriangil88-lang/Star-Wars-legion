@@ -731,3 +731,4 @@ cd ../oracle722 && node armor_oracle.js | tail -3
 cd ../oracle723 && node defense_oracle.js | tail -3
 cd ../oracle724 && node def2_oracle.js | tail -3
 cd ../oracle725 && node eff_oracle.js | tail -3
+cd ../oracle726 && node deflect_oracle.js | tail -3
