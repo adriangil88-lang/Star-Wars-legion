@@ -2479,3 +2479,11 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 9; Flexible Response sin exigir Corps 9; Field Modifications para Trooper 19; Well-Stocked con VR2 (necesitó añadir el caso con prerrequisito presente: 7); Born to Lead VR3 1; Headhunters sin exigir Special Forces 15; Expert Pilot `||` 17; varias High por unidad 1; Selfless Warden sin tope de SP 216; Played Out resta con BLOCK 23. js restaurado, diff vacío.
 - UNVERIFIED: Commendations de Story Arc (ARC_REQ); «Trooper only» interpretado como no-Vehicle; Speeder X por kw; Urban Assault Experts sin requisito en data.
 - Bugs reales: 0 nuevos (total 115).
+
+## Oráculo 550 (Tours of Duty: Contratiempos de Story Arc, segunda vez = baja) — FALLO REAL #116
+- `audit/oracle550/tourssecond_oracle.js`: para los 10 arcos: 1.er CRIT del dado de Contratiempos → +1 Exp y «Story Arc Setback: X»; 2.ª vez: si el texto de `data.tours.arc_effects` dice «second time … casualty» (Flat Footed, Compromised, Scrambled) → unidad no Paragon: baja (Dossier retirado, resultado `casualty`); Paragon: Rasgo (`setback>trait`) y no desaparece; el resto de arcos no duplica el Contratiempo (se vuelve a tirar). Vía `gainSetback`+`secondSb` y vía `casualtyCheck` (HIT / CRIT solo / noCas), Corps y Paragon.
+- **Fallo real #116 (`js/tours.js`)**: `casualtyCheck` llamaba a `gainSetback`, que marcaba `d._second` al ganar por 2.ª vez Flat Footed/Compromised/Scrambled, pero **nadie llamaba nunca a `secondSb`** (ni el motor ni `toursui`, que ya esperaba los resultados `casualty` y `setback>trait`): la unidad seguía en el Register con la marca colgando. Ahora las tres ramas de `casualtyCheck` llaman a `secondSb`; `secondSb` se exporta en la API; test de regresión en `js/toursarcs.test.js`; `sw.js` regenerado (legion-v766).
+- Resultado tras el arreglo: SIN VIOLACIONES (90 comprobaciones); con el motor original 12 violaciones («vía casualtyCheck … → baja del Corps»).
+- Mutaciones: MUT=a 12; Paragon sin Rasgo (baja) 6; SB_TWICE sin Scrambled 8; sin retirar el Dossier 12; rama HIT sin secondSb 6. js restaurado.
+- UNVERIFIED: efecto en partida de los Contratiempos de arco; «antes de retirarlo» (retirada del Contratiempo por Ayudas/Agendas junto a la 2.ª vez); mapeo arco→Contratiempo (ARC_FX) tomado del motor.
+- Bugs reales: 1 nuevo (total 116).

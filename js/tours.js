@@ -112,10 +112,10 @@ function casualtyCheck(D,R,id,rnd,opts){opts=opts||{};const d=dossier(R,id);if(!
  const has=t=>dice.includes(t);
  if(has('surge')){
   if(R.dossiers[0]===d){out.result='trait';applyTrait(R,d,rnd,out)}
-  else if(opts.noCas){d.xp+=2;out.result='setback+2xp';out.setback=gainSetback(R,d,rnd);out.daring=true}
+  else if(opts.noCas){d.xp+=2;out.result='setback+2xp';out.setback=gainSetback(R,d,rnd);secondSb(R,d,out,rnd);out.daring=true}
   else{out.result='casualty';R.dossiers.splice(R.dossiers.indexOf(d),1)}
- }else if(has('crit')&&!has('hit')){d.xp+=2;out.result='setback+2xp';out.setback=gainSetback(R,d,rnd)}
- else if(has('hit')){out.result='setback';out.setback=gainSetback(R,d,rnd)}
+ }else if(has('crit')&&!has('hit')){d.xp+=2;out.result='setback+2xp';out.setback=gainSetback(R,d,rnd);secondSb(R,d,out,rnd)}
+ else if(has('hit')){out.result='setback';out.setback=gainSetback(R,d,rnd);secondSb(R,d,out,rnd)}
  else{d.xp+=1;out.result='escaped'}
  return out}
 // Contratiempo de arco ganado por segunda vez: la unidad es baja (el Paragon no puede: gana un Rasgo definitorio)
@@ -215,6 +215,6 @@ function removeOneSetback(d,i){if(!d.setbacks.length)return null;const k=(i!=nul
 function drawOrderRanks(D,R,partIds,k,rnd){const pool=partIds.map(id=>dossier(R,id)).filter(Boolean).map(d=>rankOf(D,d));const out=[];while(out.length<k&&pool.length){out.push(pool.splice(Math.min(pool.length-1,Math.floor(rnd()*pool.length)),1)[0])}return out}
 function agRed2(rnd){return[rollRed(rnd),rollRed(rnd)]}
 function redAtk(rnd){return['crit','hit','hit','hit','hit','hit','surge','blank'][Math.min(7,Math.floor(rnd()*8))]}
-const API={migrate,redAtk,agendaList,agByName,agProg,rankOf,removeAllSetbacks,removeOneSetback,drawOrderRanks,agRed2,uniqBan,canAddUpgrade,addUpgrade,initQuota,pcardsAllowed,pickPCard,ARC_FX,SB_TWICE,SLOT_COMM,COMM_OPT,selflessWarden,playedOut,COMM_KW,armyEntries,VR_TABLE,MAXVR,COMM,ASSETS,vrOf,vrNow,maxVR,newRegister,addUnit,validate,validateArmy,armyCost,reinforcementBonus,awardSP,casualtyCheck,gainSetback,applyTrait,tickTraits,awardXP,commOptions,award,aid,endArc,agendasDone,cost,spent,paragon,dossier,rollBlack,rollRed};
+const API={secondSb,migrate,redAtk,agendaList,agByName,agProg,rankOf,removeAllSetbacks,removeOneSetback,drawOrderRanks,agRed2,uniqBan,canAddUpgrade,addUpgrade,initQuota,pcardsAllowed,pickPCard,ARC_FX,SB_TWICE,SLOT_COMM,COMM_OPT,selflessWarden,playedOut,COMM_KW,armyEntries,VR_TABLE,MAXVR,COMM,ASSETS,vrOf,vrNow,maxVR,newRegister,addUnit,validate,validateArmy,armyCost,reinforcementBonus,awardSP,casualtyCheck,gainSetback,applyTrait,tickTraits,awardXP,commOptions,award,aid,endArc,agendasDone,cost,spent,paragon,dossier,rollBlack,rollRed};
 if(typeof module!=='undefined')module.exports=API;else root.Tours=API;
 })(this);

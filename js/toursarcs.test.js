@@ -21,6 +21,7 @@ const ids=(S,p)=>S.players[p].units;
  const out={};const sb=T.gainSetback(R,d,seq([0.99]));// blank/b? forzamos rama b: índice 0 = crit
  const r2=T.gainSetback(R,d,seq([0.0]));ok(d._second==='Scrambled','Scrambled por 2ª vez → pendiente de baja');
  T.__x=null;delete d._second;
+ {const R4=T.newRegister('t','EMPIRE');R4.cp=9999;R4.arc.name='Root Out the Corruption';T.addUnit(D,R4,CMD('EMPIRE'),'P');const c4=T.addUnit(D,R4,CORPS('EMPIRE')).dossier;c4.setbacks=['Story Arc Setback: Scrambled'];const o4=T.casualtyCheck(D,R4,c4.id,seq([0.2,0.0]),{});ok(o4.result==='casualty'&&!R4.dossiers.includes(c4),'fallo #116: Contratiempo de arco por 2ª vez vía casualtyCheck → baja (retirada del Register)')}
  // Traits del arco
  const p=R.dossiers[0];const t=T.applyTrait(R,p,seq([0.0]));ok(p.trait==='Story Arc Defining Trait: Embittered','Rasgo del arco: Embittered ('+p.trait+')');
  const pe=T.armyEntries(D,R,[p.id])[0];ok(pe.tours.atrait==='Embittered','armyEntries lleva atrait');
