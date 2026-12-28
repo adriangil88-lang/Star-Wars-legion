@@ -587,3 +587,4 @@ cd ../oracle578 && node blockers_oracle.js | tail -3
 cd ../oracle579 && node suppression_oracle.js | tail -3
 cd ../oracle580 && node cover_oracle.js | tail -3
 cd ../oracle581 && node blast_oracle.js | tail -3
+cd ../oracle582 && node dangersense_oracle.js | tail -3

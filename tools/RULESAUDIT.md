@@ -2660,3 +2660,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 13 comprobaciones, SIN VIOLACIONES: Blast (Darth Vader Force Throw, Yoda Force Wave) ignora la Cobertura pesada de Troopers (sin tirada ni cancelación; control sin Blast sí la aplica); Imperial Dark Troopers (Unconcerned) no se benefician de Cobertura con 2 Humos; vehículos con Cover 1 (X-34, Swoop Bike Riders, T-47) tienen Cobertura ligera y cancelan con los bloqueos de los dados blancos; Blast ignora el Cover 1 de un X-34 pero no el del T-47 (Immune: Blast). Sin bugs nuevos (fallos iniciales del oráculo: arma/índice de Vader, rnd sobrante alimentando la defensa).
 - Mutaciones detectadas: Immune: Blast ignorado; Blast sin efecto; sin Unconcerned; sin Cover X. MUT=a detecta.
 - UNVERIFIED: Cobertura de terreno con Creature/Heavy, Concussive, Jink/Hit the Dirt/Dug In, daño de área de Blast sobre otras unidades, Cover 2 de Wheel Mode, Death From Above, Pincer.
+
+## Oráculo 582 (Danger Sense X)
+- 31 comprobaciones, SIN VIOLACIONES: Pyke Syndicate Foot Soldiers (X=2), Rebel Pathfinders (X=3), Cassian Andor (X=3), Ki-Adi-Mundi (X=1) y Rebel Troopers (control) con Supresión 0–4: dados de defensa = impactos + min(X, Supresión) (contados por llamadas a rnd); valores X de los datos comprobados. Sin bugs nuevos.
+- Mutaciones detectadas: sin tope X; tope fijo 2; bonus fijo 1. MUT=a (MOD=3) detecta.
+- UNVERIFIED: Danger Sense en melee, con Cobertura, Despair/Superior Equipment/Come and Prove It, Dodge/Outmaneuver.
