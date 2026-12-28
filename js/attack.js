@@ -176,7 +176,7 @@ function annulCands(D,S,userId,upName){if(upName==='Annul'||!isForceUp(D,upName)
   const ann=upHas(D,V,'Annul'),inq=upHas(D,V,'Inquisitorius Training');if(!ann&&!inq)return false;
   const inRange=d=>liveMinis(D,V).some(x=>um.some(y=>Geo.gap(x.shape,y.shape)<=d+0.001));
   if(inq&&inRange(6))return true; // Inquisitorius Training: enemigo a Range 1, sin coste de Supresión
-  if(!ann)return false;const c=courOf(D,V);if(typeof c==='number'&&V.tokens.suppression>=c+(V.cbonus||0))return false;return inRange(12)})}
+  if(!ann)return false;if(noSuppU(D,S,id))return false;const c=courOf(D,V);if(typeof c==='number'&&V.tokens.suppression>=c+(V.cbonus||0))return false;return inRange(12)})}
 // Squadron Leader: relanzamientos del atacante con ficha Squadron a Range 1 de una unidad con la mejora: 1 dado por cada OTRA unidad aliada con ficha Squadron a Range 1 del atacante
 function squadronCount(D,S,atkId){const A=S.units[atkId];if(!A||!A.squadron)return 0;const am=liveMinis(D,A);const gap=V=>Math.min(...liveMinis(D,V).flatMap(x=>am.map(y=>Geo.gap(x.shape,y.shape))));let tot=0;
  for(const id in S.units){const L=S.units[id];if(L.owner!==A.owner||L.defeated||!L.deployed||!upHas(D,L,'Squadron Leader'))continue;if(id!==atkId&&!(gap(L)<=6.001))continue;
@@ -246,7 +246,7 @@ function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.s
    {const SAB=/Saboteur$|^Mag-Det Enforcer$/;const sw=chW.find(w=>SAB.test(w.upName||''));if(sw&&po.gapLeader<=6.001){const n=chW.filter(w=>!SAB.test(w.upName||'')&&!/^melee$/.test(w.rng)).length;if(n>0){upgrade(colors,n,1);ev.push({t:'upfx',unit:atkId,up:sw.upName,txt:'Assault 1 a las demás armas a distancia: mejora '+n+' dado(s)'})}}}
    const cB=courOf(D,B),supB=cB!==null&&cB!==undefined&&cB!=='-'&&B.tokens.suppression>=cB+(B.cbonus||0);
    if(upHas(D,A,'Asajj Ventress')&&supB&&askDef('upAsajj',['use','no'],{txt:'Asajj Ventress: ¿mejorar hasta 4 dados de ataque?',optl:{use:'Mejorar',no:'No'}},true)==='use'){upgrade(colors,4,1);ev.push({t:'upfx',unit:atkId,up:'Asajj Ventress',txt:'mejora hasta 4 dados'})}
-   if(upHas(D,A,'General Grievous')&&askDef('upGriev',['no','use'],{txt:'General Grievous: ¿mejorar hasta 3 dados de ataque a cambio de 1 Supresión?',optl:{use:'Mejorar (+1 Supresión)',no:'No'}},true)==='use'){upgrade(colors,3,1);A.tokens.suppression=(A.tokens.suppression||0)+1;ev.push({t:'upfx',unit:atkId,up:'General Grievous',txt:'mejora hasta 3 dados y gana 1 Supresión'})}
+   if(upHas(D,A,'General Grievous')&&!noSuppU(D,S,atkId)&&askDef('upGriev',['no','use'],{txt:'General Grievous: ¿mejorar hasta 3 dados de ataque a cambio de 1 Supresión?',optl:{use:'Mejorar (+1 Supresión)',no:'No'}},true)==='use'){upgrade(colors,3,1);A.tokens.suppression=(A.tokens.suppression||0)+1;ev.push({t:'upfx',unit:atkId,up:'General Grievous',txt:'mejora hasta 3 dados y gana 1 Supresión'})}
    if(upHas(D,A,'Kraken')){const n=A.minis.filter(m=>m.dead).length;if(n>0){upgrade(colors,n,1);ev.push({t:'upfx',unit:atkId,up:'Kraken',txt:'mejora '+n+' dado(s)'})}}
    if(upHas(D,A,'Chewbacca')){const n=new Set(choices.map(c=>c.mini)).size;upgrade(colors,n,1);ev.push({t:'upfx',unit:atkId,up:'Chewbacca',txt:'mejora '+n+' dado(s)'})}}
   if(ranged){const am0=liveMinis(D,A),bm0=liveMinis(D,B);for(const id in S.units){const V=S.units[id];if(id===atkId||V.owner!==A.owner||V.defeated||!V.deployed)continue;const vm=liveMinis(D,V);if(!vm.length)continue;
