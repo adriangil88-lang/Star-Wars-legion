@@ -2550,3 +2550,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Resultado tras el arreglo: SIN VIOLACIONES. Mutaciones (10) detectadas: Well-Stocked por partida (1) y sin Ronda (1); sin Impact 1 (1); Anti-Materiel mejora 1 dado (1); Lucky Shot sin efecto (1) y sin uso por Ronda (1); OIM mejora 1 dado (1); Implacable sin uso por Ronda (2); Sterner Stuff sin SURGE (1). `if(wounds>0)` de Sterner Stuff es equivalente (la última miniatura solo cae por Heridas). js restaurado en cada mutación.
 - UNVERIFIED: popups trSM/trOIM (aquí se usa siempre); qué pool se mejora; Sterner Stuff con bajas no causadas por ataque.
 - Bugs reales: 117.
+
+## Oráculo 560 (estático attack.js: orden de las palabras clave añadidas tras buildPool)
+- 22 comprobaciones, SIN VIOLACIONES. Cada `kws.push('X')` de resolve() tiene un consumidor posterior sobre `kws` (Critical, Lethal, Scatter, Ram, Pierce, Blast, Suppressive, Impact…) o aplica a mano `upgrade(colors,…)` si buildPool la consume sobre `wk` (Anti-Materiel, Anti-Personnel, Assault, Sniper Team). Special Munitions, Tank Hunting Munitions y Overcharged Blaster Packs verificados. Sin bugs nuevos (tras #117 no queda otro caso del patrón).
+- Mutaciones detectadas: quitar el upgrade de Special Munitions; empuje sin consumidor. MUT=a detecta.
+- UNVERIFIED: efecto numérico de cada palabra clave añadida; empujes con nombre dinámico (kws.push(k), kws.push(...m.kws)) no analizables estáticamente.
