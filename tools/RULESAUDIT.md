@@ -3187,3 +3187,7 @@ UNVERIFIED: geometría exacta de arcos Weak Point con minis no circulares; Primi
 ## Oráculo 698 (Lethal X, Impervious, Immune: Pierce) — sin bugs nuevos
 `audit/oracle698/lethal_oracle.js`: 8 casos de ataque real: Lethal gasta min(X, Apuntar) y suma ese Pierce (2 de 3 → 2, quedan 1; X 3 con 1 → 1; sin Apuntar → 0); Pierce 1 + Lethal 2 = 3; Impervious resta 1 al Pierce total (3→2, 3+2→4); Immune: Pierce lo deja en 0 (con y sin Lethal). SIN VIOLACIONES; MUT=a detecta; 5 mutaciones de motor detectadas (Lethal suma 1, no gasta Apuntar, no limita por fichas, Impervious −2, Immune sin anular).
 UNVERIFIED: Lethal gasta Apuntar aunque el defensor sea Immune: Pierce (el motor sí lo gasta); Lethal con Defensive Stance; Impervious con Pierce de Guardian.
+
+## Oráculo 699 (Cobertura: supresión, Cover X, Sharpshooter, Concussive, Blast) — sin bugs nuevos
+`audit/oracle699/cover_oracle.js`: 11 casos de ataque a distancia con dados forzados (sin terreno): sin Cobertura; Suprimido (Supresión ≥ Valor) → ligera; Cover 1/2/3 (tope 2); Suprimido + Cover 1 → pesada; Sharpshooter (keyword de la unidad atacante, no del arma) resta tras el tope; surge cuenta como bloqueo solo con Cobertura pesada; Concussive +1 impacto (7 dados de Cobertura); Blast ignora Cobertura. SIN VIOLACIONES; MUT=a detecta; 7 mutaciones de motor detectadas (umbral de Supresión, Cover X, orden tope/Sharpshooter ×2, surge en ligera, Concussive, Blast).
+UNVERIFIED: Cobertura de terreno (Los.coverOf), Low Profile, Jink, Dug In, Hit the Dirt, Humo, Rock Hound.
