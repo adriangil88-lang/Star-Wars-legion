@@ -3147,3 +3147,7 @@ UNVERIFIED: facción real del Speeder Truck (209 Raiders), Range 3 entre miniatu
 ## Oráculo 688 (Recover, enderezado y Burst Of Speed en la Fase Final) — sin bugs nuevos
 `audit/oracle688/ready_oracle.js` (9 casos: acción Recover endereza las cartas agotadas 'x' y NO las gastadas 'X'; con `E.endPhase3`: Burst Of Speed da EXACTAMENTE 1 Inmovilización y limpia burst/speedRound, speedRound sin burst y unidad derrotada no ganan nada, solo afecta a su unidad; Veteran Clone Pilot y Protector agotados se enderezan, gastados no). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas.
 UNVERIFIED: el motor no endereza de forma genérica las cartas agotadas en la Fase Final (solo por Recover y las excepciones Veteran Clone Pilot/Protector); no hay fuente en data/rules.json para confirmarlo (decisión de reglas a contrastar con el reglamento físico).
+
+## Oráculo 689 (Twin Blaster Cannons/Missile Pods, enderezado al inicio de Activación) — sin bugs nuevos
+`audit/oracle689/twin_oracle.js` (9 casos: ataque real de un ISP con y sin la mitad de dados (6→3 y 4→2) y con dados IMPARES (5→3, redondeo hacia arriba, con `D` clonado); Plo Koon (Squad Leader), Mission Objective y Force Absorb agotados se enderezan al inicio de la Activación y gastados no). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas (la de floor solo se detecta con dados impares: se añadió ese caso).
+UNVERIFIED: valores de keyword (Critical 2→1) dentro del arma reducida, Gunslinger efectivo, Force Enhanced Defense (requiere Shielded).
