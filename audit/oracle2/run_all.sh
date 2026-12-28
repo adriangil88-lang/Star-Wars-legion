@@ -659,3 +659,4 @@ cd ../oracle650 && node surprises_oracle.js | tail -3
 cd ../oracle651 && node selfdestruct_oracle.js | tail -3
 cd ../oracle652 && node chieftain_oracle.js | tail -3
 cd ../oracle653 && node annul_oracle.js | tail -3
+cd ../oracle654 && node ysmw_oracle.js | tail -3

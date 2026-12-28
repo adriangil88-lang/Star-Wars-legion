@@ -3007,3 +3007,7 @@ UNVERIFIED: Velocidad efectiva (speedAdd) en Moves concedidos por cartas (cmdMov
 ## Oráculo 653 (Annul / Inquisitorius Training) — sin fallos
 `audit/oracle653/annul_oracle.js` (17 comprobaciones, 16 casos; MUT=a 5 violaciones; 7 mutaciones de motor detectadas: sin cbonus, `>` en vez de `>=`, alcance 12→18, Inquisitorius a Range 2, poder cancelar Annul, aliadas pueden cancelar, Coraje de carta sin Tours): Annul solo en unidades enemigas a Range 2 (hueco ≤12") que NO estén Suppressed (fichas < Coraje propio + Tours + cbonus; el Coraje de Commander no cuenta); Inquisitorius Training a Range 1 sin condición de Supresión; no cancela Annul ni mejoras que no sean de Fuerza.
 UNVERIFIED: Coraje «-», borde exacto de 12" entre peanas, efecto completo de cancelar la mejora (annulCheck/dados), Inquisitorius Training con otros textos.
+
+## Oráculo 654 (You Serve Your Master Well: candidatos enemigos) — BUG #124
+`audit/oracle654/ysmw_oracle.js` (11 comprobaciones; MUT=a detecta; 5 mutaciones de motor detectadas). **Bug #124 corregido** (`js/state.js` `ysmCands`): el enemigo «Suppressed» se evaluaba como `tokens.suppression>0`; ahora `CardCmd.sState(D,S,id).sup` (fichas ≥ Coraje propio + Tours + cbonus), igual que #118. Range 1, Trooper no Commander/Operative comprobados.
+UNVERIFIED: efecto (3 Supresión, Move/Attack aliado gratuito), objetivo aliado; We Must Wait and Watch dice «non-Suppressed or non-Panicked» (ambiguo; el motor exige no Suppressed, que incluye Panicked).
