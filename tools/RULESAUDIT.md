@@ -2536,3 +2536,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones (10) detectadas: MUT=a 88 (MOD=3); 1 Aim (8) y 1 Dodge (8); sin excluir el efecto ya usado (20); cura 1 (8); Coraje no restaurado (8); `tfxRound` sin limpiar (14); Relentless sin caducar (8); 2 dados (6); solo bloqueos (9); Standing Orders sin movimiento (4). js restaurado.
 - UNVERIFIED: 2º efecto de Objective Complete! (token en Agenda aliada → 1 Experience y 1 SP) sin automatizar; Standing Orders «vuelve a la mano»; Fighting Retreat Withdraw tras atacar y «Trooper VR3».
 - Bugs reales: 0 nuevos (total 116).
+
+## Oráculo 558 (Tours en partida: Orbital Bombardment, Combat Drop, On the Back Foot, Insecure — js/tfx.js)
+- `audit/oracle558/tfxassets_oracle.js`: Orbital Bombardment (ofrece POI no destruidas + skip; 5 dados negros con el generador del estado replicado aquí; +1 Supresión por HIT o CRIT solo a unidades a Range 1 de la POI —aliadas y enemigas—; skip no gasta; 1/partida; sin Activo o sin POI no se ofrece), Combat Drop (solo en la Ronda 1; candidatas = unidades aliadas; la elegida gana Infiltrate y solo ella), On the Back Foot (se ofrece al rival solo si el dueño del rasgo tiene la Prioridad y no se usó; «no» no gasta; «take» da Prioridad y turno al rival y marca el uso), Insecure (dado rojo una vez por Ronda, BLOQUEO ⇔ 3 de 6 caras, sin tirada si no tiene el rasgo).
+- Resultado: SIN VIOLACIONES (83 comprobaciones).
+- Mutaciones (11) detectadas: MUT=a 27 (MOD=3); Orbital Range 2 (8), 4 dados (2), solo HIT (4), nunca queda usado (8); Combat Drop también Ronda 2 (1) y da Scout 1 (1); OBF sin límite de uso (1), sin turno (1), sin marcar uso (1); Insecure dado invertido (10) y sin límite por Ronda (10). js restaurado.
+- UNVERIFIED: Insecure como palabra clave (ninguna unidad la trae en los datos; solo marca de misión); Faulty Equipment (bolsa de Órdenes robadas); Medevac/Contingency Plan en partida.
+- Bugs reales: 0 nuevos (total 116).

@@ -563,3 +563,4 @@ cd ../oracle554 && node tfxpips_oracle.js | tail -3
 cd ../oracle555 && node tfxissue_oracle.js | tail -3
 cd ../oracle556 && node tfxdecide_oracle.js | tail -3
 cd ../oracle557 && node tfxparagon_oracle.js | tail -3
+cd ../oracle558 && node tfxassets_oracle.js | tail -3
