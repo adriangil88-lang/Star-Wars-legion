@@ -2610,3 +2610,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 22 comprobaciones, SIN VIOLACIONES: Fifth Brother (Ram 2), Savage Opress (Ram 1) y Tauntaun Riders (2 miniaturas, Ram 1) contra Rebel Troopers en melee (1″): con `S.cur.moved` cambian hasta Ram impactos en críticos, sin movimiento (o con solo fullMove en Trooper) ninguno; heridas = impactos. IMPORTANTE (triage): las palabras clave con valor son ACUMULATIVAS por miniatura que usa el arma (Rules Reference p.35: «All keywords with a numerical value are cumulative with themselves»): Tauntaun Riders con 2 miniaturas tiene Ram 2, Rebel Sleeper Cell Impact 6 — el motor es correcto (kwVal suma), el primer esperado del oráculo estaba mal. Sin bugs nuevos.
 - Mutaciones detectadas: Ram máx 1 (ignora acumulación). La mutación «vehículo con moved sin fullMove» es equivalente en este oráculo (los Vehículos no tienen arma melee en alcance fuera de Overrun).
 - UNVERIFIED: Ram de Vehículos (fullMove) en Overrun, Ram con Impact, Ram de mejoras.
+
+## Oráculo 572 (palabras clave con valor acumulativas por miniatura)
+- 37 comprobaciones, SIN VIOLACIONES: Rebel Sleeper Cell (6 minis, Impact 1) y B2 Super Battle Droids (3 minis) contra X-34 Landspeeder y AT-RT (Armor 2), con 1, 2 y todas las miniaturas y 1, 3 y n impactos: Impact = k·I (Rules Reference p.35), impactos convertidos, Armor cancelado y heridas coinciden. Sin bugs nuevos.
+- Mutaciones detectadas: Impact sin acumular; kwVal toma el máximo en vez de sumar. MUT=a detecta.
+- UNVERIFIED: acumulación de Pierce/Critical/Lethal entre armas distintas (Arsenal 2), Fixed: Front y Weak Point, keywords de unidad acumulativas (Jump X).
