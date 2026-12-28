@@ -544,3 +544,4 @@ cd ../oracle535 && node bfcount_oracle.js | tail -3
 cd ../oracle536 && node special_oracle.js | tail -3
 cd ../oracle537 && node hwt_entourage_oracle.js | tail -3
 cd ../oracle538 && node merc_oracle.js | tail -3
+cd ../oracle539 && node mercbf_oracle.js | tail -3

@@ -2401,3 +2401,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a (cada 7º) 14; army.js `mercAllows` desactivado 39; tope de Corps 3 → 1; tope del resto 2 → 2. js restaurado, diff vacío.
 - UNVERIFIED: kw «Mercenary: 1 icon/2 icons» (qué facciones) no mutado; Allies of Convenience (+1 extra); Commander mercenario; unidades facción MERCENARY y BF mercenarias; mínimos (los mercenarios no cuentan).
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 539 (Battle Forces mercenarias: mando, ohnaka, shadow)
+- `audit/oracle539/mercbf_oracle.js`: adaptación del 534 a las 3 BF mercenarias (facción «Mercenary»): P1 base mínima válida; B1 unidad mercenaria ajena a la BF → error; B2 los mercenarios son «illimités par rang» (rules_fr: «comptent pour minimums, illimités par rang») → superar el máximo de rango NO debe dar error (el motor lo implementa con `mercFree&&bfMerc`); B3 sin un rango con mínimo → error de rango.
+- Resultado: SIN VIOLACIONES (25 comprobaciones; 6 bases; B1/B2/B3 6 cada una). Falso positivo inicial de B2 (oráculo asumía máximos de rango): corregido con rules_fr de data.
+- Mutaciones: MUT=a (cada 7º) 3; army.js error «no está permitida en la BF» desactivado 2; máximo de rango forzado también en BF mercenarias 6; mercenarios sin contar para mínimos → 1 (cobertura: ninguna base válida). js restaurado, diff vacío.
+- UNVERIFIED: afiliación común de Comandantes/Operativos (mando), Children of the Watch, Allies of Convenience, Creedless, Initiates máx 2 (535 lo cubre solo sin mando); BF custclone/a224/irreg/brighttree.
+- Bugs reales: 0 nuevos (total 114).
