@@ -557,3 +557,4 @@ cd ../oracle548 && node toursopt_oracle.js | tail -3
 cd ../oracle549 && node tourscomm_oracle.js | tail -3
 cd ../oracle550 && node tourssecond_oracle.js | tail -3
 cd ../oracle551 && node toursstats_oracle.js | tail -3
+cd ../oracle552 && node commkw_oracle.js | tail -3

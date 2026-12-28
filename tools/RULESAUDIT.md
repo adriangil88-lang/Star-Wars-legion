@@ -2494,3 +2494,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 9; frontera del «-» de Coraje `>` 47; Feats +2 228; Field Mod Resiliencia +2 27; frontera del «-» de Resiliencia 11; Field Modifications sin umbral 328; Hopeful de Vehicle +2 46. js restaurado, diff vacío.
 - UNVERIFIED: Hopeful en unidades sin Coraje numérico; Field Modifications con Resiliencia «-»; efectos de combate del Coraje «-»; minis heterogéneas.
 - Bugs reales: 0 nuevos (total 116).
+
+## Oráculo 552 (Tours of Duty: palabras clave concedidas por Condecoraciones, Altas Condecoraciones y Rasgos de arco)
+- `audit/oracle552/commkw_oracle.js`: interpreta el texto «Gana X y Y.» de las 28 condecoraciones/altas y «This unit gains X.» de `arc_effects` y lo compara con `armyEntries` y con `Attack.ukw` en partida (Trooper, Commander, Operative, Vehicle, Special Forces); las condecoraciones sin «Gana» no añaden palabra clave; cada palabra clave concedida tiene lógica en el motor; Rapid Response (Cunning para Commander/Operative, Scout 1 el resto), Self-Sufficient (Independent nuevo o +1 al X vía kwSwap) y Go Where the Money Is (Agile/Tactical).
+- Resultado: SIN VIOLACIONES (254 comprobaciones). Falsos positivos descartados: «Depleted: Wound 1» no es palabra clave (lo cubre `tours.wound`); un Operative que ya tiene Bounty.
+- Mutaciones: MUT=a 36; Inspire 1 (10); Shielded omitido (15); Rapid Response solo Commander (1); Self-Sufficient sin +1 (2); Go Where the Money Is fijo Agile (1); Headhunters con Scout extra (5). js restaurado.
+- UNVERIFIED: efecto de combate de cada palabra clave (otros oráculos); Rasgos de arco con texto distinto de «This unit gains».
+- Bugs reales: 0 nuevos (total 116).
