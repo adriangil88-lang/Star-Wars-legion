@@ -3262,3 +3262,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 22 casos: Wrecker/Omega en `woundOptions` (vivo, muerto, ausente, Counterpart no Omega), `wt` propio, IG-88 con wt 999, `focusEnd` (umbral, minis muertas, ya derrotada, sin focusWt) y `focusLock` (Bounty, focusWt, carta permanente).
 - Bugs reales: 0. `MUT=a` y 8 mutaciones del motor detectadas.
 - UNVERIFIED: focusEnd dentro de una Fase Final real; interacción de Focused on the Kill con Guardian.
+
+## Oráculo 716 (Guardian X: `guardians()`)
+- 30 casos: Range 1 (gap ≤6) y LOS (muro), Guardian derrotado/no desplegado/enemigo, defensor con Guardian propio, tipo Trooper, dos Guardians, melee (`guardMelee` solo de esta ronda), Supresión ≥ Coraje (+cbonus), calificadores (Separatist unit, Commander unit), Compromised (Tours).
+- Bugs reales: 0. `MUT=a` y 14 mutaciones del motor detectadas (cuatro tras añadir casos de gap, LOS, Compromised y bando).
+- UNVERIFIED: Divine Influence, Guardian de Clan Wren (armyAff), resolución del Guardian (ctGar, cancelar impactos), gap por miniatura en unidades multi-mini.
