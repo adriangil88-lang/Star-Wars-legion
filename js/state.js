@@ -479,7 +479,7 @@ function doRally(D,S,ev){const u=S.units[S.cur.uid];
  doRally2(D,S,ev)}
 // Tranquility: tras el Rally de otra unidad aliada a Range 2 y ANTES de su paso Make Actions (la Supresión/Pánico se evalúan al empezar Make Actions, p.23)
 function tranqAsk(D,S,ev){const rid=S.cur.uid,r=S.units[rid];let any=false;
- for(const id of withinAllies(D,S,rid,12)){const V=S.units[id];if(!Attack.upReady(D,V,'Tranquility'))continue;const c=V.courDash?null:D.units[V.def].courage;if(typeof c!=='number')continue;if(!(r.tokens.suppression>0||V.tokens.suppression>0))continue;
+ for(const id of withinAllies(D,S,rid,12)){const V=S.units[id];if(!Attack.upReady(D,V,'Tranquility'))continue;const c=V.courDash?null:cbase(D,V);if(typeof c!=='number')continue;if(!(r.tokens.suppression>0||V.tokens.suppression>0))continue;
   CardFx.push(S,{k:'choice',p:V.owner,eff:'tranq',opts:['skip','exhaust','expend'],data:{uid:id,ally:rid,txt:'Tranquility: ¿agotar la carta (dados blancos) o gastarla (dados rojos)? Tiras tantos dados como Coraje ('+(c+(V.cbonus||0))+'); cada bloqueo o surge quita 1 Supresión a esta unidad y a la aliada',optl:{skip:'No',exhaust:'Agotar (dados blancos)',expend:'Gastar (dados rojos)'}}});any=true}
  if(any)S.cur.rally2=true;return any}
 function doRally2(D,S,ev){const u=S.units[S.cur.uid],ionLoss=S.cur.ionLoss||0;delete S.cur.ionLoss;

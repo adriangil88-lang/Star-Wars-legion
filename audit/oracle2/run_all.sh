@@ -654,3 +654,4 @@ cd ../oracle645 && node insolence_oracle.js | tail -3
 cd ../oracle646 && node drain_oracle.js | tail -3
 cd ../oracle647 && node sstate_oracle.js | tail -3
 cd ../oracle648 && node panic_oracle.js | tail -3
+cd ../oracle649 && node tranq_oracle.js | tail -3
