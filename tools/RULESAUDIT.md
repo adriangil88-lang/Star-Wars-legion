@@ -3074,3 +3074,7 @@ UNVERIFIED: Let the Executions Begin (Poggle), Bring It Down / Combined Arms / R
 ## Oráculo 670 (Observation y Poggle en atkMods) — sin bugs nuevos
 `audit/oracle670/obscards_oracle.js` (10 casos: Bring It Down!, Ruthless Tactics, Combined Arms, Let the Executions Begin!; esperado a mano del texto). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas (Suppressive/Impact intercambiados, no gastar Observation en Bring It Down y en Ruthless, Poggle sin exigir Corps, sin alcance 12", Combined Arms sin exigir Vehículo).
 UNVERIFIED: Move de Clone Trooper de Combined Arms tras el ataque, LOS bloqueada, Poggle sin Orden, Suppressive en reserva concreta.
+
+## Oráculo 671 (Annihilation Looms, His Eminence) — sin bugs nuevos
+`audit/oracle671/annihil_oracle.js` (6 casos: Annihilation Looms Rondas 1/3/4/5 sobre Trooper propio y enemigo, Vehículo y Coraje «-»; His Eminence: otras Troopers aliadas/enemigas a Range 1, Vehículo y Maul no). SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (3 fichas en vez de 2, His Eminence solo aliados, sin exclusión de Coraje «-»). Mutación equivalente documentada: quitar la exclusión de Vehículo en `addSupp`, porque todos los Vehículos de data.json tienen Coraje «-» (la cláusula es redundante).
+UNVERIFIED: Master Of Evil, Covert Observation, Sliced Comms, Jedi Mind Trick, Force Drain (sin prueba directa); orden de efectos con Pánico inmediato.

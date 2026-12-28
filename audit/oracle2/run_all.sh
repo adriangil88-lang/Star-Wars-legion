@@ -676,3 +676,4 @@ cd ../oracle667 && node jsf_oracle.js | tail -3
 cd ../oracle668 && node insolence_oracle.js | tail -3
 cd ../oracle669 && node atkmods_oracle.js | tail -3
 cd ../oracle670 && node obscards_oracle.js | tail -3
+cd ../oracle671 && node annihil_oracle.js | tail -3
