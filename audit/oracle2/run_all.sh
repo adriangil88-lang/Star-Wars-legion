@@ -718,3 +718,4 @@ cd ../oracle709 && node melee_oracle.js | tail -3
 cd ../oracle710 && node lock_oracle.js | tail -3
 cd ../oracle711 && node lockb_oracle.js | tail -3
 cd ../oracle712 && node supp_oracle.js | tail -3
+cd ../oracle713 && node after_oracle.js | tail -3
