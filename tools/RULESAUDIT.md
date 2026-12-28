@@ -3380,3 +3380,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - Equivalentes: `override` (sin otra restricción devuelve true igual), `exclude.type` en Hit the Dirt (ya excluido por `include.def`), `r.type` de primer nivel (no existe en los datos). Documentadas como excepciones: Din Djarin (CotW) y Stormtroopers Heavy Response Unit incluidas explícitamente en `restr.include`.
 - UNVERIFIED (108 mejoras no nominales: categorías, Battle Force, título, doble «Only»): no se comprueban aquí. Portable Scanner + Electrobinoculars juntas dan «ranuras Gear 2/1» (el motor concede un solo hueco extra por tipo; regla ambigua, decisión previa del motor).
 - Mutaciones: 9 del motor; 7 detectadas y 2 equivalentes (override, or sin negativos cubierto por include). `MUT=a MOD=3` → 616 violaciones.
+
+## Oráculo 737 («This unit gains / loses <keyword>» de TODAS las mejoras vs keywords efectivas tras `newGame`)
+- `audit/oracle737/gains_oracle.js`: 175 comprobaciones. Para cada mejora no retirada se leen del texto las keywords concedidas («This unit gains A, B and C.», «increases its Courage by 1 and gains …») usando como lista válida las claves del glosario `data/kw_es.json`; se equipa en un anfitrión legal con `newGame` y se exige que estén en `At.ukw`. Las «loses X» no deben seguir. **0 bugs** (la única discrepancia inicial era «AI: Attack, Move», falso positivo del separador).
+- Mutaciones: 4 del motor; 3 detectadas (no añadir keywords: 162, `loses`: 2, cláusula Courage+gains: 7); 1 equivalente para este oráculo: Master Duelist (Block u Outmaneuver) es condicional y se omite aquí (cubierto por oráculos 728/lote 74). `MUT=a MOD=3` → 56 violaciones.
+- UNVERIFIED: keywords condicionadas (If/While/until), 5 mejoras sin anfitrión instanciable.
