@@ -3155,3 +3155,7 @@ UNVERIFIED: valores de keyword (Critical 2→1) dentro del arma reducida, Gunsli
 ## Oráculo 690 (Twin Missile Pods: keywords reducidos) — sin bugs nuevos
 `audit/oracle690/twinkw_oracle.js` (4 casos con `D` clonado y defensor con Armor 1, dados forzados a impacto: red8 Impact 4 → sin la mitad Impact 4, con la mitad red4 Impact 2; impar red5 Impact 3 → red3 Impact 2 (ceil); Impact 1 → Impact 1). SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (no reducir keywords, floor en keywords, floor en dados).
 UNVERIFIED: Gunslinger efectivo, keywords sin número (Fixed: Front), Critical X y Pierce X reducidos, Force Enhanced Defense (Shielded).
+
+## Oráculo 691 (Pierce X reducido a la mitad) — sin bugs nuevos
+`audit/oracle691/pierce_oracle.js`: 5 casos de ataque real con `D` clonado; atkSum.pierce con/sin la mitad (4→2, 3→2 impar, 1→1, 5 sin reducir). SIN VIOLACIONES; MUT=a detecta; mutación floor en keywords detectada; la mutación Guardian-pierce `>0→>1` es equivalente aquí (sin Guardian en el caso).
+UNVERIFIED: Gunslinger efectivo de las armas Twin, Critical X reducido, Force Enhanced Defense.
