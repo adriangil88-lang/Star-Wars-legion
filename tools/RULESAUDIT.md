@@ -2394,3 +2394,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a (cada 7º) 5; army.js HWT desactivado 8; Entourage sin exMax 8; «misma X eximida dos veces» (`!entUsed.has`) equivalente con los datos actuales (no hay dos unidades con el mismo Entourage en una facción; Ursa Wren Rebel/Mercenary son facciones distintas). js restaurado, diff vacío.
 - UNVERIFIED: Entourage con X Commander/Operative/única; Grievous con 2 X; N4 sin muestras; BF mercenarias; HWT con mejoras fuera de la lista de unidad.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 538 (unidades Mercenary en ejércitos de facción)
+- `audit/oracle538/merc_oracle.js`: M1 «Mercenary: Rebel», «Rebel/Republic» (con o sin «icons») y «4 icons» (las 4 facciones): facción del ejército ∈ lista → sin «mercenario no disponible» (58), ∉ lista → error (39); M2 tope por rango: Corps máx 2, resto máx 1 (n+1 mercenarios → error, n → sin error).
+- Resultado: SIN VIOLACIONES (104 comprobaciones; M2 3 rangos).
+- Mutaciones: MUT=a (cada 7º) 14; army.js `mercAllows` desactivado 39; tope de Corps 3 → 1; tope del resto 2 → 2. js restaurado, diff vacío.
+- UNVERIFIED: kw «Mercenary: 1 icon/2 icons» (qué facciones) no mutado; Allies of Convenience (+1 extra); Commander mercenario; unidades facción MERCENARY y BF mercenarias; mínimos (los mercenarios no cuentan).
+- Bugs reales: 0 nuevos (total 114).
