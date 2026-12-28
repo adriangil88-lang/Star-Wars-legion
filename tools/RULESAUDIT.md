@@ -2580,3 +2580,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 7 comprobaciones, SIN VIOLACIONES: n fichas → n relanzados (tope nº de dados), fichas gastadas, el dado relanzado cuenta (hits), 0 fichas sin efecto. Sin bugs nuevos.
 - Mutaciones detectadas: no gastar la ficha; no relanzar el dado. MUT=a detecta.
 - UNVERIFIED: Observation con surges, Clairvoyance, elección del dado, orden Aim/Observation, popup obs.
+
+## Oráculo 566 (Pierce X contra bloqueos)
+- 7 comprobaciones, SIN VIOLACIONES: Han Solo (Pierce 2), Moff Gideon y Iden Versio (Pierce 1) con ataque todo hit y defensa todo bloqueo o todo fallo: heridas = impactos − max(0, bloqueos − Pierce); evento atkSum con pierce correcto. Sin bugs nuevos.
+- Mutaciones detectadas: Pierce máx 1; Pierce 0. MUT=a detecta.
+- UNVERIFIED: Impervious / Immune: Pierce, Pierce por Lethal/Duelist, surge de defensa, Cobertura, Armor/Impact.

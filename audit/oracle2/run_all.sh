@@ -571,3 +571,4 @@ cd ../oracle562 && node reluctant_oracle.js | tail -3
 cd ../oracle563 && node crosshair_oracle.js | tail -3
 cd ../oracle564 && node precise_oracle.js | tail -3
 cd ../oracle565 && node observation_oracle.js | tail -3
+cd ../oracle566 && node pierce_oracle.js | tail -3
