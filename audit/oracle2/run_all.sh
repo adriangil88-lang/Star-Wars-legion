@@ -530,3 +530,4 @@ cd ../oracle521 && G=1 node illegal_oracle.js | tail -3
 cd ../oracle522 && G=1 node illegalmove_oracle.js | tail -3
 cd ../oracle523 && G=2 node illegalattack_oracle.js | tail -3
 cd ../oracle524 && G=1 node actions_oracle.js | tail -3
+cd ../oracle525 && G=1 node command_oracle.js | tail -3
