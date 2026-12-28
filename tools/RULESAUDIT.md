@@ -3347,3 +3347,10 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - `Let the Executions Begin!` también está duplicado (attack.js y cardcmd.js) pero asigna `aSur='crit'` dos veces: idempotente, equivalente.
 - `MUT=a` y 12 mutaciones del motor detectadas (dos sobrevivían —aff de Bright Tree y de Clan Saxon— y se cubrieron con casos de Rebel Troopers); el bug original restaurado da 1 violación.
 - UNVERIFIED: Rule with Respect con varias reservas (1 sola), Courageous Counterattack con miniaturas derrotadas, Sneaky Scouting con 2 Observation, LOS de Boba por terreno, tope por LOS.
+
+## Oráculo 732 (Swift Protector, Pincer Attack, Kraken; búsqueda de implementaciones duplicadas attack.js ↔ cardcmd.js)
+- Revisión de duplicados: de las 11 cartas de `atkMods2` (cardcmd.js) solo «Let the Executions Begin!» aparece también en attack.js (idempotente, equivalente); el barrido de nombres de carta compartidos entre attack.js y el resto de módulos solo muestra reparto de funciones (reveal/round en cardcmd + efecto en attack), no dobles aplicaciones.
+- 15 casos con ataque real: Swift Protector (Trooper pequeño a Range 1 de otra Ahsoka con la carta del propio jugador: puede ganar 1 Esquiva; no sin carta, ni lejos, ni Ahsoka como defensora, ni carta del rival, ni vehículo), Pincer Attack (vehículo atacante con otro vehículo aliado a Range 1 del defensor y con LOS: sin Cobertura; no sin carta, ni lejos, ni sin LOS, ni atacante no vehículo), Kraken (+1 dado mejorado por miniatura derrotada).
+- Bugs reales: 0. `MUT=a` y 12 mutaciones del motor detectadas; equivalente: quitar `A.defeated` en swiftDodge (byName ya filtra derrotadas).
+- Ojo (comportamiento a verificar en futuros oráculos): una miniatura de vehículo aliado situada sobre la línea de ataque eleva la Cobertura de ligera a pesada en el arnés (se evitó colocando el aliado fuera de la línea).
+- UNVERIFIED: Tactical Download (fichas de la carta, Inmovilización), Kraken «una vez por turno», Swift Protector con Guardian 2 de Ahsoka, tope por LOS.
