@@ -600,3 +600,4 @@ cd ../oracle591 && node jedihunter_oracle.js | tail -3
 cd ../oracle592 && node immune_pierce_oracle.js | tail -3
 cd ../oracle593 && node impervious_oracle.js | tail -3
 cd ../oracle594 && node makashi_oracle.js | tail -3
+cd ../oracle595 && node panic_oracle.js | tail -3
