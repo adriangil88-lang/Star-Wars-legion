@@ -713,3 +713,4 @@ cd ../oracle704 && node aim_oracle.js | tail -3
 cd ../oracle705 && node obs_oracle.js | tail -3
 cd ../oracle706 && node sq_oracle.js | tail -3
 cd ../oracle707 && node mk_oracle.js | tail -3
+cd ../oracle708 && node surge_oracle.js | tail -3
