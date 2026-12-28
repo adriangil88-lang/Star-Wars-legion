@@ -591,3 +591,4 @@ cd ../oracle582 && node dangersense_oracle.js | tail -3
 cd ../oracle583 && node deflect_oracle.js | tail -3
 cd ../oracle584 && node surge_oracle.js | tail -3
 cd ../oracle585 && node uncanny_oracle.js | tail -3
+cd ../oracle586 && node guardian_oracle.js | tail -3

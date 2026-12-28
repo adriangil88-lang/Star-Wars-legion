@@ -2680,3 +2680,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 28 comprobaciones, SIN VIOLACIONES: Uncanny Luck (Lando X=2, Han Solo X=3, Cad Bane X=3) relanza hasta X dados de defensa (Blank y, sin Surge de defensa, también Surge): heridas = max(0, k−X) para k=1..4 impactos; Deflect (Ahsoka Tano Rebelde): el atacante sufre 1 Herida si la defensa contiene Surge; Shien Mastery (Ahsoka Republicana): 1 Herida por cada Surge; sin Surge, ninguna. Sin bugs nuevos.
 - Mutaciones detectadas: Uncanny Luck siempre 1; sin relanzar Surge; Shien Mastery ignorada; sin Herida por Deflect. MUT=a (MOD=3) detecta.
 - UNVERIFIED: Uncanny Luck X variable (Hondo), orden Blank/Surge, Immune: Deflect, Deflect con Pierce/Engaged/handDefl, Clair.
+
+## Oráculo 586 (Guardian X)
+- 10 comprobaciones, SIN VIOLACIONES: Chewbacca (Wookiee, Guardian 3) protegiendo a Rebel Troopers: cancela min(3, impactos), tira un dado blanco por impacto cancelado y sufre una Herida por Blank (todo blank → n Heridas; con 3 Block, ninguna), gana 1 Supresión y el defensor recibe el resto; no interviene si está Suprimido (Supresión 2 = Valor), si está a >6″ ni contra ataques melee. Sin bugs nuevos (los 5 fallos iniciales eran del oráculo: Heridas de miniatura, no bajas; H real = nº de dados).
+- Mutaciones detectadas: sin comprobar Suprimido; Supresión +2; sin restricción melee. MUT=a (MOD=3) detecta.
+- UNVERIFIED: Guardian con calificador (Commander/Separatist unit), Protector/críticos, Divine Influence, Pierce contra dados de Guardian, Boil, Guardian + Deflect, varios guardianes, defensor con Guardian propio, guardMelee, Clan Wren.
