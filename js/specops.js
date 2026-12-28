@@ -250,7 +250,7 @@ R.freeMove=(S,id,x,y)=>{const u=S.units[id];if(!u.freeMove)return{error:'sin mov
 R.afterMove=u=>{const k=u.ckw||{};if(k.Agile!==undefined)R.gain(typeof S==='undefined'?null:S,u,'dodge',(k.Agile||1));if(k.Tactical!==undefined)R.gain(typeof S==='undefined'?null:S,u,'aim',(k.Tactical||1))};
 R.move=(S,id,x,y,speed,dash)=>{const u=S.units[id],act=dash?'dash':'move';if(!R.canAct(u.done,act))return{error:'acción repetida'};if(u.net)return{error:'en la Red de Emboscada'};if(u.vehicle)return{error:'Stationary'};if(!dash&&u.noMove)return{error:'no puede mover (salió de la Red de Emboscada), sí correr'};
   const max=R.moveLen(dash?(S.mission==='codes'&&u.owner===0&&u.adv&&R.mic(S,u)===2?2:R.dash.speed):(u.spd3?Math.max(speed,3):speed));
-  if(Math.hypot(u.x-x,u.y-y)>max+0.001||x<0||y<0||x>R.board.w||y>R.board.h)return{error:'movimiento inválido'};if(Math.hypot(u.x-x,u.y-y)>0.01)u.face=Math.atan2(y-u.y,x-u.x);u.x=x;u.y=y;u.done.push(act);u.sb=false;if(!dash)R.afterMove(u);R.sbTrigger(S,u,'move');return{ok:true}};
+  if(Math.hypot(u.x-x,u.y-y)>max+0.001||x<0||y<0||x>R.board.w||y>R.board.h)return{error:'movimiento inválido'};if(Math.hypot(u.x-x,u.y-y)>0.01)u.face=Math.atan2(y-u.y,x-u.x);u.x=x;u.y=y;u.done.push(act);u.sb=false;if(!dash)R.afterMove(u);if(!dash&&u.spd3&&u.obsOnMove){u.obsOnMove=false;R.gain(S,u,'obs',1)}; R.sbTrigger(S,u,'move');return{ok:true}};
 // Misión «Shifting Priorities»: 3 objetivos; jugador 0 = azul (abajo), jugador 1 = rojo (arriba).
 R.OBJ=[{x:7,y:21},{x:18,y:18},{x:29,y:15}];
 // Terreno simplificado: piezas circulares con cobertura ligera/pesada (sin bloqueo de LOS todavía).

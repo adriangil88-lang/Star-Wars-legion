@@ -3361,3 +3361,9 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - **BUG REAL 148**: la restricción «no puede atacar a una unidad a la que ya atacó este Turno» estaba en el caso `endActivation` de `state.js` (código muerto, nunca se ejecutaba) → movida a `doAction`.
 - Mutaciones: 13 del motor, todas detectadas (una necesitó casos de límite de Range 2). `MUT=a MOD=3` → 10 violaciones.
 - UNVERIFIED: Advantage de Mechanical Carnage se pone en Setup (equivalente al inicio de la primera Fase de Mando); la restricción solo mira el objetivo principal (no defensores adicionales); Backup de la SF elegida al líder (solo comprobado por lectura).
+
+## Oráculo 734 (código muerto en el reductor de `state.js` y flags escritos pero nunca leídos)
+- `audit/oracle734/deadcode_oracle.js`: (1) análisis estático de cada `case` del reductor: toda mención de `a.t==='X'` dentro de un caso que no puede recibir X se marca (solo quedan 2 equivalentes documentados: Withdraw+ataque en `endActivation`, duplicado vivo en `doAction`; excepción de card `m:` en `smoke`, sin efecto). (2) Barrido de flags de unidad que se escriben y nunca se leen: `obsOnMove`, `retreat` y `speedWheel` (los dos últimos son marcas sin efecto en reglas).
+- **BUG REAL 149** (Special Operations): Brash Tactics («Each Ordered unit may make a speed 3 move. If they do, they gain an observation token») ponía `obsOnMove` y nada lo leía → nunca daba la ficha de Observación. Ahora `R.move` la concede una vez al mover (no en Dash, solo con velocidad 3 activa).
+- Mutaciones: 6 del motor, todas detectadas (una necesitó el caso Call the Hunt con spd3 apagado). `MUT=a MOD=3` → 3 violaciones.
+- UNVERIFIED: otros flags `S.cur.*` y de unidad se leen vía alias (`cu`, `U`), el barrido textual no cubre alias nuevos.
