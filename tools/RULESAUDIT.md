@@ -3288,3 +3288,9 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 17 casos de oráculo 720: elecciones bh/hc/bc/no, Aim insuficiente para «bc», Observation con dado elegido, mismo dado repetido, «no» (conserva la ficha). Bugs reales: 0. `MUT=a` y 8 mutaciones del motor detectadas.
 - Idiot's Array: el motor sigue la imagen oficial de la carta (decisión: mantener).
 - UNVERIFIED: orden entre Aim y Observation (el jugador los intercala en Reroll; Marksman va después de convertir surges), Cody (Suppressive), Imperial Probe Droid.
+
+## Oráculo 721 (Esquiva, Nimble, Outmaneuver, Force Barrier, Force Absorb, Plo Koon)
+- 31 casos con ataque real: Esquiva (por defecto el máximo útil, elegir menos/0, gastar más que impactos), Nimble (+1 ficha al gastar, también sin anular nada; sin Nimble no), Outmaneuver (impactos primero y luego críticos; sin Outmaneuver los críticos no se esquivan), Offensive Stance (sin Esquiva), Force Barrier (aliado a Range 1, 2 impactos o 1 crítico, se agota, no en melee), Force Absorb (1 impacto), Plo Koon (hasta 2 impactos, se agota).
+- Observación: Force Barrier solo ofrece «anular hasta 2 impactos» (h2) y no h1; anular menos nunca conviene, no se cambia (UNVERIFIED desde el punto de vista del «hasta»).
+- Bugs reales: 0. `MUT=a` y 14 mutaciones del motor detectadas; equivalente: `dodged+=nh+1` (solo alimenta Block).
+- UNVERIFIED: Block (surge→block tras Esquiva), Esquiva de unidades clonadas, Force Barrier con Annul, Force Absorb/Plo Koon en melee.
