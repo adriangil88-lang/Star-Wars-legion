@@ -2755,3 +2755,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 6 comprobaciones, SIN VIOLACIONES: Count Dooku Force Lightning (Suppressive) con impacto contra Stormtroopers → 2 Supresión; sin impacto tirado → 0; contra Vader (Coraje «-») → 0; contra AT-ST (Vehículo) → 0; sable de Dooku en melee con impacto → 0. Sin bugs nuevos (fallo inicial del oráculo: un melee que mata la unidad borra sus tokens).
 - Mutaciones detectadas (5 de 6): Suppressive sin +1; melee también suprime; Coraje «-» ignorado; suprime sin impacto tirado; Suppressive +2. La sexta (quitar la exclusión de Vehículo) es equivalente porque los Vehículos tienen Coraje nulo y ya quedan excluidos.
 - UNVERIFIED: Suppressive+Overwhelm (Overcharged Blaster Packs), Enraged, Supresión tras Guardian, límite de fichas.
+
+## Oráculo 601 (Anti-Personnel / Anti-Materiel)
+- 11 comprobaciones, SIN VIOLACIONES: «Overcharged Blaster Packs» (Anti-Personnel 2) mejora 2 dados solo contra Trooper (Chewbacca: 2 blancos → negros; Iden TL-50: blancos antes que el negro; Dooku Force Lightning: 2 negros → rojos), no contra Vehículo; «Tank Hunting Munitions» (Anti-Materiel 2) solo contra Vehículo; con «no» o sin mejora equipada la reserva queda igual; la carta se gasta con «use» y no con «no». Sin bugs nuevos.
+- Mutaciones detectadas (6): Anti-Materiel sin exigir Vehículo; Anti-Personnel sin exigir Trooper; mejora 1 dado; mejora 3 dados; orden de mejora invertido; carta sin gastar. MUT=a (MOD=3) detecta. (Las mutaciones sobre kwVal Anti-X de arma no aplican: ningún arma base lo lleva.)
+- UNVERIFIED: Impact 2 de Tank Hunting contra Armor, Overwhelm de Overcharged con Aim, Special Munitions (Tours), un solo uso por partida.
