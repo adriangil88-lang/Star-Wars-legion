@@ -652,3 +652,4 @@ cd ../oracle643 && node atkblock_oracle.js | tail -3
 cd ../oracle644 && node asajj_oracle.js | tail -3
 cd ../oracle645 && node insolence_oracle.js | tail -3
 cd ../oracle646 && node drain_oracle.js | tail -3
+cd ../oracle647 && node sstate_oracle.js | tail -3

@@ -1,4 +1,4 @@
-// ORÁCULO 646: Force Drain (464): tras tirar 3 dados negros, el enemigo Panicked gana 1 Veneno y el usuario quita 1 Herida; Suppressed pero no Panicked gana 1 Inmovilización. Suppressed/Panicked según Coraje real (cbonus, Commander a Range 3), igual que sState.
+// ORÁCULO 646: Force Drain (464): tras tirar 3 dados negros, el enemigo Panicked gana 1 Veneno y el usuario quita 1 Herida; Suppressed pero no Panicked gana 1 Inmovilización. Suppressed = Coraje propio+cbonus; Panicked = 2× Coraje incl. Commander a Range 3 (reglamento: el Commander solo vale al comprobar el Pánico).
 const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
 const D=require(R+'data/data.json'),E=require(J+'state.js'),CF=require(J+'cardfx.js'),CC=require(J+'cardcmd.js');
 const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
@@ -20,10 +20,12 @@ const cases=[
  ['Coraje 1 + cbonus 1 (Coraje efectivo 2): 1 ficha NO es Suppressed → sin Inmovilización',{r:0.9,s0:1,cb:1},{sup:1,pois:0,imm:0}],
  ['Coraje 1 + cbonus 1: 2 fichas = Coraje efectivo → Suppressed → Inmovilización',{r:0.9,s0:2,cb:1},{sup:2,pois:0,imm:1}],
  ['Coraje 1 + cbonus 1: 4 fichas = 2×2 → Panicked → Veneno',{r:0.9,s0:4,cb:1},{sup:4,pois:1,imm:0}],
- ['Commander Luke (Coraje 2) a ~9 (Range 2): 1 ficha NO es Suppressed (Coraje 2) → sin Inmovilización',{r:0.9,s0:1,cmd:1},{sup:1,pois:0,imm:0}],
- ['Commander Luke a ~9: 2 fichas = Coraje 2 → Suppressed → Inmovilización',{r:0.9,s0:2,cmd:1},{sup:2,pois:0,imm:1}],
+ ['Commander Luke (Coraje 2) a ~9: el Coraje del Commander solo vale para el Pánico; 1 ficha = Coraje propio 1 → Suppressed → Inmovilización',{r:0.9,s0:1,cmd:1},{sup:1,pois:0,imm:1}],
+ ['Commander Luke a ~9: 2 fichas (< 2×Coraje de Luke = 4, no Panicked) → Suppressed → Inmovilización',{r:0.9,s0:2,cmd:1},{sup:2,pois:0,imm:1}],
+ ['Commander Luke a ~9: 3 fichas (< 4) tampoco Panicked: Coraje 1 propio pero Luke lo evita → Inmovilización, sin Veneno',{r:0.9,s0:3,cmd:1},{sup:3,pois:0,imm:1}],
+ ['Commander Luke a ~9: 4 fichas = 2×2 → Panicked → Veneno',{r:0.9,s0:4,cmd:1},{sup:4,pois:1,imm:0}],
  ['Commander Luke a >Range 3 (~50): vale el Coraje propio 1 → 1 ficha Suppressed → Inmovilización',{r:0.9,s0:1,cmd:1,cx:90},{sup:1,pois:0,imm:1}]];
 for(const[nm,o,ex] of cases){tick('Q');const x=run(o);let ok=true;for(const k in ex)if(x[k]!==ex[k])ok=false;chk(nm+': esperado '+JSON.stringify(ex)+' motor '+JSON.stringify(x),ok)}
-chk('cobertura '+JSON.stringify(cnt),cnt.Q===12);
+chk('cobertura '+JSON.stringify(cnt),cnt.Q===14);
 console.log('ORÁCULO 646 (Force Drain: Suppressed/Panicked): '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,10).forEach(x=>console.log('  '+x.slice(0,360)));
 console.log('UNVERIFIED: dados cíclicos X.rnd (r<3 impacto), Force Drain sobre unidad sin Coraje, efecto Annul, Veneno vs Inmovilización con Immune, coste de agotar la carta.');

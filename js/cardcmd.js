@@ -587,7 +587,7 @@ function selfIssue(D,S,p,card){const sp=SPEC[card.name];if(!sp||!sp.self)return 
 const MIS=()=>req('./mission.js')||root.Mission;
 const pname=(D,S,p)=>{const P=S.players[p];return P&&P.played!==null&&P.played!==undefined?D.commands[P.played].name:null};
 const unm=(D,u)=>D.units[u.def].name;
-function sState(D,S,id){const U=S.units[id];if(!U)return {sup:false,pan:false};const pc=MIS().panicCourage(D,U,S);if(pc===null||pc===undefined||!(pc>0))return {sup:false,pan:false};const t=U.tokens.suppression||0;return {sup:t>=pc,pan:t>=2*pc}}
+function sState(D,S,id){const U=S.units[id];if(!U)return {sup:false,pan:false};const pc=MIS().panicCourage(D,U,S);if(pc===null||pc===undefined||!(pc>0))return {sup:false,pan:false};const t=U.tokens.suppression||0;const po=MIS().panicCourage(D,U,S,true);return {sup:t>=po,pan:t>=2*pc}} // Suppressed: Coraje propio (+bonos); el Coraje de un Commander a Range 3 solo vale al comprobar el Pánico (reglamento)
 const issuedWith=(S,p,card,id)=>(S.cmdRound||[]).some(r=>r.p===p&&r.card===card&&(r.iss||[]).includes(id));
 const nameIs=(D,u,n)=>key(unm(D,u))===key(n);
 // No Escape: (a) el defensor de una unidad que recibió Orden con la carta no puede gastar Dodge ni Surge; (b) mientras una unidad enemiga esté Engaged con una que recibió la Orden, no gasta Aim, Dodge ni Surge
