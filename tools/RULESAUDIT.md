@@ -2902,3 +2902,7 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones (15): 12 detectadas (3 con casos añadidos). No detectadas y equivalentes: `B.tokens.suppression>0`→true (con 0 Supresión mejora 0 dados) y `hits+crits>0`→true (la lista de opciones queda solo con «no»).
 - Nota del arnés: las cartas con «Add 1 … miniature» ponen su miniatura en la posición 0; si la herida automática la mata, la carta deja de existir (upHas) y Yoda no se prepara.
 - UNVERIFIED: Yoda con varias reservas de ataque, Tank Hunting Munitions Impact 2 / Anti-Materiel 2 contra Armor (solo el gasto), Vicious con dados rojos, Overwhelm de la carta con Marksman, Saboteur/Assault 1, Chewbacca 452.
+
+## Oráculo 630 (Immune: Blast / Immune: 1 Weapons) — sin fallos
+`audit/oracle630/immuneblast_oracle.js` (11 comprobaciones, 10 casos; MUT=a 3 violaciones; mutaciones de motor: quitar Immune: Blast de la condición de Blast → 3; quitar el filtro Immune: 1 Weapons → 2; ignorar siempre la Cobertura (Blast falso) → 1; todas detectadas): Blast (Force Crush de Mace Windu) ignora la reserva de Cobertura; con Immune: Blast del defensor la Cobertura sí se aplica; control sin Blast (Luke) cancelado por Cobertura 2; la lista combinada de LAAT/LE «Blast, Melee, Range 1 Weapons» se separa; Immune: 1 Weapons excluye armas de alcance máximo 1 (Sonic Charge) y no afecta a armas 1-2.
+UNVERIFIED: Blast sobre varias unidades; Immune: Blast de T-47/Raddaugh con otros tipos de arma; Armor y Cobertura combinadas con Blast; Concussion/Smoke; Thermal Detonator.
