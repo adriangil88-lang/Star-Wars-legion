@@ -1,0 +1,16 @@
+// ORÁCULO 569: Impervious (FAQ: «al empezar Modify Defense Dice se reduce el Pierce X de la reserva en 1, mínimo 0») e Immune: Pierce (el defensor no sufre Pierce). Atacantes con Pierce: Han Solo (Pierce 2, 2 dados), Moff Gideon (Pierce 1, 3 dados), Iden Versio (Pierce 1, 2 dados) contra Bo-Katan Kryze y Mandalorian Resistance (Impervious), Luke Skywalker (Immune: Pierce) y Rebel Troopers (control). Ataque todo hit (0.1) y defensa todo bloqueo (0.01): heridas = min(impactos, Pierce efectivo), con Pierce efectivo = P−1 (Impervious), 0 (Immune: Pierce), P (control). Los datos (kw) fijan qué tiene cada unidad. Los valores de prueba (P=2 con Impervious deja 1; P=1 deja 0) separan P−1 de P y de 0.
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),At=require(J+'attack.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||4)===0)ok=!ok;if(!ok)viol.push(m)};
+const U=(n,t)=>D.units.findIndex(u=>u.name===n&&u.img&&!u.dup_of&&(t===undefined||(u.kw||[]).some(k=>k===t)));const seqf=(v,r)=>{let i=0;return()=>i<v.length?v[i++]:r};
+function run(ai,wi,di,nA){const S=E.newGame(D,[{faction:'Empire',units:[{id:ai}],hand:[]},{faction:'Rebel',units:[{id:di}],hand:[]}],777);const[a,b]=Object.keys(S.units);S.units[a].deployed=S.units[b].deployed=true;S.terrain=[];S.units[a].minis.forEach((m,i)=>{m.x=10;m.y=6+i*1.2});S.units[b].minis.forEach((m,i)=>{m.x=18;m.y=7+i*1.5});S.units[b].tokens.dodge=0;S.round=1;S.cur={uid:a,actions:2,done:[]};
+ const po=At.poolOptions(D,S,a,b);const ch=po.eligible.filter(e=>e.weapons.includes(wi)).map(e=>({mini:e.mini,weapon:wi}));
+ try{const r=At.resolve(D,S,seqf(Array(nA).fill(0.1),0.01),a,b,ch,{noAsk:true,autoWound:true});if(r.error)return{err:r.error};return{sum:r.events.find(e=>e.t==='atkSum')}}catch(e){return{err:String(e)}}}
+const defs=[['Bo-Katan Kryze','Impervious'],['Mandalorian Resistance','Impervious'],['Luke Skywalker','Immune: Pierce'],['Rebel Troopers',null]];
+for(const [an,wi] of [['Han Solo',1],['Moff Gideon',1],['Iden Versio',1]]){const ai=U(an);const w=D.units[ai].weapons[wi];const P=+(((w.kw||[]).join().match(/Pierce (\d+)/)||[])[1]||0);const N=Object.values(w.dice||w.d).reduce((t,x)=>t+x,0);
+ for(const [dn,kwn] of defs){const di=U(dn,kwn||undefined);if(ai<0||di<0){chk(an+' vs '+dn+': existen',false);continue}const x=run(ai,wi,di,N);tick('I');if(!x.sum){chk(an+' vs '+dn+': sin error ('+x.err+')',false);continue}
+  const eff=kwn==='Impervious'?Math.max(0,P-1):kwn==='Immune: Pierce'?0:P;const exp=Math.min(N,eff);
+  chk(an+' (Pierce '+P+') vs '+dn+' ['+(kwn||'sin keyword')+']: Pierce efectivo '+eff+' → heridas '+exp+' (hay '+x.sum.wounds+')',x.sum.hits===N&&x.sum.wounds===exp)}}
+chk('cobertura I='+cnt.I,cnt.I>=12);
+console.log('ORÁCULO 569 (Impervious Pierce−1 e Immune: Pierce): '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,10).forEach(x=>console.log('  '+x.slice(0,320)));
+console.log('UNVERIFIED: Makashi Mastery (anula Impervious/Immune: Pierce), Immune: Melee Pierce, Duelist+Dodge, Guardian X con Pierce, Impervious con Lethal (Pierce añadido por Aim)');

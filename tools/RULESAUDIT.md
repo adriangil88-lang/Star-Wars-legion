@@ -2595,3 +2595,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 25 comprobaciones, SIN VIOLACIONES: Stormtroopers atacan (4 impactos) a Rebel Troopers (blanco, surge_def block) y a Stormtroopers (rojo, sin surge_def) con Dodge 0/1/2/5 y defensa fallo/bloqueo/surge: Dodge cancela impactos hasta el máximo y el surge solo bloquea con surge_def 'block'. Sin bugs nuevos.
 - Mutaciones detectadas: tope de Dodge −1 (necesitó Dodge 5); surge de defensa desactivado. MUT=a detecta.
 - UNVERIFIED: Outmaneuver, Dodge de aliados/clones, Danger Sense, Deflect, Impervious / Immune: Pierce, Cobertura, fichas de Dodge restantes.
+
+## Oráculo 569 (Impervious e Immune: Pierce)
+- 13 comprobaciones, SIN VIOLACIONES: Han Solo (Pierce 2), Moff Gideon e Iden Versio (Pierce 1) contra Bo-Katan Kryze y Mandalorian Resistance (Impervious: Pierce −1, mín. 0), Luke Skywalker (Immune: Pierce: 0) y Rebel Troopers (control). Heridas = min(impactos, Pierce efectivo). Sin bugs nuevos (coincide con el texto de la FAQ).
+- Mutaciones detectadas: Impervious sin efecto; Immune: Pierce sin efecto. MUT=a detecta.
+- UNVERIFIED: Makashi Mastery, Immune: Melee Pierce, Duelist+Dodge, Guardian X con Pierce, Impervious con Lethal.
