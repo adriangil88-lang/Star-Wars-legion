@@ -2487,3 +2487,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 12; Paragon sin Rasgo (baja) 6; SB_TWICE sin Scrambled 8; sin retirar el Dossier 12; rama HIT sin secondSb 6. js restaurado.
 - UNVERIFIED: efecto en partida de los Contratiempos de arco; «antes de retirarlo» (retirada del Contratiempo por Ayudas/Agendas junto a la 2.ª vez); mapeo arco→Contratiempo (ARC_FX) tomado del motor.
 - Bugs reales: 1 nuevo (total 116).
+
+## Oráculo 551 (Tours of Duty: Coraje / Resiliencia / umbral de Herida de Hopeful, Feats of Valor y Field Modifications en todas las unidades)
+- `audit/oracle551/toursstats_oracle.js`: 164 unidades × 6 combinaciones de condecoraciones (ninguna, Feats, Hopeful, Feats+Hopeful, Field Modifications, Field Mod+Hopeful) vía `armyEntries` → `newGame`: Coraje efectivo (`Attack.courOf`: carta +1 por Feats +1 por Hopeful, y «-» si Hopeful lo deja ≥ total de Heridas), Resiliencia de Vehicle (+1 por Field Modifications, +1 por Hopeful, «-» si ≥ Heridas) y umbral de Herida +1 en todas las miniaturas (Field Modifications). Esperado calculado desde la carta (courage, res, w, nmini, type) y `data.tours.arc_effects.Hopeful`.
+- Resultado: SIN VIOLACIONES (1930 comprobaciones).
+- Mutaciones: MUT=a 9; frontera del «-» de Coraje `>` 47; Feats +2 228; Field Mod Resiliencia +2 27; frontera del «-» de Resiliencia 11; Field Modifications sin umbral 328; Hopeful de Vehicle +2 46. js restaurado, diff vacío.
+- UNVERIFIED: Hopeful en unidades sin Coraje numérico; Field Modifications con Resiliencia «-»; efectos de combate del Coraje «-»; minis heterogéneas.
+- Bugs reales: 0 nuevos (total 116).
