@@ -509,3 +509,4 @@ cd ../oracle500 && node transport_oracle.js | tail -3
 cd ../oracle501 && node tough_oracle.js | tail -3
 cd ../oracle502 && node squadtoo_oracle.js | tail -3
 cd ../oracle503 && node mech_oracle.js | tail -3
+cd ../oracle504 && node counterpart_oracle.js | tail -3
