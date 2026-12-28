@@ -1,0 +1,17 @@
+// ORÁCULO 565: Observation del defensor (reglamento: el defensor puede gastar fichas de Observation para que el atacante relance 1 dado de ataque cada una — se relanza un dado en blanco o, si no hay, un surge que el atacante no convierte —). Con reserva solo de fallos (rnd 0.99): n fichas de Observation → n eventos {t:'observation',reroll:1} (tope: nº de dados), la ficha se gasta (tokens.observation baja), y con 0 fichas no hay eventos; un ataque con 'clair' no lo comprueba (UNVERIFIED). Además los dados relanzados cambian: con rnd secuencial blank,…,hit el relanzado produce un hit.
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),At=require(J+'attack.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const RT=D.units.findIndex(u=>u.name==='Rebel Troopers'&&u.img&&!u.dup_of),ST=D.units.findIndex(u=>u.name==='Stormtroopers'&&u.img&&!u.dup_of);
+const seqf=(v,r)=>{let i=0;return()=>i<v.length?v[i++]:r};
+function run(obs,rnd){const S=E.newGame(D,[{faction:'Empire',units:[{id:ST}],hand:[]},{faction:'Rebel',units:[{id:RT}],hand:[]}],777);const[a,b]=Object.keys(S.units);S.units[a].deployed=S.units[b].deployed=true;S.terrain=[];S.units[a].minis.forEach((m,i)=>{m.x=10;m.y=6+i*1.2});S.units[b].minis.forEach((m,i)=>{m.x=18;m.y=7+i*1.5});S.units[b].tokens.observation=obs;S.round=1;S.cur={uid:a,actions:2,done:[]};
+ const po=At.poolOptions(D,S,a,b);const W=D.units[ST].weapons;const ch=po.eligible.filter(e=>e.weapons.length).map(e=>({mini:e.mini,weapon:e.weapons.find(w=>W[w].rng==='1-3')})).filter(c=>c.weapon!==undefined);
+ try{const r=At.resolve(D,S,rnd,a,b,ch,{noAsk:true,autoWound:true});if(r.error)return{err:r.error};const rl=r.events.find(e=>e.t==='roll');return{n:rl.dice.length,ob:r.events.filter(e=>e.t==='observation').length,left:S.units[b].tokens.observation,af:r.events.find(e=>e.t==='afterSurge'),err:null}}catch(e){return{err:String(e)}}}
+for(const obs of [0,1,2,3]){const x=run(obs,()=>0.99);tick('O');if(x.err){chk('Observation '+obs+': sin error ('+x.err+')',false);continue}
+ const exp=Math.min(obs,x.n);chk('Observation '+obs+' con reserva '+x.n+' fallos: '+exp+' relanzados (hay '+x.ob+'), fichas restantes '+(obs-exp)+' (hay '+x.left+')',x.ob===exp&&x.left===obs-exp)}
+{// 1ª tirada: todo fallo (0.99 × n); después el relanzado da hit (0.1)
+ const n=run(0,()=>0.99).n;const x=run(1,seqf(Array(n).fill(0.99),0.1));tick('O');chk('Observation 1: el dado relanzado cuenta (hits '+(x.af&&x.af.hits)+')',!!x.af&&x.af.hits===1)}
+{const n=run(0,()=>0.99).n;const x=run(2,seqf(Array(n).fill(0.99),0.1));tick('O');chk('Observation 2: dos dados relanzados dan 2 hits (hits '+(x.af&&x.af.hits)+')',!!x.af&&x.af.hits===Math.min(2,n))}
+chk('cobertura O='+cnt.O,cnt.O>=6);
+console.log('ORÁCULO 565 (Observation del defensor: relanza dados de ataque): '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,10).forEach(x=>console.log('  '+x.slice(0,300)));
+console.log('UNVERIFIED: Observation con surges (si el atacante no convierte surge), \'clair\' (Clairvoyance), elección del dado a relanzar (primer fallo), cuándo se gasta Observation frente a Aim (orden); popup obs (aquí noAsk)');
