@@ -594,3 +594,4 @@ cd ../oracle585 && node uncanny_oracle.js | tail -3
 cd ../oracle586 && node guardian_oracle.js | tail -3
 cd ../oracle587 && node guardian2_oracle.js | tail -3
 cd ../oracle588 && node lethal_oracle.js | tail -3
+cd ../oracle589 && node marksman_oracle.js | tail -3

@@ -2695,3 +2695,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 36 comprobaciones, SIN VIOLACIONES: Agent Kallus (J-19 Bo-Rifle, Lethal 1) y Din Djarin (IB-94, Lethal 1) con Aim 0–3: Pierce = min(X, Aim); las fichas reservadas por Lethal no se usan para relanzar (se relanzan 2·(Aim−X) dados); evento lethal y Aim restantes correctos; con opts.aim=0 la Pierce de Lethal se mantiene; control Stormtroopers (sin Lethal) Pierce 0. Sin bugs nuevos.
 - Mutaciones detectadas: Lethal no reserva Aim; Aim no se gasta; Pierce +1 de más; Lethal bloqueado con opts.aim=0. MUT=a (MOD=3) detecta.
 - UNVERIFIED: Lethal 2+, Lethal en melee, Lethal+Marksman, Lethal+Observation/Squadron Leader, Lethal vs Immune: Pierce, Aim de cartas (Veteran Operators), Defensive Stance.
+
+## Oráculo 589 (Marksman)
+- 74 comprobaciones, SIN VIOLACIONES: Cassian Andor e Iden Versio con Aim 0–5 y 0/1 impactos iniciales: Blank→impacto, luego impacto→crítico (coste equivalente a 2 Aim por Blank→crítico), nunca relanza, Aim restantes y evento marksman correctos; control Stormtroopers (sin Marksman) sí relanza con Aim. Sin bugs nuevos.
+- Mutaciones detectadas: Blank→crítico por 1 Aim, impacto→crítico a 2 Aim, Aim no se gasta, Marksman desactivado. MUT=a (MOD=3) detecta.
+- UNVERIFIED: el jugador no elige entre 2 impactos o 1 crítico (con 2 Aim, útil contra Dodge/Cobertura): el motor convierte primero Blank→impacto sin preguntar (posible mejora, decisión pendiente del usuario); Marksman con Surges sin convertir; Marksman+Lethal; Aim de cartas (Veteran Operators); Clairvoyance.
