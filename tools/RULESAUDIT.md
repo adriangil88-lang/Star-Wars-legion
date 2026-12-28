@@ -2590,3 +2590,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 7 comprobaciones, SIN VIOLACIONES: Iden Versio (Impact 1) y Han Solo contra X-34 Landspeeder y AT-RT (Armor 2) y contra Rebel Troopers (sin Armor): impactos convertidos en críticos, impactos cancelados por Armor y heridas finales; sin Armor no hay evento armor. Sin bugs nuevos.
 - Mutaciones detectadas: quitar Impact; Armor+1. MUT=a detecta.
 - UNVERIFIED: Weak Point, Primitive, Ram, Ion, Immune: Pierce/Impervious, surge de defensa, Armor con críticos y bloqueos.
+
+## Oráculo 568 (Dodge y surge de defensa)
+- 25 comprobaciones, SIN VIOLACIONES: Stormtroopers atacan (4 impactos) a Rebel Troopers (blanco, surge_def block) y a Stormtroopers (rojo, sin surge_def) con Dodge 0/1/2/5 y defensa fallo/bloqueo/surge: Dodge cancela impactos hasta el máximo y el surge solo bloquea con surge_def 'block'. Sin bugs nuevos.
+- Mutaciones detectadas: tope de Dodge −1 (necesitó Dodge 5); surge de defensa desactivado. MUT=a detecta.
+- UNVERIFIED: Outmaneuver, Dodge de aliados/clones, Danger Sense, Deflect, Impervious / Immune: Pierce, Cobertura, fichas de Dodge restantes.
