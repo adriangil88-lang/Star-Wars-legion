@@ -3179,3 +3179,7 @@ UNVERIFIED: orden Armor/Guardian.
 ## Oráculo 696 (Ram X e Ion X) — sin bugs nuevos
 `audit/oracle696/ramion_oracle.js`: 12 casos de ataque real con dados forzados. Ram: con/sin movimiento, Ram limitado por impactos, orden Ram→Impact→Armor, no muescado (Soldado) usa `moved`, Vehículo muescado exige `fullMove`. Ion: quita min(Ion, impactos+críticos, escudos), 0 sin escudos activos. SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas (Ram +1, Ram sin movimiento para no muescados, notched moved/fullMove cruzados, Ion sin límite de impactos). Equivalente: `shActive>0 → >=0` (con 0 escudos n=min(ix,..,0)=0).
 UNVERIFIED: Ram X con Vehículo muescado (fullMove); Ion sobre Shielded de unidad aliada.
+
+## Oráculo 697 (Primitive, Armor sin número, Weak Point X) — sin bugs nuevos
+`audit/oracle697/prim_oracle.js`: 9 casos de ataque real con dados forzados. Primitive convierte críticos en impactos solo si el defensor tiene Armor (Impact 2 + Armor 1: con Primitive 5h/0c, sin él 3h/2c; Impact 3 + Armor 2 impar → 4h); «Armor» sin número cancela todos los impactos; Weak Point 2 aporta Impact 2 equivalente solo si el atacante está en el arco indicado (Rear/Front, ambos lados con ISP ang 0/π). SIN VIOLACIONES; MUT=a detecta; 5 mutaciones de motor detectadas (Primitive sin crits=0, Armor sin número, Weak Point fijo en 1, Weak Point sin sumar, arco invertido).
+UNVERIFIED: geometría exacta de arcos Weak Point con minis no circulares; Primitive sin Armor.

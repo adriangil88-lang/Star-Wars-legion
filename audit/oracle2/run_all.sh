@@ -702,3 +702,4 @@ cd ../oracle693 && node gunslinger_oracle.js | tail -3
 cd ../oracle694 && node shield_oracle.js | tail -3
 cd ../oracle695 && node armor_oracle.js | tail -3
 cd ../oracle696 && node ramion_oracle.js | tail -3
+cd ../oracle697 && node prim_oracle.js | tail -3
