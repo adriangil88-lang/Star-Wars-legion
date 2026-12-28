@@ -526,3 +526,4 @@ cd ../oracle517 && FROM=0 COUNT=4 node mission_oracle.js | tail -3
 cd ../oracle518 && G=3 node cohesion_oracle.js | tail -3
 cd ../oracle519 && G=2 node determinism_oracle.js | tail -3
 cd ../oracle520 && G=2 node decide_contract_oracle.js | tail -3
+cd ../oracle521 && G=1 node illegal_oracle.js | tail -3

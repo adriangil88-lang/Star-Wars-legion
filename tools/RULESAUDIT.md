@@ -2282,3 +2282,9 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Sonda: una elección inválida ('zzz_invalida') es RECHAZADA por el motor en los 20 efectos de tipo choice vistos (no hay aceptación silenciosa; relevante para el modo online con guest).
 - Mutaciones: MUT=a 6; motor state.js l.156 rechazando la opción 'no' de atkAsk → 3 violaciones (restaurado). La mutación `opts.concat(['zzz'])` en l.162 resultó equivalente (ruta no usada por estas partidas).
 - UNVERIFIED: pend de tipo `place` (solo se cuenta); opciones con parámetros extra (ans/uids) que envía la UI; contra la UI real; sin Mercenary/Battle Forces.
+
+## Oráculo 521 (acciones ilegales de un guest / UI defectuosa)
+`audit/oracle521/illegal_oracle.js` (env `G`, `SO`, `MUT=a`): cada 3ª acción legal de la IA se transforma en variantes ilegales aplicadas sobre clones: V1 jugador equivocado, V2 uid enemigo, V3 uid inexistente, V4 tipo desconocido, V5 campos numéricos NaN/cadena/negativo/1e9/null, V6 campo eliminado, V7 null/{}/sin campos. Invariantes: `E.apply` nunca lanza; un rechazo no modifica el estado de entrada; V1–V4 y V7 no se aceptan con cambio de estado. 4 tandas (7 partidas): ~7 000 comprobaciones sobre ~6 900 variantes, SIN VIOLACIONES.
+- Falsos positivos: V1 `selectCard` (selección simultánea de carta de Mando; la carta compartida está en la mano de ambos). V5/V6 aceptados: `speed` ausente/NaN/null cae al máximo legal (state.js l.735); `tl` y `v` son campos que el motor no lee.
+- Mutaciones: MUT=a 19; motor state.js l.316 sin comprobar el turno en `activate` → 18 violaciones (restaurado, `git diff --stat js` vacío).
+- UNVERIFIED: V5/V6 aceptados con cambio de estado no se marcan; no se prueba la UI real; sin Mercenary/Battle Forces; el tipo `net`/validación del ejército del guest (tours) sigue pendiente de decisión del usuario.
