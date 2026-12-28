@@ -3082,3 +3082,7 @@ UNVERIFIED: Master Of Evil, Covert Observation, Sliced Comms, Jedi Mind Trick, F
 ## Oráculo 672 (acciones de aditamento que dan Supresión) — sin bugs nuevos
 `audit/oracle672/upgacts_oracle.js` (12 casos: candidatos de Jedi Mind Trick, Sliced Comms, Electro Grappling Line y Force Drain por distancia y tipo/rango del objetivo, vía `ucardActions`). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas (JMT sin filtro de rango, Range 2→1, Sliced Comms 12→6", EGL sin filtro Trooper, Force Drain sin exigir Engaged, JMT permitiendo Operative). Revisado por lectura: Force Drain (dado negro 3 hit/1 crit/1 surge/3 blank; Veneno + cura si Panicked; Inmovilización si Suprimida), Sliced Comms (la ficha vuelve a la reserva; el robo es aleatorio, no hace falta barajar).
 UNVERIFIED: LOS bloqueada, Whipcord Launcher del aditamento, efectos completos (dados de Force Drain).
+
+## Oráculo 673 (efectos de aditamentos que dan Supresión, con E.apply) — sin bugs nuevos
+`audit/oracle673/upgeffects_oracle.js` (5 casos con `ucard` + `decide`: Jedi Mind Trick, Sliced Comms con/sin Orden boca arriba, Electro Grappling Line sobre Trooper y sobre Coraje «-»). SIN VIOLACIONES; MUT=a detecta; 5 mutaciones de motor detectadas (1 Supresión en vez de 2, Orden no vuelve a la reserva, 1 Inmovilización en vez de 2, EGL gratis, JMT con coste).
+UNVERIFIED: Force Drain (dados), Whipcord Launcher del aditamento, objetivo con noSupp.
