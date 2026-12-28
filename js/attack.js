@@ -72,6 +72,7 @@ function poolOptions(D,S,atkId,defId,ls,ov,beam){ // beam: ataque adicional de B
 // ---------- utilidades de palabras clave ----------
 // armas de la unidad: carta de unidad + mejoras (xw: {n,rng,dice,kw,minis:[índices]|null})
 const CFX=()=>req('./cardfx.js')||root.CardFx;
+const noSuppU=(D,S,id)=>{const C_=req('./cardcmd.js')||root.CardCmd;return !!(C_&&C_.noSupp&&C_.noSupp(D,S,id))}; // «no puede ser Suprimida» (Rebellions Are Built on Hope, noSuppWho)
 const CTM=new WeakMap();function ctW(w,mods){const key=mods.join('|');let m=CTM.get(w);if(!m)CTM.set(w,m={});if(m[key])return m[key];const c=Object.assign({},w,{kw:(w.kw||[]).slice()});const mel=w.rng==='melee'||/^melee-/.test(w.rng||'');if(mods.includes('dec')&&mel){const i=c.kw.indexOf('Lethal 1');if(i>=0){c.kw.splice(i,1);c.kw.push('Pierce 1')}else c.kw.push('Lethal 1')}if(mods.includes('a2')&&w.rng!=='melee')c.kw.push('Assault 2');return m[key]=c}
 const weaponsOf=(D,u)=>{const L=weaponsOf0(D,u);return u.ctWm&&u.ctWm.length?L.map(w=>ctW(w,u.ctWm)):L};
 const weaponsOf0=(D,u)=>u.token?(u.xw||[]):(D.units[u.def].weapons||[]).concat((u.xw||[]).filter(w=>!(w.upName&&u.upx&&u.upx[w.upName]==='D')));
@@ -280,7 +281,7 @@ function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.s
  const onlyHV=kws.length>0&&choices.every(ch=>(weaponsOf(D,A)[ch.weapon].kw||[]).includes('High Velocity'));
  // Unexpected, but not Unwelcome: Seventh Sister, al inicio de Roll Attack Dice, puede ganar hasta 2 Supresion y 1 Aim por cada una
  {const PA=S.players[A.owner];if(PA.played!==null&&D.commands[PA.played].name==='Unexpected, but not Unwelcome'&&/^Seventh Sister/.test(dA.name)&&B.order&&!B.order.faceup&&['Special Forces','Corps'].includes(B.rank||dB.rank)){
-  const n=+askAtk('ssUnx',['0','1','2'],{txt:'Unexpected, but not Unwelcome: ¿cuántas fichas de Supresión ganas (hasta 2)? Ganas 1 Aim por cada una'});
+  const n=noSuppU(D,S,atkId)?0:+askAtk('ssUnx',['0','1','2'],{txt:'Unexpected, but not Unwelcome: ¿cuántas fichas de Supresión ganas (hasta 2)? Ganas 1 Aim por cada una'});
   if(n>0){A.tokens.suppression=(A.tokens.suppression||0)+n;A.tokens.aim=(A.tokens.aim||0)+n;ev.push({t:'cmdfx',card:'Unexpected, but not Unwelcome',unit:atkId,txt:'gana '+n+' Supresión y '+n+' Aim'})}}}
  // Tours of Duty: Condecoraciones con habilidad de ataque (en su Activación)
  {const T_=A.tours;if(T_&&!A.token&&S.cur&&S.cur.uid===atkId){const hc=(n)=>(T_.comm||[]).includes(n);const rd=S.round||0;
@@ -340,7 +341,7 @@ function resolve(D,S,rnd,atkId,defId,choices,opts){opts=opts||{};const seq=ASK.s
   if(n){{const fromU=Math.min(n,A.tokens.aim);A.tokens.aim-=fromU;if(n>fromU){A.voAim-=(n-fromU);ev.push({t:'upfx',unit:atkId,up:'Veteran Operators',txt:'Marksman gasta '+(n-fromU)+' ficha(s) de Aim de la carta'})}}aimSpent+=n;mkSpent+=n;ev.push({t:'marksman',n});hits=dice.filter(d=>d.face==='hit').length;crits=dice.filter(d=>d.face==='crit').length}}
  const rolledHit=hits+crits>0;
  // 5. cobertura (solo a distancia): valor 0/1/2 con Suppressed +1, Cover X, Sharpshooter X; Blast la ignora; Unconcerned no se beneficia
- if(ranged&&upHas(D,B,'Duck And Cover')&&askDef('upDuck',['no','sup'],{txt:'Duck And Cover: ¿ganar 1 ficha de Supresión antes de aplicar Cobertura?',optl:{sup:'Ganar 1 Supresión',no:'No'}})==='sup'){B.tokens.suppression=(B.tokens.suppression||0)+1;ev.push({t:'upfx',unit:defId,up:'Duck And Cover',txt:'gana 1 Supresión'})}
+ if(ranged&&upHas(D,B,'Duck And Cover')&&!noSuppU(D,S,defId)&&askDef('upDuck',['no','sup'],{txt:'Duck And Cover: ¿ganar 1 ficha de Supresión antes de aplicar Cobertura?',optl:{sup:'Ganar 1 Supresión',no:'No'}})==='sup'){B.tokens.suppression=(B.tokens.suppression||0)+1;ev.push({t:'upfx',unit:defId,up:'Duck And Cover',txt:'gana 1 Supresión'})}
  const blast=kws.includes('Blast')&&!hasK(D,B,/^Immune: Blast$/);
  if(ranged&&hits>0&&!blast&&!hasK(D,B,/^Unconcerned$/)){const dty=dB.type.trim(); // p.39-41: Creature/Heavy Trooper sin cobertura de barricadas; un Vehículo no puede estar oscurecido ni tener Cobertura por ello
   const Wc=/^(Creature|Heavy)/.test(dty)?{terrain:(po.W.terrain||[]).filter(t=>!t.barricade),blockers:po.W.blockers}:po.W;const cv=/Vehicle$/.test(dty)?{cover:'none'}:Los.coverOf(po.leader,po.dm,Wc);let val=cv.cover==='heavy'?2:cv.cover==='light'?1:0;if(/Trooper$/.test(dty)&&S.players[B.owner].bf==='a224'&&(req('./cardfx.js')||root.CardFx).trenchCover(D,S,B)){val=2;ev.push({t:'upfx',unit:defId,up:'Trench',txt:'cobertura pesada por ficha Trench'})}
