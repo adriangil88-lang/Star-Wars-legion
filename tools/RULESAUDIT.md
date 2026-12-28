@@ -3367,3 +3367,9 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - **BUG REAL 149** (Special Operations): Brash Tactics («Each Ordered unit may make a speed 3 move. If they do, they gain an observation token») ponía `obsOnMove` y nada lo leía → nunca daba la ficha de Observación. Ahora `R.move` la concede una vez al mover (no en Dash, solo con velocidad 3 activa).
 - Mutaciones: 6 del motor, todas detectadas (una necesitó el caso Call the Hunt con spd3 apagado). `MUT=a MOD=3` → 3 violaciones.
 - UNVERIFIED: otros flags `S.cur.*` y de unidad se leen vía alias (`cu`, `U`), el barrido textual no cubre alias nuevos.
+
+## Oráculo 735 (keywords de construcción de ejército: Programmed, Heavy Weapon Team, Flexible Response, Special Issue, Equip)
+- `audit/oracle735/build_oracle.js`: 69 comprobaciones contra el glosario (`data/kw_es.json`) usando `AR.validate`. Antes, barrido de las 167 keywords base y las 163 del glosario: ninguna sin referencia en `js/` salvo falsos positivos de nombre (`Reliable X`, `Uncanny Luck X`, `We're Not Regs`, todas aplicadas).
+- **BUG REAL 150**: «Programmed» («debe equipar al menos 1 mejora de Programación al montar el ejército»; LM-432 Crab Droid, Persuader-Class Tank Droid ×2, DSD1 Dwarf Spider Droid) no se validaba: se podían montar ejércitos inválidos. Añadido el error en `army.js` junto a Heavy Weapon Team.
+- Mutaciones: 8 del motor, todas detectadas (una necesitó un caso con una mejora de otro tipo distinto de Comms). `MUT=a MOD=3` → 21 violaciones.
+- UNVERIFIED: `Entourage`, `Detachment`, `Associate` y `Allies of Convenience` (máximos por rango) no entran en este oráculo; `Equip: N slots` se trata como «sin mejora concreta».

@@ -129,6 +129,7 @@ function validate(D,army,opts){
    for(const m of kwOf(u,/^Special Issue: (.+)$/i)){if(!bf||!(nk(bf.name).includes(nk(m[1]))||nk(m[1]).includes(nk(bf.name))))errs.push(`${u.name}: Special Issue, solo en la Battle Force «${m[1]}»`)}
    const ups=(e.upgrades||[]).map(i=>D.upgrades[i]).filter(Boolean);
    if(ups.some(x=>/must equip at least 1 Comms upgrade/i.test(x.txt||''))&&!ups.some(x=>x.type==='Comms'))errs.push(`${u.name}: debe equipar al menos 1 mejora Comms`);
+   if((u.kw||[]).some(k=>/^Programmed$/i.test(k))&&!ups.some(x=>x.type==='Programming'))errs.push(`${u.name}: Programmed debe equipar al menos 1 mejora de Programación`);
    if((u.kw||[]).some(k=>/^Heavy Weapon Team$/i.test(k))&&!ups.some(x=>x.type==='Heavy Weapon'))errs.push(`${u.name}: Heavy Weapon Team debe equipar una mejora Heavy Weapon`);
    for(const m of kwOf(u,/^Equip: (.+)$/i)){if(/^\d+ slots?$/i.test(m[1].trim()))continue;for(const nm of m[1].split(/,\s*/)){const t=nk(nm);if(!t)continue;
      if(!ups.some(x=>nk(x.name)===t||nk(x.name).includes(t)||t.includes(nk(x.name))))errs.push(`${u.name}: Equip, debe equipar «${nm.trim()}»`)}}})}
