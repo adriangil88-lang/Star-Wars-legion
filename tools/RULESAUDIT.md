@@ -3309,3 +3309,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 19 casos con ataque real: Clairvoyance defensa (opcional, relanza TODOS aunque fueran buenos, se gasta, anula Uncanny Luck y Soresu), Soresu Mastery (solo a distancia, una vez), Obi-Wan mejora (solo a distancia, se agota), Uncanny Luck, Superior Equipment (hasta 2 blancos→rojos, solo a distancia), Despair (peor 1 dado rojo; solo trabado/melee).
 - Bugs reales: 0. `MUT=a` y 11 mutaciones del motor detectadas.
 - UNVERIFIED: Vaapad Mastery, Come and Prove It, Full of Surprises, Down on Their Luck, Deflect del defensor (Shien), tope por LOS, Despair+Superior Equipment combinados, mejora Obi-Wan sin miniatura añadida.
+
+## Oráculo 725 (defensa por efectos: Vaapad Mastery, Come and Prove It, Full of Surprises, Down on Their Luck)
+- 20 casos con ataque real: Vaapad (dados = heridas, tope 3, rojos solo con Mace Windu + This Party's Over trabado, blancos si no), Come and Prove It (+1 dado a Fifth Brother/Seventh Sister, no a otros; Esquiva de Seventh Sister solo con orden boca arriba), Full of Surprises (Luke: +valor−Supresión dados blancos, mínimo 0), Down on Their Luck (relanza 1 bloqueo, solo si hay).
+- Bugs reales: 0. `MUT=a` y 10 mutaciones del motor detectadas (una produce excepción, también detectada).
+- UNVERIFIED: Deflect del defensor (Shien), tope por LOS, Down on Their Luck con varios bloqueos.
