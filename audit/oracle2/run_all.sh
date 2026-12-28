@@ -644,3 +644,4 @@ cd ../oracle635 && node smoke_oracle.js | tail -3
 cd ../oracle636 && node suppcov_oracle.js | tail -3
 cd ../oracle637 && node pincer_oracle.js | tail -3
 cd ../oracle638 && node noescape_oracle.js | tail -3
+cd ../oracle639 && node boring_oracle.js | tail -3
