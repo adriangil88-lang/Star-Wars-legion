@@ -724,3 +724,4 @@ cd ../oracle715 && node focus_oracle.js | tail -3
 cd ../oracle716 && node guard_oracle.js | tail -3
 cd ../oracle717 && node gres_oracle.js | tail -3
 cd ../oracle718 && node gprot_oracle.js | tail -3
+cd ../oracle719 && node cover_oracle.js | tail -3

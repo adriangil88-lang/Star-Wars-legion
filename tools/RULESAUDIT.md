@@ -3277,3 +3277,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 16 casos con ataque real (arnés de 717): Protector (cancelar críticos como impactos, se agota solo si cancela críticos, agotado no actúa, solo-críticos con/sin Protector, máximo X), Deflect del Guardian (surge→bloqueo, 1 herida al atacante por evento, Immune: Deflect), Boil (Guardian 1 sin Supresión) frente a Guardian 1 normal.
 - Bugs reales: 0. `MUT=a` y 9 mutaciones del motor detectadas.
 - UNVERIFIED: Divine Influence (C-3PO), No One Threatens Our Family, ctGar, Protector listo en la Fase Final, Boil en defensa a distancia.
+
+## Oráculo 719 (reserva de Cobertura)
+- 32 casos con ataque real: Cover X (ligera/pesada, surges solo bloquean con pesada, tope 2), terreno ligero/pesado, Sharpshooter (resta tras el tope 2), Low Profile (+1 bloqueo automático), Supresión ≥ Coraje (+1), Concussive (+1 impacto solo con Cobertura), Blast y Unconcerned (sin Cobertura), Jink (ficha por defecto / "no"), Hit the Dirt (gasta con "use"), Rock Hound (+1), Humo (+1 por ficha a Range 1).
+- Bugs reales: 0. `MUT=a` y 17 mutaciones del motor detectadas; equivalentes documentadas: tope `val<2` de Supresión (se limita luego a 2), `Math.max(0,…)` (val negativo = none), `n>=1` con Low Profile, `jink>0` previo, Rock Hound +2 (tope 2), `cancel=min(hits,bl)`.
+- UNVERIFIED: Cobertura por barricada/muro, Dug In/Strongpoint (misión), Lying in Wait, Death From Above, Pincer Attack, Trench, Creature/Heavy sin barricadas, Urban Assault Experts, relanzamiento de Rock Hound, Humo contra vehículo.
