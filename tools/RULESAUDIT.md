@@ -2625,3 +2625,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 97 comprobaciones, SIN VIOLACIONES: AT-ST (Weak Point 1: Rear, Armor 5), A-A5 Speeder Truck (Weak Point 2: Rear, Armor 5) y TX-225 Occupier (Weak Point 1: Sides, Armor 5) atacados por Stormtroopers (sin Impact, 3 impactos) desde 12 ángulos y 3 orientaciones del defensor (ang en radianes): impacto = min(WP, 3) solo si el atacante está claramente en un arco listado (frente ±30°, lados 60–120°, trasera ≥150°), Armor cancela min(Armor, 3−impacto) y las heridas coinciden. Sin bugs nuevos.
 - Mutaciones detectadas: WP siempre 1; arco Rear fijo para todos. MUT=a detecta.
 - UNVERIFIED: transición de arcos, Weak Point con Impact del arma, unidades con varios arcos.
+
+## Oráculo 575 (bandas de alcance de armas)
+- 86 comprobaciones, SIN VIOLACIONES: armas a distancia de rng 1, 1-2, 1-3, 1-4, 1-5, 1-inf y 4-inf probadas a huecos borde-a-borde de 1, 5.9, 6.1, 11.9, 12.1, 17.9, 18.1, 23.9, 24.1, 29.9, 30.1 y 40″ (calibrados con gapLeader): elegible ⇔ min ≤ ceil(hueco/6) ≤ max. Sin bugs nuevos.
+- Mutaciones detectadas: mínimo de rango ignorado en parseRange; tolerancia de 0.3″ en rangeBand. MUT=a detecta.
+- UNVERIFIED: rng 2-4/3-4 (solo en mejoras), Long Shot/rngPlus, Beam, Fixed+alcance, Blast, melee-N, contacto, fichas de orden, Engaged, medición desde minis no líder.
