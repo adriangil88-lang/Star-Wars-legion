@@ -3019,3 +3019,7 @@ UNVERIFIED: cancelación de impactos/dados, Guardian con calificador, Divine Inf
 ## Oráculo 656 (Pánico: fichas quitadas al final de la Activation) — BUG #126 (+#127 por lectura)
 `audit/oracle656/panicend_oracle.js` (6 comprobaciones; MUT=a detecta; 5 mutaciones de motor detectadas). **Bug #126** (`js/state.js` endActivation): una unidad que no actuó por Pánico quita fichas iguales a su Coraje (carta+Tours) pero ignoraba `cbonus`; ahora Coraje+cbonus. **#127** (por lectura, mismo patrón) Battle-Shaken (Tours): «más fichas que su Coraje» ahora compara con Coraje+cbonus (`doRally`; sin prueba directa).
 UNVERIFIED: Battle-Shaken sin prueba directa, Pánico por Commander cercano (el Coraje de Commander no cuenta para quitar fichas), Coraje «-».
+
+## Oráculo 657 (Battle-Shaken con Coraje efectivo) — sin fallos; verifica #127
+`audit/oracle657/shaken_oracle.js` (6 comprobaciones; MUT=a 2 violaciones; mutaciones detectadas: quitar cbonus, quitar Tours.shaken, usar Coraje de carta sin Tours, limitar a >9 minis). Prueba directa de la corrección #127 (Battle-Shaken: «más fichas que su Coraje» con Coraje carta+Tours+cbonus) vía `activate`→Rally. Mutación equivalente no detectable: `>` por `>=` (exigiría que el Rally no quite ninguna de 12 fichas, p≈2⁻¹²).
+UNVERIFIED: Battle-Shaken para Vehicle/unidad de 1 miniatura (herida al inicio de la 1ª Activation Phase), dados exactos del Rally.
