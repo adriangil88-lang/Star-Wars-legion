@@ -708,3 +708,4 @@ cd ../oracle699 && node cover_oracle.js | tail -3
 cd ../oracle700 && node dodge_oracle.js | tail -3
 cd ../oracle701 && node def_oracle.js | tail -3
 cd ../oracle702 && node reroll_oracle.js | tail -3
+cd ../oracle703 && node cancel_oracle.js | tail -3
