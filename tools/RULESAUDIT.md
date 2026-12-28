@@ -2352,3 +2352,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 4; army.js tope de bullets +1 → 74; error «no permitida» eliminado → 80. js restaurado, diff vacío.
 - UNVERIFIED: restr include faction/type/rank/alignment/kw/slot/title/or/aff/override y exclude; pocas mejoras genéricas con bullet (B1–B4 con 1–3 casos); Battle Forces y excepciones A224/irreg de bullets.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 532 (mejoras con restr include.type/rank/alignment/slot)
+- `audit/oracle532/restr2_oracle.js`: A1/A2 para restricciones de clave única: tipo (subtipos «Clone Trooper» ⊂ Trooper, «Ground/Repulsor Vehicle» ⊂ Vehicle), rango, alineamiento (por facción: Rebel/Republic Light, Empire/Separatist Dark) y ranura Force.
+- Resultado: SIN VIOLACIONES (CAP=40: 63 comprobaciones: tipo 21+15, rango 1+1, alineamiento 11+11, ranura 1+1). Falsos positivos: tipo como categoría (Vehicle, Trooper) y alineamiento no es campo de la unidad.
+- Mutaciones: MUT=a 1; army.js regla de rango desactivada 1; regla de tipo desactivada 12; alineamiento no mercenario desactivado 11. js restaurado, diff vacío.
+- UNVERIFIED: restr include faction/title/kw/def/or/aff/override y exclude; combinaciones de varias claves; Battle Forces (alias de tipo/alineamiento mercenario); muestras de rango y ranura (1 caso cada una).
+- Bugs reales: 0 nuevos (total 114).
