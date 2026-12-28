@@ -2630,3 +2630,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 86 comprobaciones, SIN VIOLACIONES: armas a distancia de rng 1, 1-2, 1-3, 1-4, 1-5, 1-inf y 4-inf probadas a huecos borde-a-borde de 1, 5.9, 6.1, 11.9, 12.1, 17.9, 18.1, 23.9, 24.1, 29.9, 30.1 y 40″ (calibrados con gapLeader): elegible ⇔ min ≤ ceil(hueco/6) ≤ max. Sin bugs nuevos.
 - Mutaciones detectadas: mínimo de rango ignorado en parseRange; tolerancia de 0.3″ en rangeBand. MUT=a detecta.
 - UNVERIFIED: rng 2-4/3-4 (solo en mejoras), Long Shot/rngPlus, Beam, Fixed+alcance, Blast, melee-N, contacto, fichas de orden, Engaged, medición desde minis no líder.
+
+## Oráculo 576 (Long Shot)
+- 45 comprobaciones, SIN VIOLACIONES: Lando, Jyn Erso (1-2) y Shoretroopers (1-3) con Long Shot, y Stormtroopers (sin Long Shot) como control, a ±0.1″ de las fronteras de banda con y sin ls: elegible ⇔ banda ≤ max + (ls y arma con Long Shot ? 1 : 0). En resolve: el ataque fuera de alcance solo vale con Aim ≥ 1 y longShot activo, gasta exactamente 1 Aim y emite el evento longShot; sin Aim, sin opción o sin arma Long Shot falla sin gastar Aim. Sin bugs nuevos.
+- Mutaciones detectadas: Long Shot extiende cualquier arma; no se gasta Aim. MUT=a detecta.
+- UNVERIFIED: Long Shot con Range+ (tope 4), armas melee-N (Agent Kallus), varias armas, Aim obtenido en la misma activación, sin LOS.
