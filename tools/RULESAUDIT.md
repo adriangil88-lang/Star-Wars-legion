@@ -2640,3 +2640,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 10 comprobaciones, SIN VIOLACIONES: control sin contacto (armas a distancia elegibles); atacante Engaged (Stormtroopers: sin armas a distancia; Weequay Pirates con Versatile: sí); objetivo Engaged por otra unidad del bando atacante (no atacable a distancia); atacante en contacto con el objetivo (solo armas melee). Con precondiciones isEngaged comprobadas. Sin bugs nuevos.
 - Mutaciones detectadas: sin restricción de atacante Engaged; sin restricción de objetivo Engaged; Versatile ignorado. MUT=a (MOD=3) detecta.
 - UNVERIFIED: Versatile con objetivo Engaged, Immune: Melee, Engaged por Counterpart/Small, fichas de orden, contacto parcial desde minis no líder.
+
+## Oráculo 578 (Incognito, Jink, Wheel Mode)
+- 36 comprobaciones, SIN VIOLACIONES: Incognito (Rebel Commandos, Scout Troopers, Arc Troopers, K-2SO; control Rebel Troopers) solo atacable a Range 1 (hueco 5.9 sí, 6.1 y 12 no, con motivo «Incognito») salvo incogLost; Jink 0/1/2 y Wheel Mode bloquean/permiten el ataque correctamente. Sin bugs nuevos. (Fallos iniciales eran del oráculo: facción Republic y gapLeader ausente cuando el ataque se rechaza → hueco calculado con Geo.gap.)
+- Mutaciones detectadas: umbral Incognito band>2; Jink solo >1; sin comprobación incogLost. MUT=a detecta.
+- UNVERIFIED: cuándo se pierde Incognito, Incognito con Beam/Overrun, Chewbacca vehículo, Wheel Mode con melee, Jink con Overrun, fichas de orden.

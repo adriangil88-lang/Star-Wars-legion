@@ -583,3 +583,4 @@ cd ../oracle574 && node weakpoint_oracle.js | tail -3
 cd ../oracle575 && node rangeband_oracle.js | tail -3
 cd ../oracle576 && node longshot_oracle.js | tail -3
 cd ../oracle577 && node engaged_oracle.js | tail -3
+cd ../oracle578 && node blockers_oracle.js | tail -3
