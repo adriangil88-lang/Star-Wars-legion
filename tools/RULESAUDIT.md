@@ -2508,3 +2508,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 18; Depleted repetible 159; herida +1 162; Embittered Range 2 (1) y 1 Supresión (2); Feared Range 2 (2); Unity +2 (2) y Range 2 (1). Dos mutaciones de Range no se detectaban con las distancias iniciales; se añadieron sondas 11"/16"/26". js restaurado.
 - UNVERIFIED: Counterpart con Umbral «-»; dados blancos de Embittered; Unity VR3; Pánico con Feared (oráculos 354-357).
 - Bugs reales: 0 nuevos (total 116).
+
+## Oráculo 554 (Tours en partida: Behind Schedule, Flat Footed, Scrambled, Weight of Responsibility — js/tfx.js)
+- `audit/oracle554/tfxpips_oracle.js`: todas las parejas de pips 1–4 × 4 ajustes de pips (`pipAdj`), ambos jugadores con Behind Schedule y Flat Footed: `onReveal` da 2 Supresión y 2 Observation solo con MENOS pips que el rival; `actPhase` da 1 Supresión solo si el rival jugó MENOS pips (empate = nada). Scrambled (`rallyAdj`): −1 dado solo a Trooper no Droid, en las 164 unidades. Weight of Responsibility: +1 dado a otras aliadas a Range 1 con Orden boca arriba (no a 11"/14", no boca abajo, no la propia, no si la tiene el rival).
+- Resultado: SIN VIOLACIONES (606 comprobaciones).
+- Mutaciones (8) detectadas: MUT=a 26; Behind Schedule con empate 32; Observation 1 en vez de 2 (48); Flat Footed con empate 32; 2 Supresión (48); Scrambled también a Droid (20); −2 dados (120); Weight Range 2 (2) y sin exigir Orden boca arriba (2). js restaurado.
+- UNVERIFIED: Scrambled en Vehicle con marcador de daño; Compromised (Backup/Guardian); Losing Faith; Supresión de unidades sin Coraje.
+- Bugs reales: 0 nuevos (total 116).
