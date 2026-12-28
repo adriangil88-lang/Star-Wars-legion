@@ -3159,3 +3159,7 @@ UNVERIFIED: Gunslinger efectivo, keywords sin número (Fixed: Front), Critical X
 ## Oráculo 691 (Pierce X reducido a la mitad) — sin bugs nuevos
 `audit/oracle691/pierce_oracle.js`: 5 casos de ataque real con `D` clonado; atkSum.pierce con/sin la mitad (4→2, 3→2 impar, 1→1, 5 sin reducir). SIN VIOLACIONES; MUT=a detecta; mutación floor en keywords detectada; la mutación Guardian-pierce `>0→>1` es equivalente aquí (sin Guardian en el caso).
 UNVERIFIED: Gunslinger efectivo de las armas Twin, Critical X reducido, Force Enhanced Defense.
+
+## Oráculo 692 (Critical X reducido a la mitad) — sin bugs nuevos
+`audit/oracle692/critical_oracle.js`: 5 casos con dados forzados a surge (rnd=0.8): Critical 4→2, impar 3→2 (floor daría 1), 1→1, 5→3 limitado por 2 surges. SIN VIOLACIONES; MUT=a detecta; mutaciones de motor detectadas (floor en keywords; Critical sin decremento).
+UNVERIFIED: Gunslinger efectivo de las armas Twin, Force Enhanced Defense.
