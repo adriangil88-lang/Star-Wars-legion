@@ -3299,3 +3299,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 27 casos con ataque real: Armor X / Armor sin número, Impact X (limitado a los impactos), Primitive (críticos→impactos), Ram (solo con movimiento), Ion contra Shielded (Droidekas), Weak Point con y sin número, por arco, sumado a Impact, Uncanny Luck (blancos y surges no convertibles, sin número = 1).
 - Bugs reales: 0. `MUT=a` y 10 mutaciones del motor detectadas; equivalente: `Ram … hits+1` (el exceso se recorta después en el recuento de dados).
 - UNVERIFIED: Block, Armor X con Pierce/Critical, Weak Point en vehículos con arcos, Ram de vehículo (notched).
+
+## Oráculo 723 (tirada de defensa: Pierce, Danger Sense, fichas de Surge, Katarn Pattern Armor, Emergency Stims)
+- 26 casos con ataque real: bloqueos de dados rojos, críticos, Pierce X (anula bloqueos, tope 0), Danger Sense X (+dados hasta la Supresión; sin número = toda), fichas de Surge del defensor (por defecto el máximo útil, elegir menos/0, tope por surges, surge→block innato), Katarn Pattern Armor (heridas >1 → 1, no en melee, se gasta X), Emergency Stims (aplaza hasta 2, se agota, no con 0 heridas).
+- Bugs reales: 0. `MUT=a` y 16 mutaciones del motor detectadas; equivalente/no testeable: `A.owner!==B.owner` en Emergency Stims (fuego amigo no modelado en el arnés).
+- UNVERIFIED: Despair, Superior Equipment, Vaapad Mastery, Come and Prove It, Full of Surprises, Down on Their Luck, Soresu/Obi-Wan/Clairvoyance en defensa, Deflect del defensor (Shien), tope por LOS (losCap), Stims aplazadas al final de la Activación.
