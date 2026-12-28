@@ -3058,3 +3058,7 @@ UNVERIFIED: efectos de onSuppressed en sí; un evento por acción de ganancia (a
 
 ## Oráculo 666 (give.D sin fijar) — BUG #139
 `audit/oracle666/giveD_oracle.js` (2 casos; MUT=a detecta; 2 mutaciones de motor detectadas). **Bug #139 corregido** (`js/cardfx.js` `addSupp`): `give()` de cardcmd.js pasaba `give.D` sin fijar cuando se llegaba por `afterAttack` (Fear, Surprise, Intimidation de Count Dooku, Out of the Shadows…) y `addSupp` lanzaba excepción («acción malformada»); ahora `addSupp` usa `curD` como respaldo. UNVERIFIED: condiciones exactas de Dooku, resto de rutas de give.
+
+## Oráculo 667 (The Jedi Shall Fall) — BUG #140
+`audit/oracle667/jsf_oracle.js` (4 casos; MUT=a detecta; 1 mutación de motor detectada (+1 Dodge de más)). **Bug #140 corregido** (`js/cardcmd.js` `atkMods`): Asajj ganaba 1 Dodge por cada Supresión pedida aunque «no pudiera ser Suprimida» (noSupp); ahora el Dodge = Supresión realmente ganada. Mutaciones equivalentes (no detectables): `dodge+=n` en lugar de `+=g_` y `g_>=0` (addSupp es todo o nada, así que g_ es 0 o n).
+UNVERIFIED: Asajj con Coraje «-» o Vehículo; que se ofrezca la pregunta aunque no pueda ganar Supresión.
