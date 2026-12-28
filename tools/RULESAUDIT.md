@@ -2429,3 +2429,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 21; slots extra anuladas 30; Flexible Response sin comprobar 12; AEU contando 2 → 1. js restaurado, diff vacío.
 - UNVERIFIED: High Commendations con ranuras; Hopeful/Feats of Valor/Field Modifications (stats, no validate); requisitos VR/Trooper-only (los valida Tours.canAdd); `tours.slots` del invitado en red sin validar (decisión pendiente).
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 543 (Tours of Duty: mejoras de Dossier, Tours.canAddUpgrade/addUpgrade)
+- `audit/oracle543/toursupg_oracle.js` (tours.js cargado en un contexto vm con `Army` para incluir `upgradeAllowed`, que en node plano queda omitido): para una muestra de unidades (rango × vehículo × facción + 2 con ranura de cada tipo de mejora prohibida-si-única) × TODAS las mejoras × modos init/reinf/supply, esperado calculado desde data: prohibición de mejoras únicas (•) de Leader/Personnel/Heavy Weapon/Crew/Pilot/Armament, ranura impresa, restricción de la carta, duplicado, Reinforcements solo Heavy Weapon/Personnel, Supplies ni Heavy Weapon ni Personnel, cuotas iniciales (Commander/Operative 2 cualesquiera, Trooper 1 HW + 1 Personnel, Vehicle 1 Comms) en secuencia con `addUpgrade`, CP justo (acepta con coste exacto, rechaza con −1), duplicados, `validate` (mejora única) y `addUnit` (unidad única).
+- Resultado: SIN VIOLACIONES (≈90 000 comprobaciones). Falso positivo corregido: un dossier `free` cuesta 0 CP (el test de CP usa dossier no libre).
+- Mutaciones: MUT=a 927; supply sin restricción 63; cuota inicial `>` en vez de `>=` 32; CP `>=` 60; quitar Pilot del ban 19; quitar Personnel del ban 26. Quitar Leader, Crew o Armament del ban NO se detecta: es equivalente con los datos actuales (no existen Leader/Crew con bullet equipables por unidades no únicas; las Armament • son de personaje). js restaurado, diff vacío.
+- UNVERIFIED: coste con Setbacks (Downtrodden +15); mejoras de Strategic Assets; muestra de 1 unidad por clase; `upgradeAllowed` usado como referencia (auditado en 530–533).
+- Bugs reales: 0 nuevos (total 114).

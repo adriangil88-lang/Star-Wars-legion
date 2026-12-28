@@ -548,3 +548,4 @@ cd ../oracle539 && node mercbf_oracle.js | tail -3
 cd ../oracle540 && node mando_aff_oracle.js | tail -3
 cd ../oracle541 && node mandopts_oracle.js | tail -3
 cd ../oracle542 && node toursarmy_oracle.js | tail -3
+cd ../oracle543 && node toursupg_oracle.js | tail -3
