@@ -2422,3 +2422,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a (cada 3º) 2; army.js descuento CotW eliminado 1; descuento Veterans −4 en vez de −5 1; Tools of the Trade sin gratuidad 1. js restaurado, diff vacío.
 - UNVERIFIED: opciones Creedless Rapid Deployment/Guns for Hire/Feats of Valor/Rule the Skies; combinaciones de 2 opciones; Flame Projector y Whipcord Launcher no encajan en Initiates/Warriors (solo Jetpack Rockets ejercida); pocos casos.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 542 (Tours of Duty en Army.validate: ranuras de comendación, Flexible Response, AEU)
+- `audit/oracle542/toursarmy_oracle.js`: esperado desde `data.tours.commendations` (Advanced Drill→Training, Forward Patrol→Grenades, Extra Equipment→Gear+Comms, Flexible Response→Personnel) y ranuras impresas de cada unidad Corps Trooper: con N=impresas+extra no hay error «ranuras», con N+1 sí, sin `tours.slots` sí, con solo las impresas no; S2 Flexible Response X (error si <X mejoras); S3 AEU (7.º Corps con `tours.aeu` sin error de máximo, 8.º con error, 7 sin aeu con error «Rango Corps: 7>6»).
+- Resultado: SIN VIOLACIONES (153 comprobaciones). Falsos positivos del oráculo corregidos: mensaje de máximo es «Rango Corps: n>m»; unidades con Flexible Response propio en kw (Heavy Response Unit, X=2) excluidas de S2.
+- Mutaciones: MUT=a 21; slots extra anuladas 30; Flexible Response sin comprobar 12; AEU contando 2 → 1. js restaurado, diff vacío.
+- UNVERIFIED: High Commendations con ranuras; Hopeful/Feats of Valor/Field Modifications (stats, no validate); requisitos VR/Trooper-only (los valida Tours.canAdd); `tours.slots` del invitado en red sin validar (decisión pendiente).
+- Bugs reales: 0 nuevos (total 114).
