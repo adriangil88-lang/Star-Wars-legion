@@ -2705,3 +2705,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 17 comprobaciones, SIN VIOLACIONES: Luke Skywalker (Lightsaber & Horn, Pierce 1 + Lethal 1) en contacto con Aim 0–3: Pierce total = 1 + min(1, Aim), relanza 2·(Aim−1) dados, evento lethal y Aim restantes correctos. Sin bugs nuevos.
 - Mutaciones detectadas: Pierce de Lethal sustituye a la del arma; Lethal desactivado en melee; Lethal sin reservar Aim. MUT=a (MOD=3) detecta.
 - UNVERIFIED: Lethal 2+, Lethal+Marksman, Lethal+Observation/Squadron Leader, Lethal vs Immune: Pierce, Aim de cartas (Veteran Operators), Defensive Stance.
+
+## Oráculo 591 (Jedi Hunter)
+- 11 comprobaciones, SIN VIOLACIONES: General Grievous (Trophy Lightsabers y DT-57 «Annihilator») con todos los dados en Surge: contra Luke Skywalker (Fuerza 3 y 1) y Darth Vader (Fuerza 3) todos los surges son críticos; contra Rebel Troopers y Stormtroopers (sin icono de Fuerza) solo 1 crítico por Critical 1 del arma y 0 impactos. Sin bugs nuevos (un fallo inicial era del oráculo: faltaba Critical 1).
+- Mutaciones detectadas: Jedi Hunter desactivado, activo sin comprobar Fuerza, surge→impacto en vez de crítico. MUT=a (MOD=3) detecta.
+- UNVERIFIED: Jedi Hunter con token de Surge o atk_surge propio, defensor con carta de Fuerza equipada pero sin icono, Jedi Hunter por mejora, interacción con Critical X mayor.

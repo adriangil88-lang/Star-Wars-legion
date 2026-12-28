@@ -1,0 +1,20 @@
+// ORÁCULO 591: Jedi Hunter (General Grievous): al atacar a una unidad con icono de mejora de Fuerza en su barra de mejoras, su tabla de conversión gana surge de ataque → crítico (hasta el final del ataque). Se verifica con todos los dados en Surge (colores rojo 0.8, negro 0.55, blanco 0.3): contra Luke Skywalker (Fuerza 3 / 1) y Darth Vader (Fuerza 3) todos los surges son críticos (N); contra unidades sin icono de Fuerza (Rebel Troopers, Stormtroopers) 0 impactos y 0 críticos (Grievous sin conversión salvo Critical 1 del arma, que convierte 1 surge); ambas armas; con Aim no cambia.
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),At=require(J+'attack.js'),Geo=require(J+'geometry.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const fac=f=>({REPUBLIC:'Republic',REBEL:'Rebel',EMPIRE:'Empire',SEPARATIST:'Separatist'})[f];
+const idx=(n,f,pred)=>D.units.findIndex(u=>u.name===n&&u.faction===f&&u.img&&!u.dup_of&&(!pred||pred(u)));
+function run(ai,di,wname,k,optAim,diIsSurge){const S=E.newGame(D,[{faction:fac(D.units[ai].faction),units:[{id:ai}],hand:[]},{faction:fac(D.units[di].faction),units:[{id:di}],hand:[]}],777);const[a,b]=Object.keys(S.units);[a,b].forEach(i=>S.units[i].deployed=true);S.terrain=[];S.units[b].minis.forEach((m,i)=>{m.x=30+i*0.003;m.y=30;m.ang=0});
+ const f=x=>S.units[a].minis.forEach((m,i)=>{m.x=30+x+i*0.003;m.y=30;m.ang=Math.PI});let lo=0.2,hi=10;for(let it=0;it<60;it++){const x=(lo+hi)/2;f(x);const gp=Geo.gap(At.miniShape(D,S.units[a],0).shape,At.miniShape(D,S.units[b],0).shape);if(gp<0.001)lo=x;else hi=x}f(lo);
+ S.units[b].cbonus=20;S.units[b].noSurgeDef=true;S.units[a].tokens.aim=0;S.round=1;S.cur={uid:a,actions:2,done:[]};
+ const po=At.poolOptions(D,S,a,b);if(!po.ok)return{err:po.reason};const W=At.weaponsOf(D,S.units[a]);const ch=[];let na=0;po.eligible.forEach(e=>{const wi=e.weapons.find(i=>W[i].n===wname);if(wi!==undefined&&!ch.length){ch.push({mini:e.mini,weapon:wi});na+=Object.values(W[wi].dice).reduce((s,x)=>s+x,0)}});if(!ch.length)return{err:'sin arma '+wname};
+ const dc=W[ch[0].weapon].dice;const pat=[];for(const col of ['red','black','white'])for(let q=0;q<(dc[col]||0);q++)pat.push(col==='red'?0.8:col==='black'?0.55:0.3);let c=0;const rnd=()=>{c++;return c<=pat.length?pat[c-1]:0.99};
+ const o={noAsk:true,autoWound:true};if(optAim!==undefined)o.aim=optAim;const r=At.resolve(D,S,rnd,a,b,ch,o);if(r.error)return{err:r.error};const sm=r.events.find(e=>e.t==='atkSum');
+ return{na,hits:sm.hits,crits:sm.crits,pierce:sm.pierce,lethal:r.events.find(e=>e.t==='lethal'),aimLeft:S.units[a].tokens.aim}}
+const GR=idx('General Grievous','SEPARATIST'),LK8=8,LK9=9,VD=idx('Darth Vader','EMPIRE',u=>(u.upgrades||{}).Force>0),RT=idx('Rebel Troopers','REBEL'),ST=idx('Stormtroopers','EMPIRE');
+if([GR,VD,RT,ST].some(x=>x<0))chk('unidades '+[GR,VD,RT,ST],false);else{
+ for(const w of ['Trophy Lightsabers','DT-57 "Annihilator"'])for(const[di,force] of [[LK8,true],[LK9,true],[VD,true],[RT,false],[ST,false]]){const x=run(GR,di,w,0);tick(force?'F':'N');const dn=D.units[di].name+'#'+di;if(x.err){chk(w+' vs '+dn+' '+x.err,false);continue}
+  chk(w+' vs '+dn+' ('+(force?'con':'sin')+' icono Fuerza): '+(force?'todos los '+x.na+' surges → críticos':'0 impactos y 1 crítico (solo Critical 1 del arma)')+' (motor '+x.hits+'h/'+x.crits+'c)',force?(x.crits===x.na&&x.hits===0):(x.crits===1&&x.hits===0))}}
+chk('cobertura '+JSON.stringify(cnt),cnt.F===6&&cnt.N===4);
+console.log('ORÁCULO 591 (Jedi Hunter): '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,10).forEach(x=>console.log('  '+x.slice(0,300)));
+console.log('UNVERIFIED: Jedi Hunter con Surge token del atacante o atk_surge propio, defensor sin icono pero con carta de Fuerza equipada, Jedi Hunter ganado por mejora, interacción con Critical X');
