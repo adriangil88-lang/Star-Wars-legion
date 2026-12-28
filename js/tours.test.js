@@ -19,6 +19,7 @@ const c=R.dossiers[1].id;
 let o=T.casualtyCheck(D,R,c,seq([0.55]));assert.equal(o.result,'casualty');assert(!T.dossier(R,c));
 const c2=R.dossiers[1].id;o=T.casualtyCheck(D,R,c2,seq([0.9]));assert.equal(o.result,'escaped');assert.equal(T.dossier(R,c2).xp,1);
 o=T.casualtyCheck(D,R,c2,seq([0.3]));assert.equal(o.result,'setback');assert(/Battle-Fatigue 1/.test(o.setback));
+{const R3=T.newRegister('t','REBEL');R3.cp=9999;const u3=D.units.findIndex(x=>x.faction==='REBEL'&&x.rank==='Corps'&&!x.retired&&!(x.bul>=1));const d3=T.addUnit(D,R3,u3,'',{}).dossier;for(let i=0;i<4;i++)T.gainSetback(R3,d3,()=>0.2);for(let i=0;i<3;i++)T.gainSetback(R3,d3,()=>0.55);assert.deepEqual(d3.setbacks,['Battle-Fatigue 4','Downtrodden 3'])} // fallo #115: Battle-Fatigue/Downtrodden acumulan N instancias
 o=T.casualtyCheck(D,R,c2,seq([0,0.9]));assert.equal(o.result,'setback+2xp');
 // Paragon: surge -> rasgo
 const p=R.dossiers[0].id;o=T.casualtyCheck(D,R,p,seq([0.55,0.9]));assert.equal(o.result,'trait');assert.equal(T.dossier(R,p).trait,'Unsure');assert(T.dossier(R,p));

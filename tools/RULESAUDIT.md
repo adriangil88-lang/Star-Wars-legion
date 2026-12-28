@@ -2457,3 +2457,11 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 50; SURGE sin exigir victoria 2; BLOCK sin efecto 12; Spread Thin −2 12; refuerzos ×100 10; endArc +2 SP 1; sin +1 Rep extra 1; Feared +2 52; sin tope de XP 42; objetivo +0 49. js restaurado, diff vacío.
 - UNVERIFIED: el tope de XP en VR máximo no consta literal en `data.tours` (se espera por la tabla Exp→VR y el VR máx; oráculo 21 lo cubrió con el reglamento); bonus de Paragon Command Cards (`opts.bonus`) y Played Out; reputación al ganar/perder; Special Training con XP.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 547 (Tours of Duty: Casualty Check exhaustivo, Contratiempos acumulables, Rasgos) — FALLO REAL #115
+- `audit/oracle547/tourscas_oracle.js`: Casualty Check con 1–3 dados (1+Setbacks−1; 4 caras del dado negro: todas las combinaciones) × Paragon/no Paragon: orden SURGE (baja / Paragon recibe Rasgo) > CRIT solo (+2 XP y Setback) > HIT (Setback) > nada (+1 XP); acumulación de Battle-Fatigue y Downtrodden hasta 5; Battle-Shaken no se repite (se vuelve a tirar); crit +1 XP y Setback de arco; los 4 Rasgos (+1 XP del crit), sustitución y `tickTraits` (se resuelven tras 2 partidas).
+- **Fallo real #115 (`js/tours.js`, `gainSetback`)**: «Battle-Fatigue N» y «Downtrodden N» son una sola entrada con N instancias, pero al ganar otra se contaban las ENTRADAS (`.length+1`), por lo que el 3.er Battle-Fatigue o Downtrodden se quedaba en «2» (el motor nunca pasaba de 2 instancias: −dados HIT del rival y +15 pts por instancia perdidos desde el 3.er Contratiempo). Corregido sumando las instancias existentes (`sbN`); test de regresión en `js/tours.test.js`; `sw.js` regenerado (legion-v763).
+- Resultado tras el arreglo: SIN VIOLACIONES (763 comprobaciones); con el motor original 8 violaciones («Battle-Fatigue tras 3 = 2»).
+- Mutaciones: MUT=a 109; CRIT con HIT cuenta como solo-CRIT 56; escapar +2 XP 8; nº de dados con +1 de más 224; el Paragon puede ser baja 138; Battle-Shaken repetible 1; tickTraits a 3 partidas 3. js restaurado.
+- UNVERIFIED: War Weary/Resilient/Dedicated/medevac/noCas; Contratiempos de arco repetidos (SB_TWICE); mapeo icono→cara del dado «DEDUCIDO» en data; efectos en partida de los Rasgos.
+- Bugs reales: 1 nuevo (total 115).

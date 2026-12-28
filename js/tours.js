@@ -123,9 +123,9 @@ function secondSb(R,d,out,rnd){if(!d._second)return;const n=d._second;delete d._
 function gainSetback(R,d,rnd,arcSetback){let r=rollBlack(rnd);const an0=arcSetback||(arcOf(R)&&arcOf(R).setback)||'';
  // Rulebook 21.4.2026: si la unidad no puede ganar el Contratiempo sacado, se vuelve a tirar (Battle-Shaken no se repite; un Contratiempo de arco ya presente se repite salvo los de «segunda vez»)
  for(let g=0;g<50&&((r==='blank'&&d.setbacks.includes('Battle-Shaken'))||(r==='crit'&&an0&&!SB_TWICE.includes(an0)&&d.setbacks.includes('Story Arc Setback: '+an0)));g++)r=rollBlack(rnd);let s;
- if(r==='hit'){const n=d.setbacks.filter(x=>x.startsWith('Battle-Fatigue')).length+1;s='Battle-Fatigue '+n;d.setbacks=d.setbacks.filter(x=>!x.startsWith('Battle-Fatigue'));d.setbacks.push(s)}
+ if(r==='hit'){const n=d.setbacks.filter(x=>x.startsWith('Battle-Fatigue')).reduce((t,x)=>t+sbN(x),0)+1;s='Battle-Fatigue '+n;d.setbacks=d.setbacks.filter(x=>!x.startsWith('Battle-Fatigue'));d.setbacks.push(s)}
  else if(r==='blank'){s='Battle-Shaken';d.setbacks.push(s)}
- else if(r==='surge'){const n=d.setbacks.filter(x=>x.startsWith('Downtrodden')).length+1;s='Downtrodden '+n;d.setbacks=d.setbacks.filter(x=>!x.startsWith('Downtrodden'));d.setbacks.push(s)}
+ else if(r==='surge'){const n=d.setbacks.filter(x=>x.startsWith('Downtrodden')).reduce((t,x)=>t+sbN(x),0)+1;s='Downtrodden '+n;d.setbacks=d.setbacks.filter(x=>!x.startsWith('Downtrodden'));d.setbacks.push(s)}
  else{d.xp+=1;s='Story Arc Setback';const an=arcSetback||(arcOf(R)&&arcOf(R).setback)||'';
   if(an&&SB_TWICE.includes(an)&&d.setbacks.includes('Story Arc Setback: '+an))d._second=an; // segunda vez: baja
   else d.setbacks.push(s+(an?': '+an:''))}
