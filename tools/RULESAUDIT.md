@@ -3319,3 +3319,9 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 15 casos con ataque real: Deflect (1 herida al atacante si el defensor saca surge; solo a distancia; no con Immune: Deflect; sin surge no hay herida), Shien Mastery (1 herida por cada surge; sin Deflect no actúa), Unexpected but not Unwelcome (Seventh Sister, hasta 2 Supresión y 1 Aim por cada una; solo con la carta jugada, orden boca abajo, objetivo Corps/Special Forces).
 - Bugs reales: 0. `MUT=a` y 9 mutaciones del motor detectadas (la del rango se detectó tras añadir casos Operative/Support).
 - UNVERIFIED: tope por LOS, Deflect y conversión de surge a bloqueo, Deflect con Dodge de The Hand Thing.
+
+## Oráculo 727 (The Hand Thing: Grogu protege al defensor)
+- 7 casos con ataque real: se ofrece solo a distancia, con la carta en mano y Grogu (Counterpart) a Range 1 con LOS; al usarla se descarta, el defensor gana 2 Esquiva (gastadas contra 2 impactos) y Deflect (herida al atacante con surge); con «no» conserva la carta; sin carta, sin Grogu o en melee no se ofrece.
+- Bugs reales: 0. `MUT=a` y 5 mutaciones del motor detectadas; equivalente: orden de la lista del popup (`['use','no']` vs `['no','use']`, solo cambia el valor por defecto, no la regla).
+- `handDefl` queda a true tras resolver pero se reinicia al inicio de cada resolve y solo se lee en el defensor: equivalente.
+- UNVERIFIED: Grogu a más de Range 1 o sin LOS, Grogu como unidad aliada distinta, tope por LOS.
