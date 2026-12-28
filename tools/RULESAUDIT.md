@@ -2700,3 +2700,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 74 comprobaciones, SIN VIOLACIONES: Cassian Andor e Iden Versio con Aim 0–5 y 0/1 impactos iniciales: Blank→impacto, luego impacto→crítico (coste equivalente a 2 Aim por Blank→crítico), nunca relanza, Aim restantes y evento marksman correctos; control Stormtroopers (sin Marksman) sí relanza con Aim. Sin bugs nuevos.
 - Mutaciones detectadas: Blank→crítico por 1 Aim, impacto→crítico a 2 Aim, Aim no se gasta, Marksman desactivado. MUT=a (MOD=3) detecta.
 - UNVERIFIED: el jugador no elige entre 2 impactos o 1 crítico (con 2 Aim, útil contra Dodge/Cobertura): el motor convierte primero Blank→impacto sin preguntar (posible mejora, decisión pendiente del usuario); Marksman con Surges sin convertir; Marksman+Lethal; Aim de cartas (Veteran Operators); Clairvoyance.
+
+## Oráculo 590 (Lethal X en melee)
+- 17 comprobaciones, SIN VIOLACIONES: Luke Skywalker (Lightsaber & Horn, Pierce 1 + Lethal 1) en contacto con Aim 0–3: Pierce total = 1 + min(1, Aim), relanza 2·(Aim−1) dados, evento lethal y Aim restantes correctos. Sin bugs nuevos.
+- Mutaciones detectadas: Pierce de Lethal sustituye a la del arma; Lethal desactivado en melee; Lethal sin reservar Aim. MUT=a (MOD=3) detecta.
+- UNVERIFIED: Lethal 2+, Lethal+Marksman, Lethal+Observation/Squadron Leader, Lethal vs Immune: Pierce, Aim de cartas (Veteran Operators), Defensive Stance.
