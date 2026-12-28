@@ -2207,3 +2207,9 @@ UNVERIFIED: «During Anakin's next Activation he can make up to 2 Attack actions
 - **Fallo #108**: `js/cardfx.js` (~l.145, elección de la unidad transportada) no aplicaba la cláusula: una unidad con mejora Squad podía ser elegida como pasajera de un Transport (20 violaciones antes del arreglo). Corregido con `txOk` (excluye las Squad sin excepción y exige misma Afiliación cuando el texto la admite y el dato existe).
 - Mutaciones: código antiguo (20), sin `txOk` (19), sin comparación de Afiliación (1), MUT=a (14).
 - UNVERIFIED: Weequay Pirates y Snowtroopers no tienen Afiliación en los datos (null): la excepción «same Affiliation» no se puede evaluar y el motor las admite como transportadas; si la carta real dice Raiders para Weequay Pirates (WLO-5 es Raiders) conviene añadir el dato.
+
+## Oráculo 501 («This miniature has Tough»: asignación de Heridas)
+`audit/oracle501/tough_oracle.js` — 10 comprobaciones. FAQ: «A miniature with the Tough keyword can be assigned Wounds even if it is the unit leader or is not the miniature with the most Wound tokens in the unit.»
+- **Fallo #109**: `Attack.woundOptions` (js/attack.js ~l.133) no tenía en cuenta Tough: las miniaturas Han Solo y Chewbacca de Han & Chewie («This miniature has Tough», mejoras Han Solo, Reckless Smuggler y Chewbacca, Courageous Co-Pilot) seguían sujetas a las reglas normales (el líder solo si es la única; solo la miniatura con más Heridas). Corregido: las miniaturas añadidas por una mejora con «This miniature has Tough» se añaden a las candidatas.
+- Mutaciones: código antiguo (2 violaciones W1/W2), MUT=a (3).
+- UNVERIFIED: Tough a nivel de unidad (keyword) no existe en los datos; «This miniature has X» solo aparece con Tough.

@@ -131,6 +131,7 @@ function woundOptions(D,U){const live=U.minis.map((m,i)=>m.dead?-1:i).filter(i=>
  const cp=live.filter(i=>U.minis[i].cp&&!(wr&&U.minis[i].up!==undefined&&D.upgrades[U.minis[i].up]&&/^Omega/.test(D.upgrades[U.minis[i].up].name))),nc=live.filter(i=>!U.minis[i].cp);if(!nc.length)return cp;
  let pool=nc.filter(i=>i!==0);if(!pool.length)pool=nc.includes(0)?[0]:nc.slice(0,1);
  const mx=Math.max(...pool.map(i=>U.minis[i].wounds||0));pool=pool.filter(i=>(U.minis[i].wounds||0)===mx);if(pool.some(i=>!U.minis[i].nc))pool=pool.filter(i=>!U.minis[i].nc);
+ {const tg=nc.filter(i=>{const m=U.minis[i];return m.up!==undefined&&D.upgrades[m.up]&&/This miniature has Tough\b/.test(D.upgrades[m.up].txt||'')&&!pool.includes(i)});pool=pool.concat(tg)} // FAQ Tough: una miniatura con Tough puede recibir Heridas aunque sea el líder o no sea la que más Heridas tiene
  if(cp.length){const last=nc.length===1&&(U.minis[nc[0]].wounds||0)+1>=wThr(D,U,nc[0]);pool=last?cp:pool.concat(cp)} // Counterpart: puede recibir la Herida en lugar de otra miniatura; la debe recibir si la Herida derrotaría a la última no-Counterpart
  return pool}
 const optLabel=(U,j)=>{const m=U.minis[j];return 'Miniatura '+(j+1)+(m.cp?' (acompañante)':m.up!==undefined?' (mejora)':'')+' ('+Math.round(m.x*10)/10+', '+Math.round(m.y*10)/10+')'+((m.wounds||0)?' · '+m.wounds+' heridas':'')};
