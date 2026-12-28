@@ -3294,3 +3294,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - Observación: Force Barrier solo ofrece «anular hasta 2 impactos» (h2) y no h1; anular menos nunca conviene, no se cambia (UNVERIFIED desde el punto de vista del «hasta»).
 - Bugs reales: 0. `MUT=a` y 14 mutaciones del motor detectadas; equivalente: `dodged+=nh+1` (solo alimenta Block).
 - UNVERIFIED: Block (surge→block tras Esquiva), Esquiva de unidades clonadas, Force Barrier con Annul, Force Absorb/Plo Koon en melee.
+
+## Oráculo 722 (Armor, Impact, Primitive, Ram, Ion, Weak Point, Uncanny Luck)
+- 27 casos con ataque real: Armor X / Armor sin número, Impact X (limitado a los impactos), Primitive (críticos→impactos), Ram (solo con movimiento), Ion contra Shielded (Droidekas), Weak Point con y sin número, por arco, sumado a Impact, Uncanny Luck (blancos y surges no convertibles, sin número = 1).
+- Bugs reales: 0. `MUT=a` y 10 mutaciones del motor detectadas; equivalente: `Ram … hits+1` (el exceso se recorta después en el recuento de dados).
+- UNVERIFIED: Block, Armor X con Pierce/Critical, Weak Point en vehículos con arcos, Ram de vehículo (notched).

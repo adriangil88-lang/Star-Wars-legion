@@ -727,3 +727,4 @@ cd ../oracle718 && node gprot_oracle.js | tail -3
 cd ../oracle719 && node cover_oracle.js | tail -3
 cd ../oracle720 && node choice_oracle.js | tail -3
 cd ../oracle721 && node dodge_oracle.js | tail -3
+cd ../oracle722 && node armor_oracle.js | tail -3
