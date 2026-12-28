@@ -2605,3 +2605,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 8 comprobaciones, SIN VIOLACIONES: con dados forzados a crítico, el arma Primitive de Wicket los convierte en impactos y Armor 2 (X-34 Landspeeder, AT-RT) los cancela; Iden Versio (sin Primitive) hace tantas heridas como críticos; sin Armor (Rebel Troopers) ambos hacen tantas heridas como dados. Sin bugs nuevos.
 - Mutaciones detectadas: Primitive anulada; Armor cancelando también críticos. MUT=a detecta.
 - UNVERIFIED: Primitive con Impact, Ram X, Weak Point, escudos.
+
+## Oráculo 571 (Ram X)
+- 22 comprobaciones, SIN VIOLACIONES: Fifth Brother (Ram 2), Savage Opress (Ram 1) y Tauntaun Riders (2 miniaturas, Ram 1) contra Rebel Troopers en melee (1″): con `S.cur.moved` cambian hasta Ram impactos en críticos, sin movimiento (o con solo fullMove en Trooper) ninguno; heridas = impactos. IMPORTANTE (triage): las palabras clave con valor son ACUMULATIVAS por miniatura que usa el arma (Rules Reference p.35: «All keywords with a numerical value are cumulative with themselves»): Tauntaun Riders con 2 miniaturas tiene Ram 2, Rebel Sleeper Cell Impact 6 — el motor es correcto (kwVal suma), el primer esperado del oráculo estaba mal. Sin bugs nuevos.
+- Mutaciones detectadas: Ram máx 1 (ignora acumulación). La mutación «vehículo con moved sin fullMove» es equivalente en este oráculo (los Vehículos no tienen arma melee en alcance fuera de Overrun).
+- UNVERIFIED: Ram de Vehículos (fullMove) en Overrun, Ram con Impact, Ram de mejoras.
