@@ -525,3 +525,4 @@ cd ../oracle516 && node rare_oracle.js | tail -3
 cd ../oracle517 && FROM=0 COUNT=4 node mission_oracle.js | tail -3
 cd ../oracle518 && G=3 node cohesion_oracle.js | tail -3
 cd ../oracle519 && G=2 node determinism_oracle.js | tail -3
+cd ../oracle520 && G=2 node decide_contract_oracle.js | tail -3

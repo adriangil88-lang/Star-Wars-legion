@@ -2276,3 +2276,9 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 8; motor `rnd(S)` de js/state.js devolviendo Math.random() cuando S.rng%3===0 → 16 violaciones (restaurado, `git diff --stat js` vacío).
 - Importancia: el modo online (guest/host) y el botón deshacer/repetir dependen de este determinismo.
 - UNVERIFIED: la IA (AI.choose) no se prueba (se graba su salida); Math.random/Date en el motor solo se detectan si afectan al estado serializado; sin Mercenary/Battle Forces.
+
+## Oráculo 520 (contrato de decisiones UI↔motor)
+`audit/oracle520/decide_contract_oracle.js` (env `G`, `SO`, `MUT=a`): en cada estado con `S.pend[0]`: (choice) `opts` lista no vacía sin duplicados ni vacías, jugador pendiente 0/1, la elección de la IA está entre las opciones y CADA opción ofrecida, aplicada sobre un clon profundo, es aceptada por `E.apply` (ningún botón muerto); (units) `cand` no vacío, sin duplicados, unidades vivas, `min<=max`, selección de la IA dentro de `cand` y de min/max, y cada candidato por separado aceptado. 4 tandas (9 partidas): ~2 700 comprobaciones, ~530 opciones y ~60 candidatos probados, ~25 efectos distintos, SIN VIOLACIONES.
+- Sonda: una elección inválida ('zzz_invalida') es RECHAZADA por el motor en los 20 efectos de tipo choice vistos (no hay aceptación silenciosa; relevante para el modo online con guest).
+- Mutaciones: MUT=a 6; motor state.js l.156 rechazando la opción 'no' de atkAsk → 3 violaciones (restaurado). La mutación `opts.concat(['zzz'])` en l.162 resultó equivalente (ruta no usada por estas partidas).
+- UNVERIFIED: pend de tipo `place` (solo se cuenta); opciones con parámetros extra (ans/uids) que envía la UI; contra la UI real; sin Mercenary/Battle Forces.
