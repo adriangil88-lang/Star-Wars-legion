@@ -50,6 +50,7 @@ function namedUnits(D,S,p,o){if(!o.named||!o.named.length)return [];return alive
 function matchesFilter(def,f){if(!f)return true;
  // "A OR B": basta con cumplir una de las alternativas
  return f.split(/,\s*(?:OR\s+)?|\s+OR\s+/).filter(x=>x.trim()).some(part=>{part=part.replace(/\bUNITS?\b/g,'').replace(/^\d+\s*/,'').trim();if(!part)return true;const ty=(def.type||'').trim();let ok=true,known=false;
+  if(/MANDALORIAN HUNTER/.test(part)){return def.name==='Mandalorian Hunter'} /* No Escape «1 Mandalorian Hunter»: es la unidad llamada Mandalorian Hunter, no cualquier Trooper Mandaloriano */
   if(/COMMANDER/.test(part)){known=true;ok=ok&&def.rank==='Commander'} if(/OPERATIVE/.test(part)){known=true;ok=ok&&def.rank==='Operative'}
   if(/CORPS/.test(part)){known=true;ok=ok&&def.rank==='Corps'} if(/SPECIAL/.test(part)){known=true;ok=ok&&def.rank==='Special Forces'}
   if(/SUPPORT/.test(part)){known=true;ok=ok&&def.rank==='Support'} if(/HEAVY/.test(part)){known=true;ok=ok&&def.rank==='Heavy'}
