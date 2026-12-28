@@ -2515,3 +2515,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones (8) detectadas: MUT=a 26; Behind Schedule con empate 32; Observation 1 en vez de 2 (48); Flat Footed con empate 32; 2 Supresión (48); Scrambled también a Droid (20); −2 dados (120); Weight Range 2 (2) y sin exigir Orden boca arriba (2). js restaurado.
 - UNVERIFIED: Scrambled en Vehicle con marcador de daño; Compromised (Backup/Guardian); Losing Faith; Supresión de unidades sin Coraje.
 - Bugs reales: 0 nuevos (total 116).
+
+## Oráculo 555 (Tours: Losing Faith, Weight of Responsibility, Unsure, Enemy Down! — js/tfx.js onIssue/losingFaith/afterAttack)
+- `audit/oracle555/tfxissue_oracle.js`: Losing Faith (otro Paragon vivo a Range 2: sondas 4"/8" sí, 16"/22" no; el propio Paragon, un Paragon derrotado y una aliada que no es Paragon no cuentan; `state.js` lo usa en Remove Token). Weight of Responsibility: al emitir Órdenes sin emitirse a sí misma, cada unidad con Orden gana 1 Supresión (1 y 2 objetivos; con autoemisión, 0). Unsure: un dado rojo por Ronda (resultado esperado calculado aquí con el mismo generador, 3 de 6 caras bloquean), +1 Supresión solo a las unidades con Orden, no re-tira en la misma Ronda, sí en la siguiente. Enemy Down!: +2 Aim a las unidades con Orden y +2 Experience solo si derrotan a una enemiga esa Ronda.
+- Resultado: SIN VIOLACIONES (≈93 comprobaciones).
+- Mutaciones (9) detectadas: MUT=a 6; Losing Faith Range 3 (1) y sin exigir Paragon (1); Weight sin excluir autoemisión (5) y 2 Supresión (3); Unsure sin límite por Ronda (16) y dado invertido (10, no se detectaba hasta calcular el dado de forma independiente); Enemy Down! +1 Aim (1), +1 Experience (3), también por bajas aliadas (2). js restaurado.
+- UNVERIFIED: Unsure se tira al emitir la primera Orden de la Ronda (el texto dice «al ser nombrada Commander»); Weight/Unsure solo con el Commander como emisor; Experience de Enemy Down! en Post-Battle.
+- Bugs reales: 0 nuevos (total 116).
