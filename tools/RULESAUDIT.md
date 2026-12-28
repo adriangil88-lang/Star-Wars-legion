@@ -2436,3 +2436,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a 927; supply sin restricción 63; cuota inicial `>` en vez de `>=` 32; CP `>=` 60; quitar Pilot del ban 19; quitar Personnel del ban 26. Quitar Leader, Crew o Armament del ban NO se detecta: es equivalente con los datos actuales (no existen Leader/Crew con bullet equipables por unidades no únicas; las Armament • son de personaje). js restaurado, diff vacío.
 - UNVERIFIED: coste con Setbacks (Downtrodden +15); mejoras de Strategic Assets; muestra de 1 unidad por clase; `upgradeAllowed` usado como referencia (auditado en 530–533).
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 544 (Tours of Duty: Register — addUnit, Paragon, armyCost, validateArmy, reassign_unit, active_recruiting)
+- `audit/oracle544/toursreg_oracle.js`: 4 facciones; R1 unidades únicas rechazadas; R2 Paragon = primer Commander añadido (va al principio aunque haya Corps antes; el 2.º Commander, solo Republic, no lo desplaza); R3 nombre de Dossier obligatorio para Commander/Operative; R4 una sola Facción (Mercenary exenta); R5 CP exacto acepta / −1 rechaza; R6 `armyCost` = puntos + mejoras + 15 × Σ N de «Downtrodden N» (Battle-Fatigue y Shaken no suman; sub-ejército); R7 `validateArmy` exige Paragon; R8 `reassign_unit` (1 SP, no Paragon, elimina Dossier, sin SP nada); R9 `active_recruiting` (+150 CP, 1 SP, una vez por sesión).
+- Resultado: SIN VIOLACIONES (114 comprobaciones). Falso positivo corregido: solo Republic tiene 2 Commander no únicos en el Register → parte del 2.º Commander condicionada.
+- Mutaciones: MUT=a 22; Downtrodden contado por tarjeta en vez de por N 8; Paragon = primer añadido 20; reassign del Paragon permitido 8; Active Recruiting +100 8; validateArmy sin Paragon 4; facción sin comprobar 4; nombre solo al Paragon 4. js restaurado, diff vacío.
+- UNVERIFIED: otras peticiones de ayuda (medical_supplies, strategic_asset, special_training, supplies_provisions, reinforcements: parcial en 21/42/261); `costPlus` de Activos; Dossiers `free` de la interfaz; Paragon tras Casualty.
+- Bugs reales: 0 nuevos (total 114).
