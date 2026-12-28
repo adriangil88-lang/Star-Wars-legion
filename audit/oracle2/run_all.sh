@@ -603,3 +603,4 @@ cd ../oracle594 && node makashi_oracle.js | tail -3
 cd ../oracle595 && node panic_oracle.js | tail -3
 cd ../oracle596 && node panic2_oracle.js | tail -3
 cd ../oracle597 && node cover_red_oracle.js | tail -3
+cd ../oracle598 && node rockhound_oracle.js | tail -3

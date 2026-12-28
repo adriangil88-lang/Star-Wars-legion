@@ -2740,3 +2740,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 13 comprobaciones, SIN VIOLACIONES: Chewbacca Republicano (Bowcaster, 4 impactos) contra Rebel Troopers (defensa blanca) con Humo: dado 0.4 blanco=blank/rojo=block; 0.6 rojo=surge solo cuenta con Cobertura pesada; Jink «use» → dados rojos y ficha de Jink 1 (con «no» sin ficha y dados blancos); Hit the Dirt «use» → dados rojos, «no» → blancos; sin Cobertura no hay tirada. Sin bugs nuevos (fallos iniciales del oráculo: Cassian tiene Sharpshooter 1 y Stormtroopers defienden con rojo).
 - Mutaciones detectadas (5 de 6): Jink sin dados rojos; Hit the Dirt sin rojos; surge cuenta con ligera; surge nunca; Jink sin ficha. La sexta (Hit the Dirt preguntado aunque no haya impactos que cancelar) es equivalente salvo gasto de carta inútil: no verificable aquí.
 - UNVERIFIED: Dug In (requiere misión), Strongpoint Expertise, Rock Hound, Low Profile con dados rojos, Jink vs melee/Blast, Hit the Dirt solo con defensa blanca, Concussive, Death From Above, Pincer.
+
+## Oráculo 598 (Rock Hound)
+- 9 comprobaciones, SIN VIOLACIONES: Chewbacca Republicano (4 impactos) contra Rebel Troopers con Rock Hound (Tours): Humo 1 pasa a Cobertura pesada (surge cuenta), relanza hasta 2 dados blank de la reserva (respuesta «use»; con «no» no relanza; solo 2 aunque haya 4 blanks), sin Cobertura no aplica; sin Rock Hound los surge no cuentan en Cobertura ligera. Sin bugs nuevos.
+- Mutaciones detectadas (5): sin +1 de Cobertura; relanza 3; relanza 1; sin relanzar; relanza surge. MUT=a (MOD=3) detecta.
+- UNVERIFIED: Rock Hound con Cobertura de terreno, Low Profile+Rock Hound, popup Rock Hound.
