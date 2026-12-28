@@ -679,3 +679,4 @@ cd ../oracle670 && node obscards_oracle.js | tail -3
 cd ../oracle671 && node annihil_oracle.js | tail -3
 cd ../oracle672 && node upgacts_oracle.js | tail -3
 cd ../oracle673 && node upgeffects_oracle.js | tail -3
+cd ../oracle674 && node forcedrain_oracle.js | tail -3

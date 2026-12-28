@@ -3086,3 +3086,7 @@ UNVERIFIED: LOS bloqueada, Whipcord Launcher del aditamento, efectos completos (
 ## Oráculo 673 (efectos de aditamentos que dan Supresión, con E.apply) — sin bugs nuevos
 `audit/oracle673/upgeffects_oracle.js` (5 casos con `ucard` + `decide`: Jedi Mind Trick, Sliced Comms con/sin Orden boca arriba, Electro Grappling Line sobre Trooper y sobre Coraje «-»). SIN VIOLACIONES; MUT=a detecta; 5 mutaciones de motor detectadas (1 Supresión en vez de 2, Orden no vuelve a la reserva, 1 Inmovilización en vez de 2, EGL gratis, JMT con coste).
 UNVERIFIED: Force Drain (dados), Whipcord Launcher del aditamento, objetivo con noSupp.
+
+## Oráculo 674 (Force Drain) — sin bugs nuevos
+`audit/oracle674/forcedrain_oracle.js` (6 casos con `CardFx.effects.upAct` y rnd controlado: 3/2/1/0 hits, crit y surge no cuentan, Pánico → Veneno + cura de 1 Herida (también sin Heridas que quitar), Suprimido sin Pánico → Inmovilización, Vehículo sin Supresión). SIN VIOLACIONES; MUT=a detecta; 5 mutaciones de motor detectadas (crit como hit, 2 Veneno, sin cura, Inmovilización también con Pánico, solo 2 dados).
+UNVERIFIED: objetivo realmente Engaged en partida, inmunidad al Veneno.
