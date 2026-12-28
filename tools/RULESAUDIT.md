@@ -3335,3 +3335,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 20 casos con ataque real: Frenzied Gunner (dado rojo de defensa: blank→+1 blanco, block→+1 negro, surge→+1 rojo; solo a distancia; opcional), Battlemind (agotar y mejorar 2 dados; «no» no agota), On the Hunt (Aim si el defensor Trooper tiene heridas), Guild Member (atacante: +1 Aim contra Bounty; defensor: +1 Esquiva contra atacante con Bounty), "Bounty" Programming (Corps con Bounty → Pierce 1; Special Forces → Suppressive; sin Bounty nada).
 - Bugs reales: 0. `MUT=a` y 11 mutaciones del motor detectadas.
 - UNVERIFIED: Battlemind de un Trooper aliado a Range 1, Battlemind cancelado (annulCheck), tope por LOS.
+
+## Oráculo 730 (Brains and Brawn: Leia Organa + Chewbacca)
+- 12 casos con ataque real: añade 1 arma a distancia de Chewbacca a la reserva de Leia (Chewbacca 33: +4 dados y Pierce 1; Chewbacca 14: +6 dados) solo con la carta jugada, ataque a distancia, Chewbacca vivo, con LOS (terreno alto lo bloquea) y a Range 3 (≈12" sí, ≈20" no); no con melee ni con otro atacante.
+- Bugs reales: 0. `MUT=a` y 10 mutaciones del motor detectadas (una produce excepción con Chewbacca derrotado, también detectada); dos sobrevivían (rango 6" vs 18" y LOS) y se cubrieron con casos nuevos.
+- UNVERIFIED: borde exacto de Range 3 (18"), elección entre varias armas de Chewbacca, tope por LOS.
