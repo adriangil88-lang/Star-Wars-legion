@@ -2750,3 +2750,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 10 comprobaciones, SIN VIOLACIONES: Guerilla Troopers (Stolen Blasters, Overwhelm, 1 dado) contra Stormtroopers: impacto sin Aim → 1 Supresión; Aim 1 sin gastar → 1; Aim gastado en relanzar y sale impacto → 2 (1 + Overwhelm); sin impacto tirado → 0 (también si el relanzamiento falla). Boil (con su miniatura añadida): impacto bloqueado → 0, con Herida → 1. Plo Koon (Shien Mastery): bloqueado → 0, con Herida → 1. Sin bugs nuevos (fallo inicial del oráculo: Boil requiere su miniatura).
 - Mutaciones detectadas (5 de 6): Overwhelm sin exigir Aim gastado; Boil nunca; Shien nunca; Boil con ≤1 Herida; Overwhelm +2. La sexta (Overwhelm usando aimSpent sin restar Aim de Marksman) es equivalente con Guerilla Troopers (sin Marksman).
 - UNVERIFIED: Overwhelm con Aim de Marksman, Suppressive+Overwhelm, Overwhelm contra Vehículo, Boil+Guardian, Shien Mastery con Deflect, Courage «-».
+
+## Oráculo 600 (Supresión: Suppressive, melee, Vehículo, Coraje «-»)
+- 6 comprobaciones, SIN VIOLACIONES: Count Dooku Force Lightning (Suppressive) con impacto contra Stormtroopers → 2 Supresión; sin impacto tirado → 0; contra Vader (Coraje «-») → 0; contra AT-ST (Vehículo) → 0; sable de Dooku en melee con impacto → 0. Sin bugs nuevos (fallo inicial del oráculo: un melee que mata la unidad borra sus tokens).
+- Mutaciones detectadas (5 de 6): Suppressive sin +1; melee también suprime; Coraje «-» ignorado; suprime sin impacto tirado; Suppressive +2. La sexta (quitar la exclusión de Vehículo) es equivalente porque los Vehículos tienen Coraje nulo y ya quedan excluidos.
+- UNVERIFIED: Suppressive+Overwhelm (Overcharged Blaster Packs), Enraged, Supresión tras Guardian, límite de fichas.

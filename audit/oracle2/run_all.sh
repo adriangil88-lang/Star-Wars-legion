@@ -605,3 +605,4 @@ cd ../oracle596 && node panic2_oracle.js | tail -3
 cd ../oracle597 && node cover_red_oracle.js | tail -3
 cd ../oracle598 && node rockhound_oracle.js | tail -3
 cd ../oracle599 && node suppression_oracle.js | tail -3
+cd ../oracle600 && node suppressive_oracle.js | tail -3
