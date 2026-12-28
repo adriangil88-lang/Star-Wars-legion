@@ -36,4 +36,7 @@ const clone=S=>JSON.parse(JSON.stringify(S));
  const r2=At.resolve(D,S1,seq([],HIT),g.a,g.b,ch,{noAsk:true});ok(!r2.events.some(e=>e.up==='Special Munitions'),'Special Munitions no se repite en la partida');
  const g2=game('Stormtroopers','Rebel Troopers',{comm:['Special Munitions','Well-Stocked'],kw:[]});g2.S.cur={uid:g2.a,actions:2,done:[]};g2.S.round=1;const S2=clone(g2.S);At.resolve(D,S2,seq([],HIT),g2.a,g2.b,ch,{noAsk:true});S2.round=2;
  const r3=At.resolve(D,S2,seq([],HIT),g2.a,g2.b,ch,{noAsk:true});ok(r3.events.some(e=>e.up==='Special Munitions'),'Well-Stocked: vuelve a usarse en la Ronda siguiente')}
+// Special Munitions: Anti-Materiel 2 mejora 2 dados contra Vehicle (se añadía a la reserva ya construida y no hacía nada) e Impact 1 convierte 1 impacto en crítico contra Armor
+{const rk={red:3,black:2,white:1};const vs=(tr)=>{const g=game('Stormtroopers','X-34 Landspeeder',tr,null);g.S.round=1;g.S.cur={uid:g.a,actions:2,done:[]};const r=At.resolve(D,g.S,seq([0,0,0,0],0.99),g.a,g.b,chOf(g.S,g.a,g.b),{noAsk:true});const roll=r.events.find(e=>e.t==='roll');return{sum:roll.col.reduce((t,c)=>t+rk[c],0),imp:r.events.find(e=>e.t==='armor').impact}};
+ const b0=vs({comm:[]}),b1=vs({comm:['Special Munitions']});ok(b1.sum-b0.sum===2,'Special Munitions: Anti-Materiel 2 mejora 2 dados contra Vehicle ('+b0.sum+'->'+b1.sum+')');ok(b0.imp===0&&b1.imp===1,'Special Munitions: Impact 1 contra Armor')}
 console.log(fails?'FALLOS '+fails:'toursengine ok');process.exit(fails?1:0);
