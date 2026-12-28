@@ -23,7 +23,7 @@ function wound(D,S,uid,n,ev,by){const u=S.units[uid];if(!u)return;const At=Attac
   const m=u.minis[i],wt=At.wThr(D,u,i);const take=u.minis.some(x=>x.cp&&!x.dead)?Math.min(1,rem):Math.min(wt-(m.wounds||0),rem);if(take<=0){rem=0;break}m.wounds=(m.wounds||0)+take;rem-=take;if(m.wounds>=wt&&!At.upHas(D,u,'Focused on the Kill')){m.dead=true;u.lastDown={x:m.x,y:m.y,ang:m.ang};ev0(ev,{t:'down',unit:uid,mini:i})}}
  At.yodaReady(D,u,uid,ev,dead0);
  if(u.minis.every(m=>m.dead)){u.defeated=true;u.order=null;ev0(ev,{t:'defeated',unit:uid});onDefeated(null,D,S,uid,by,ev)}else if(AttackL().replaceLeader(u))ev0(ev,{t:'newLeader',unit:uid})}
-function addSupp(D,S,uid,n,ev){const u=S.units[uid];if(u.defeated||n<=0)return;{const CC=CCx();if(CC&&CC.noSupp&&CC.noSupp(D,S,uid)){ev0(ev,{t:'cmdfx',card:'Rebellions Are Built on Hope',unit:uid,txt:'no puede ser Suprimida'});return}}const def=D.units[u.def];if(((def.courage==='-'||def.courage===null)&&!(u.tours&&u.tours.dsc))||/Vehicle$/.test((def.type||'').trim()))return;
+function addSupp(D,S,uid,n,ev){D=D||curD;const u=S.units[uid];if(u.defeated||n<=0)return;{const CC=CCx();if(CC&&CC.noSupp&&CC.noSupp(D,S,uid)){ev0(ev,{t:'cmdfx',card:'Rebellions Are Built on Hope',unit:uid,txt:'no puede ser Suprimida'});return}}const def=D.units[u.def];if(((def.courage==='-'||def.courage===null)&&!(u.tours&&u.tours.dsc))||/Vehicle$/.test((def.type||'').trim()))return;
  u.tokens.suppression+=n;u.tokens.standby=0;ev0(ev,{t:'suppress',unit:uid});onSuppressed(null,D,S,uid,ev)}
 const roll3=(r)=>{let h=0,c=0;return (n=>{for(let i=0;i<n;i++){const k=Math.floor(r()*8);if(k<3)h++;else if(k===3)c++}return {h,c}})};
 // ---------- configuración inicial ----------

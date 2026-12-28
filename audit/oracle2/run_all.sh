@@ -671,3 +671,4 @@ cd ../oracle662 && node guardsupp_oracle.js | tail -3
 cd ../oracle663 && node selfsupp_oracle.js | tail -3
 cd ../oracle664 && node annulnosupp_oracle.js | tail -3
 cd ../oracle665 && node suppevents_oracle.js | tail -3
+cd ../oracle666 && node giveD_oracle.js | tail -3

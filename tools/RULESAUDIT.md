@@ -3055,3 +3055,6 @@ UNVERIFIED: Grievous sin prueba directa; Annul con Vehículo/Coraje «-» (courO
 ## Oráculo 665 (eventos de Supresión → onSuppressed) — BUGS #134-#138
 `audit/oracle665/suppevents_oracle.js` (4 casos; invariante: toda Supresión ganada genera un evento `suppress` que los llamadores traducen a `onSuppressed`: Extreme Discipline, objetivos secundarios, Bring Them To Heel). **Corregido en `js/attack.js`**: Guardian X (verificado, #134), Duck And Cover (verificado, #135), Annul (#136), General Grievous (#137) y Unexpected, but not Unwelcome (#138) ganaban Supresión sin generar el evento. MUT=a detecta; 3 mutaciones de motor detectadas (quitar evento de Duck, de Guardian, evento sobre otra unidad). Grievous/Annul/Unexpected por lectura (sin prueba directa).
 UNVERIFIED: efectos de onSuppressed en sí; un evento por acción de ganancia (addSupp también), no por ficha.
+
+## Oráculo 666 (give.D sin fijar) — BUG #139
+`audit/oracle666/giveD_oracle.js` (2 casos; MUT=a detecta; 2 mutaciones de motor detectadas). **Bug #139 corregido** (`js/cardfx.js` `addSupp`): `give()` de cardcmd.js pasaba `give.D` sin fijar cuando se llegaba por `afterAttack` (Fear, Surprise, Intimidation de Count Dooku, Out of the Shadows…) y `addSupp` lanzaba excepción («acción malformada»); ahora `addSupp` usa `curD` como respaldo. UNVERIFIED: condiciones exactas de Dooku, resto de rutas de give.
