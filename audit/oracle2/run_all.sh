@@ -585,3 +585,4 @@ cd ../oracle576 && node longshot_oracle.js | tail -3
 cd ../oracle577 && node engaged_oracle.js | tail -3
 cd ../oracle578 && node blockers_oracle.js | tail -3
 cd ../oracle579 && node suppression_oracle.js | tail -3
+cd ../oracle580 && node cover_oracle.js | tail -3

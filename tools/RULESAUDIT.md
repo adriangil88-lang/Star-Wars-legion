@@ -2650,3 +2650,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 10 comprobaciones, SIN VIOLACIONES: ataque a distancia con impactos tirados da 1 Supresión (aunque la defensa los cancele todos); sin impactos tirados 0; Suppressive (Bossk, Mortar Rifle) da 2; ataque melee 0; X-34 Landspeeder (Vehículo), Darth Vader y Imperial Dark Troopers (Valor «-») no ganan Supresión. Sin bugs nuevos.
 - Mutaciones detectadas: Supresión solo si hay heridas; sin bonus Suppressive; sin exclusión de Valor «-»; sin exigir ataque a distancia. MUT=a detecta.
 - UNVERIFIED: Overwhelm, Boil, Shien Mastery, Garrison, Enraged, Duck And Cover, Guardian X, Counterpart.
+
+## Oráculo 580 (Cobertura: Suprimido, Humo, Sharpshooter, Low Profile)
+- 109 comprobaciones, SIN VIOLACIONES: 3 atacantes Rebeldes (Sharpshooter 0/1/2) × 2 defensores Imperiales (Stormtroopers Valor 1; Scout Troopers Valor 2 con Low Profile) × Supresión {0, Valor} × Humo {0,1,2} × 3 patrones de dados de Cobertura. Valor de Cobertura = (Suprimido +1) + Humo, tope 2, menos Sharpshooter; un dado blanco por impacto (Low Profile: 1 cancelado y un dado menos), block cancela, surge solo con Cobertura pesada. (Los fallos iniciales eran del oráculo: los valores de rnd sobrantes alimentaban la defensa.) Sin bugs nuevos.
+- Mutaciones detectadas: surge cuenta con cobertura ligera; sin Sharpshooter; Low Profile sin cancelación automática; umbral de Suprimido +1; Humo siempre +1. MUT=a detecta.
+- UNVERIFIED: Cobertura de terreno (muros/barricadas) con Creature/Heavy, Cover X de Vehículos, Blast, Unconcerned, Jink/Hit the Dirt/Dug In, Concussive, Death From Above, Pincer, Rock Hound, Lying in Wait, cbonus.
