@@ -2670,3 +2670,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 11 comprobaciones, SIN VIOLACIONES: Deflect (Ahsoka Tano): Surge de defensa = Block solo contra ataques a distancia (en melee no); Block (Seventh Sister): Surge = Block solo tras esquivar (Dodge); Nimble (Rebel Troopers): tras gastar ≥1 Dodge gana 1 (quedan n−gastados+1; con 0 Dodge no gana); controles sin esas palabras clave (Rebel Pathfinders, Imperial Special Forces) no convierten. Sin bugs nuevos (el control inicial Pyke tenía surge_def = block en datos).
 - Mutaciones detectadas: Deflect también en melee; Nimble +2; Block sin esquivar; Nimble sin gastar. MUT=a detecta.
 - UNVERIFIED: Immune: Deflect, Deflect con Pierce/Handdefl, Nimble con Outmaneuver, Uncanny Luck, Dodge de aliados (Clones).
+
+## Oráculo 584 (Surge de ataque, fichas de Surge, Critical X)
+- 10 comprobaciones, SIN VIOLACIONES: con todos los dados en Surge, Stormtroopers (Surge: hit) y Rebel Commandos (Surge: crit) convierten todo sin gastar fichas de Surge (0 y 2); Rebel Troopers (sin Surge) convierte solo tantos Surge como fichas gasta (0/1/3) y descarta el resto; Critical 1 (Iden Versio, Chewbacca) da 1 Crítico y el resto Impactos. Sin bugs nuevos.
+- Mutaciones detectadas: fichas de Surge sin gastar; Critical X sin tope; Surge: crit convertido a hit; gasto de fichas aunque la unidad ya convierta. MUT=a detecta.
+- UNVERIFIED: Critical X sin Surge (DF-90 Mortar), Critical acumulativo con varias armas, Jedi Hunter, Platoon Commander, Fragmentation Grenades, Idiot's Array, fichas de aliados, Aim/Marksman antes de convertir.
