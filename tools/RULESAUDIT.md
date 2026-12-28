@@ -3070,3 +3070,7 @@ UNVERIFIED: Pánico de Hondo, alcance entre peanas, LOS, Hondo atacante.
 ## Oráculo 669 (atkMods: dados añadidos por cartas de mando) — sin bugs nuevos
 `audit/oracle669/atkmods_oracle.js` (16 casos: I Am No Jedi, You Underestimate My Power, Rule with Respect, We Are Mandalorians, Call Me Captain; esperado a mano del texto de cada carta). SIN VIOLACIONES; MUT=a detecta; 7 mutaciones de motor detectadas (máx 3→4, máx 5→6, 6→5 dados, Range 1→2, sin límite de una vez por Activación, Rule with Respect cuerpo a cuerpo, Mandalorian sin Range). Barrido «Coraje a mano»: todas las comprobaciones de Suprimido en js/ usan courOf/cbase (incluye Tours) tras el arreglo #141: sin más casos.
 UNVERIFIED: Let the Executions Begin (Poggle), Bring It Down / Combined Arms / Ruthless Tactics, alcance entre peanas exacto, LOS bloqueada.
+
+## Oráculo 670 (Observation y Poggle en atkMods) — sin bugs nuevos
+`audit/oracle670/obscards_oracle.js` (10 casos: Bring It Down!, Ruthless Tactics, Combined Arms, Let the Executions Begin!; esperado a mano del texto). SIN VIOLACIONES; MUT=a detecta; 6 mutaciones de motor detectadas (Suppressive/Impact intercambiados, no gastar Observation en Bring It Down y en Ruthless, Poggle sin exigir Corps, sin alcance 12", Combined Arms sin exigir Vehículo).
+UNVERIFIED: Move de Clone Trooper de Combined Arms tras el ataque, LOS bloqueada, Poggle sin Orden, Suppressive en reserva concreta.
