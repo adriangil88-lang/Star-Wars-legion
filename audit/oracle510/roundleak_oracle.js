@@ -1,0 +1,16 @@
+// ORÁCULO 510: fugas entre Rondas. En partidas IA vs IA completas, tras cada cambio de Ronda se comparan los indicadores booleanos activos (unidades, jugadores, estado global) con los del inicio de la Ronda anterior: un indicador que sigue en true en dos inicios de Ronda consecutivos debe estar en la lista blanca de indicadores permanentes por diseño; si no, es un efecto «hasta el final de la Ronda» sin limpiar.
+const path=require('path');global.window=global;const R0=path.join(__dirname,'../../'),J=R0+'js/';
+const D=require(R0+'data/data.json'),E=require(J+'state.js'),AI=require(J+'ai.js'),A2=require(J+'ai2.js'),SP=require(J+'selfplay.js');
+const G=+process.env.G||8;const stat={};let N=0,V=[],rounds=0;const MUT=process.env.MUT;const chk=(l,ok)=>{N++;if(MUT==='a'&&N%5===0)ok=!ok;if(!ok)V.push(l)};
+for(let g=1;g<=G;g++){const r=AI.mk(g*13+5);const f=g%2?['EMPIRE','REBEL']:['REBEL','EMPIRE'];const sp=[SP.army(f[0],g+300,r),SP.army(f[1],g+400,r)];
+ let S=E.newGame(D,sp,g+50,{mission:true});A2.startGame();const rr=[AI.mk(g+1),AI.mk(g+2)];let n=0,lastR=S.round,snap=null;
+ const take=()=>{const m={};for(const id of Object.keys(S.units)){const u=S.units[id];if(u.defeated)continue;for(const k of Object.keys(u)){const v=u[k];if(v===true||(typeof v==='number'&&v>0&&v===S.round))m[id+'|'+k]=v}}for(const pi of[0,1]){const P=S.players[pi];for(const k of Object.keys(P)){const v=P[k];if(v===true)m['P'+pi+'|'+k]=v}}for(const k of Object.keys(S)){const v=S[k];if(v===true)m['S|'+k]=v}return m};
+ while(S.phase!=='over'&&n++<6000){let ac=null;const tp=S.turn===null?0:S.turn;let pp=0;for(const p of[tp,1-tp]){const a=AI.choose(D,S,p,'medium',rr[p]);if(a){ac=a;pp=p;break}}if(!ac)break;A2.observe(D,S,ac,pp);const res=E.apply(D,S,ac);if(res.error)break;S=res.state;
+  if(S.round!==lastR){const cur=take();if(snap)for(const key of Object.keys(cur)){if(key in snap&&typeof cur[key]==='boolean'){const k=key.split('|')[1];stat[k]=(stat[k]||0)+1}}
+   if(process.env.MUTLEAK&&S.round>=2){const ids=Object.keys(S.units);S.units[ids[0]].zzLeak=true;cur[ids[0]+'|zzLeak']=true}snap=cur;lastR=S.round;rounds++}}
+}
+const WL={deployed:'unidad desplegada (permanente)',creedAsked:'pregunta única de partida',a224Asked:'pregunta única de partida',tempestAsked:'pregunta única de partida',feDone:'una vez por partida',detInh:'herencia de Detachment, una vez por partida',intel:'ficha Intel de misión (permanente)',ednfKill:'Enemy Down!: se reinicia en ednfAim (inocuo)'};
+for(const k of Object.keys(stat))chk('indicador «'+k+'» persiste entre Rondas y no está en la lista blanca ('+stat[k]+' veces)',k in WL);
+chk('cobertura: '+rounds+' cambios de Ronda en '+G+' partidas (mínimo 4 por partida)',rounds>=G*4);
+chk('cobertura: «deployed» observado (el barrido ve estados)',stat.deployed>50);
+console.log('ORÁCULO 510 (fugas de indicadores entre Rondas): '+N+' comprobaciones, '+rounds+' cambios de Ronda');console.log(V.length?'VIOLACIONES '+V.length+'\n'+V.slice(0,20).map(x=>'  '+x).join('\n'):'SIN VIOLACIONES');console.log('UNVERIFIED: solo indicadores booleanos true (no contadores, listas ni objetos), solo con los ejércitos de selfplay (Rebel/Empire, misión aleatoria); lista blanca revisada a mano (7 permanentes por diseño)');

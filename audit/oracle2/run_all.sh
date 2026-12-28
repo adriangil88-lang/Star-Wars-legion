@@ -515,3 +515,4 @@ cd ../oracle506 && node req_oracle.js | tail -3
 cd ../oracle507 && node names_oracle.js | tail -3
 cd ../oracle508 && node numtxt_oracle.js | tail -3
 cd ../oracle509 && node kwminis_oracle.js | tail -3
+cd ../oracle510 && node roundleak_oracle.js | tail -3
