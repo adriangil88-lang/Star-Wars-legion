@@ -2585,3 +2585,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 7 comprobaciones, SIN VIOLACIONES: Han Solo (Pierce 2), Moff Gideon y Iden Versio (Pierce 1) con ataque todo hit y defensa todo bloqueo o todo fallo: heridas = impactos − max(0, bloqueos − Pierce); evento atkSum con pierce correcto. Sin bugs nuevos.
 - Mutaciones detectadas: Pierce máx 1; Pierce 0. MUT=a detecta.
 - UNVERIFIED: Impervious / Immune: Pierce, Pierce por Lethal/Duelist, surge de defensa, Cobertura, Armor/Impact.
+
+## Oráculo 567 (Armor X e Impact X)
+- 7 comprobaciones, SIN VIOLACIONES: Iden Versio (Impact 1) y Han Solo contra X-34 Landspeeder y AT-RT (Armor 2) y contra Rebel Troopers (sin Armor): impactos convertidos en críticos, impactos cancelados por Armor y heridas finales; sin Armor no hay evento armor. Sin bugs nuevos.
+- Mutaciones detectadas: quitar Impact; Armor+1. MUT=a detecta.
+- UNVERIFIED: Weak Point, Primitive, Ram, Ion, Immune: Pierce/Impervious, surge de defensa, Armor con críticos y bloqueos.
