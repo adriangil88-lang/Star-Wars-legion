@@ -518,3 +518,4 @@ cd ../oracle509 && node kwminis_oracle.js | tail -3
 cd ../oracle510 && node roundleak_oracle.js | tail -3
 cd ../oracle511 && node invariants_oracle.js | tail -3
 cd ../oracle512 && node geom_state_oracle.js | tail -3
+cd ../oracle513 && node orderpool_oracle.js | tail -3
