@@ -3340,3 +3340,10 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - 12 casos con ataque real: añade 1 arma a distancia de Chewbacca a la reserva de Leia (Chewbacca 33: +4 dados y Pierce 1; Chewbacca 14: +6 dados) solo con la carta jugada, ataque a distancia, Chewbacca vivo, con LOS (terreno alto lo bloquea) y a Range 3 (≈12" sí, ≈20" no); no con melee ni con otro atacante.
 - Bugs reales: 0. `MUT=a` y 10 mutaciones del motor detectadas (una produce excepción con Chewbacca derrotado, también detectada); dos sobrevivían (rango 6" vs 18" y LOS) y se cubrieron con casos nuevos.
 - UNVERIFIED: borde exacto de Range 3 (18"), elección entre varias armas de Chewbacca, tope por LOS.
+
+## Oráculo 731 (cartas de mando que forman la reserva: Rule with Respect, Courageous Counterattack, Death Before Defeat, Sneaky Scouting)
+- 23 casos con ataque real: Rule with Respect (Boba con orden boca arriba a Range 1 con LOS: +1 dado negro; no melee, no sin carta, no Boba boca abajo/lejos/derrotado), Courageous Counterattack (Bright Tree Trooper con orden boca arriba: +1 dado blanco por herida), Death Before Defeat (Clan Saxon, melee tras mover: Ram 1), Sneaky Scouting (gasta Observation del defensor: Surge→Hit; no con Observation 0, sin carta ni con surge propio).
+- **BUG REAL (146º): Rule with Respect añadía el dado negro DOS veces** (bloque antiguo en `attack.js` + `CardCmd.atkMods2`): +2 dados en vez de +1. Corregido eliminando el bloque duplicado de `attack.js` (se mantiene el de cardcmd.js). sw legion-v788.
+- `Let the Executions Begin!` también está duplicado (attack.js y cardcmd.js) pero asigna `aSur='crit'` dos veces: idempotente, equivalente.
+- `MUT=a` y 12 mutaciones del motor detectadas (dos sobrevivían —aff de Bright Tree y de Clan Saxon— y se cubrieron con casos de Rebel Troopers); el bug original restaurado da 1 violación.
+- UNVERIFIED: Rule with Respect con varias reservas (1 sola), Courageous Counterattack con miniaturas derrotadas, Sneaky Scouting con 2 Observation, LOS de Boba por terreno, tope por LOS.
