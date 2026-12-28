@@ -626,3 +626,4 @@ cd ../oracle617 && node lethal_oracle.js | tail -3
 cd ../oracle618 && node ram_oracle.js | tail -3
 cd ../oracle619 && node duelist_oracle.js | tail -3
 cd ../oracle620 && node defsurge_oracle.js | tail -3
+cd ../oracle621 && node dodge_oracle.js | tail -3
