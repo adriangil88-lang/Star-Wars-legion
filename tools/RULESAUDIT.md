@@ -2710,3 +2710,8 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - 11 comprobaciones, SIN VIOLACIONES: General Grievous (Trophy Lightsabers y DT-57 «Annihilator») con todos los dados en Surge: contra Luke Skywalker (Fuerza 3 y 1) y Darth Vader (Fuerza 3) todos los surges son críticos; contra Rebel Troopers y Stormtroopers (sin icono de Fuerza) solo 1 crítico por Critical 1 del arma y 0 impactos. Sin bugs nuevos (un fallo inicial era del oráculo: faltaba Critical 1).
 - Mutaciones detectadas: Jedi Hunter desactivado, activo sin comprobar Fuerza, surge→impacto en vez de crítico. MUT=a (MOD=3) detecta.
 - UNVERIFIED: Jedi Hunter con token de Surge o atk_surge propio, defensor con carta de Fuerza equipada pero sin icono, Jedi Hunter por mejora, interacción con Critical X mayor.
+
+## Oráculo 592 (Immune: Pierce)
+- 9 comprobaciones, SIN VIOLACIONES: Vader (Vader's Lightsaber, Pierce 3, melee) y Kallus (Lethal 1 con Aim 1, a distancia) contra Grievous y Luke Skywalker (Immune: Pierce) → Pierce 0 (también la de Lethal); contra Stormtroopers y Rebel Troopers → Pierce completa (3 / 1). Sin bugs nuevos (fallo inicial del oráculo: Luke también es Immune: Pierce).
+- Mutaciones detectadas: Immune: Pierce desactivado; Immune: Pierce solo en melee. MUT=a (MOD=3) detecta.
+- UNVERIFIED: Immune: Melee Pierce, Impervious, Makashi Mastery, Immune: Pierce vs Pierce de Guardian, Immune: Pierce con Armor.
