@@ -3325,3 +3325,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - Bugs reales: 0. `MUT=a` y 5 mutaciones del motor detectadas; equivalente: orden de la lista del popup (`['use','no']` vs `['no','use']`, solo cambia el valor por defecto, no la regla).
 - `handDefl` queda a true tras resolver pero se reinicia al inicio de cada resolve y solo se lee en el defensor: equivalente.
 - UNVERIFIED: Grogu a más de Range 1 o sin LOS, Grogu como unidad aliada distinta, tope por LOS.
+
+## Oráculo 728 (Saber Throw y Jedi Training: Master Duelist)
+- 9 casos con ataque real: Saber Throw (Jedi Knight, Obi-Wan: dados = mitad redondeando arriba del arma Melee elegida por color; la reserva gana sus keywords: Pierce 1, Critical 2; sin armas Melee → error; solo candidatas Melee) y Master Duelist (armas Melee ganan Critical 1, no las de distancia, no sin la mejora; se suma a Critical del arma).
+- Bugs reales: 0. `MUT=a` y 7 mutaciones del motor detectadas.
+- UNVERIFIED: Saber Throw con 2+ armas Melee (elección entre ellas), Master Duelist con Block/Outmaneuver (lo cubre el oráculo del lote 74), tope por LOS.
