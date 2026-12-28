@@ -2408,3 +2408,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones: MUT=a (cada 7º) 3; army.js error «no está permitida en la BF» desactivado 2; máximo de rango forzado también en BF mercenarias 6; mercenarios sin contar para mínimos → 1 (cobertura: ninguna base válida). js restaurado, diff vacío.
 - UNVERIFIED: afiliación común de Comandantes/Operativos (mando), Children of the Watch, Allies of Convenience, Creedless, Initiates máx 2 (535 lo cubre solo sin mando); BF custclone/a224/irreg/brighttree.
 - Bugs reales: 0 nuevos (total 114).
+
+## Oráculo 540 (Mandalorian Clans: afiliación común)
+- `audit/oracle540/mando_aff_oracle.js`: rules_fr de la BF mando («toutes unités avec même affiliation que ≥1 unité P ou O»). A1 Commander/Operative (aff fija) + unidad no C/O (aff fija): error de Afiliación ⇔ afiliaciones distintas; A2 con dos mandos de afiliación distinta, basta coincidir con uno.
+- Resultado: SIN VIOLACIONES (16 comprobaciones: A1 igual 4, A1 distinta 8, A2 3).
+- Mutaciones: MUT=a (cada 7º) 2; army.js comprobación de afiliación desactivada 9; exención de C/O quitada: equivalente (los C/O siempre pertenecen a su propio conjunto de afiliaciones). js restaurado, diff vacío.
+- UNVERIFIED: unidades sin afiliación fija (Creedless por nombre), afiliación por mejora (effAff), Guns for Hire, Children of the Watch / Veterans / Tools of the Trade (reglas de juego/puntos), pocos casos (16).
+- Bugs reales: 0 nuevos (total 114).
