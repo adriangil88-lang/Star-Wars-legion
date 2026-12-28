@@ -3171,3 +3171,7 @@ UNVERIFIED: que el arma reducida se use con sus dados reducidos en ambos ataques
 ## Oráculo 694 (Force Enhanced Defense) — sin bugs nuevos
 `audit/oracle694/shield_oracle.js`: 7 casos con activación real + decide: Shielded con/sin la mejora (Luke 0→1; Clone Commandos 1→2), pregunta solo con la mejora y con fichas inactivas, 'use' voltea exactamente 1, 'skip' no voltea, sin pregunta con todas activas. SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (preguntar siempre, voltear 2, preguntar sin la mejora).
 UNVERIFIED: Shielded acumulado con el propio de la unidad (1+1=2); restricción Force de la mejora.
+
+## Oráculo 695 (Armor X con Impact y Pierce) — sin bugs nuevos
+`audit/oracle695/armor_oracle.js`: 5 casos de ataque real (6 dados de ataque forzados a impacto, defensa forzada a blanco o bloqueo): Armor 2 → 6 impactos a 4; Armor 2 + Impact 3 → 1 impacto + 3 críticos (Impact antes de Armor); Armor 1 + Impact 1 + Pierce 2 → 4/1/5 heridas; Armor 5 > impactos → cut 4, 2 críticos pasan; Armor 2 + Pierce 2 con 4 bloqueos → 2 bloqueos, 2 heridas. SIN VIOLACIONES; MUT=a detecta; 3 mutaciones de motor detectadas (corte de Armor +1, Impact sin crítico, Pierce +1); una cuarta (`crits-=0`) era un no-op equivalente.
+UNVERIFIED: orden Armor/Guardian.
