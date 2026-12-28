@@ -610,3 +610,4 @@ cd ../oracle601 && node antipers_oracle.js | tail -3
 cd ../oracle602 && node generator_oracle.js | tail -3
 cd ../oracle603 && node lowprofile_oracle.js | tail -3
 cd ../oracle604 && node dfa_oracle.js | tail -3
+cd ../oracle605 && node pincer_oracle.js | tail -3
