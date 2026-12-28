@@ -2522,3 +2522,10 @@ Barridos `audit/oracle505/upname_sweep.js` y `cmdname_sweep.js`: de 6 mejoras co
 - Mutaciones (9) detectadas: MUT=a 6; Losing Faith Range 3 (1) y sin exigir Paragon (1); Weight sin excluir autoemisión (5) y 2 Supresión (3); Unsure sin límite por Ronda (16) y dado invertido (10, no se detectaba hasta calcular el dado de forma independiente); Enemy Down! +1 Aim (1), +1 Experience (3), también por bajas aliadas (2). js restaurado.
 - UNVERIFIED: Unsure se tira al emitir la primera Orden de la Ronda (el texto dice «al ser nombrada Commander»); Weight/Unsure solo con el Commander como emisor; Experience de Enemy Down! en Post-Battle.
 - Bugs reales: 0 nuevos (total 116).
+
+## Oráculo 556 (Tours: decisiones de Greedy, Legendary y Brothers in Arms — js/tfx.js actStart/actEnd + CardFx.effects)
+- `audit/oracle556/tfxdecide_oracle.js`: ejecuta `TFX.actStart/actEnd` y los handlers reales de `CardFx.effects`. Greedy (≥1 ficha verde y Supresión>0 → ofrece quitar 1 con opciones remove/keep; sin verdes ni POI → +3 Supresión; keep no cambia; remove no baja de 0). Legendary (ofrece aim/dodge/skip; ganar la ficha; 2ª decisión solo si hay otra aliada a Range 2 —8" sí, 16"/24" no— con Supresión>0, que pierde 1; skip conserva la 2ª). Brothers in Arms (solo se ofrece con ficha propia y aliada a Range 2; opciones = fichas que tiene + skip; pierde 1 y la aliada gana 1 del mismo tipo; skip no cambia).
+- Resultado: SIN VIOLACIONES (56 comprobaciones).
+- Mutaciones (9) detectadas: MUT=a 18 (MOD=3); Greedy +2 en vez de +3 (2), umbral de verdes (4), decisión sin Supresión (1), quita 2 (2); Legendary Range 3 (1) y sin exigir Supresión (1); Brothers Range 3 (3), sin quitar la ficha (2), +2 a la aliada (2). js restaurado.
+- UNVERIFIED: Greedy con POI Contestada en misión real; Legendary «solo Paragon VR3»; Brothers en Vehicles.
+- Bugs reales: 0 nuevos (total 116).
