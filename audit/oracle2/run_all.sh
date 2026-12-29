@@ -755,3 +755,4 @@ cd ../oracle746 && node suppress_oracle.js | tail -3
 cd ../oracle747 && node endphase_oracle.js | tail -3
 cd ../oracle748 && node command_oracle.js | tail -3
 cd ../oracle749 && node pools_oracle.js | tail -3
+cd ../oracle750 && node draw_oracle.js | tail -3
