@@ -42,7 +42,7 @@ const game=(names,card,fac)=>{const S=E.newGame(D,[mk(fac,names,card?[ci(card)]:
  if(card){S.players[0].played=ci(card);S.players[0].hand=S.players[0].hand.filter(x=>x!==ci(card))}return S};
 const activate=(S,uid,rank)=>{S.phase='activation';S.sub='choose';S.turn=0;S.lastPass=[false,false];S.units[uid].order={rank:rank||'Corps',faceup:true};return E.apply(D,S,{t:'activate',p:0,uid})};
 // --- Tactical Strike: Iden Versio o Special Forces aliada con Orden boca arriba, al empezar su Activación, puede reducir su Velocidad máx. a 1 → Steady y Tactical 1 hasta el final de la Activación
-for(const [nmx,rank,expect] of [['Iden Versio','Commander',true],['Imperial Death Troopers','Special Forces',true],['Imperial Special Forces','Special Forces',true],['Stormtroopers','Corps',false],['IG-88','Operative',false]]){
+for(const [nmx,rank,expect] of [['Iden Versio','Commander',true],['Imperial Death Troopers','Special Forces',true],['Imperial Special Forces','Special Forces',true],['Imperial Probe Droid','Special Forces',true],['Stormtroopers','Corps',false],['IG-88','Operative',false]]){
  const S=game([nmx],'Tactical Strike','Empire');const uid=S.players[0].units[0];const r=activate(S,uid,rank);tick('ts');if(r.error){chk('Tactical Strike '+nmx+': activar ('+r.error+')',false);continue}
  let S2=r.state;const pd=(S2.pend||[]).find(q=>q.eff==='upStart'&&q.data&&q.data.kind==='tactstrike');
  chk('Tactical Strike '+nmx+': '+(expect?'ofrece el popup':'no ofrece popup'),!!pd===expect);

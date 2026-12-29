@@ -23,4 +23,4 @@ const cases=[
 for(const[nm,o,ex] of cases){tick('Q');let x;try{x=run(o)}catch(er){x='ERR '+er.message}chk(nm+': esperado '+ex+' motor '+x,x===ex)}
 chk('cobertura '+JSON.stringify(cnt),cnt.Q===10);
 console.log('ORÁCULO 654 (You Serve Your Master Well: candidatos enemigos Suppressed): '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,10).forEach(x=>console.log('  '+x.slice(0,360)));
-console.log('UNVERIFIED: efecto 3 Supresión y Move/Attack gratuito aliado, objetivo aliado, We Must Wait and Watch: «non-Suppressed or non-Panicked» ambiguo (el motor exige no Suppressed).');
+console.log('UNVERIFIED: efecto 3 Supresión y Move/Attack gratuito aliado, objetivo aliado, We Must Wait and Watch: lectura literal «non-Suppressed or non-Panicked» (solo se excluye la unidad Panicked; oráculo 855).');

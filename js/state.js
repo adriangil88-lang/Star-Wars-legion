@@ -82,7 +82,7 @@ function flipUp(D,u,name){const j=flipPartner(D,name);const pos=(u.upgrades||[])
 function applyUpgrades(D,u){const def=D.units[u.def];
  for(const k of def.kw||[]){const g=/^(Repair|Treat) (\d): Capacity (\d)(?: \((free )?action\))?$/.exec(k);if(g&&!(u.caps||[]).some(c=>c.name===k))(u.caps=u.caps||[]).push({kind:g[1],x:+g[2],cap:+g[3],used:0,name:k,up:null,free:!!g[4]})} // Repair/Treat X: Capacity Y impresa en la carta de unidad (R2-D2, Geonosian Warriors): Card action (cuesta 1 acción) o Free Card action
  for(const ui of u.upgrades||[]){const up=D.upgrades[ui];if(!up)continue;const txt=up.txt||'';
-  const add=[];const m=/Add (\d+) [^.]*?miniatures?/.exec(txt);if(m){for(let k=0;k<+m[1];k++){add.push(u.minis.length);u.minis.push({x:null,y:null,ang:0,wounds:0,up:ui})}}
+  const add=[];const m=/Add (\d+) [^.]*?miniatures?/.exec(txt)||(!up.retired?/Add (\d+) [^.]*?\bmini\b/.exec(txt):null); /* cartas LEGACY activas (DC-15 Phase I Trooper) escriben «mini» */if(m){for(let k=0;k<+m[1];k++){add.push(u.minis.length);u.minis.push({x:null,y:null,ang:0,wounds:0,up:ui})}}
   if(up.cpw){add.push(u.minis.length);u.minis.push({x:null,y:null,ang:0,wounds:0,up:ui,cp:true,wt:up.cpw,small:/(^|[.\]] )Small\./.test(up.txt||'')})} // Counterpart: miniatura añadida a la unidad con el umbral de Heridas de su carta
   // Heavy Weapon Team: la miniatura añadida por la mejora Heavy Weapon pasa a ser el líder de la unidad
   if(add.length&&(/(^|\s)Leader\./.test(txt)||up.type==='Heavy Weapon'&&(def.kw||[]).some(k=>/^Heavy Weapon Team$/i.test(k)))){ // también las mejoras con la palabra clave Leader

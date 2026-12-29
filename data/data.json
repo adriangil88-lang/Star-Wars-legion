@@ -22595,10 +22595,10 @@
    "txt": "Phase I Clone Troopers Only. Add 1 DC-15 Phase I trooper mini. Critical 1 (While converting offensive surges, change up to 1 surge result to a crit result.)  [LEGACY card, 30 pts]",
    "weapons": [
     [
-     "(legacy DC-15)",
+     "DC-15 Phase I Trooper",
      "1-4",
      "red2",
-     ""
+     "Critical 1"
     ]
    ],
    "ex": null,
@@ -32215,7 +32215,7 @@
    ],
    "pip": 3,
    "units": "LANDO CALRISSIAN & 2 UNITS",
-   "txt": "Until the end of this Round, each time an allied unit with a faceup Order token makes an attack, if the defending unit is within Range 2 and in LOS of Lando Calrissian and if the Attack Pool contains at least 1 Blank, surge, and crit results during the Reroll Dice step, you may change 1 crit result and 1 surge result in the Attack Pool into hit results.",
+   "txt": "Until the end of this Round, each time an allied unit with a faceup Order token makes an attack, if the defending unit is within Range 2 and in LOS of Lando Calrissian and if the Attack Pool contains at least 1 Blank, surge, and hit results during the Reroll Dice step, you may change 1 hit result and 1 surge result in the Attack Pool into crit results.",
    "req": "Lando Calrissian",
    "weapons": null,
    "note": "Carta oficial AMG; texto verificado contra la imagen de la carta (iconos de rango leídos de la imagen); efecto aún no automatizado",
@@ -32227,7 +32227,7 @@
    "amg": true,
    "amgSrc": "cmd_rebel-5",
    "amgChk": "imagen v1.2",
-   "txt_es": "Hasta el final de esta Ronda, cada vez que una unidad aliada con una ficha de Orden boca arriba haga un ataque, si la unidad defensora está a Alcance 2 y en LOS de Lando Calrissian y si la Reserva de Ataque contiene al menos 1 resultado en blanco, 1 de surge y 1 de crítico durante el paso de Repetir Dados, puedes cambiar 1 resultado de crítico y 1 resultado de surge de la Reserva de Ataque por resultados de impacto."
+   "txt_es": "Hasta el final de esta Ronda, cada vez que una unidad aliada con una ficha de Orden boca arriba haga un ataque, si la unidad defensora está a Alcance 2 y en LOS de Lando Calrissian y si la Reserva de Ataque contiene al menos 1 resultado en blanco, 1 de surge y 1 de impacto durante el paso de Repetir Dados, puedes cambiar 1 resultado de impacto y 1 resultado de surge de la Reserva de Ataque por resultados de crítico."
   },
   {
    "i": 154,

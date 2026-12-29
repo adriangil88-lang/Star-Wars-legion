@@ -110,15 +110,17 @@ function Attack_woundsOn(S,u){return AT.woundsOn?AT.woundsOn(S.units[u]):0}
 // --- We Must Wait and Watch (perm del jugador 1): unidad enemiga termina Activación → unidades aliadas cercanas
 {const S=gm('Rebel',[47],null,'Empire',[103,103,103,103,103,103]);const [a,b,c,d,e,f]=S.players[1].units;const X=S.players[0].units[0];S.players[1].perm=[ci('We Must Wait and Watch')];
  place(S,X,40,40);place(S,a,40,46);place(S,b,40,50.5);place(S,c,40,54);place(S,d,40,80);place(S,e,40,47);place(S,f,40,61);S.units[d].order={rank:'Corps',faceup:true};
- S.units[e].tokens.suppression=3;S.pend=[];const ev=[];CC.actEndP(D,S,X,ev);tick('wm');const pd=S.pend&&S.pend[0];chk('WMWW: pregunta de descarte al terminar su Activación el enemigo',!!pd&&pd.eff==='wmwDiscard');
+ S.units[e].tokens.suppression=1;S.pend=[];const ev=[];CC.actEndP(D,S,X,ev);tick('wm');const pd=S.pend&&S.pend[0];chk('WMWW: pregunta de descarte al terminar su Activación el enemigo',!!pd&&pd.eff==='wmwDiscard');
  if(pd){const r=E.apply(D,S,{t:'decide',p:1,choice:'use'});const S2=r.state||S;const p2=S2.pend&&S2.pend[0];chk('WMWW: elección de unidad aliada',!!p2&&p2.eff==='wmwPick');
   if(p2){const cs=p2.cand.slice().sort();const got=JSON.stringify(cs);
    chk('WMWW: candidatos cercanos no suprimidos a Range 2 ('+got+')',!cs.includes(d)&&cs.includes(a)&&cs.includes(b));
    chk('WMWW: unidad a >Range 2 (≈26") excluida',!cs.includes(d));chk('WMWW: unidad a ~15" (>Range 2) excluida',!cs.includes(f));
    chk('WMWW: unidad a ~10" desde la miniatura más cercana incluida',cs.includes(c));
    chk('WMWW: carta descartada de la perm',!(S2.players[1].perm||[]).includes(ci('We Must Wait and Watch')));
-   // LÍMITE/AMBIGÜEDAD: texto "non-Suppressed or non-Panicked"; el motor excluye Suppressed
-   chk('WMWW: [ambigüedad documentada] unidad Suppressed (no Panicked) '+(cs.includes(e)?'incluida':'excluida'),true)}}}
+   /* Texto literal: "non-Suppressed or non-Panicked" = cumple si NO está Suppressed O NO está Panicked: solo queda excluida la unidad Panicked (que además es Suppressed). */
+   chk('WMWW (texto literal «non-Suppressed or non-Panicked»): unidad Suppressed pero no Panicked incluida',cs.includes(e));
+   {const S3=gm('Rebel',[47],null,'Empire',[103,103]);const [a3,e3]=S3.players[1].units;const X3=S3.players[0].units[0];S3.players[1].perm=[ci('We Must Wait and Watch')];place(S3,X3,40,40);place(S3,a3,40,46);place(S3,e3,40,47);S3.units[a3].tokens.suppression=30;S3.units[e3].tokens.suppression=1;S3.pend=[];CC.actEndP(D,S3,X3,[]);const r3=E.apply(D,S3,{t:'decide',p:1,choice:'use'});const p3=(r3.state||S3).pend&&(r3.state||S3).pend[0];const c3=p3&&p3.cand?p3.cand:[];
+    chk('WMWW: unidad Panicked excluida y no Panicked incluida ('+c3+')',!c3.includes(a3)&&c3.includes(e3));tick('wm')}}}}
 // solo una unidad aliada a ~15" (>Range 2): no se ofrece ni la pregunta
 {const S=gm('Rebel',[47],null,'Empire',[103]);const a=S.players[1].units[0];S.players[1].perm=[ci('We Must Wait and Watch')];const X=S.players[0].units[0];place(S,X,40,40);place(S,a,40,61);S.pend=[];CC.actEndP(D,S,X,[]);tick('wm');chk('WMWW: sin unidad a Range 2 no hay pregunta',!(S.pend&&S.pend.length))}
 console.log('ORÁCULO 855 (Delaying Tactics / New Ways To Motivate Them / Trust Goes Both Ways / We Must Wait and Watch): '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,30).join('\n'):'SIN VIOLACIONES');
