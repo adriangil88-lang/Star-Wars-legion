@@ -1,0 +1,18 @@
+// ORÁCULO 978: Concussive (Reglamento): «When a unit defends against an Attack Pool that contains one or more weapons with the Concussive keyword, if the defending unit has Cover at the start of the Roll Cover Pool step, add 1 hit result to the attack roll.» Ningún arma de los datos tiene Concussive: se inyecta en memoria al arma de Stormtroopers/Scout Troopers. Defensor Sun Fac (Cover 1)
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),Dice=require(J+'dice.js'),Attack=require(J+'attack.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+Dice.rollPool=(r,k,cs)=>cs.map(c=>({color:c,face:k==='atk'?'hit':'blank'}));Dice.rollDie=(r,k,c)=>({color:c,face:'blank'});
+const injK=(id)=>{const w=D.units[id].weapons;for(const x of w)if(!(x.kw||[]).includes('Concussive'))(x.kw=x.kw||[]).push('Concussive')};const cover=(atk,bar,o)=>{o=o||{};const S=E.newGame(D,[{faction:'Empire',units:[{id:atk}],hand:[]},{faction:'Separatist',units:[{id:161}],hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const X=S.players[0].units[0],Z=S.players[1].units[0];S.units[X].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10;m.ang=Math.PI/2;m.dead=false});S.units[Z].minis.forEach((m,i)=>{m.x=30+i*1.5;m.y=17;m.ang=-Math.PI/2;m.dead=false});
+ S.terrain=bar?[{id:'bar1',poly:[[-1.5,-.5],[1.5,-.5],[1.5,.5],[-1.5,.5]].map(p=>[p[0]+30.9,p[1]+14.5]),h:1,type:'scatter',cover:'heavy',barricade:true,cx:30.9,cy:14.5,ang:0,owner:1}]:[];if(o.sup)S.units[Z].tokens.suppression=o.sup;
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Corps',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};
+ const po=Attack.poolOptions(D,S,X,Z,false);if(!po||!po.ok)return {err:'nook'};const ch=[{mini:po.eligible[0].mini,weapon:po.eligible[0].weapons[0]}];let r=E.apply(D,S,{t:'attack',p:0,uid:X,target:Z,choices:ch});let ev=(r.events||[]).slice(),g=0;while(r.state&&r.state.pend&&r.state.pend.length&&g++<12){const pd=r.state.pend[0];r=E.apply(D,r.state,{t:'decide',p:pd.p,choice:(pd.opts||[])[0],uids:pd.cand?[pd.cand[0]]:undefined});if(r.error)return {err:r.error};ev=ev.concat(r.events||[])}
+ const c=ev.find(e=>e.t==='cover');const ck=ev.find(e=>e.t==='kwtok'&&e.kw==='Concussive');const rs=ev.find(e=>e.t==='result');return {err:r.error||null,cover:c?c.cover:'(sin evento)',conc:!!ck,hits:rs?rs.hits:undefined}};
+const rmK=(id)=>{for(const x of D.units[id].weapons)x.kw=(x.kw||[]).filter(k=>k!=='Concussive')};rmK(103);rmK(72);const base1=cover(103,false).hits,base2=cover(103,true).hits,base3=cover(72,false).hits;injK(103);injK(72);
+const ST=103,SC=72;
+let a=cover(ST,false);chk('Concussive vs Cover 1 (Cover X): +1 impacto ('+JSON.stringify(a)+')',!a.err&&a.conc&&a.hits===base1+1);tick('c1');
+let b=cover(ST,true);chk('Concussive vs Cobertura pesada: +1 impacto ('+JSON.stringify(b)+')',!b.err&&b.conc&&b.cover==='heavy'&&b.hits===base2+1);tick('heavy');
+a=cover(SC,false);chk('Sharpshooter 1 reduce la Cobertura a 0 antes de la reserva: sin Concussive ('+JSON.stringify(a)+')',!a.err&&a.cover==='none'&&!a.conc&&a.hits===base3);tick('sharp');
+rmK(103);a=cover(103,false);chk('Sin arma Concussive no hay +1 ('+JSON.stringify(a)+')',!a.err&&!a.conc&&a.hits===base1);tick('noconc');injK(103);
+console.log('ORÁCULO 978 (Concussive) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');

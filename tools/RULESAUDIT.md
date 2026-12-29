@@ -4371,3 +4371,6 @@ Mutaciones detectadas: MUT=a MOD 2..4, Cohesión, solape, campo, Heridas, posici
 
 ## Oráculo 977 — Blast ignora la Cobertura (ataque real, Darth Vader «Force Throw»)
 `audit/oracle977/blast_oracle.js` (4 comprobaciones, sin bug): contra Sun Fac (Cover 1) tras barricada, el ataque con Blast no abre el paso de Cobertura (sin evento `cover`) con y sin terreno; el control sin Blast sí aplica Cobertura pesada. Mutaciones detectadas: MUT=a MOD 2..4, `blast=false`, quitar `!blast` del paso de Cobertura. Límites: el recuento de heridas con dados de Cobertura reales no se fuerza (dados de defensa en blanco); Immune: Blast y Concussive con Cobertura sin probar aquí.
+
+## Oráculo 978 — Concussive (arma inyectada en memoria; ningún arma de los datos lo tiene)
+`audit/oracle978/concussive_oracle.js` (4 comprobaciones, sin bug): +1 impacto si el defensor tiene Cobertura al inicio de Roll Cover Pool (por Cover X o barricada pesada); sin Cobertura tras reducirla Sharpshooter 1 no hay +1; sin Concussive no hay +1. Mutaciones detectadas: MUT=a MOD 2..4, quitar `val>0`, `hits+=2`. Límite: ningún arma real del juego/mejoras lo usa (código solo alcanzable con cartas que lo otorguen).
