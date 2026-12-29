@@ -769,3 +769,4 @@ cd ../oracle760 && node compel_oracle.js | tail -3
 cd ../oracle761 && node pancou_oracle.js | tail -3
 cd ../oracle762 && node pancou2_oracle.js | tail -3
 cd ../oracle763 && node endx_oracle.js | tail -3
+cd ../oracle764 && node endy_oracle.js | tail -3
