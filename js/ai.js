@@ -27,10 +27,12 @@ function formation(D,u,cx,cy,ang){const def=D.units[u.def],r=(Geo.baseShape(Geo.
   out.push({x:cx+Math.cos(a)*2*r*ring,y:cy+Math.sin(a)*2*r*ring,ang});k++}
  return out}
 // acción de movimiento para peanas con muesca: orientación legal; si el destino queda detrás, Reverse (si puede) o Pivot hacia él
-function notchedMove(D,S,p,uid,cx,cy,bend){const u=S.units[uid],def=D.units[u.def],m=u.minis[liveMini(S,u)];const dir=Math.atan2(cy-m.y,cx-m.x),a0=m.ang||0;const noRot=Attack.hasK(D,u,/^(Speeder( \d+)?|Mobile)$/i);
+function notchedMove(D,S,p,uid,cx,cy,bend,strafe){const u=S.units[uid],def=D.units[u.def],m=u.minis[liveMini(S,u)];const dir=Math.atan2(cy-m.y,cx-m.x),a0=m.ang||0;const noRot=Attack.hasK(D,u,/^(Speeder( \d+)?|Mobile)$/i);
+ if(strafe&&Attack.hasK(D,u,/^Hover: /i)){for(const s of[1,-1]){const fs=Geo.notchedFacing(a0+s*Math.PI/2,dir,false);if(fs===null)continue;let f=Geo.wrapA(fs-s*Math.PI/2);if(bend){const f2=Geo.wrapA(dir+bend*Math.PI/4-s*Math.PI/2);if(Geo.notchedOk(a0+s*Math.PI/2,dir,f2+s*Math.PI/2,false))f=f2}
+   const sp=Math.max(1,def.speed-1),a={t:'move',p,uid,speed:sp,strafe:s,pos:formation(D,u,cx,cy,f)};if(tryApply(D,S,a))return a}return {t:'move',p,uid,speed:def.speed,pos:[]}}
  let f=Geo.notchedFacing(a0,dir,noRot);if(f!==null&&bend&&!noRot){const f2=Geo.wrapA(dir+bend*Math.PI/4);if(Geo.notchedOk(a0,dir,f2,false))f=f2} // bend: el jugador elige acabar girado ±45° respecto al avance
  if(f!==null)return {t:'move',p,uid,speed:def.speed,pos:formation(D,u,cx,cy,f)};
- if(!noRot&&/^(Creature|Emplacement|Heavy)( Droid)? Trooper$|^Ground Vehicle$/.test(def.type.trim())){const fr=Geo.notchedFacing(a0,dir+Math.PI);if(fr!==null){const sp=Math.max(1,def.speed-1),L=Geo.templateLen(sp,true),d=Math.hypot(cx-m.x,cy-m.y),k=Math.min(1,L/(d||1));
+ if(!noRot&&(/^(Creature|Emplacement|Heavy)( Droid)? Trooper$|^Ground Vehicle$/.test(def.type.trim())||Attack.hasK(D,u,/^Hover: /i))){const fr=Geo.notchedFacing(a0,dir+Math.PI);if(fr!==null){const sp=Math.max(1,def.speed-1),L=Geo.templateLen(sp,true),d=Math.hypot(cx-m.x,cy-m.y),k=Math.min(1,L/(d||1));
    const r=tryApply(D,S,{t:'move',p,uid,speed:sp,reverse:true,pos:formation(D,u,m.x+(cx-m.x)*k,m.y+(cy-m.y)*k,fr)});if(r)return {t:'move',p,uid,speed:sp,reverse:true,pos:formation(D,u,m.x+(cx-m.x)*k,m.y+(cy-m.y)*k,fr)}}}
  const d=Geo.wrapA(dir-a0);const pv={t:'move',p,uid,pivot:true,ang:Geo.wrapA(a0+Math.sign(d)*Math.min(Math.abs(d),Math.PI/2))};if(Attack.hasK(D,u,/^Reposition$/i)&&tryApply(D,S,Object.assign({repos:true},pv)))pv.repos=true;return pv}
 const isNotched=(D,u)=>u.deployed&&Geo.baseKey(D.units[u.def])!=='small';
@@ -75,7 +77,7 @@ function moveTo(D,S,p,uid,x,y,extra){extra=extra||{};const u=S.units[uid],def=D.
  const i=liveMini(S,u),m=u.minis[i],d=Math.hypot(x-m.x,y-m.y),base=Math.atan2(y-m.y,x-m.x),L=Geo.templateLen(extra.turbo?Math.max(3,Engine.speedOf(D,u)):extra.ryder?Math.max(1,Engine.speedOf(D,u)+extra.ryder):extra.spur?Math.min(3,Engine.speedOf(D,u)+1):Engine.speedOf(D,u),Geo.baseKey(def)!=='small');
  for(const f of[1,0.9,0.75,0.6,0.45,0.3]){const step=Math.min(d,L*f);if(step<0.2)continue;
   const cx=Math.min(W-1.5,Math.max(1.5,m.x+Math.cos(base)*step)),cy=Math.min(H-1.5,Math.max(1.5,m.y+Math.sin(base)*step));
-  const a=isNotched(D,u)?notchedMove(D,S,p,uid,cx,cy,extra.bend):{t:'move',p,uid,speed:def.speed,pos:formation(D,u,cx,cy,base)};if(extra.compulsory){if(a.pivot||a.reverse)continue;a.compulsory=true;a.atEnd=!!extra.atEnd}if(extra.spur){if(a.pivot||a.reverse)continue;a.spur=true}if(extra.turbo){if(a.pivot||a.reverse)continue;a.turbo=true}if(extra.ryder){if(a.pivot||a.reverse)continue;a.ryder=extra.ryder}if(tryApply(D,S,a))return a}
+  const a=isNotched(D,u)?notchedMove(D,S,p,uid,cx,cy,extra.bend,extra.strafe):{t:'move',p,uid,speed:def.speed,pos:formation(D,u,cx,cy,base)};if(extra.compulsory){if(a.pivot||a.reverse)continue;a.compulsory=true;a.atEnd=!!extra.atEnd}if(extra.spur){if(a.pivot||a.reverse)continue;a.spur=true}if(extra.turbo){if(a.pivot||a.reverse)continue;a.turbo=true}if(extra.ryder){if(a.pivot||a.reverse)continue;a.ryder=extra.ryder}if(tryApply(D,S,a))return a}
  return null}
 function attackChoices(D,S,uid,tid){return Attack.autoChoices(D,S,uid,tid)}
 function attackChoicesOld(D,S,uid,tid){const po=Attack.poolOptions(D,S,uid,tid);if(!po.ok)return null;const def=D.units[S.units[uid].def];
