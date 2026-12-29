@@ -3742,3 +3742,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 816 (Velocidad temporal: Imperial March, Turbo-Charge, Ryder Azadi)
 - `audit/oracle816/spd_oracle.js` (19 comprobaciones): se sondea qué Velocidades (1-3) acepta el motor en un Move. Imperial March: 1.er Move máx 2, 2.º Move máx 3, `march:true` da Charge y agota la mejora, sin la mejora no hay +1. Turbo-Charge: máx 2 → 3 solo con `turbo:true`, se agota, no se reutiliza, rechazado sin la mejora. Ryder Azadi: +1 → 3, −1 → 1, valor 2 rechazado, se agota, rechazado sin la mejora.
 - Sin bug. Mutaciones del motor 3/3 (March en 1.er Move, Turbo a 2, Ryder |±1|); `MUT=a` 6 violaciones. Límites: unidades con Velocidad base 3 (tope 3), Immobilize combinada y Pivot/Withdraw no ejercidos.
+
+## Oráculo 817 (Velocidad permanente: Din's Jetpack e Imperial TIE Pilot)
+- `audit/oracle817/spd2_oracle.js` (8 comprobaciones, mismo sondeo de movimiento que 816): Din Djarin 2 → 3 con Din's Jetpack; WLO-5 Speeder Tank 1 → 2 y LAAT/LE 2 → 3 con Imperial TIE Pilot; sin mejora no hay aumento.
+- Sin bug. Mutaciones del motor 3/3 (regex «by 1» de ambas mejoras y speedOf sin speedAdd); `MUT=a` 2 violaciones. Límites: Burst of Speed y Spur no ejercidos; la acción Jump 2 del Jetpack no comprobada aquí.
