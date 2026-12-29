@@ -3675,3 +3675,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 800 (Spotter / Take Cover / Bolster / Strategize, FAQ)
 - `audit/oracle800/spotter_oracle.js` (2460 comprobaciones): «hasta X unidades aliadas a Range 2» (candidatos por distancia, nunca la propia ni enemigas, máx. X), fichas ganadas (Aim / Dodge / Surge; Strategize Aim+Dodge) y 1 Supresión previa de Strategize.
 - Sin bug. Mutaciones 3/3 detectadas (rango, coste de Supresión, máximo X). Límite documentado: el motor exige elegir ≥1 unidad (min:1) aunque la FAQ dice «hasta X»; equivalente salvo Strategize (elegir 0 sólo costaría la Supresión).
+
+## Oráculo 801 (Observe / Calculate Odds, FAQ)
+- `audit/oracle801/obs_oracle.js` (911 comprobaciones): Observe (Gideon, Kallus, Probe Droid, ARF, DRK-1): sólo enemigos a Range 3, 1 unidad, gana X Observation; Calculate Odds (K-2SO, Tagge): sólo aliado Trooper (no Vehículo) a Range 2, gana Aim+Dodge+1 Supresión.
+- Sin bug. Mutaciones 3/3 detectadas. Límite: la condición «en LOS» no se ejerció (campo sin terreno).
