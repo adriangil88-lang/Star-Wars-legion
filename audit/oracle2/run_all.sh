@@ -842,3 +842,4 @@ cd ../oracle834 && node cpi_oracle.js | tail -3
 cd ../oracle835 && node cmdatk_oracle.js | tail -3
 cd ../oracle836 && node cmdatk2_oracle.js | tail -3
 cd ../oracle837 && node cmdatk3_oracle.js | tail -3
+cd ../oracle838 && node perm_oracle.js | tail -3
