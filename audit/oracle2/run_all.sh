@@ -939,3 +939,4 @@ cd ../oracle931 && node distract_oracle.js | tail -3
 cd ../oracle932 && node arsenal_oracle.js | tail -3
 cd ../oracle934 && node barrage_oracle.js | tail -3
 cd ../oracle935 && node ataru_oracle.js | tail -3
+cd ../oracle936 && node makashi_oracle.js | tail -3
