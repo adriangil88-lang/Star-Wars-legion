@@ -106,7 +106,7 @@ for(let i=0;i<D.upgrades.length;i++){const up=D.upgrades[i];if(up.retired||!up.w
  if(!eq){skipped++;continue}const host=D.units[hostIdx];tested++;
  // 1. miniaturas añadidas: «Add N ... miniature(s)»
  const am=/Add (\d+) /.exec(up.txt||'');const nAdd=am?+am[1]:0;
- if(am&&!/Counterpart/.test(up.type)&&!up.weapons.every(w=>/legacy/i.test(w[0])))chk('ADDMINI',eq.minis.length===(host.nmini||1)+nAdd,up.name+' ['+up.type+']: «'+am[0]+'» debe dejar '+((host.nmini||1)+nAdd)+' miniaturas, motor '+eq.minis.length);
+ if(am&&!/Counterpart/.test(up.type)&&!up.weapons.every(w=>/legacy/i.test(w[0])))chk('ADDMINI',eq.minis.length===(host.nmini===0?0:(host.nmini||1))+nAdd,up.name+' ['+up.type+']: «'+am[0]+'» debe dejar '+((host.nmini===0?0:(host.nmini||1))+nAdd)+' miniaturas, motor '+eq.minis.length);
  // 2. armas de la carta -> armas del motor
  const cardW=up.weapons.filter(w=>!/legacy/i.test(w[0])&&Object.keys(parseDice(w[2])).length);
  const xw=(eq.xw||[]).filter(w=>w.up===i);
