@@ -182,10 +182,10 @@ function teamCheck(D,S0,S,ev){if(!S||!S.units||!S0.units||S.over)return;const ga
   for(const pid of withinAllies(D,S,from,12)){const V=S.units[pid];const vn=D.units[V.def].name;const vk=Attack.ukw(D,V).filter(k=>/^Teamwork: /.test(k)).map(k=>k.slice(10).trim());
    if(ks.includes(vn)||vk.includes(nm)){V.tokens[tok]=(V.tokens[tok]||0)+n;V.twRecv=V.twRecv||{};V.twRecv[tok]=(V.twRecv[tok]||0)+n;ev.push({t:'upfx',unit:pid,up:'Teamwork',txt:'gana '+n+' '+tok+' porque '+nm+' ganó '+tok});}}};
  for(const [id,tok,n] of gains)give(id,tok,n);for(const id in S.units)delete S.units[id].twRecv}
-function aidCheck(D,S0,S){if(!S||!S.units||!S0.units||S.over)return;for(const id in S.units){const u=S.units[id],o=S0.units[id];if(!o)continue;const rc=u.aidRecv||{};delete u.aidRecv;if(u.defeated||!u.deployed)continue;
+function aidCheck(D,S0,S){if(!S||!S.units||!S0.units||S.over)return;for(const id in S.units){const u=S.units[id],o=S0.units[id];if(!o)continue;const rc=u.aidRecv||{};delete u.aidRecv;if(u.defeated||!u.deployed)continue;if(CardCmd.sState&&CardCmd.sState(D,S,id).sup)continue; /* FAQ Aid: «if it is not Suppressed» */
   const ks=Attack.ukw(D,u).filter(k=>/^Aid:/i.test(k));if(!ks.length)continue;const specs=ks.map(k=>k.replace(/^Aid:\s*/i,'').replace(/\s+units?$/i,'').trim().toLowerCase());
   const cand=Object.keys(S.units).filter(x=>{const V=S.units[x];if(x===id||V.owner!==u.owner||V.defeated||!V.deployed)return false;const dv=D.units[V.def],t=dv.type.trim().toLowerCase(),af=String(V.aff||dv.aff||'').toLowerCase(),nm=dv.name.toLowerCase();
-   return specs.some(sp=>t===sp||t.endsWith(' '+sp)||af===sp||nm===sp)&&Attack.standbyOk(D,S,id,x,12.001)});if(!cand.length)continue;
+   return specs.some(sp=>t===sp||t.endsWith(' '+sp)||af===sp||nm===sp||(sp==='ewok trooper'&&af==='bright tree'&&/trooper$/.test(t))||(/^non-/.test(sp)&&String(dv.faction||'').toLowerCase()!==sp.slice(4)))&&Attack.standbyOk(D,S,id,x,12.001)});if(!cand.length)continue;
   for(const tok of ['aim','dodge','surge']){const g=(u.tokens[tok]||0)-(o.tokens[tok]||0)-(rc[tok]||0);for(let i=0;i<g;i++)CardFx.push(S,{k:'choice',p:u.owner,eff:'aid',opts:cand.concat(['keep']),data:{uid:id,tok,txt:'Aid: '+D.units[u.def].name+' gana 1 '+tok+'. ¿Dársela a otra unidad aliada (y ganar 1 Supresión)?',optl:{keep:'Quedársela'}}})}}}
 // Contexto para las cartas (RNG del estado, movimientos libres)
 function decidePriority(D,S,ev){ // Revelar cartas → (Command and Control Uplink) → determinar prioridad; las cartas con Uplink cuentan 1 pip menos hasta el final de la Ronda

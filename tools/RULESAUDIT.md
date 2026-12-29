@@ -3666,3 +3666,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - Sin bug. `MUT=a` rompe el 33 % de las comprobaciones y da violaciones.
 - Revisadas a mano (sin diferencias): Jink (se pierde al final de la Activación, state.js:394), High Velocity, Weighed Down, Self-Preservation, We're Not Regs, Lethal/Cumbersome (nombre soportado).
 - **Límite registrado**: la «Lista de erratas de referencia» (FAQ, 17/06/2026) es de puntos de torneo; `data.json` guarda los puntos impresos (partidas no de torneo) con algunas cifras ya ajustadas; no afecta a reglas del motor. Strafe Move (Hover con peana de muescas) no implementado.
+
+## Oráculo 799 (Aid, FAQ frase a frase)
+- `audit/oracle799/aid_oracle.js` (763 comprobaciones): Aid sólo se ofrece si la unidad NO está Suprimida (FAQ «if it is not Suppressed»), el aliado está a Range 2, ceder = el elegido gana la ficha y el Aid gana 1 Supresión; Shaak Ti «Non-Separatist Unit».
+- BUG 171: Aid se ofrecía estando Suprimida (corregido). BUG 172: «Aid: Ewok Trooper» (Logray) nunca encontraba candidatos (los Ewoks son afiliación Bright Tree) y «Aid: Non-Separatist Unit» (Shaak Ti) tampoco; corregido.
+- Mutaciones 4/4 detectadas. Límite: «Aid: Mandalorian Armorer icon» (The Armorer) no verificado.

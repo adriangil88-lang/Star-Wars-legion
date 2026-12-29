@@ -803,3 +803,4 @@ cd ../oracle795 && node medic_oracle.js | tail -3
 cd ../oracle796 && node hondo_oracle.js | tail -3
 cd ../oracle797 && node unconc_oracle.js | tail -3
 cd ../oracle798 && node faqkw_oracle.js | tail -3
+cd ../oracle799 && node aid_oracle.js | tail -3
