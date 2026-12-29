@@ -842,7 +842,7 @@ function mmArm(D,S,uid,card){const U=S.units[uid];const CARD=card||MMN,cfg=CHGC[
 const IMR='I Make the Rules Now',BFACES=['Here I Am','Smoke and Mirrors','Kablamo!'];
 const bnOn=(S,p)=>(S.objs||[]).filter(o=>o.bane&&o.owner===p);
 const bnFree=(S,p)=>BFACES.filter(f=>!bnOn(S,p).some(o=>o.face===f));
-function bnTerrNear(S,p,x,y){if(!S.mission||!Mission_().inAllied)return false;const d=6.5;for(let dx=-d;dx<=d+1e-9;dx+=1)for(let dy=-d;dy<=d+1e-9;dy+=1){if(Math.hypot(dx,dy)>d)continue;if(Mission_().inAllied(S,p,x+dx,y+dy))return true}return false}
+function bnTerrNear(S,p,x,y){if(!S.mission||!Mission_().colorOf||!S.mission.t)return false;const col=Mission_().colorOf(S,p),d=6.5;/* distancia exacta punto-celda de 3″ (centro de la ficha a ≤ Range 1 + radio de la ficha de una celda del Territorio) */for(let j=0;j<S.mission.t.length;j++)for(let i=0;i<S.mission.t[j].length;i++){if(S.mission.t[j][i]!==col)continue;const dx=Math.max(i*3-x,0,x-(i*3+3)),dy=Math.max(j*3-y,0,y-(j*3+3));if(Math.hypot(dx,dy)<=d+1e-9)return true}return false}
 function Mission_(){return req('./mission.js')||root.Mission||{}}
 // Validez de la posición de una ficha Bane (no solapa Objetivo/Ventaja/miniaturas; modo 'div': no a Range 1 del Territorio enemigo; modo 'play': a Range 1 de Cad Bane y no a Range 1 de ninguna unidad enemiga)
 function bnCheck(D,S,pd,ans){const x=ans.x,y=ans.y,r=0.5,p=pd.p,tk={id:'bn',x,y,shape:{t:'c',x,y,r},h:0.5};

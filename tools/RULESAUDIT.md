@@ -4434,3 +4434,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 991 — Prepared Position con unidad multi-miniatura
 - `audit/oracle991/prep_multi_oracle.js` (2316 comprobaciones sobre todos los mapas estándar; esperado con geometría propia círculo-vs-celdas de 3″): líder COMPLETAMENTE dentro y resto «within» (alguna parte) aceptado; líder cruzando la frontera o alguna miniatura sin tocar el Territorio, rechazado. Sin bug nuevo (213 totales).
 - Cierra la mutación no detectada del oráculo 989: `t_.all` para todas, `t_.any` para todas e `i===li?any:any` se detectan (2050 / 197 / 197 violaciones).
+
+## Oráculo 992 — Cad Bane «Divide»: ficha a Range 1 del Territorio enemigo
+- Bug 214: `bnTerrNear` (cardcmd.js) muestreaba una rejilla de puntos de paso 1″ dentro de un círculo de 6,5″ y se saltaba celdas de Territorio enemigo que quedaban a ≤ 6,5″ (1881 posiciones erróneamente permitidas, p. ej. dmin 6,22). Ahora usa la distancia exacta del centro a cada celda enemiga de 3″ (≤ Range 1 + radio de la ficha).
+- `audit/oracle992/bane_div_oracle.js` (7895 comprobaciones; mutaciones de motor detectadas: d=6, d-1, color invertido). `trenchPlace` (224th): la ficha se coloca con el centro en Territorio aliado; el texto de colocación no precisa «completely within»: límite abierto.
