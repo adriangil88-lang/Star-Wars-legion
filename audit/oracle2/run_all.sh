@@ -959,3 +959,4 @@ cd ../oracle952 && node withdraw_oracle.js | tail -3
 cd ../oracle953 && node immob_free_oracle.js | tail -3
 cd ../oracle954 && node spur_jump_oracle.js | tail -3
 cd ../oracle955 && node towcable_oracle.js | tail -3
+cd ../oracle956 && node sniper_oracle.js | tail -3
