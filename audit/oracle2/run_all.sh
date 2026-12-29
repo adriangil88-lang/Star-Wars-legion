@@ -932,3 +932,4 @@ cd ../oracle924 && node wkw_oracle.js | tail -3
 cd ../oracle925 && node ukw_oracle.js | tail -3
 cd ../oracle926 && node comma_oracle.js | tail -3
 cd ../oracle927 && node dupw_oracle.js | tail -3
+cd ../oracle928 && node beam_oracle.js | tail -3
