@@ -4026,3 +4026,7 @@ FAQ Enrage: con Heridas >= X gana Charge y su Coraje es «-»; si baja de X lo p
 
 ## Oráculo 874 — Outmaneuver real (`audit/oracle874/outm_oracle.js`)
 FAQ: la unidad con Outmaneuver puede gastar Dodge para cancelar crits (b) además de hits. Ataques reales de Stormtroopers (dados forzados a crit/hit) contra Pyke Syndicate Foot Soldiers (Outmaneuver) y Rebel Troopers (control), con 0/1/2 Dodge y el popup `dodge` contestado. 7 comprobaciones: 2 y 1 Dodge cancelan crits de forma gradual y se gastan; el control no cancela crits; ambos siguen cancelando hits. Sin bug. Mutaciones: 2 detectadas (cancelar crits sin ser Outmaneuver; no cancelarlos); 2 equivalentes (cambian solo el orden de opciones del popup `maxD`, no el resultado).
+
+## Oráculo 875 — Unconcerned: Cobertura (`audit/oracle875/unc_oracle.js`)
+FAQ: la unidad con Unconcerned no se beneficia de Cobertura. Ataques reales de Stormtroopers contra Imperial Dark Troopers y Droidekas (Unconcerned) y Stormtroopers (control) con Cover 2 (kwAdd) y Suprimido (+1): los Unconcerned no generan ningún evento `cover`; el control sí (heavy con Cover 2, light al estar Suprimido). 5 comprobaciones, sin bug. Mutación: quitar el Unconcerned del cálculo de Cobertura detectada; quitar `!blast` no se detecta (sin armas Blast en la escena → límite).
+Límite: la parte «no pueden ser Reparadas ni Restauradas» (Repair/Restore) se revisó por lectura (cardfx capTgt/medic, state ~874: bloquea Repair y Restore) pero sin oráculo ejecutable.
