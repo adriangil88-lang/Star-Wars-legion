@@ -986,3 +986,4 @@ cd ../oracle979 && node jink_oracle.js | tail -3
 cd ../oracle980 && node immblast_oracle.js | tail -3
 cd ../oracle981 && node selftarget_oracle.js | tail -3
 cd ../oracle982 && node selfheal_oracle.js | tail -3
+cd ../oracle983 && node backworld_oracle.js | tail -3
