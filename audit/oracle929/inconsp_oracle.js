@@ -1,0 +1,21 @@
+// ORÁCULO 929: Inconspicuous (FAQ): «While a unit with the Inconspicuous keyword has 1 or more Suppression tokens, attacking enemy units must target another unit, if able.» R2-D2 (#57, Inconspicuous) como objetivo; atacante Stormtroopers (#103).
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const R2=57,RT=47,ST=103,ST_N=D.units[103].nmini>1?1:0;
+const run=(o)=>{const S=E.newGame(D,[{faction:'Empire',units:[{id:ST,upgrades:[220]}],hand:[]},{faction:'Rebel',units:[{id:R2}].concat(o.other===false?[]:[{id:RT}]),hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const X=S.players[0].units[0],Z=S.players[1].units;S.units[X].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10;m.dead=false;m.ang=Math.PI/2});
+ S.units[Z[0]].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=20;m.dead=false});if(Z[1])S.units[Z[1]].minis.forEach((m,i)=>{m.x=34+i*1.2;m.y=o.oy||20;m.dead=false});
+ S.units[Z[0]].tokens.suppression=o.sup||0;if(o.kwAdd)S.units[Z[0]].kwAdd=o.kwAdd.slice();
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Corps',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};
+ const tgt=o.tgt===1?Z[1]:Z[0];let ch=S.units[X].minis.map((m,i)=>({mini:i,weapon:i===S.units[X].minis.length-1?2:1}));if(o.both)ch=ch.slice(0,-1);const a={t:'attack',p:0,uid:X,target:tgt,choices:ch};if(o.both)a.extra=[{target:Z[1],choices:[{mini:S.units[X].minis.length-1,weapon:2}]}];if(o.dead)S.units[Z[1]].defeated=true;
+ let r=E.apply(D,S,a);let g=0;while(!r.error&&r.state&&r.state.pend&&r.state.pend.length&&g++<60){const pd=r.state.pend[0];r=E.apply(D,r.state,{t:'decide',p:pd.p,choice:pd.opts&&pd.opts[0]})}return r.error||null};
+const a=run({sup:1});chk('Inconspicuous Suprimida con otra unidad atacable: atacarla se rechaza (err '+a+')',!!a&&/Inconspicuous/.test(a));tick('block');
+const b=run({sup:0});chk('Inconspicuous sin Supresión: se puede atacar (err '+b+')',!b);tick('nosup');
+const c=run({sup:1,other:false});chk('Inconspicuous Suprimida pero sin otra unidad atacable: se puede atacar (err '+c+')',!c);tick('alone');
+const d=run({sup:1,oy:200});chk('Inconspicuous Suprimida y la otra unidad fuera de alcance: se puede atacar (err '+d+')',!d);tick('far');
+const e=run({sup:1,tgt:1});chk('atacar a la otra unidad con R2-D2 Suprimida es válido (err '+e+')',!e);tick('other');
+const f=run({sup:2});chk('con 2 fichas de Supresión sigue aplicándose (err '+f+')',!!f&&/Inconspicuous/.test(f));tick('sup2');
+const g=run({sup:1,both:true});chk('R2-D2 Suprimida atacada junto con la otra unidad (segunda reserva): permitido (err '+g+')',!g);tick('both');
+const h=run({sup:1,dead:true});chk('la otra unidad derrotada no cuenta como alternativa: se puede atacar a R2-D2 (err '+h+')',!h);tick('dead');
+console.log('ORÁCULO 929 (Inconspicuous) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');
