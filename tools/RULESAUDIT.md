@@ -3710,3 +3710,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 808 (Repair/Treat X: Capacity Y)
 - `audit/oracle808/cap_oracle.js` (50 comprobaciones, 12 fuentes: 9 mejoras + R2-D2 + Geonosian Warriors): cada fuente se registra en u.caps con kind/X/Y correctos, la acción está disponible con un objetivo herido, su coste coincide con el texto («[free action]» = 0, «(action)» = 1), no se repite dentro de la misma activación y se puede usar exactamente Y veces en total (FAQ: Y = máximo de Heridas sobre la carta).
 - Sin bug. Mutaciones 3/4 (la de «cap+1» en ucardActions es equivalente: el segundo filtro `x.used<x.cap` de doUcard la neutraliza). Límite: LOS/rango 1 no ejercidos; Unconcerned cubierto en el oráculo 797.
+
+## Oráculo 809 (Repair/Treat: tipos de objetivo y Range 1)
+- `audit/oracle809/captype_oracle.js` (94 comprobaciones): Repair sólo a aliados Droid Trooper o Vehicle, Treat sólo a aliados Trooper no Droid, a Range 1 (cerca sí / lejos no), para todos los tipos de unidad de Rebeldes, Imperio y República (6 fuentes).
+- Sin bug. Mutaciones 3/3. Límite: LOS sin terreno no ejercida.
