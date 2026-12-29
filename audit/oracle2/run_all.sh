@@ -823,3 +823,4 @@ cd ../oracle815 && node restr_oracle.js | tail -3
 cd ../oracle816 && node spd_oracle.js | tail -3
 cd ../oracle817 && node spd2_oracle.js | tail -3
 cd ../oracle818 && node spur_oracle.js | tail -3
+cd ../oracle819 && node jump_oracle.js | tail -3
