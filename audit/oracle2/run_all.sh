@@ -848,3 +848,4 @@ cd ../oracle840 && node tacstrike_oracle.js | tail -3
 cd ../oracle841 && node wld_oracle.js | tail -3
 cd ../oracle842 && node bid_oracle.js | tail -3
 cd ../oracle843 && node lead_oracle.js | tail -3
+cd ../oracle844 && node round_oracle.js | tail -3
