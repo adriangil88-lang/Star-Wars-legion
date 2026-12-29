@@ -3718,3 +3718,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 810 («loses X» de mejoras y cambios de Afiliación)
 - `audit/oracle810/loses_oracle.js` (11 comprobaciones): las 7 mejoras permanentes que hacen perder AI total/parcial (Lok Durd, T-Series Tactical Droid y Pilot, Asajj Ventress, General Grievous, Kraken) o Self-Preservation (Shaak Ti) dejan ukw sin esos keywords (y conservan el resto de AI); Pyke Syndicate Crew y Black Sun Crew cambian la Afiliación de Raiders a Pyke Syndicate / Black Sun.
 - Sin bug. Mutaciones 3/4 (la 4ª, quitar el filtro «Affiliation» de kwLost, es equivalente: añade un texto inerte). Límite: B1 Security Droid («AI: Attack until the end of its Activation») es una opción de cardfx probada indirectamente (kwLostAct).
+
+## Oráculo 811 («Add N X miniature(s)», Noncombatant, Sidearm)
+- `audit/oracle811/minis_oracle.js` (568 comprobaciones, 189 mejoras): cada mejora que añade miniaturas deja exactamente N minis con `up` = esa mejora, marca Noncombatant sólo si el texto lo dice y copia «Sidearm: …» a las miniaturas añadidas (también cuando el Leader intercambia el índice 0).
+- Sin bug. Mutaciones 3/3. Límite: 4 mejoras de War Grove (Wookiee) no probadas por requerir Battleforce para ser legales.
