@@ -928,3 +928,4 @@ cd ../oracle920 && node conc_oracle.js | tail -3
 cd ../oracle921 && node htd_oracle.js | tail -3
 cd ../oracle922 && node backup_oracle.js | tail -3
 cd ../oracle923 && node kwcov_oracle.js | tail -3
+cd ../oracle924 && node wkw_oracle.js | tail -3

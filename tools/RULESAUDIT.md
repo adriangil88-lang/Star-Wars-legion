@@ -4204,3 +4204,6 @@ Límite: sin datos con Regenerate no se observa en partidas reales; no se prueba
 - SIN VIOLACIONES; MUT=a (MOD 2..4) detecta; mutaciones del motor `some→solo primer arco` y `some→every` detectadas.
 - Nota: `js/rules.test.js` tiene 25 FALLOS previos (mismos con y sin este cambio; test antiguo fuera de la lista habitual), sin relación.
 - Total de bugs reales: 197.
+
+## Oráculo 924 (keywords de arma: formato y referencia en el motor)
+`audit/oracle924/wkw_oracle.js` (60 comprobaciones): las 30 palabras clave base de armas (unidades y mejoras) están en la lista conocida y el motor las referencia; «Rear» suelto solo aparece en «Fixed: Front, Rear». SIN VIOLACIONES; MUT=a (MOD 2..4) detecta. Sin bug (total 197). Límite: comprueba presencia en el código, no el comportamiento (lo cubren los oráculos por keyword).

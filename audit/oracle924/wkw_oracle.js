@@ -1,0 +1,10 @@
+// ORÁCULO 924: cada palabra clave de ARMA (unidades y mejoras) pertenece a la lista conocida del reglamento/FAQ y el motor la referencia (js/*.js). Detecta formatos nuevos o mal troceados (como «Fixed: Front, Rear» → «Rear», bug 197).
+const R='/home/claude/star-wars-legion/',fs=require('fs');const D=require(R+'data/data.json');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const KNOWN=new Set(['High Velocity','Long Shot','Fixed','Impact','Lethal','Versatile','Overrun','Pierce','Ram','Primitive','Blast','Suppressive','Overwhelm','Critical','Cumbersome','Immobilize','Assault','Scatter','Immune','Ion','Poison','Beam','Spray','Anti-Personnel','Sniper Team','Tow Cable','Cycle','Anti-Materiel','Sidearm','Rear']);
+const src=['attack','state','cardfx','cardcmd','ai','army','mission','rules'].map(f=>{try{return fs.readFileSync(R+'js/'+f+'.js','utf8')}catch(e){return ''}}).join('\n');
+const seen=new Map();const add=(k,w)=>{k=String(k).trim();if(!k)return;const b=k.replace(/:.*$/,'').replace(/\s+\d+$/,'').trim();if(!seen.has(b))seen.set(b,w)};
+D.units.forEach(u=>{if(u.dup_of)return;(u.weapons||[]).forEach(w=>(w.kw||[]).forEach(k=>add(k,'unidad '+u.name)))});D.upgrades.forEach(u=>(u.weapons||[]).forEach(w=>String(w[3]||'').split(',').forEach(k=>add(k,'mejora '+u.name))));
+for(const [b,w] of seen){tick('kw');chk('keyword de arma «'+b+'» ('+w+') es conocida',KNOWN.has(b));if(b!=='Rear')chk('keyword de arma «'+b+'» está referenciada en el motor',src.includes(b));}
+chk('«Rear» suelto solo aparece tras «Fixed: Front» (arco múltiple) y el motor lo lee',D.upgrades.every(u=>(u.weapons||[]).every(w=>!/(^|, )Rear(,|$)/.test(String(w[3]||''))||/Fixed: Front, Rear/.test(String(w[3])))));
+console.log('ORÁCULO 924 (keywords de arma) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');
