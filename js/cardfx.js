@@ -361,7 +361,21 @@ function resolve(D,S,X,pd,ans,ev){
  const eff=effects[pd.eff];if(!eff)return {error:'efecto desconocido '+pd.eff};
  eff(D,S,X,pd,ans,ev);
  if(pd.k==='place'&&pd.uid&&!ans.skip&&S.units[pd.uid]&&CCx().baneMove)CCx().baneMove(D,S,X,pd.uid,null,ev);return {}}
+
+/* Restore (reglamento «RESTORE»): el JUGADOR elige la miniatura derrotada esta Ronda (si difieren) y la coloca en Cohesión con el líder; recibe Wound tokens = umbral − 1 */
+function restErr(D,S,V,mi,x,y){const li=V.minis.findIndex(q=>!q.dead);if(li<0)return 'unidad sin líder';const key=Geo.baseKey(D.units[V.def]),L=V.minis[li];const sh=Geo.baseShape(key,x,y,L.ang||0);if(!Geo.inField(sh,S.format))return 'fuera del campo';
+ if(!(Geo.cohFull(D,V)?Geo.withinRange(Geo.baseShape(key,L.x,L.y,L.ang||0),sh,1):Geo.withinHalf(Geo.baseShape(key,L.x,L.y,L.ang||0),sh)))return 'debe quedar en Cohesión con el líder';
+ for(const id in S.units){const O=S.units[id];if(O.defeated||!O.deployed)continue;const ok=Geo.baseKey(D.units[O.def]);for(let j=0;j<O.minis.length;j++){const q=O.minis[j];if(q.dead||q.x===null||q.x===undefined||(id===undefined))continue;if(Geo.overlap(sh,Geo.baseShape(ok,q.x,q.y,q.ang)))return 'solapa otra miniatura'}}return null}
+function restCands(D,S,V,mi){const li=V.minis.findIndex(q=>!q.dead),L=V.minis[li],m=V.minis[mi],key=Geo.baseKey(D.units[V.def]);const R=(Geo.baseShape(key,0,0,0).r||1)*2+0.1;const t=[];if(m.x!==null&&m.x!==undefined)t.push([m.x,m.y]);for(let ring=1;ring<=2;ring++)for(let k=0;k<12;k++)t.push([L.x+Math.cos(k*Math.PI/6)*R*ring,L.y+Math.sin(k*Math.PI/6)*R*ring]);return t.filter(([x,y])=>!restErr(D,S,V,mi,x,y))}
+function restPlaceAsk(D,S,p,uid,mi,left,name,rs,ev,nw){const V=S.units[uid];const c=restCands(D,S,V,mi);if(!c.length){ev.push({t:'upfx',unit:uid,up:name,txt:'no hay hueco válido en Cohesión: restaura '+rs+' miniatura(s)'});return}
+ push(S,{k:'place',p,eff:'restPlace',uid,r:0,optional:false,c:{},data:{mi,left,name,rs,nw,cand:c[0],txt:(name||'Restore')+': coloca la miniatura restaurada en Cohesión con el líder (recibirá Heridas = umbral − 1)'}})}
+function restNext(D,S,p,uid,left,name,rs,ev,nw){const V=S.units[uid];if(!V||V.defeated||left<=0){if(V)ev.push({t:'upfx',unit:uid,up:name,txt:'restaura '+rs+' miniatura(s)'});return}
+ const el=[];V.minis.forEach((m,i)=>{if(m.dead&&(nw||!m.old))el.push(i)});if(!el.length){ev.push({t:'upfx',unit:uid,up:name,txt:'restaura '+rs+' miniatura(s)'});return}
+ const kinds=new Set(el.map(i=>(V.minis[i].up||0)+'/'+(V.minis[i].wt||0)));
+ if(el.length>1&&kinds.size>1){push(S,{k:'choice',p,eff:'restPick',opts:el.map(String),data:{uid,left,name,rs,nw,optl:Object.fromEntries(el.map(i=>[String(i),'Miniatura '+(i+1)+(V.minis[i].up!==undefined&&V.minis[i].up!==null?' (con mejora)':'')])),txt:(name||'Restore')+': elige la miniatura derrotada esta Ronda que restauras'}});return}
+ restPlaceAsk(D,S,p,uid,el[0],left,name,rs,ev,nw)}
 function placeCheck(D,S,X,pd,ans){const x=ans.x,y=ans.y;if(typeof x!=='number'||typeof y!=='number')return 'posición';
+ if(pd.eff==='restPlace')return restErr(D,S,S.units[pd.uid],pd.data.mi,x,y);
  if(pd.eff==='calHerdPlace'){const [W,H]=Geo.FIELD[S.format];if(x<0||y<0||x>W||y>H)return 'fuera del campo';if(Math.hypot(x-pd.data.ox,y-pd.data.oy)>6+1e-6)return 'debe quedar a Range 1 de su posición actual';return null}
  if(pd.eff==='calPlace'){const [W,H]=Geo.FIELD[S.format];const CL=(typeof require!=='undefined')?require('./calamity.js'):root.Calamity;return CL.placeErr(S,x,y,W,H)}
  if(pd.eff==='trenchPlace'){const [W,H]=Geo.FIELD[S.format];if(x<.5||y<.5||x>W-.5||y>H-.5)return 'fuera del campo';if(S.mission&&!Mission.inAllied(S,pd.p,x,y))return 'fuera del Territorio aliado';return null}
@@ -726,11 +740,9 @@ const effects={
   if(ans.choice==='heal'){let n=d.x,rm=0; /* Repair X y Treat X: quitan en total hasta X fichas (glosario p.66-67) */const pk=ans.pk!==undefined?ans.pk:null;if(pk!==null&&!d.noPoison){const q=Math.min(pk,V.tokens.poison||0,n);V.tokens.poison-=q;n-=q;rm+=q}for(const m of V.minis){if(m.dead)continue;while(n>0&&m.wounds>0){m.wounds--;n--;rm++}}
    if(d.kind==='Repair'){while(n>0&&V.tokens.ion>0){V.tokens.ion--;n--;rm++}while(n>0&&V.tokens.vdmg>0){V.tokens.vdmg--;n--;rm++}}else if(!d.noPoison)while(n>0&&V.tokens.poison>0){V.tokens.poison--;n--;rm++}
    ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'quita '+rm+' ficha(s)'})}
-  else{let n=d.x,rs=0;const li=V.minis.findIndex(m=>!m.dead),L=V.minis[li],key=Geo.baseKey(D.units[V.def]);const occ=()=>{const o=[];for(const id in S.units){const O=S.units[id];if(O.defeated||!O.deployed)continue;O.minis.forEach(mm=>{if(!mm.dead)o.push(Geo.baseShape(Geo.baseKey(D.units[O.def]),mm.x,mm.y,mm.ang))})}return o};
-   for(const m of V.minis){if(n<=0)break;if(!m.dead||m.old)continue;const R=(Geo.baseShape(key,0,0,0).r||1)*2+0.1;let placed=false;const tries=[[m.x,m.y]];for(let ring=1;ring<=2;ring++)for(let k=0;k<12;k++)tries.push([L.x+Math.cos(k*Math.PI/6)*R*ring,L.y+Math.sin(k*Math.PI/6)*R*ring]);
-    for(const [x,y] of tries){if(x===null||x===undefined)continue;const sh=Geo.baseShape(key,x,y,L.ang||0);if(!Geo.inField(sh,S.format))continue;if(!(Geo.cohFull(D,V)?Geo.withinRange(Geo.baseShape(key,L.x,L.y,L.ang||0),sh,1):Geo.withinHalf(Geo.baseShape(key,L.x,L.y,L.ang||0),sh)))continue;if(occ().some(o=>Geo.overlap(sh,o)))continue;m.dead=false;m.x=x;m.y=y;m.ang=L.ang||0;m.wounds=Math.max(0,(m.wt||w)-1);placed=true;break}
-    if(placed){n--;rs++}}
-   ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'restaura '+rs+' miniatura(s)'})}},
+  else{restNext(D,S,pd.p,d.uid,d.x,d.name,0,ev,d.nw)}},
+ restPick:(D,S,X,pd,ans,ev)=>{const d=pd.data;restPlaceAsk(D,S,pd.p,d.uid,+ans.choice,d.left,d.name,d.rs,ev,d.nw)},
+ restPlace:(D,S,X,pd,ans,ev)=>{const d=pd.data,V=S.units[pd.uid];if(!V||V.defeated)return;const m=V.minis[d.mi];let rs=d.rs;if(!ans.skip&&m&&m.dead){const li=V.minis.findIndex(q=>!q.dead),L=V.minis[li];m.dead=false;m.x=ans.x;m.y=ans.y;m.ang=L.ang||0;m.wounds=d.nw?0:Math.max(0,(m.wt||(D.units[V.def].w||1))-1);rs++}restNext(D,S,pd.p,pd.uid,d.left-1,d.name,rs,ev,d.nw)},
  upAct:(D,S,X,pd,ans,ev)=>{const nm=pd.data.name,ef=pd.data.ef;for(const id of ans.uids||[]){const V=S.units[id];if(!V||V.defeated)continue;
    if(ef==='overclock'){push(S,{k:'place',p:V.owner,eff:'ocMove',uid:id,r:0,optional:true,c:{},data:{speed:2,name:nm,from:pd.data.uid}});ev.push({t:'upfx',unit:id,up:nm,txt:'hará un Move de Velocidad 2 y ganará 1 Inmovilización'})}
    else if(ef==='immob2'){V.tokens.immobilize=(V.tokens.immobilize||0)+2;ev.push({t:'upfx',unit:id,up:nm,txt:'gana 2 Inmovilización'})}
@@ -815,7 +827,7 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
  if(pd.k==='choice'&&pd.eff==='flawPlay')return {choice:'play'};
  if(pd.k==='choice'&&pd.eff==='bnRes')return {choice:'ok'};
  if(pd.k==='choice'&&pd.eff==='upActOpt'&&pd.opts.includes('w1'))return {choice:'skip'};
- if(pd.k==='choice'&&(pd.eff==='capPk'||pd.eff==='capRp'))return {choice:pd.opts[0]};
+ if(pd.k==='choice'&&(pd.eff==='capPk'||pd.eff==='capRp'||pd.eff==='restPick'))return {choice:pd.opts[0]};
  if(pd.k==='choice'&&pd.eff==='kiN')return {choice:pd.opts[0]};
  if(pd.k==='choice'&&pd.eff==='limN')return {choice:pd.opts[0]};
  if(pd.k==='choice'&&pd.eff==='bokatanN')return {choice:pd.opts[pd.opts.length-1]};
@@ -827,6 +839,7 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
  if(pd.k==='choice'&&pd.eff==='standby')return {choice:pd.opts.includes('attack')?'attack':'skip'};
  if(pd.k==='choice'){const o=pd.opts.filter(x=>x!=='skip');return {choice:(r()<0.7&&o.length)?pickR(r,o):pd.opts[pd.opts.length-1]}}
  if(pd.k==='place'){
+  if(pd.eff==='restPlace'){return {x:pd.data.cand[0],y:pd.data.cand[1]}}
   if(pd.eff==='chgPlace'){return CCx().chgPick(D,S,r,pd)||{skip:true}}
   if(pd.eff==='vmPlace'){const u=S.units[pd.uid],L=u&&u.minis.find(m=>!m.dead&&m.x!=null);if(!L)return {skip:true};for(let k=0;k<100;k++){const a=r()*6.2832,d=Math.sqrt(r())*3,q={x:Math.round((L.x+Math.cos(a)*d)*2)/2,y:Math.round((L.y+Math.sin(a)*d)*2)/2};if(!placeCheck(D,S,X,pd,q))return q}return {x:L.x,y:L.y}}
   if(pd.eff==='bnPlace'){return CCx().bnPick(D,S,r,pd)||{skip:true}}
