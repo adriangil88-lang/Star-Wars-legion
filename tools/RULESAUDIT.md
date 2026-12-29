@@ -3590,3 +3590,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - Sin bugs nuevos. Es un oráculo de cobertura (no detecta efectos mal implementados con el nombre presente).
 - **Límite registrado**: las 24 cartas de batalla de modo **Blitz** (8 despliegues, 8 objetivos, 8 condiciones) NO están implementadas — Blitz no es un formato del motor (`Geo.FIELD` = standard, skirmish, recon). Se excluyen expresamente en el oráculo.
 - Revisado sin diferencias: Vader's Might (Range 1, Trooper no Vehículo, colocación ½/Height 1, dados blancos de defensa por miniatura si es enemiga), The Best of Us, Objective Complete!.
+
+## Oráculo 786 (Unstable Astromech: 3 dados negros)
+- `audit/oracle786/astro_oracle.js` (516 comprobaciones): las 512 combinaciones de 3 caras del dado negro de ataque (1 crítico, 3 impactos, 1 surge, 3 blancos) → 1 Herida por impacto o crítico, ninguna por surge/blanco.
+- Sin bugs. Mutaciones 3/4 (cambiar un impacto por crítico es equivalente: ambos hieren). Lectura sin diferencias: Cold Blooded (retirar hasta 2 fichas de Herida), Personal Combat Shield (voltear 1 Escudo inactivo en la Fase Final si no se volteó ninguno activo), Defend in Depth, Focused on the Kill.
+- Límite: la lista de ataques de Unstable Astromech se corta en 6 objetivos enemigos candidatos (`opts.length>=6`) sin comprobar que el jugador no podría elegir otros; y «Recharge 1» (keyword) se aplica en la acción Recover (recoverFx), no en la Fase Final.
