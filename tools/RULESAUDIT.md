@@ -3746,3 +3746,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 817 (Velocidad permanente: Din's Jetpack e Imperial TIE Pilot)
 - `audit/oracle817/spd2_oracle.js` (8 comprobaciones, mismo sondeo de movimiento que 816): Din Djarin 2 → 3 con Din's Jetpack; WLO-5 Speeder Tank 1 → 2 y LAAT/LE 2 → 3 con Imperial TIE Pilot; sin mejora no hay aumento.
 - Sin bug. Mutaciones del motor 3/3 (regex «by 1» de ambas mejoras y speedOf sin speedAdd); `MUT=a` 2 violaciones. Límites: Burst of Speed y Spur no ejercidos; la acción Jump 2 del Jetpack no comprobada aquí.
+
+## Oráculo 818 (Spur e Immobilize)
+- `audit/oracle818/spur_oracle.js` (35 comprobaciones; Range Troopers, Han Solo, Luke, Dewback Rider): Velocidad máxima aceptada con 0/1/2 fichas de Immobilize y con/sin Spur (FAQ: primero los aumentos, luego las reducciones; Velocidad 0 = sin Move), Spur añade exactamente 1 Supresión, sin Spur no, unidad sin Spur lo rechaza.
+- Sin bug. Mutaciones 3/4 detectadas (Supresión ×2, Velocidad 0 permitida con Spur, `MUT=a` 11 violaciones). Documentado como equivalente en los datos: el tope 3 de Spur y el orden «sumar antes de restar» solo se distinguen con Velocidad base 3 y Spur, y ninguna unidad la tiene.
