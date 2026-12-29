@@ -4194,3 +4194,6 @@ Límite: sin datos con Regenerate no se observa en partidas reales; no se prueba
 - **Treat X: Capacity Y**: el PDF oficial (p.66) está truncado tras «Remove a total of up to X Wound»; la continuación se toma por analogía con Repair X: Capacity Y (p.65). LÍMITE de fuente.
 - **Blitz** (24 cartas de batalla): ninguna fuente con texto ni imágenes accesibles; sigue SIN implementar (bloqueado por falta de fuente).
 - **Portable Scanner / Electrobinoculars** (B1 sin ranura Gear): solo se concede UNA ranura Gear extra (`extra['_Gear']`); decisión previa del motor, sin cambio.
+
+## Oráculo 922 (Backup, p.31)
+`audit/oracle922/backup_oracle.js` (9 comprobaciones, ataques reales con dados forzados): defensor Trooper Commander/Operative (Jyn Erso) con Corps Trooper aliado a media distancia y LOS cancela hasta 2 impactos (1 si solo hay 1); sin proveedor, proveedor Suprimido (≥ Courage), proveedor fuera de media distancia, líder atacante a Range ≤2 y defensor Corps → no hay Backup. SIN VIOLACIONES; MUT=a (MOD 2..4) detecta; mutaciones del motor detectadas: cancela 1 en vez de 2, Range 2, rango Corps admitido, Supresión `>` en vez de `>=`, media distancia. Sin bug de motor (total sigue en 196). Límites: Retinue/Entourage/Strike Team Leader y Tarkin/Vader las cubren oráculos 484, 733, 865; LOS bloqueada por terreno no probada aquí.
