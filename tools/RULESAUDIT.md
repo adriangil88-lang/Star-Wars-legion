@@ -3692,3 +3692,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 804 (cobertura de keywords y acciones concedidas por mejoras)
 - `audit/oracle804/kwcov_oracle.js` (144 comprobaciones): los 135 keywords base distintos de data.json tienen soporte textual en js/ (falso positivo: «We're Not Regs» se busca con `.` en el regex); y las 7 mejoras que conceden «[card action] X» (Guidance, Observe, Strategize, Bolster, Quick Thinking, Take Cover, Spotter) dan la acción a la unidad equipada.
 - Sin bug. Mutación del motor detectada. Límite: el soporte por nombre es una cobertura débil (no prueba la semántica); Jump/Repair/Treat concedidos por mejoras no ejercidos aquí.
+
+## Oráculo 805 (ranuras concedidas por mejoras, army.js)
+- `audit/oracle805/slots_oracle.js` (49 comprobaciones, 24 mejoras): para cada mejora que concede «gains 1 X upgrade slot/icon» el validador admite exactamente una mejora X más (descontando la propia carta si es del mismo tipo) y no dos.
+- Sin bug (falsos positivos del oráculo: la carta que se equipa ocupa su propia ranura; Imperial Probe Droid concede otra ranura Heavy Weapon). Mutaciones 2/2. Revisado también el filtro KWOK de state.js para keywords concedidos por mejoras: todos los items «This unit gains …» que no pasan KWOK son ranuras, fichas, Cache, Surge, Repair/Treat o acciones temporales con soporte propio por nombre.
+- Límite: sólo 24 de ~35 mejoras con ranuras probadas (el resto sin suficientes cartas compatibles); ranuras condicionales «If this unit is a Corps unit» omitidas.
