@@ -920,3 +920,4 @@ cd ../oracle912 && node lethal_oracle.js | tail -3
 cd ../oracle913 && node impact_oracle.js | tail -3
 cd ../oracle914 && node wp_oracle.js | tail -3
 cd ../oracle915 && node prim_oracle.js | tail -3
+cd ../oracle916 && node duel_oracle.js | tail -3
