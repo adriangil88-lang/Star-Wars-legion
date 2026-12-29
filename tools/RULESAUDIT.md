@@ -3688,3 +3688,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 803 (cobertura de acciones de carta por keyword)
 - `audit/oracle803/kwact_oracle.js` (35 comprobaciones, 33 unidades): toda unidad con keyword de acción de carta (Spotter, Take Cover, Bolster, Strategize, Calculate Odds, Observe, Quick Thinking, Master Storyteller, Guidance, Pulling the Strings, Distract; «(action)», «(free action)») tiene esa acción disponible en el motor.
 - Sin bug (tras el bug 173). Mutaciones 3/3. Límite: Jump/Repair/Self-Destruct no incluidos (otras rutas).
+
+## Oráculo 804 (cobertura de keywords y acciones concedidas por mejoras)
+- `audit/oracle804/kwcov_oracle.js` (144 comprobaciones): los 135 keywords base distintos de data.json tienen soporte textual en js/ (falso positivo: «We're Not Regs» se busca con `.` en el regex); y las 7 mejoras que conceden «[card action] X» (Guidance, Observe, Strategize, Bolster, Quick Thinking, Take Cover, Spotter) dan la acción a la unidad equipada.
+- Sin bug. Mutación del motor detectada. Límite: el soporte por nombre es una cobertura débil (no prueba la semántica); Jump/Repair/Treat concedidos por mejoras no ejercidos aquí.
