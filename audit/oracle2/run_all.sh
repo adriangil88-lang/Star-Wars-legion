@@ -762,3 +762,4 @@ cd ../oracle753 && node move_oracle.js | tail -3
 cd ../oracle754 && node coh_oracle.js | tail -3
 cd ../oracle755 && node engaged_oracle.js | tail -3
 cd ../oracle756 && node terrain_oracle.js | tail -3
+cd ../oracle757 && node jump_oracle.js | tail -3
