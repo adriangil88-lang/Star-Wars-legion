@@ -1,0 +1,30 @@
+// ORÁCULO 947: Determine Cover (p.33), Cover X y Sharpshooter X (glosario), Suppressed mejora Cobertura +1 (p.34), valor máx. 2 antes de reducir, mejoras antes que reducciones (p.12). Terreno de área real sobre el defensor; evento 'cover' del ataque real.
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),Dice=require(J+'dice.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+Dice.rollDie=(r,k,c)=>({color:c,face:k==='atk'?'hit':'blank'});Dice.rollPool=(r,k,cs)=>cs.map(c=>Dice.rollDie(r,k,c));
+const ST=103,CMD=1,X34=25,LEIA=42;
+const W={103:1,1:1,42:1,25:0};
+const go=(atk,afac,def,dfac,cover,sup,w)=>{const S=E.newGame(D,[{faction:afac,units:[{id:atk}],hand:[]},{faction:dfac,units:[{id:def}],hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const X=S.players[0].units[0],Z=S.players[1].units[0];S.units[X].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10;m.ang=Math.PI/2;m.dead=false});S.units[Z].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=14;m.ang=-Math.PI/2;m.dead=false});
+ S.terrain=cover?[{id:'a',poly:[[20,12],[50,12],[50,17],[20,17]],h:0,type:'area',cover:cover,blocks:false}]:[];if(sup)S.units[Z].tokens.suppression=sup;
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Corps',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};
+ let r=E.apply(D,S,{t:'attack',p:0,uid:X,target:Z,choices:[{mini:0,weapon:W[atk]}]});let g=0,AE=(r.events||[]).slice();while(!r.error&&r.state&&r.state.pend&&r.state.pend.length&&g++<40){const pd=r.state.pend[0];if(process.env.DBG)console.log('pend',pd.data&&pd.data.kind);r=E.apply(D,r.state,{t:'decide',p:pd.p,choice:pd.opts[0]});AE=AE.concat(r.events||[])}
+ if(r.error)return {err:r.error};if(process.env.DBG)console.log(JSON.stringify([...new Set((r.events||[]).concat(r.state.log||[]).map(e=>e&&(e.t||typeof e)))]), r.state.log.length);const ev=AE.filter(e=>e&&e.t==='cover');return {err:null,cv:ev.length?ev[ev.length-1].cover:'(sin evento)'}};
+const T=(m,a,exp)=>{chk(m+' (obtenido '+a.cv+', err '+a.err+')',!a.err&&a.cv===exp)};
+let a;
+a=go(ST,'Empire',ST,'Empire',null,0);T('sin terreno: sin Cobertura',a,'none');tick('none');
+a=go(ST,'Empire',ST,'Empire','light',0);T('terreno ligero sobre el defensor: Cobertura ligera',a,'light');tick('light');
+a=go(ST,'Empire',ST,'Empire','heavy',0);T('terreno pesado sobre el defensor: Cobertura pesada',a,'heavy');tick('heavy');
+a=go(ST,'Empire',ST,'Empire',null,2);T('Suppressed (Supresión ≥ Valor) sin terreno: mejora a ligera',a,'light');tick('supNone');
+a=go(ST,'Empire',ST,'Empire','light',2);T('Suppressed + ligera: pesada',a,'heavy');tick('supLight');
+a=go(ST,'Empire',ST,'Empire','heavy',2);T('Suppressed + pesada: sigue pesada (máx. 2)',a,'heavy');tick('supHeavy');
+chk('Valor de Stormtroopers = 1 (datos)',D.units[ST].courage===1);a=go(ST,'Empire',ST,'Empire',null,1);T('1 Supresión = Valor 1 de Stormtroopers (datos): Suppressed (igual o mayor) → ligera',a,'light');tick('supBelow');
+a=go(CMD,'Rebel',ST,'Empire','heavy',0);T('Sharpshooter 1 contra Cobertura pesada: la reduce a ligera',a,'light');tick('ss_heavy');
+a=go(CMD,'Rebel',ST,'Empire','light',0);T('Sharpshooter 1 contra Cobertura ligera: sin Cobertura',a,'none');tick('ss_light');
+a=go(CMD,'Rebel',ST,'Empire','heavy',2);T('Sharpshooter 1 contra heavy + Suppressed: mín(2,2+0)=2 −1 = ligera',a,'light');tick('ss_sup');
+a=go(CMD,'Rebel',ST,'Empire',null,2);T('Sharpshooter 1 contra Cobertura solo por Suppressed (ligera): sin Cobertura',a,'none');tick('ss_supOnly');
+a=go(LEIA,'Rebel',ST,'Empire','heavy',0);T('Sharpshooter 2 contra pesada: sin Cobertura',a,'none');tick('ss2');
+a=go(ST,'Empire',X34,'Rebel',null,0);T('Vehículo con Cover 1 (X-34) sin terreno: Cobertura ligera por Cover 1',a,'light');tick('cover1');
+a=go(CMD,'Rebel',X34,'Rebel',null,0);T('Cover 1 contra Sharpshooter 1: se anulan → sin Cobertura',a,'none');tick('cover1_ss');
+console.log('ORÁCULO 947 (Cobertura, Cover X, Sharpshooter X) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');
