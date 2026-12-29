@@ -814,3 +814,4 @@ cd ../oracle806 && node upkw_oracle.js | tail -3
 cd ../oracle807 && node tmpup_oracle.js | tail -3
 cd ../oracle808 && node cap_oracle.js | tail -3
 cd ../oracle809 && node captype_oracle.js | tail -3
+cd ../oracle810 && node loses_oracle.js | tail -3

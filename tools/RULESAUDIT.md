@@ -3714,3 +3714,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 809 (Repair/Treat: tipos de objetivo y Range 1)
 - `audit/oracle809/captype_oracle.js` (94 comprobaciones): Repair sólo a aliados Droid Trooper o Vehicle, Treat sólo a aliados Trooper no Droid, a Range 1 (cerca sí / lejos no), para todos los tipos de unidad de Rebeldes, Imperio y República (6 fuentes).
 - Sin bug. Mutaciones 3/3. Límite: LOS sin terreno no ejercida.
+
+## Oráculo 810 («loses X» de mejoras y cambios de Afiliación)
+- `audit/oracle810/loses_oracle.js` (11 comprobaciones): las 7 mejoras permanentes que hacen perder AI total/parcial (Lok Durd, T-Series Tactical Droid y Pilot, Asajj Ventress, General Grievous, Kraken) o Self-Preservation (Shaak Ti) dejan ukw sin esos keywords (y conservan el resto de AI); Pyke Syndicate Crew y Black Sun Crew cambian la Afiliación de Raiders a Pyke Syndicate / Black Sun.
+- Sin bug. Mutaciones 3/4 (la 4ª, quitar el filtro «Affiliation» de kwLost, es equivalente: añade un texto inerte). Límite: B1 Security Droid («AI: Attack until the end of its Activation») es una opción de cardfx probada indirectamente (kwLostAct).
