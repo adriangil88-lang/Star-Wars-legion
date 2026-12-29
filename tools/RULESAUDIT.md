@@ -4438,3 +4438,8 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 992 — Cad Bane «Divide»: ficha a Range 1 del Territorio enemigo
 - Bug 214: `bnTerrNear` (cardcmd.js) muestreaba una rejilla de puntos de paso 1″ dentro de un círculo de 6,5″ y se saltaba celdas de Territorio enemigo que quedaban a ≤ 6,5″ (1881 posiciones erróneamente permitidas, p. ej. dmin 6,22). Ahora usa la distancia exacta del centro a cada celda enemiga de 3″ (≤ Range 1 + radio de la ficha).
 - `audit/oracle992/bane_div_oracle.js` (7895 comprobaciones; mutaciones de motor detectadas: d=6, d-1, color invertido). `trenchPlace` (224th): la ficha se coloca con el centro en Territorio aliado; el texto de colocación no precisa «completely within»: límite abierto.
+
+## Oráculo 993 — despliegue «aside» obligatorio: omitir solo si no cabe
+- Bug 215: `asideAble` (cardfx.js) buscaba una posición legal en una rejilla de 1,5″ limitada a [3, W-3]×[3, H-3]; con bolsillos legales estrechos o pegados al borde decía «no cabe» y permitía omitir un despliegue obligatorio. Ahora barre 0,25″ hasta el borde del campo (x>1).
+- `audit/oracle993/aside_skip_oracle.js` (114 comprobaciones; layouts de enemigos aleatorios; clasificación independiente robusto/ninguno/resquicio; con el código anterior daba 11 violaciones; mutaciones de motor detectadas: rejilla 1,5″ y rejilla limitada a [3,W-3]).
+- Límite: bolsillos legales más finos que ~0,4″ (resquicios) no se exigen: hay infinitos posibles y el motor los trata por rejilla de 0,25″.
