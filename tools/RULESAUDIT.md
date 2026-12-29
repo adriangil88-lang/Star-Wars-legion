@@ -3660,3 +3660,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - **BUG 170 CORREGIDO**: el motor ignoraba esa frase de la FAQ. Ahora `capTgt`, el ef `medic` (Backworld/Herbal) y `capCands` (state.js: la unidad Unconcerned no es objetivo de Repair y no cuenta como «necesita» por miniaturas derrotadas) lo respetan. sw legion-v811.
 - Mutaciones 3/3 (+`MUT=a`). Límite: la parte `capCands` (lista de acciones disponibles) está cubierta por inspección, no por mutación.
 - Aclaración de reglas: sólo Repair queda bloqueado para curar Heridas (Treat no se aplica a Droid); Restaurar está prohibido con cualquier fuente.
+
+## Oráculo 798 (cobertura FAQ keywords con restricciones → motor)
+- 87 comprobaciones: cada entrada de `data/faq.json` (kw) con restricción (cannot / may not / only once / even if / never / must not / instead / up to) tiene soporte por nombre en `js/` (4 excepciones documentadas en el propio oráculo: Area Weapon, Strafe Move, Smoke Tokens, Compulsory Move).
+- Sin bug. `MUT=a` rompe el 33 % de las comprobaciones y da violaciones.
+- Revisadas a mano (sin diferencias): Jink (se pierde al final de la Activación, state.js:394), High Velocity, Weighed Down, Self-Preservation, We're Not Regs, Lethal/Cumbersome (nombre soportado).
+- **Límite registrado**: la «Lista de erratas de referencia» (FAQ, 17/06/2026) es de puntos de torneo; `data.json` guarda los puntos impresos (partidas no de torneo) con algunas cifras ya ajustadas; no afecta a reglas del motor. Strafe Move (Hover con peana de muescas) no implementado.
