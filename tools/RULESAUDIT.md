@@ -3706,3 +3706,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 807 (mejoras de acción temporales)
 - `audit/oracle807/tmpup_oracle.js` (25 comprobaciones): Force Reflexes (+1 Dodge), Call to Arms (Charge hasta fin de Ronda + 1 Supresión), Ascension Cables (Scale hasta fin de activación), Plo Koon (Agile 2 hasta fin de activación): efecto, carta agotada (no repetible) y caducidad (kwAct vs kwRound; expiración real al acabar la activación / la Ronda).
 - Sin bug. Mutaciones 4/4. Límite: el harness termina la Ronda al acabar la única activación, por lo que la persistencia «hasta fin de Ronda» se comprueba estructuralmente (kwRound) y tras otra acción.
+
+## Oráculo 808 (Repair/Treat X: Capacity Y)
+- `audit/oracle808/cap_oracle.js` (50 comprobaciones, 12 fuentes: 9 mejoras + R2-D2 + Geonosian Warriors): cada fuente se registra en u.caps con kind/X/Y correctos, la acción está disponible con un objetivo herido, su coste coincide con el texto («[free action]» = 0, «(action)» = 1), no se repite dentro de la misma activación y se puede usar exactamente Y veces en total (FAQ: Y = máximo de Heridas sobre la carta).
+- Sin bug. Mutaciones 3/4 (la de «cap+1» en ucardActions es equivalente: el segundo filtro `x.used<x.cap` de doUcard la neutraliza). Límite: LOS/rango 1 no ejercidos; Unconcerned cubierto en el oráculo 797.
