@@ -852,3 +852,4 @@ cd ../oracle844 && node round_oracle.js | tail -3
 cd ../oracle845 && node endact_oracle.js | tail -3
 cd ../oracle846 && node kwact_oracle.js | tail -3
 cd ../oracle847 && node fr_oracle.js | tail -3
+cd ../oracle848 && node upact_oracle.js | tail -3
