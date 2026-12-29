@@ -3578,3 +3578,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - **BUG 160 CORREGIDO**: con varias mejoras Programming agotadas el motor enderezaba siempre la primera de la lista (`[0]`), sin dejar elegir al jugador (norma del usuario: la libertad de elección la tiene el jugador). Ahora `state.js` empuja la decisión `tmReady` (nueva en `cardfx.js`) cuando hay ≥2.
 - Mutaciones 5/5 (MUT=a, sin decisión, enderezar siempre al haber ≥1, quitar la carta, enderezar todas).
 - Límite: Battlemind y Helping Hand («at the end of this unit's Activation, ready this card») siguen siendo automáticos (sólo una carta, sin elección).
+
+## Oráculo 784 (mejoras que se enderezan en la Fase Final)
+- `audit/oracle784/endready_oracle.js` (210 comprobaciones): recorre `D.upgrades` buscando toda mejora cuyo texto diga «ready this card» al inicio / durante la Fase Final (Veteran Clone Pilot, Protector, Adaptive Combat Network, Imperial Probe Droid) y comprueba que tras pasar a la Fase Final y completarla queda enderezada.
+- **BUG 161 CORREGIDO**: Adaptive Combat Network («At the start of the End Phase, ready this card») e Imperial Probe Droid («At the start of each End Phase, ready this card») nunca se enderezaban: sólo estaban programadas Veteran Clone Pilot y Protector. Ahora se enderezan al inicio de la Fase Final junto con el resto de efectos de inicio (`endPhase`, state.js).
+- Mutaciones 5/5 (MUT=a, quitar ambas, quitar sólo Probe, quitar VCP, no borrar el agotado).
+- Límite: sigue pendiente de decisión del usuario el enderezado genérico de otras cartas agotadas; este oráculo sólo cubre las que lo dicen expresamente. Si la miniatura añadida por la mejora (p. ej. Probe Droid) fue derrotada, `upHas` la desactiva y no se endereza (no probado aquí).
