@@ -963,3 +963,4 @@ cd ../oracle956 && node sniper_oracle.js | tail -3
 cd ../oracle957 && node wheel_oracle.js | tail -3
 cd ../oracle958 && node juyo_oracle.js | tail -3
 cd ../oracle959 && node juyo_sup_oracle.js | tail -3
+cd ../oracle960 && node juyo_ion_oracle.js | tail -3
