@@ -957,3 +957,4 @@ cd ../oracle950 && node shield_dfa_oracle.js | tail -3
 cd ../oracle951 && node versatile_oracle.js | tail -3
 cd ../oracle952 && node withdraw_oracle.js | tail -3
 cd ../oracle953 && node immob_free_oracle.js | tail -3
+cd ../oracle954 && node spur_jump_oracle.js | tail -3
