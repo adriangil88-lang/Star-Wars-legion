@@ -3702,3 +3702,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - `audit/oracle806/upkw_oracle.js` (206 comprobaciones, 153 mejoras): toda mejora con «This unit gains K1, K2, and K3» deja esos keywords en ukw de la unidad equipada; Asajj Ventress / General Grievous / Kraken pierden AI.
 - BUG 174: Asajj Ventress («This unit loses AI and gains 1 Force upgrade icon, Charge, and Demoralize 1») no concedía Charge ni Demoralize 1: el parser sólo leía «increases its Courage by 1 and gains …». Corregido en applyUpgrades (state.js). Mutaciones 3/3. sw v814.
 - Falsos positivos del oráculo: Cache «Dodge 1» (Tech). Límite: concesiones temporales «[exhaust][free action]» no incluidas.
+
+## Oráculo 807 (mejoras de acción temporales)
+- `audit/oracle807/tmpup_oracle.js` (25 comprobaciones): Force Reflexes (+1 Dodge), Call to Arms (Charge hasta fin de Ronda + 1 Supresión), Ascension Cables (Scale hasta fin de activación), Plo Koon (Agile 2 hasta fin de activación): efecto, carta agotada (no repetible) y caducidad (kwAct vs kwRound; expiración real al acabar la activación / la Ronda).
+- Sin bug. Mutaciones 4/4. Límite: el harness termina la Ronda al acabar la única activación, por lo que la persistencia «hasta fin de Ronda» se comprueba estructuralmente (kwRound) y tras otra acción.
