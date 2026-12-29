@@ -897,3 +897,4 @@ cd ../oracle889 && node imm1_oracle.js | tail -3
 cd ../oracle890 && node defl_oracle.js | tail -3
 cd ../oracle891 && node arcs_oracle.js | tail -3
 cd ../oracle892 && node tow_oracle.js | tail -3
+cd ../oracle893 && node scver_oracle.js | tail -3
