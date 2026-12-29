@@ -3679,3 +3679,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 801 (Observe / Calculate Odds, FAQ)
 - `audit/oracle801/obs_oracle.js` (911 comprobaciones): Observe (Gideon, Kallus, Probe Droid, ARF, DRK-1): sólo enemigos a Range 3, 1 unidad, gana X Observation; Calculate Odds (K-2SO, Tagge): sólo aliado Trooper (no Vehículo) a Range 2, gana Aim+Dodge+1 Supresión.
 - Sin bug. Mutaciones 3/3 detectadas. Límite: la condición «en LOS» no se ejerció (campo sin terreno).
+
+## Oráculo 802 (Guidance, FAQ)
+- `audit/oracle802/guid_oracle.js`: Guidance de Lando (Trooper Unit), Yoda (Trooper) y Veers (Ground Vehicle): candidatos por tipo y Range 2, nunca la propia unidad, máx. 1, acción gratuita sin Ataque, la ficha la gana el elegido.
+- BUG 173: los keywords «Guidance: Trooper (action)» (Yoda) y «Guidance: Ground Vehicle (action)» (Veers) no quitaban el sufijo «(action)», así que NUNCA había candidatos y Guidance era inutilizable para ellos. Corregido en ucardCands (state.js). Mutaciones 3/3. sw v813.
+- Límites: los candidatos en el borde de rango sólo se ejercen por distancias claras (bases grandes de vehículos); Move gratuito de una unidad trabada no ejercido.
