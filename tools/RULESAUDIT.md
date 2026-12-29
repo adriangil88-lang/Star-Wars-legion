@@ -3730,3 +3730,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 813 (armas de mejoras)
 - `audit/oracle813/upweap_oracle.js` (410 comprobaciones, 205 mejoras con armas): cada arma de D.upgrades[].weapons (excepto «(legacy)») aparece en u.xw con nombre, alcance, dados y keywords exactos; ninguna arma con dados no interpretables.
 - Sin bug. Mutaciones 2/2 aplicadas (keywords, alcance). Límite: el arma «(legacy)» se omite a propósito (retiradas); el uso en combate de cada arma (Fixed, Cycle…) lo cubren oráculos anteriores.
+
+## Oráculo 814 (sanidad de los datos de las 246 unidades)
+- `audit/oracle814/datasane_oracle.js` (4089 comprobaciones): facción/rango/tipo, Velocidad 0..3, puntos>0, Heridas/minis, Coraje, Defensa, armas (alcance «melee», «melee-N», «N-M», «N-inf»; dados red/black/white válidos), keywords no vacíos y tipos de ranura conocidos.
+- Sin bug de datos. Mutación de datos (alcance 5-1, Velocidad 7) detectada. Excepciones documentadas: Jedi Knight / Jedi Knight General y C-3PO no tienen arma base en la carta (la aportan las mejoras Armament), Han & Chewie / Bad Batch tienen 0 miniaturas base (las aportan las mejoras).

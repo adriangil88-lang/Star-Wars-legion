@@ -818,3 +818,4 @@ cd ../oracle810 && node loses_oracle.js | tail -3
 cd ../oracle811 && node minis_oracle.js | tail -3
 cd ../oracle812 && node stats_oracle.js | tail -3
 cd ../oracle813 && node upweap_oracle.js | tail -3
+cd ../oracle814 && node datasane_oracle.js | tail -3
