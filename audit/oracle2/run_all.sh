@@ -800,3 +800,4 @@ cd ../oracle792 && node limiter_oracle.js | tail -3
 cd ../oracle793 && node fow_oracle.js | tail -3
 cd ../oracle794 && node kiadi_oracle.js | tail -3
 cd ../oracle795 && node medic_oracle.js | tail -3
+cd ../oracle796 && node hondo_oracle.js | tail -3

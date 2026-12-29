@@ -641,7 +641,11 @@ CardFx.effects.storiesUse=(D,S,X,pd,ans,ev)=>{if(ans.choice!=='use')return;const
 // That's Just Good Business: primera vez que Hondo se traba en melee con una unidad enemiga
 const GREEN=['aim','dodge','surge','standby'];
 function tjgbMelee(D,S,uid,ev){const U=S.units[uid];if(!U||!nameIs(D,U,'Hondo Ohnaka'))return;for(const r of S.cmdRound||[]){if(!r.tjgb||r.used||r.p!==U.owner)continue;
- const eid=Object.keys(S.units).find(id=>{const E=S.units[id];return E.owner!==U.owner&&!E.defeated&&E.deployed&&!E.cardTok&&Attack.isEngaged(D,S,E)&&gapU(D,U,E)<=0.01});if(!eid)continue;r.used=true;const E=S.units[eid];
+ const cands=Object.keys(S.units).filter(id=>{const E=S.units[id];return E.owner!==U.owner&&!E.defeated&&E.deployed&&!E.cardTok&&Attack.isEngaged(D,S,E)&&gapU(D,U,E)<=0.01});if(!cands.length)continue;r.used=true;
+ if(cands.length>1){CardFx.push(S,{k:'units',p:U.owner,eff:'tjgbPick',cand:cands,min:1,max:1,data:{uid,card:r.card,txt:r.card+': Hondo está en melee con varias unidades enemigas: elige la unidad que recibe su Supresión y a la que roba las fichas verdes'}});continue}
+ tjgbApply(D,S,uid,cands[0],r.card,ev)}}
+CardFx.effects.tjgbPick=(D,S,X,pd,ans,ev)=>{const e=(ans.uids||[])[0];if(e&&S.units[e]&&S.units[pd.data.uid])tjgbApply(D,S,pd.data.uid,e,pd.data.card,ev)};
+function tjgbApply(D,S,uid,eid,card,ev){const U=S.units[uid],E=S.units[eid],r={card};{
  const sp=U.tokens.suppression||0;U.tokens.suppression=0;if(sp>0)CardFx.addSupp(D,S,eid,sp,ev); // la unidad enemiga gana la Supresión por la vía normal (un Vehículo / unidad sin Coraje no puede ganarla)
  const got=[];for(const t of GREEN){const n=E.tokens[t]||0;if(n>0){E.tokens[t]=0;U.tokens[t]=(U.tokens[t]||0)+n;got.push(n+' '+t)}}
  ev.push({t:'cmdfx',card:r.card,unit:uid,txt:'Hondo traslada '+sp+' Supresión al enemigo y roba sus fichas verdes ('+(got.join(', ')||'ninguna')+')'})}}

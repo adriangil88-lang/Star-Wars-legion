@@ -3647,3 +3647,10 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - **BUG 168 CORREGIDO**: `capDo` quitaba siempre Heridas primero y sólo después Veneno, así que con X=1 el Veneno nunca era elegible (Backworld Medic: «Wound or Poison»). Además Herbal Medicine («Remove 1 Wound») podía quitar Veneno si no había Heridas. Ahora: decisión Veneno/Herida cuando hay ambos (Backworld y Treat X), `noPoison` para Herbal Medicine. Repair no cambia. sw legion-v809.
 - Mutaciones 4/5 (+`MUT=a`); la mutación «canHeal con Veneno» en Herbal Medicine es equivalente (con 0 Heridas sólo cambia que se tiran dados de Supresión, sin efecto sobre Heridas/Veneno).
 - Límite: Treat X de la palabra clave comparte `capDo`; su elección Veneno/Herida sale con el mismo popup.
+
+## Oráculo 796 (That's Just Good Business, Hondo Ohnaka)
+- 3902 comprobaciones: Hondo traslada su Supresión a «that enemy unit» y le roba las fichas verdes (Aim, Dodge, Surge, Standby); con varias unidades en melee decide el jugador.
+- **BUG 169 CORREGIDO**: `tjgbMelee` elegía automáticamente la primera unidad enemiga en contacto; si Hondo está en melee con varias, la carta se refiere a la unidad con la que «se mete en melee» y la elige el jugador. Nueva decisión `tjgbPick` (refactor `tjgbApply`). sw legion-v810.
+- Mutaciones 4/5 (+`MUT=a`); la mutación «elegir la última en vez de la primera» es equivalente con un único candidato (con varios se pregunta).
+- Nota de reglas: el orden de la carta (primero la Supresión pasa al enemigo, después se le quitan las fichas verdes) hace que la ficha de Standby del enemigo se pierda al ganar Supresión (addSupp la retira) y Hondo no la reciba; el oráculo lo refleja. Si en el reglamento la ganancia de Supresión no retirara el Standby esto cambiaría (límite documentado).
+- Hunter: «non-Commander or non-Operative» (texto) vs filtro actual «ni Commander ni Operative»: ambigüedad literal, se mantiene el filtro restrictivo (límite).
