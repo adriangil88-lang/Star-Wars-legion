@@ -780,3 +780,4 @@ cd ../oracle771 && node misc_oracle.js | tail -3
 cd ../oracle772 && node vgtr_oracle.js | tail -3
 cd ../oracle773 && node cond_oracle.js | tail -3
 cd ../oracle774 && node sec_oracle.js | tail -3
+cd ../oracle775 && node scr_oracle.js | tail -3

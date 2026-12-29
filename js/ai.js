@@ -210,7 +210,7 @@ function enumerate(D,S,p,r){const out=[];const add=a=>{if(a&&tryApply(D,S,a))out
  if(!done.includes('move')&&!done.includes('attack')&&S.mission){const tg=(S.mission.poi||[]).filter(q=>!q.destroyed).concat((S.objs||[]).filter(q=>!q.holder&&q.x!==undefined&&!q.destroyed));
   for(const q of tg){const mv=moveToward(D,S,p,uid,{x:q.x,y:q.y},r,{stopAt:1.6});if(mv)out.push(mv)}}
  // acciones de carta de la Secundaria (reclamar, alinear, recuperar datos…)
- if(S.sec||S.mission){for(const x of CardFx.cardActions(D,S,uid)){if(done.includes('card:'+x.name)||x.cost>S.cur.actions)continue;add({t:'card',p,uid,name:x.name,obj:x.obj})}}
+ if(S.sec||S.mission||S.adv){for(const x of CardFx.cardActions(D,S,uid)){if(done.includes('card:'+x.name)||x.cost>S.cur.actions)continue;add({t:'card',p,uid,name:x.name,obj:x.obj})}}
  // Humo: Smoke X del keyword o Smoke Grenades; fichas delante del líder hacia el enemigo más cercano (la validación la hace el motor)
  if(foes.length&&u.minis[liveMini(S,u)]){const lm=u.minis[liveMini(S,u)],ne=nearest(S,u,foes),nm=ne.minis[liveMini(S,ne)],ang=Math.atan2(nm.y-lm.y,nm.x-lm.x);
   const X=Attack.kwVal(Attack.ukw(D,u),'Smoke')||0;const mk=(n,rad,spread)=>{const pts=[];for(let k=0;k<n;k++){const off=n===1?0:(k-(n-1)/2)*spread;pts.push({x:Math.round((lm.x+Math.cos(ang)*rad-Math.sin(ang)*off)*4)/4,y:Math.round((lm.y+Math.sin(ang)*rad+Math.cos(ang)*off)*4)/4})}return pts};
