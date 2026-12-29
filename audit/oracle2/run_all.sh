@@ -776,3 +776,4 @@ cd ../oracle767 && node ofscore_oracle.js | tail -3
 cd ../oracle768 && node stdscore_oracle.js | tail -3
 cd ../oracle769 && node post_oracle.js | tail -3
 cd ../oracle770 && node endz_oracle.js | tail -3
+cd ../oracle771 && node misc_oracle.js | tail -3
