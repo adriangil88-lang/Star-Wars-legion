@@ -3749,4 +3749,4 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 
 ## Oráculo 818 (Spur e Immobilize)
 - `audit/oracle818/spur_oracle.js` (35 comprobaciones; Range Troopers, Han Solo, Luke, Dewback Rider): Velocidad máxima aceptada con 0/1/2 fichas de Immobilize y con/sin Spur (FAQ: primero los aumentos, luego las reducciones; Velocidad 0 = sin Move), Spur añade exactamente 1 Supresión, sin Spur no, unidad sin Spur lo rechaza.
-- Sin bug. Mutaciones 3/4 detectadas (Supresión ×2, Velocidad 0 permitida con Spur, `MUT=a` 11 violaciones). Documentado como equivalente en los datos: el tope 3 de Spur y el orden «sumar antes de restar» solo se distinguen con Velocidad base 3 y Spur, y ninguna unidad la tiene.
+- Sin bug. Mutación de Supresión ×2 detectada (`MUT=a` 11 violaciones). Tres mutaciones equivalentes documentadas: la de Velocidad 0 con Spur (otra guarda del motor ya impide el Move) y las dos del tope 3 / orden «sumar antes de restar», que el tope 3 de Spur y el orden «sumar antes de restar» solo se distinguen con Velocidad base 3 y Spur, y ninguna unidad la tiene.
