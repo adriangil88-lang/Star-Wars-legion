@@ -3606,3 +3606,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - 1025 comprobaciones: opciones ofrecidas según haya otro Wookiee Trooper aliado a Range 1; Inspire 2/Demoralize 2 «hasta el final de la Ronda».
 - **BUG 163 CORREGIDO**: `wbcPick` guardaba el keyword en `kwTmp`, que `tfx.refresh` vacía en cada settle, así que Inspire 2 / Demoralize 2 desaparecían de inmediato. Ahora se guarda en `kwAdd` y se retira al final de la Ronda (`kwRound`).
 - Mutaciones: 5/5 (incl. `MUT=a`); sw legion-v804. Límite: el borrado de `kwRound` al final de la Ronda se verifica sólo por el efecto observable (keyword ausente en la Ronda siguiente).
+
+## Oráculo 789 (Bo-Katan Kryze: quitar CUALQUIER número de Supresión + Charge)
+- 1573 comprobaciones: oferta al inicio de la activación, skip sin efecto, número elegido 0..N, Charge hasta el final de la activación (Rally tenido en cuenta).
+- **BUG 164 CORREGIDO**: el motor quitaba toda la Supresión automáticamente; la carta dice «any number», así que es decisión del jugador. Nueva decisión `bokatanN` en `cardfx.js` (con 1 sola ficha se quita sin preguntar; la IA elige el máximo). sw legion-v805.
+- Mutaciones 5/5 (+`MUT=a`).
+- Captains (exhaust: no quitar Supresión ni ser Suprimida) pendientes de oráculo ejecutable.

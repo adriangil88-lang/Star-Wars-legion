@@ -552,6 +552,7 @@ const effects={
  irrPick:(D,S,X,pd,ans,ev)=>{const p=pd.p,id=(ans.uids||[])[0];if(id)(S.irrSel=S.irrSel||[]).push(id);
   if(id&&pd.data.n===1){const rk0=D.units[S.units[id].def].rank,cand=alive(S,p).filter(x=>x!==id&&!(S.units[x].order&&S.units[x].order.faceup)&&D.units[S.units[x].def].rank!==rk0);if(cand.length){push(S,{k:'units',p,eff:'irrPick',cand,min:0,max:1,data:{n:2,txt:'Undisciplined: elige una 2ª unidad de Rango distinto (opcional)'}});return}}
   irrResolve(D,S,X,ev,p)},
+ bokatanN:(D,S,X,pd,ans,ev)=>{const u=S.units[pd.data.uid];if(!u||u.defeated)return;const n=Math.max(0,Math.min(u.tokens.suppression||0,parseInt(ans.choice,10)||0));u.tokens.suppression-=n;ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.up,txt:'quita '+n+' ficha(s) de Supresión'})},
  wbcPick:(D,S,X,pd,ans,ev)=>{const u=S.units[pd.data.uid];if(!u||u.defeated)return;const k=ans.choice;
   if(k==='rally'||k==='howl'){{const kw_=k==='rally'?'Inspire 2':'Demoralize 2';(u.kwAdd=u.kwAdd||[]).push(kw_);(u.kwRound=u.kwRound||[]).push(kw_)}ev.push({t:'upfx',unit:pd.data.uid,up:'Wookiee Battle Cries',txt:k==='rally'?'Rallying Cry: gana Inspire 2 hasta el final de la Ronda':'Terrible Howl: gana Demoralize 2 hasta el final de la Ronda'})}
   else if(k==='call'){const cand=pd.data.cand||[];push(S,{k:'units',p:u.owner,eff:'wbcCall',cand,min:1,max:1,data:{uid:pd.data.uid,txt:'Call to Battle: elige la unidad Wookiee Trooper aliada a Range 1 que hará un Move de Velocidad 1'}})}},
@@ -764,7 +765,7 @@ const effects={
   if(pd.data.kind==='burst'){u.speedRound=3;u.burst=true;say('velocidad máxima 3 esta ronda')}
   if(pd.data.kind==='transponder'){if(ans.choice==='unsupp')u.tokens.suppression=Math.max(0,u.tokens.suppression-1);else u.tokens[ans.choice]=(u.tokens[ans.choice]||0)+1;say(ans.choice==='unsupp'?'quita 1 Supresión':'gana 1 '+ans.choice)}
   if(pd.data.kind==='captain'){if(S.cur&&S.cur.uid===pd.data.uid)S.cur.noSupp=true;ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.up,txt:'se agota: no quita Supresión ni está Suprimida en esta activación'})}
-  if(pd.data.kind==='bokatan'){u.tokens.suppression=0;(u.kwAdd=u.kwAdd||[]).push('Charge');(u.kwAct=u.kwAct||[]).push('Charge');ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.up,txt:'se agota: quita la Supresión y gana Charge'})}},
+  if(pd.data.kind==='bokatan'){const n_=u.tokens.suppression||0;if(n_>1){push(S,{k:'choice',p:u.owner,eff:'bokatanN',opts:Array.from({length:n_+1},(_,i)=>String(i)),data:{uid:pd.data.uid,up:pd.data.up,txt:'Bo-Katan Kryze: ¿cuántas fichas de Supresión quita? (cualquier número)'}})}else u.tokens.suppression=0;(u.kwAdd=u.kwAdd||[]).push('Charge');(u.kwAct=u.kwAct||[]).push('Charge');ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.up,txt:'se agota: quita la Supresión y gana Charge'})}},
  upGive:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const V=S.units[ans.choice];if(!V||V.defeated)return;if(pd.data.tok==='unsupp2'){const n=Math.min(2,V.tokens.suppression);V.tokens.suppression-=n;ev.push({t:'upfx',unit:ans.choice,up:pd.data.up,txt:'quita '+n+' Supresión'});return}if(pd.data.tok==='unsupp'){V.tokens.suppression=Math.max(0,V.tokens.suppression-1);ev.push({t:'upfx',unit:ans.choice,up:pd.data.up,txt:'quita 1 Supresión'});return}V.tokens[pd.data.tok]=(V.tokens[pd.data.tok]||0)+1;ev.push({t:'upfx',unit:ans.choice,up:pd.data.up,txt:'gana 1 '+pd.data.tok})},
  recoverN:(D,S,X,pd,ans,ev)=>{const u=S.units[pd.data.uid];const n=Math.min(u.tokens.suppression,+String(ans.choice).slice(3)||0);u.tokens.suppression-=n;ev.push({t:'recoverN',unit:pd.data.uid,n})},
  motf:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const U=S.units[pd.data.uid];if(!U||!U.upx||U.upx[ans.choice]!=='x')return;delete U.upx[ans.choice];ev.push({t:'upfx',unit:pd.data.uid,up:ans.choice,txt:'Master of the Force: se endereza'});
@@ -804,6 +805,7 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
  if(pd.k==='choice'&&pd.eff==='flawPlay')return {choice:'play'};
  if(pd.k==='choice'&&pd.eff==='bnRes')return {choice:'ok'};
  if(pd.k==='choice'&&pd.eff==='upActOpt'&&pd.opts.includes('w1'))return {choice:'skip'};
+ if(pd.k==='choice'&&pd.eff==='bokatanN')return {choice:pd.opts[pd.opts.length-1]};
  if(pd.k==='choice'&&pd.eff==='upStart')return {choice:pd.opts.includes('use')?'use':pd.opts[Math.min(1,pd.opts.length-1)]};
  if(pd.k==='choice'&&(pd.eff==='atkAsk'||pd.eff==='recoverN'||pd.eff==='inspire'||pd.eff==='motf'))return {choice:pd.opts[0]};
  if(pd.k==='choice'&&(pd.eff==='demoralize'||pd.eff==='aiOverride'||pd.eff==='guidAct'||pd.eff==='newLeader'||pd.eff==='woundPick'))return {choice:pd.opts[0]};
