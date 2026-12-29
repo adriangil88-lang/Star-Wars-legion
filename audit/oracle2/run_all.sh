@@ -845,3 +845,4 @@ cd ../oracle837 && node cmdatk3_oracle.js | tail -3
 cd ../oracle838 && node perm_oracle.js | tail -3
 cd ../oracle839 && node perm2_oracle.js | tail -3
 cd ../oracle840 && node tacstrike_oracle.js | tail -3
+cd ../oracle841 && node wld_oracle.js | tail -3
