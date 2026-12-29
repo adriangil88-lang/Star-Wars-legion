@@ -998,3 +998,4 @@ cd ../oracle991 && node prep_multi_oracle.js | tail -3
 cd ../oracle992 && node bane_div_oracle.js | tail -3
 cd ../oracle993 && node aside_skip_oracle.js | tail -3
 cd ../oracle994 && node teamwork_oracle.js | tail -3
+cd ../oracle996 && node tip_spear_oracle.js | tail -3
