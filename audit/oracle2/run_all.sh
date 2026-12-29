@@ -947,3 +947,4 @@ cd ../oracle940 && node deflect_oracle.js | tail -3
 cd ../oracle941 && node guardian_oracle.js | tail -3
 cd ../oracle942 && node guardian2_oracle.js | tail -3
 cd ../oracle943 && node deflect_defeat_oracle.js | tail -3
+cd ../oracle944 && node suppress_oracle.js | tail -3
