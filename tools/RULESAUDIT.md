@@ -3671,3 +3671,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - `audit/oracle799/aid_oracle.js` (763 comprobaciones): Aid sólo se ofrece si la unidad NO está Suprimida (FAQ «if it is not Suppressed»), el aliado está a Range 2, ceder = el elegido gana la ficha y el Aid gana 1 Supresión; Shaak Ti «Non-Separatist Unit».
 - BUG 171: Aid se ofrecía estando Suprimida (corregido). BUG 172: «Aid: Ewok Trooper» (Logray) nunca encontraba candidatos (los Ewoks son afiliación Bright Tree) y «Aid: Non-Separatist Unit» (Shaak Ti) tampoco; corregido.
 - Mutaciones 4/4 detectadas. Límite: «Aid: Mandalorian Armorer icon» (The Armorer) no verificado.
+
+## Oráculo 800 (Spotter / Take Cover / Bolster / Strategize, FAQ)
+- `audit/oracle800/spotter_oracle.js` (2460 comprobaciones): «hasta X unidades aliadas a Range 2» (candidatos por distancia, nunca la propia ni enemigas, máx. X), fichas ganadas (Aim / Dodge / Surge; Strategize Aim+Dodge) y 1 Supresión previa de Strategize.
+- Sin bug. Mutaciones 3/3 detectadas (rango, coste de Supresión, máximo X). Límite documentado: el motor exige elegir ≥1 unidad (min:1) aunque la FAQ dice «hasta X»; equivalente salvo Strategize (elegir 0 sólo costaría la Supresión).
