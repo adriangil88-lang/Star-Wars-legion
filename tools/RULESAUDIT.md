@@ -4030,3 +4030,7 @@ FAQ: la unidad con Outmaneuver puede gastar Dodge para cancelar crits (b) ademá
 ## Oráculo 875 — Unconcerned: Cobertura (`audit/oracle875/unc_oracle.js`)
 FAQ: la unidad con Unconcerned no se beneficia de Cobertura. Ataques reales de Stormtroopers contra Imperial Dark Troopers y Droidekas (Unconcerned) y Stormtroopers (control) con Cover 2 (kwAdd) y Suprimido (+1): los Unconcerned no generan ningún evento `cover`; el control sí (heavy con Cover 2, light al estar Suprimido). 5 comprobaciones, sin bug. Mutación: quitar el Unconcerned del cálculo de Cobertura detectada; quitar `!blast` no se detecta (sin armas Blast en la escena → límite).
 Límite: la parte «no pueden ser Reparadas ni Restauradas» (Repair/Restore) se revisó por lectura (cardfx capTgt/medic, state ~874: bloquea Repair y Restore) pero sin oráculo ejecutable.
+
+## Oráculo 876 — Blast vs Cobertura (`audit/oracle876/blast_oracle.js`)
+FAQ Blast: el defensor no puede usar Cobertura ligera/pesada contra una reserva que contiene Blast. Ataques reales de Yoda (Force Wave, Blast) contra Stormtroopers con Cover 2 / Suprimidos: sin evento `cover`; con `Immune: Blast` (kwAdd) recupera la Cobertura; control con Stormtroopers atacando: Cobertura pesada. 5 comprobaciones, sin bug. Mutaciones 3/3 detectadas (blast=false, sin Immune, blast=true).
+Nota: «Immune: Blast» es una extensión del motor (no hay FAQ en data/faq.json); no se verifica la fuente.
