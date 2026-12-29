@@ -1,0 +1,16 @@
+// ORÁCULO 977: Blast (Reglamento p.«BLAST»): «A defending unit cannot use light or heavy Cover during the Apply Dodge and Cover step to cancel hit results produced by an Attack Pool that contains the Blast keyword.» Ataque real de Darth Vader (Force Throw, Blast) contra Sun Fac (Cover 1) tras barricada
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),Dice=require(J+'dice.js'),Attack=require(J+'attack.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+Dice.rollPool=(r,k,cs)=>cs.map(c=>({color:c,face:k==='atk'?'hit':'blank'}));Dice.rollDie=(r,k,c)=>({color:c,face:'blank'});
+const cover=(atk,bar,o)=>{o=o||{};const S=E.newGame(D,[{faction:'Empire',units:[{id:atk}],hand:[]},{faction:'Separatist',units:[{id:161}],hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const X=S.players[0].units[0],Z=S.players[1].units[0];S.units[X].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10;m.ang=Math.PI/2;m.dead=false});S.units[Z].minis.forEach((m,i)=>{m.x=30+i*1.5;m.y=17;m.ang=-Math.PI/2;m.dead=false});
+ S.terrain=bar?[{id:'bar1',poly:[[-1.5,-.5],[1.5,-.5],[1.5,.5],[-1.5,.5]].map(p=>[p[0]+30.9,p[1]+14.5]),h:1,type:'scatter',cover:'heavy',barricade:true,cx:30.9,cy:14.5,ang:0,owner:1}]:[];if(o.sup)S.units[Z].tokens.suppression=o.sup;
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Corps',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};
+ const po=Attack.poolOptions(D,S,X,Z,false);if(!po||!po.ok)return {err:'nook'};const wl=po.eligible[0].weapons;const wp=o.wname?(wl.find(w=>(w.n||w.name||w)===o.wname||(w.n||w.name||w).toString().includes(o.wname))||wl[0]):wl[0];const ch=[{mini:po.eligible[0].mini,weapon:wp}];let r=E.apply(D,S,{t:'attack',p:0,uid:X,target:Z,choices:ch});let ev=(r.events||[]).slice(),g=0;while(r.state&&r.state.pend&&r.state.pend.length&&g++<12){const pd=r.state.pend[0];r=E.apply(D,r.state,{t:'decide',p:pd.p,choice:(pd.opts||[])[0],uids:pd.cand?[pd.cand[0]]:undefined});if(r.error)return {err:r.error};ev=ev.concat(r.events||[])}
+ const c=ev.find(e=>e.t==='cover');const rs=ev.find(e=>e.t==='result');return {err:r.error||null,cover:c?c.cover:'(sin evento)',w:rs&&rs.wounds!==undefined?rs.wounds:undefined,h:rs?rs.hits:undefined,rs:rs?JSON.stringify(rs).slice(0,140):''}};
+const VA=107;
+let a=cover(VA,true,{wname:'Force Throw'});chk('Blast (Force Throw) vs Cover 1 + barricada: la Cobertura no cancela impactos → sin evento de Cobertura ('+JSON.stringify(a)+')',!a.err&&a.cover==='(sin evento)');tick('blast');
+let b=cover(103,true);chk('Control sin Blast: la misma situación sí aplica Cobertura pesada ('+JSON.stringify(b)+')',!b.err&&b.cover==='heavy');tick('ctl');chk('Blast: los impactos acaban en heridas (hits '+a.h+', heridas '+a.w+')',a.h>0&&a.w===a.h);tick('blastw');
+let a0=cover(VA,false,{wname:'Force Throw'});chk('Blast sin terreno: igual de ignorada ('+JSON.stringify(a0)+')',!a0.err&&a0.cover==='(sin evento)');tick('blast0');
+console.log('ORÁCULO 977 (Blast ignora Cobertura) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');

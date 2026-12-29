@@ -4368,3 +4368,6 @@ Mutaciones detectadas: MUT=a MOD 2..4, Cohesión, solape, campo, Heridas, posici
 
 ## Oráculo 976 — Cover X (Sun Fac #161, Cover 1) con ataque real
 `audit/oracle976/cover_oracle.js` (5 comprobaciones, sin bug): Cover 1 sin terreno = ligera; Cover 1 + barricada no pasa de 2 (pesada); Cover 1 + Panic (+1) = pesada; Sharpshooter 1 (Scout Troopers) reduce tras aplicar el tope 2 (ninguna / ligera). Mutaciones detectadas: MUT=a MOD 2..4, quitar Cover X, quitar el tope 2, quitar Sharpshooter. Límites: Cover X en Trooper por mejora (Portable Scanner «Take Cover 1» acción de carta), Blast ignora Cover, Cover X de Vehículo (no tiene Cover).
+
+## Oráculo 977 — Blast ignora la Cobertura (ataque real, Darth Vader «Force Throw»)
+`audit/oracle977/blast_oracle.js` (4 comprobaciones, sin bug): contra Sun Fac (Cover 1) tras barricada, el ataque con Blast no abre el paso de Cobertura (sin evento `cover`) con y sin terreno; el control sin Blast sí aplica Cobertura pesada. Mutaciones detectadas: MUT=a MOD 2..4, `blast=false`, quitar `!blast` del paso de Cobertura. Límites: el recuento de heridas con dados de Cobertura reales no se fuerza (dados de defensa en blanco); Immune: Blast y Concussive con Cobertura sin probar aquí.
