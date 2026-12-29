@@ -3409,3 +3409,8 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - Mutaciones (6): X fijo a 1, sin Weak Point, solo Weak Point, `every` en vez de `some`, solo el primer arco, sin tope de impactos → las 6 detectadas. `MUT=a MOD=3` → 6 violaciones.
 - Observación: el formato invertido «Weak Point: Rear 1» (Marquand) se interpreta bien porque `inArc` trata cualquier arco desconocido como Rear y X vale 1 por defecto; resultado correcto, pero depende de ese comportamiento por defecto (UNVERIFIED para valores X≠1 con ese formato: no existen en los datos).
 - Sin cambios de motor: sw sigue en legion-v794.
+
+## Oráculo 742 (keywords de arma/defensa con comportamiento: Djem So Mastery, Spray, Anti-Personnel, Cumbersome)
+- `audit/oracle742/kwbeh_oracle.js` (arnés de 732 vía `audit/oracle741/atkfn.js`): 17 comprobaciones con unidades reales. Djem So Mastery (Anakin 157): 1 herida al atacante solo en melee y solo si la tirada contiene algún Blank; sin Djem So o a distancia no hay herida. Spray: dados = base × miniaturas defensoras vivas **en LDV** (4→8, 3 vivas→6, 2→4, y un muro que oculta 1 miniatura→6). Anti-Personnel X: mejora exactamente X dados (blanco→negro) solo contra Trooper, nada contra Vehicle. Cumbersome: empeora cada dado (rojo→negro) solo si la unidad se movió. **0 bugs.**
+- Mutaciones (10): sin comprobar Blank, sin melee, 2 heridas, Spray sin LDV, Spray n=1, Anti-Personnel sin Trooper, AP fijo a 1, Cumbersome siempre, Cumbersome solo 1 dado → las 10 detectadas (la de Spray-sin-LDV exigió añadir el caso del muro). `MUT=a MOD=3` → 5 violaciones.
+- Sin cambios de motor: sw legion-v794.

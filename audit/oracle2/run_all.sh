@@ -747,3 +747,4 @@ cd ../oracle738 && node battlemaster_oracle.js | tail -3
 cd ../oracle739 && node army_clause_oracle.js | tail -3
 cd ../oracle740 && node upgrade_reach_oracle.js | tail -3
 cd ../oracle741 && node weakpoint_oracle.js | tail -3
+cd ../oracle742 && node kwbeh_oracle.js | tail -3
