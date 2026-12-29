@@ -976,3 +976,4 @@ cd ../oracle969 && node repair_oracle.js | tail -3
 cd ../oracle970 && node treat_oracle.js | tail -3
 cd ../oracle971 && node restore_oracle.js | tail -3
 cd ../oracle972 && node restore_place_oracle.js | tail -3
+cd ../oracle973 && node medic_oracle.js | tail -3
