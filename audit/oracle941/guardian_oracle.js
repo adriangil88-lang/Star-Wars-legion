@@ -1,0 +1,31 @@
+// ORÁCULO 941: Guardian X con Deflect y Soresu (FAQ): «an allied Trooper unit within 1 and in LOS of a unit with Guardian X defends against a Ranged attack, it may cancel up to X hits in Modify Attack Dice. For each hit canceled, the Guardian unit rolls 1 defense die. After converting surges, gains 1 Suppression, then suffers 1 Wound for each Blank. A unit cannot use Guardian X if it has Suppression ≥ Courage... Deflect+Guardian: before converting Surge, the attacker suffers 1 Wound if at least 1 of the dice rolled with Guardian X rolled a Surge. Soresu: with Guardian X may spend 1 Dodge before converting surges and reroll all its defense dice (once).» Obi-Wan #158 (Guardian 3, Deflect, Soresu, valentía 3) protege a Phase I Clone Troopers #244; atacan Stormtroopers #103 (4 impactos a distancia). Dados de defensa por llamada: tirada del Guardian primero, luego la del defensor.
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),Dice=require(J+'dice.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+let GS=[],ci=0,POOLS=[];Dice.rollDie=(r,k,c)=>({color:c,face:k==='atk'?'hit':'blank'});Dice.rollPool=(r,k,cs)=>{if(k==='atk'){ci=0;POOLS=[];return cs.map(c=>({color:c,face:'hit'}))}const f=GS[ci]||'blank';ci++;POOLS.push(cs.length);return cs.map(c=>({color:c,face:f}))};
+const ST=103,CL=244,OB=158;
+const mk=(melee,sup,dodge)=>{const S=E.newGame(D,[{faction:'Empire',units:[{id:ST}],hand:[]},{faction:'Republic',units:[{id:CL},{id:OB}],hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const X=S.players[0].units[0],Z=S.players[1].units[0],G=S.players[1].units[1];const dy=melee?1:4;S.units[X].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10;m.ang=Math.PI/2;m.dead=false});S.units[Z].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10+dy;m.ang=-Math.PI/2;m.dead=false});S.units[G].minis.forEach((m,i)=>{m.x=36;m.y=10+dy;m.ang=-Math.PI/2;m.dead=false});
+ S.units[G].tokens.suppression=sup||0;S.units[G].tokens.dodge=dodge||0;
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Corps',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};return {S,X,Z,G}};
+const wnd=(U,n0)=>{const live=U.minis.filter(m=>!m.dead);return n0-live.length+live.reduce((s,m)=>s+(m.wounds||0),0)};
+const run=(c,melee,pick)=>{const nA=c.S.units[c.X].minis.length,nG=c.S.units[c.G].minis.length;let r=E.apply(D,c.S,{t:'attack',p:0,uid:c.X,target:c.Z,choices:melee?[{mini:0,weapon:0}]:c.S.units[c.X].minis.map((m,i)=>({mini:i,weapon:1}))});let g=0;const evs=(r.events||[]).slice();while(!r.error&&r.state&&r.state.pend&&r.state.pend.length&&g++<60){const pd=r.state.pend[0];const k=(pd.data&&pd.data.kind)||'';const ch=pick?pick(pd,k):undefined;r=E.apply(D,r.state,{t:'decide',p:pd.p,choice:ch===undefined?pd.opts[0]:ch});(r.events||[]).forEach(e=>evs.push(e))}
+ if(r.error)return {err:r.error};const s=r.state;return {wa:wnd(s.units[c.X],nA),wg:wnd(s.units[c.G],nG),sg:s.units[c.G].tokens.suppression||0,dg:s.units[c.G].tokens.dodge||0,pools:POOLS.slice(),gev:evs.filter(e=>e.t==='guardian').length,err:null}};
+const guardPick=(n)=>(pd,k)=>/^guard/.test(k)?String(n):undefined;
+/* 1. Guardian 3 cancela 3 de 4 impactos: tira 3 dados; Blank ×3 → 3 Heridas al Guardian */
+GS=['blank'];let c=mk(false,0,0),r=run(c,false);chk('Guardian 3: cancela 3 de 4 impactos y tira 3 dados de defensa (pools '+JSON.stringify(r.pools)+', err '+r.err+')',!r.err&&r.pools[0]===3&&r.gev===1);tick('cancel');
+chk('Guardian: 3 Blank → 3 Heridas al Guardian y gana 1 Supresión (wg '+r.wg+', sg '+r.sg+')',!r.err&&r.wg===3&&r.sg===1);tick('blank');
+GS=['block'];c=mk(false,0,0);r=run(c,false);chk('Guardian: todos Block → 0 Heridas, aun así gana 1 Supresión (wg '+r.wg+', sg '+r.sg+')',!r.err&&r.wg===0&&r.sg===1);tick('block');
+/* 2. Deflect + Guardian: Surge en dados de Guardian → 1 Herida al atacante antes de convertir; Surge→Block (Deflect) → 0 Heridas al Guardian */
+GS=['surge'];c=mk(false,0,0);r=run(c,false);chk('Deflect+Guardian: Surge en los dados de Guardian → el atacante sufre 1 Herida (wa '+r.wa+') y el Guardian 0 (wg '+r.wg+')',!r.err&&r.wa===1&&r.wg===0);tick('deflG');
+GS=['block'];c=mk(false,0,0);r=run(c,false);chk('Deflect+Guardian: sin Surge no hay Herida al atacante (wa '+r.wa+')',!r.err&&r.wa===0);tick('deflNo');
+/* 3. Supresión >= Valentía (3): no puede usar Guardian X (el defensor tira 4 dados) */
+GS=['blank'];c=mk(false,3,0);r=run(c,false);chk('Guardian con Supresión ≥ Valentía no se usa (pools '+JSON.stringify(r.pools)+', gev '+r.gev+')',!r.err&&r.gev===0&&r.pools.length===1&&r.pools[0]===4);tick('supp');
+GS=['blank'];c=mk(false,2,0);r=run(c,false);chk('Guardian con Supresión 2 < Valentía 3 sí se usa (gev '+r.gev+')',!r.err&&r.gev===1);tick('supOk');
+/* 4. Solo ataques a distancia */
+GS=['blank'];c=mk(true,0,0);r=run(c,true);chk('Guardian no actúa contra ataques melé (gev '+r.gev+', err '+r.err+')',!r.err&&r.gev===0);tick('melee');
+/* 5. Soresu + Guardian: 1 Dodge, relanza todos los dados antes de convertir */
+GS=['blank','block'];c=mk(false,0,1);r=run(c,false,(pd,k)=>/^soresuG/.test(k)?'reroll':(/^guard/.test(k)?'3':undefined));chk('Soresu+Guardian: gasta 1 Dodge y relanza los 3 dados (Blank→Block): 0 Heridas, Dodge 0 (wg '+r.wg+', dg '+r.dg+', pools '+JSON.stringify(r.pools)+')',!r.err&&r.wg===0&&r.dg===0&&r.pools[0]===3&&r.pools[1]===3);tick('soresu');
+GS=['blank','block'];c=mk(false,0,1);r=run(c,false,(pd,k)=>/^soresuG/.test(k)?'no':(/^guard/.test(k)?'3':undefined));chk('Soresu+Guardian sin relanzar: 3 Heridas y conserva el Dodge (wg '+r.wg+', dg '+r.dg+')',!r.err&&r.wg===3&&r.dg===1);tick('soresuNo');
+GS=['blank','block'];c=mk(false,0,0);r=run(c,false,(pd,k)=>/^soresuG/.test(k)?'reroll':(/^guard/.test(k)?'3':undefined));chk('Soresu+Guardian sin Dodge no puede relanzar (wg '+r.wg+', pools '+JSON.stringify(r.pools)+')',!r.err&&r.wg===3&&r.pools[0]===3&&r.pools[1]!==3);tick('soresuNoDodge');
+console.log('ORÁCULO 941 (Guardian, Deflect y Soresu) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');
