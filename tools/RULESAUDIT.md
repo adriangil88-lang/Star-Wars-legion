@@ -3734,3 +3734,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 814 (sanidad de los datos de las 246 unidades)
 - `audit/oracle814/datasane_oracle.js` (4089 comprobaciones): facción/rango/tipo, Velocidad 0..3, puntos>0, Heridas/minis, Coraje, Defensa, armas (alcance «melee», «melee-N», «N-M», «N-inf»; dados red/black/white válidos), keywords no vacíos y tipos de ranura conocidos.
 - Sin bug de datos. Mutación de datos (alcance 5-1, Velocidad 7) detectada. Excepciones documentadas: Jedi Knight / Jedi Knight General y C-3PO no tienen arma base en la carta (la aportan las mejoras Armament), Han & Chewie / Bad Batch tienen 0 miniaturas base (las aportan las mejoras).
+
+## Oráculo 815 (restricciones de mejoras y datos de cartas de mando)
+- `audit/oracle815/restr_oracle.js` (2811 comprobaciones): todas las referencias de `restr` de las 510 mejoras apuntan a una unidad o tipo existente (la coincidencia del motor ignora mayúsculas: «ARC Troopers», «CoTW»); puntos y tipo; 254 cartas de mando: pip 1-3 (o 4 solo para «Standing Orders» y cartas con «treat this card as though it has N pips»), texto, facción; `handPip` coincide con el texto «treat as N pips» en las 9 cartas.
+- Sin bug. Mutación de datos (handPip erróneo, unidad inexistente en restr) detectada; `MUT=a` 937 violaciones. Límite: no se comprueba el efecto de cada carta en cardcmd.js (idea para 816).

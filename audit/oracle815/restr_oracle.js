@@ -1,0 +1,16 @@
+// ORÁCULO 775 (Scrambled Orders: Comms Scrambler, acción Destroy y órdenes bloqueadas)
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),CF=require(J+'cardfx.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+let seed=13572468;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+// Territorio esperado desde la carta de mapa (convención de oráculo 7: jugador 0 en la mitad de y pequeña)
+const bTop=name=>{const m=D.maps[name];let sy=0,n=0;m.t.forEach((r,j)=>{for(const c of r)if(c==='B'){sy+=j*3+1.5;n++}});return n?sy/n<m.H/2:true};
+const rawCell=(name,x,y,blue)=>{const m=D.maps[name];const flip=(blue===0)!==bTop(name);const X=flip?m.W-x:x,Y=flip?m.H-y:y;const i=Math.min(Math.max(Math.floor(X/3),0),m.t[0].length-1),j=Math.min(Math.max(Math.floor(Y/3),0),m.t.length-1);return m.t[j][i]};
+const allied=(name,x,y,p,blue)=>{const c=rawCell(name,x,y,blue);return c!=='.'&&((c==='B')===(p===blue))};
+// Sanidad de restricciones de mejoras y datos de cartas de mando: referencias existentes, pips 1-3, facción, texto.
+const lc=s=>String(s).toLowerCase();const unames=new Set(D.units.map(u=>lc(u.name)));const utypes=new Set(D.units.map(u=>lc(u.type)));
+const UT=new Set(['trooper','vehicle','droid trooper','ground vehicle','repulsor vehicle','creature trooper','emplacement trooper','clone trooper','mandalorian trooper','wookiee trooper','ewok trooper','bounty hunter trooper','commander','operative','corps','special forces','support','heavy','light','walker','speeder'].concat([...utypes]));
+function refs(o,path,u){if(!o||typeof o!=='object')return;for(const k of Object.keys(o)){const v=o[k];if(k==='unit'||k==='name'||k==='type'){for(const x of [].concat(v)){tick('ref');if(typeof x!=='string')continue;chk(u.name+' restr.'+path+k+' «'+x+'» existe como unidad o tipo',unames.has(lc(x))||UT.has(lc(x)))}}else if(typeof v==='object')refs(v,path+k+'.',u)}}
+D.upgrades.forEach(u=>{if(!u)return;tick('up');chk(u.name+': puntos entero ≥0',Number.isInteger(u.points)&&u.points>=0);chk(u.name+': tipo',!!u.type);if(u.restr)refs(u.restr,'',u)});
+D.commands.forEach(c=>{if(!c)return;tick('cmd');const nm=c.name+' ('+c.i+')';chk(nm+': pip 1-3 o 0 (Standing Orders)',[0,1,2,3].includes(c.pip)||c.pip===4&&(/treat this card as though it has [123] pip/.test(c.txt)||/Standing Orders/.test(c.name)));chk(nm+': texto',typeof c.txt==='string'&&c.txt.length>3);chk(nm+': facción',!!c.faction);{const m=String(c.txt).match(/treat this card as though it has (\d) pip/i);if(m){tick('handPip');chk(nm+': handPip = '+m[1]+' (texto «treat as»)',c.handPip===+m[1])}else chk(nm+': sin handPip espurio',c.handPip===undefined||c.handPip===c.pip)}chk(nm+': traducción',c.txt_es===undefined||typeof c.txt_es==='string')});
+chk('cobertura handPip',(cnt.handPip||0)>=9);console.log('ORÁCULO 815 (restricciones de mejoras y datos de cartas de mando):',nchk,'comprobaciones',JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,25).forEach(v=>console.log(v))
