@@ -4207,3 +4207,6 @@ Límite: sin datos con Regenerate no se observa en partidas reales; no se prueba
 
 ## Oráculo 924 (keywords de arma: formato y referencia en el motor)
 `audit/oracle924/wkw_oracle.js` (60 comprobaciones): las 30 palabras clave base de armas (unidades y mejoras) están en la lista conocida y el motor las referencia; «Rear» suelto solo aparece en «Fixed: Front, Rear». SIN VIOLACIONES; MUT=a (MOD 2..4) detecta. Sin bug (total 197). Límite: comprueba presencia en el código, no el comportamiento (lo cubren los oráculos por keyword).
+
+## Oráculo 925 (keywords de unidad con calificador)
+`audit/oracle925/ukw_oracle.js` (116 comprobaciones sobre 232 keywords con «:»): las 24 familias (Direct, Coordinate, Compel, Aid, Guidance, Detachment, Retinue, Entourage, Guardian, Teamwork, Associate, Mercenary, Independent, Equip, Special Issue, Weak Point, Hover, Immune…) son conocidas y el motor las referencia; las familias de tipo de unidad tienen calificador no vacío. SIN VIOLACIONES; MUT=a (MOD 2..4) detecta. Sin bug (total 197). Límite: presencia/formato; el comportamiento de cada familia lo cubren oráculos 484, 733, 865, 100–106 y otros.
