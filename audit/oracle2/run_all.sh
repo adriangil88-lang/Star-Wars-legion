@@ -974,3 +974,4 @@ cd ../oracle967 && node poison_oracle.js | tail -3
 cd ../oracle968 && node ion_gain_oracle.js | tail -3
 cd ../oracle969 && node repair_oracle.js | tail -3
 cd ../oracle970 && node treat_oracle.js | tail -3
+cd ../oracle971 && node restore_oracle.js | tail -3

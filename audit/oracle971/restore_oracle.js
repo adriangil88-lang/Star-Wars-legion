@@ -1,0 +1,21 @@
+// ORÁCULO 971: Restore (reglamento «RESTORE»: «To Restore a miniature to a unit, that unit must have had 1 or more miniatures defeated that Round. Choose a miniature that was defeated during the current Round and place that miniature on the battlefield in Cohesion with its unit leader. Then, give that miniature a number of Wound tokens equal to 1 less than the Wound threshold»). FX-9 Medical Droid (Treat 1: Capacity 2) sobre Imperial Royal Guards #242 (3 minis, Wound threshold 2).
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const FX=D.upgrades[100].i;const FAC='Empire';
+const mk=(o)=>{o=o||{};const S=E.newGame(D,[{faction:FAC,units:[{id:103,upgrades:[FX]},{id:o.ally||242}],hand:[]},{faction:'Rebel',units:[{id:30}],hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const [X,V]=S.players[0].units,Z=S.players[1].units[0];S.units[X].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10;m.ang=Math.PI/2;m.dead=false});S.units[V].minis.forEach((m,i)=>{m.x=(o.far?60:30)+i*1.2;m.y=o.far?60:14;m.ang=Math.PI/2;m.dead=false});S.units[Z].minis.forEach((m,i)=>{m.x=60+i*4;m.y=80;m.ang=-Math.PI/2;m.dead=false});
+ S.units[V].tokens.poison=0;(o.dead||[]).forEach(i=>{const m=S.units[V].minis[i];m.dead=true;m.wounds=0;if(o.old)m.old=true});
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Corps',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};if(o.used)S.units[X].caps[0].used=S.units[X].caps[0].cap;return {S,X,V}};
+const use=(c,pick,o_dead)=>{const acts=E.ucardActions(D,c.S,c.X).filter(x=>x.cap);if(!acts.length)return {err:'sin acción Treat disponible'};let r=E.apply(D,c.S,{t:'ucard',p:0,uid:c.X,name:acts[0].name});if(r.error)return {err:r.error};const log=[];const before=c.S.units[c.V].minis.filter(m=>!m.dead).length;let g=0;while(r.state&&r.state.pend&&r.state.pend.length&&g++<10){const pd=r.state.pend[0];if(pd.k==='units'||pd.eff==='capTgt'){r=E.apply(D,r.state,{t:'decide',p:pd.p,uids:[c.V]});if(r.error)return {err:r.error};continue}
+  log.push({eff:pd.eff,opts:pd.opts.slice()});const ch=pick&&pd.opts.includes(pick)?pick:pd.opts[0];r=E.apply(D,r.state,{t:'decide',p:pd.p,choice:ch});if(r.error)return {err:r.error}}
+ const u=r.state.units[c.V];const alive=u.minis.filter(m=>!m.dead);const L=alive.find((m,i)=>true);return {err:null,alive:alive.length,before,log,used:r.state.units[c.X].caps[0].used,lead:(alive[0]||{}),rest:u.minis.filter((m,i)=>!m.dead&&(o_dead||[]).includes(i)).map(m=>({w:m.wounds,x:m.x,y:m.y})),S:r.state}};
+let c=mk({dead:[2]});let a=use(c,null,[2]);chk('Una mini derrotada esta Ronda: Treat 1 la restaura (vivas '+a.before+' → '+a.alive+', err '+a.err+')',!a.err&&a.alive===a.before+1);tick('restore1');
+chk('La mini restaurada recibe Wound tokens = umbral − 1 = 1 (heridas '+JSON.stringify(a.rest)+')',!a.err&&a.rest.length===1&&a.rest[0].w===1);tick('wounds');
+chk('La mini restaurada queda dentro del campo y con coordenadas válidas (pos '+JSON.stringify(a.rest)+')',!a.err&&a.rest.length===1&&Number.isFinite(a.rest[0].x)&&Number.isFinite(a.rest[0].y));tick('placed');
+chk('Colocada en Cohesión con el líder (distancia centro a centro ≤ 7: '+(a.rest[0]?Math.hypot(a.rest[0].x-a.lead.x,a.rest[0].y-a.lead.y).toFixed(1):'?')+')',!a.err&&a.rest.length===1&&Math.hypot(a.rest[0].x-a.lead.x,a.rest[0].y-a.lead.y)<=7);tick('coh');
+c=mk({dead:[1,2]});a=use(c,null,[1,2]);chk('Dos derrotadas esta Ronda, X=1: restaura solo 1 (vivas '+a.before+' → '+a.alive+')',!a.err&&a.alive===a.before+1);tick('only1');
+c=mk({dead:[2],old:true});a=use(c);chk('Derrotada en una Ronda anterior: no se puede restaurar (err '+a.err+')',!!a.err);tick('old');
+c=mk();a=use(c);chk('Sin heridas, fichas ni derrotadas: no hay nada que hacer (err '+a.err+')',!!a.err);tick('none');
+c=mk({dead:[2]});a=use(c,null,[2]);chk('Usar Treat para restaurar gasta 1 de Capacity (used '+a.used+')',!a.err&&a.used===1);tick('cap');
+console.log('ORÁCULO 971 (Restore) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');
