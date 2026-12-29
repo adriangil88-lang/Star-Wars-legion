@@ -3536,3 +3536,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - **BUG 157 CORREGIDO**: la acción de carta «Destroy Comms Scrambler» de la Ventaja SCRAMBLED ORDERS no existía en el motor (el Scrambler sólo bloqueaba órdenes y nunca podía destruirse). Añadido `advCardActions` en cardfx.js, `card()` la ejecuta, state.js la admite sin carta secundaria, IA y UI la ofrecen con `S.adv`.
 - Mutaciones: 5/5 detectadas (MUT=a, Range ½→1, propietario, Panicked, retirada).
 - Límite: la IA aún no tiene política aprendida específica para decidir destruir Scramblers (sólo entra en sus candidatos de acción de carta).
+
+## Oráculo 776 (Strafing Run)
+- `audit/oracle776/strafe_oracle.js` (813 comprobaciones): unidades afectadas (minis solapadas por la Range Tool o por la ficha), 1 Supresión por cada impacto y crítico de 4 dados negros, ficha retirada. Geometría independiente (distancia punto-segmento + radio de base).
+- Sin bugs. Mutaciones: 4/5 (la eliminación del solape con la ficha es equivalente: el segmento arranca en el centro de la ficha y su tolerancia ½ ya la cubre).
+- **Límite documentado**: el ancho de la Range Tool se toma como 1" (semiancho ½) del motor; el texto no lo fija. Casos a menos de 0,05" del borde se excluyen. Vehículos y unidades sin valor de coraje no ganan Supresión (regla general).
