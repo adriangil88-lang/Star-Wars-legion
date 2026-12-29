@@ -1,7 +1,7 @@
 (function(root){
 const cbase=(D,u)=>{const c_=D.units[u.def].courage,T_=u.tours;if(c_==null||c_==='-'||c_==='')return T_&&T_.dsc?1:c_;return c_+((T_&&T_.cour)||0)}; // Coraje base (+Tours); Scrambled: un Droid Trooper puede estar Suprimido (Coraje 1)
 const req=n=>typeof require!=='undefined'?require(n):null;
-const Mission={contestingPoi:(...a)=>(req('./mission.js')||root.Mission).contestingPoi(...a),inAllied:(...a)=>(req('./mission.js')||root.Mission).inAllied(...a)},Geo=req('./geometry.js')||root.Geo,Los=req('./los.js')||root.Los,Dice=req('./dice.js')||root.Dice;
+const Mission={contestingPoi:(...a)=>(req('./mission.js')||root.Mission).contestingPoi(...a),inAllied:(...a)=>(req('./mission.js')||root.Mission).inAllied(...a),colorOf:(...a)=>(req('./mission.js')||root.Mission).colorOf(...a)},Geo=req('./geometry.js')||root.Geo,Los=req('./los.js')||root.Los,Dice=req('./dice.js')||root.Dice;
 // "1-3","melee","melee-2","1-inf","1" -> {min,max}
 function parseRange(s){s=(s||'').replace('?','');if(s==='melee')return {min:0,max:0};
  let m=/^melee-(\d+|inf)$/.exec(s);if(m)return {min:0,max:m[1]==='inf'?99:+m[1]};
@@ -10,6 +10,7 @@ function parseRange(s){s=(s||'').replace('?','');if(s==='melee')return {min:0,ma
 function kwVal(kws,name){let t=0,has=false;for(const k of kws||[]){const m=new RegExp('^'+name+'(?:\\s+(\\d+))?(?:\\s+\\((?:free )?(?:card )?action\\))?$','i').exec(k);if(m){has=true;t+=m[1]?+m[1]:0}}return has?t:null}
 function miniShape(D,u,i){const def=D.units[u.def];const m=u.minis[i];return {id:u.uid+':'+i,unit:u.uid,x:m.x,y:m.y,shape:Geo.baseShape(Geo.baseKey(def),m.x,m.y,m.ang),large:/Vehicle|Emplacement|Creature/.test(def.type)||/Heavy/.test(def.type),h:(/Vehicle/.test(def.type)&&def.sil)?def.sil:undefined,dead:!!m.dead,small:!!m.small}}
 const liveMinis=(D,u)=>u.minis.map((m,i)=>m.dead?null:miniShape(D,u,i)).filter(Boolean);
+function compInAllied(D,S,B){const M=S.mission;if(!M||!M.t)return false;const col=Mission.colorOf(S,B.owner),def=D.units[B.def];let n=0;for(const m of B.minis){if(m.dead||m.x===null||m.x===undefined)continue;n++;const sh=Geo.baseShape(Geo.baseKey(def),m.x,m.y,m.ang||0);const e=0.001,i0=Math.max(0,Math.floor((m.x-4)/3)),i1=Math.floor((m.x+4)/3),j0=Math.max(0,Math.floor((m.y-4)/3)),j1=Math.floor((m.y+4)/3);let inAll=true,hit=false;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const r=M.t[j];const c=r&&r[i]?r[i]:null;if(c===null)continue;const rect={t:'p',pts:[[i*3+e,j*3+e],[i*3+3-e,j*3+e],[i*3+3-e,j*3+3-e],[i*3+e,j*3+3-e]],x:i*3+1.5,y:j*3+1.5};if(Geo.gap(sh,rect)<1e-9){hit=true;if(c!==col)inAll=false}}if(!hit||!inAll)return false}return n>0} /* «completely within» = toda la peana de todas las miniaturas dentro del Territorio aliado (reglamento p.12) */
 function isEngaged(D,S,u){ // Trooper en contacto de base con unidad Trooper enemiga
  if(u.token)return false;
  if(!/Trooper$/.test(D.units[u.def].type.trim()))return false;
@@ -367,8 +368,8 @@ val=Math.max(0,Math.min(2,val)-cvRed); // p.12: los efectos que mejoran la Cober
   if(val>0&&kws.includes('Concussive')){hits++;ev.push({t:'kwtok',unit:atkId,kw:'Concussive',n:1,tok:'+1 impacto (el defensor tiene Cobertura)'})}
   if(val>0){let n=hits,auto=0;if((hasK(D,B,/^Low Profile$/)||(upHas(D,B,'Lying in Wait')&&!B.order))&&n>=1){n--;auto=1}
    let cvCol=B.tokens.jink>0?'red':'white';const bl0=liveMinis(D,B);
-   if(upHas(D,B,'Dug In')&&!(B.order&&!B.order.faceup)&&S.mission&&bl0.every(m=>Mission.inAllied&&Mission.inAllied(S,B.owner,m.shape.x,m.shape.y)))cvCol='red';
-   if(cvCol==='white'&&B.tours&&(B.tours.comm||[]).includes('Strongpoint Expertise')&&S.mission&&bl0.every(m=>Mission.inAllied&&Mission.inAllied(S,B.owner,m.shape.x,m.shape.y))){cvCol='red';ev.push({t:'upfx',unit:defId,up:'Strongpoint Expertise',txt:'dados rojos de Cobertura'})}
+   if(upHas(D,B,'Dug In')&&!(B.order&&!B.order.faceup)&&S.mission&&compInAllied(D,S,B))cvCol='red';
+   if(cvCol==='white'&&B.tours&&(B.tours.comm||[]).includes('Strongpoint Expertise')&&S.mission&&compInAllied(D,S,B)){cvCol='red';ev.push({t:'upfx',unit:defId,up:'Strongpoint Expertise',txt:'dados rojos de Cobertura'})}
    if(cvCol==='white'&&n>0&&upReady(D,B,'Hit the Dirt')&&askDef('upHtD',['no','use'],{txt:'Hit the Dirt: ¿GASTAR la carta para tirar dados ROJOS en la reserva de Cobertura?',optl:{use:'Gastar y usar',no:'No'}})==='use'){upExhaust(B,'Hit the Dirt',true);cvCol='red';ev.push({t:'upfx',unit:defId,up:'Hit the Dirt',txt:'se gasta: Cobertura con dados rojos'})}
    let cp=n>0?Dice.rollPool(rnd,'def',Array(n).fill(cvCol)):[];
    if(tfx(B,'Rock Hound')&&cp.some(d=>d.face==='blank'||(val<2&&d.face==='surge'))&&askDef('rockHound',['use','no'],{txt:'Rock Hound: has sacado '+cp.map(d=>d.face).join(', ')+' en la reserva de Cobertura. ¿Relanzar hasta 2 dados?',optl:{use:'Relanzar hasta 2',no:'No'}},true)==='use'){let k=2;cp=cp.map(d=>{if(k>0&&(d.face==='blank'||(val<2&&d.face==='surge'))){k--;return Dice.rollDie(rnd,'def',d.color)}return d});ev.push({t:'upfx',unit:defId,up:'Rock Hound',txt:'relanza hasta 2 dados de Cobertura'})}
