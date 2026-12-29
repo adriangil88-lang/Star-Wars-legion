@@ -806,8 +806,10 @@ function doMove(D,S,a,ev,err){
 // Movimiento gratuito (Reinforcements): Speed-n desde la posición actual hacia pt, con formación automática
 function freePos(D,S,uid,pt,speed){const u=S.units[uid];if(pt.pos&&pt.pos.length===u.minis.length)return pt.pos; // el jugador coloca las miniaturas en Cohesión (ans.pos); si no, formación propuesta
  const m=u.minis.find(x=>!x.dead);const ang=m.x===null?(u.owner===0?Math.PI/2:-Math.PI/2):Math.atan2(pt.y-m.y,pt.x-m.x);return CardFx.formation(D,u,pt.x,pt.y,ang)}
-function moveFree(D,S,uid,pt,speed,ev,opt){const u=S.units[uid];const r=doMove(D,S,Object.assign({t:'move',p:u.owner,uid,speed,pos:freePos(D,S,uid,pt,speed),free:true},opt||{}),ev,m=>({error:m}));return r}
-function testFree(D,S,uid,pt,speed){const S2=JSON.parse(JSON.stringify(S));const u=S2.units[uid];const r=doMove(D,S2,{t:'move',p:u.owner,uid,speed,pos:freePos(D,S2,uid,pt,speed),free:true},[],m=>({error:m}));return !r.error}
+/* FAQ Immobilize: «When a unit makes a Move, its Speed is reduced by 1 for each Immobilize token… if Speed is 0 it cannot make Moves of any kind» (también Moves gratuitos/de carta) */
+function immSpd(u,speed){const n=(u&&u.deployed&&u.tokens&&u.tokens.immobilize)||0;return n>0?speed-n:speed}
+function moveFree(D,S,uid,pt,speed,ev,opt){const u=S.units[uid];speed=immSpd(u,speed);if(speed<1)return {error:'inmovilizada: no puede moverse'};const r=doMove(D,S,Object.assign({t:'move',p:u.owner,uid,speed,pos:freePos(D,S,uid,pt,speed),free:true},opt||{}),ev,m=>({error:m}));return r}
+function testFree(D,S,uid,pt,speed){const S2=JSON.parse(JSON.stringify(S));const u=S2.units[uid];speed=immSpd(u,speed);if(speed<1)return false;const r=doMove(D,S2,{t:'move',p:u.owner,uid,speed,pos:freePos(D,S2,uid,pt,speed),free:true},[],m=>({error:m}));return !r.error}
 // Independent: al empezar la Fase de Activación, una unidad sin ficha de Orden gana los tokens indicados (o elige entre opciones "A or B")
 const INDTOK={Aim:'aim',Dodge:'dodge',Surge:'surge',Standby:'standby'};
 function applyIndep(D,S,id,ev,U,txt){for(const part of txt.split(/ and /)){const m=/^(Aim|Dodge|Surge|Standby|Recover)(?: (\d+|X))?$/.exec(part.trim());if(!m)continue;const n=m[2]&&m[2]!=='X'?+m[2]:1;if(m[1]==='Recover'){CardFx.recoverFx(D,S,id,ev,U.owner)}else U.tokens[INDTOK[m[1]]]=(U.tokens[INDTOK[m[1]]]||0)+n}}
