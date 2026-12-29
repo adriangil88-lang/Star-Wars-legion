@@ -189,7 +189,7 @@ function afterPools(D,S,X,ev){
   for(const p of order(S)){const a=S.adv[p];if(!a)continue;const u=alive(S,p);
    switch(a.name){
     case 'CUNNING DEPLOYMENT':{const n=Math.min(3,u.length);if(n)push(S,{k:'units',p,eff:'cunning',cand:u,min:n,max:n});break}
-    case 'BLACK OPS':{const cand=u.filter(id=>{const x=S.units[id];return isTrooper(D,x)&&['Corps','Special Forces'].includes(rankOf(D,x))&&nmini(D,x)<=6});if(cand.length)push(S,{k:'units',p,eff:'blackops',cand,min:1,max:1});break}
+    case 'BLACK OPS':{const cand=u.filter(id=>{const x=S.units[id];return isTrooper(D,x)&&['Corps','Special Forces'].includes(rankOf(D,x))&&x.minis.filter(m=>!m.dead).length<=6});if(cand.length)push(S,{k:'units',p,eff:'blackops',cand,min:1,max:1});break}
     case 'RAPID DEPLOYMENT':{const cand=u.filter(id=>{const x=S.units[id];return rankOf(D,x)==='Corps'&&/Clone Trooper/.test(typeOf(D,x))});if(cand.length)push(S,{k:'units',p,eff:'rapid',cand,min:0,max:2});break}
     case 'ARMORED ASSAULT':{const cand=u.filter(id=>isVehicle(D,S.units[id]));if(cand.length)push(S,{k:'units',p,eff:'armored',cand,min:0,max:3});break}
     case 'ADVANCED INTEL':S.players[p].pass++;ev0(ev,{t:'advIntel',p});break;
