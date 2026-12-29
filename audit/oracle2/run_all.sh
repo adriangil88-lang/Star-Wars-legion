@@ -765,3 +765,4 @@ cd ../oracle756 && node terrain_oracle.js | tail -3
 cd ../oracle757 && node jump_oracle.js | tail -3
 cd ../oracle758 && node panic_oracle.js | tail -3
 cd ../oracle759 && node comp_oracle.js | tail -3
+cd ../oracle760 && node compel_oracle.js | tail -3
