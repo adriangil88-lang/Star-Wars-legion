@@ -4155,3 +4155,6 @@ Límite: sin datos con Regenerate no se observa en partidas reales; no se prueba
 
 ## Oráculo 912 (Lethal X)
 `audit/oracle912/lethal_oracle.js`: Chewbacca (Lethal 1, melee) y Luke «Lightsaber & Horn» (Pierce 1 + Lethal 1) con 0/1/2/3 fichas de Aim y defensa toda en bloqueo: bajas = Pierce base + min(X, Aim); contra Impervious baja en 1; contra Immune: Pierce (Luke) 0 heridas. 9 comprobaciones, SIN VIOLACIONES; MUT=a (MOD 2..4) detecta; 3 mutaciones de `attack.js` (sin tope X, sin Pierce, Pierce doble) detectadas. Sin bug. Límites: la cláusula «no puede repetir tiradas con esas fichas de Aim» (Lethal vs Aim-reroll) y Lethal a distancia no se cubren.
+
+## Oráculo 913 (Impact X contra Armor X)
+`audit/oracle913/impact_oracle.js`: Luke «Lightsaber & Horn» (Impact 2) y Chewbacca (sin Impact) contra AT-RT (Armor 2) con 1-4 impactos y dados en blanco: Impact convierte min(2, impactos) en críticos antes de Armor, que sólo cancela impactos; dados de defensa = (impactos−conv−cortados)+críticos; control sin Impact = max(0, N−2); sin Armor Impact no cambia nada. 9 comprobaciones, SIN VIOLACIONES; MUT=a (MOD 2..4) detecta; 3 mutaciones de `attack.js` (Impact+1, Impact fijo 1, Impact 0) detectadas. Sin bug. Límites: Weak Point X (suma a Impact según arco) y Primitive no cubiertos aquí.
