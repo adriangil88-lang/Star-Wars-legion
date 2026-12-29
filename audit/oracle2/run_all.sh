@@ -873,3 +873,4 @@ cd ../oracle865 && node entbk_oracle.js | tail -3
 cd ../oracle866 && node soreg_oracle.js | tail -3
 cd ../oracle867 && node speeder_asset_oracle.js | tail -3
 cd ../oracle868 && node gimm_oracle.js | tail -3
+cd ../oracle869 && node hoverlos_oracle.js | tail -3
