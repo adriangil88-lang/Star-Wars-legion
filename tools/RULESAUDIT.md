@@ -3595,3 +3595,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - `audit/oracle786/astro_oracle.js` (516 comprobaciones): las 512 combinaciones de 3 caras del dado negro de ataque (1 crítico, 3 impactos, 1 surge, 3 blancos) → 1 Herida por impacto o crítico, ninguna por surge/blanco.
 - Sin bugs. Mutaciones 3/4 (cambiar un impacto por crítico es equivalente: ambos hieren). Lectura sin diferencias: Cold Blooded (retirar hasta 2 fichas de Herida), Personal Combat Shield (voltear 1 Escudo inactivo en la Fase Final si no se volteó ninguno activo), Defend in Depth, Focused on the Kill.
 - Límite: la lista de ataques de Unstable Astromech se corta en 6 objetivos enemigos candidatos (`opts.length>=6`) sin comprobar que el jugador no podría elegir otros; y «Recharge 1» (keyword) se aplica en la acción Recover (recoverFx), no en la Fase Final.
+
+## Oráculo 787 (Unorthodox Tactician)
+- `audit/oracle787/tactician_oracle.js` (1978 comprobaciones): al inicio de la Activación, 3 dados rojos de defensa (3 block, 1 surge, 2 blancos); por cada block/surge se elige una unidad aliada DISTINTA a Range 3 (18") que gana 1 Aim; candidatos = aliadas a ≤18" (hueco entre bases, ±2,5" excluidos).
+- **BUG 162 CORREGIDO**: la decisión se ofrecía con `min:0` (el jugador podía elegir menos aliadas); la carta dice «For each block or surge result, choose a different allied unit» (obligatorio, sin «may»). Ahora `min = max = min(resultados, aliadas disponibles)` en state.js.
+- Mutaciones 6/6 (MUT=a, min:0, Range 2, max+1, sólo block, 2 dados).
+- Límite: «a different allied unit» se interpreta como distinta entre sí y distinta de la propia unidad (`withinAllies` excluye la unidad activa).
