@@ -1,0 +1,29 @@
+// ORÁCULO 938: Jar'Kai Mastery y Soresu Mastery (FAQ) con ataques reales y dados forzados.
+// Jar'Kai: «When this unit makes a Melee attack, at the end of the Convert Attack Surges step, it may spend any number of Dodge tokens. For each Dodge token spent in this way, change a Blank result to a Hit result or a Hit result to a Crit result. A die may be chosen more than once in this way.» (Ahsoka #46, 6 dados).
+// Soresu: «defends against a Ranged attack, during the Reroll Defense Dice step it may reroll all its defense dice. Each die cannot be rerolled more than once.» (Obi-Wan #158)
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js'),Dice=require(J+'dice.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+let QA=[],ca=0,DP=0,DF1='blank',DF2='block';const _rd=Dice.rollDie;Dice.rollDie=(r,k,c)=>{if(k==='atk')return {color:c,face:ca<QA.length?QA[ca++]:'blank'};return {color:c,face:DP<=1?DF1:DF2}};Dice.rollPool=(r,k,cs)=>{if(k==='atk'){ca=0;DP=0}else DP++;return cs.map(c=>Dice.rollDie(r,k,c))};
+const ST=103,AH=46,OB=158,YO=137;
+const mk=(atk,def,fa,fd,melee)=>{const S=E.newGame(D,[{faction:fa,units:[{id:atk}],hand:[]},{faction:fd,units:[{id:def}],hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const X=S.players[0].units[0],Z=S.players[1].units[0];const dy=melee?1:4;S.units[X].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10;m.ang=Math.PI/2;m.dead=false});S.units[Z].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10+dy;m.ang=-Math.PI/2;m.dead=false});
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Corps',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};return {S,X,Z}};
+const run=(c,choices,pick,onlyDecide)=>{let r=E.apply(D,c.S,{t:'attack',p:0,uid:c.X,target:c.Z,choices});let g=0;const evs=(r.events||[]).slice();while(!r.error&&r.state&&r.state.pend&&r.state.pend.length&&g++<40){const pd=r.state.pend[0];const key=(pd.data&&pd.data.kind)||'';if(process.env.DBG)console.log(JSON.stringify(pd).slice(0,420));const ch=pick(pd,key);r=E.apply(D,r.state,{t:'decide',p:pd.p,choice:ch===undefined?pd.opts[0]:ch});(r.events||[]).forEach(e=>evs.push(e))}
+ if(r.error)return {err:r.error};return {st:r.state,sum:evs.filter(e=>e.t==='atkSum').pop(),evs,err:null}};
+const w=(n)=>[0,1,2,3,4,5].slice(0,n);
+/* Jar'Kai: Ahsoka (6 dados, todos Blank) con 2 Dodge */
+const jk=(faces,dodge,seq)=>{QA=faces;const c=mk(AH,ST,'Rebel','Empire',true);c.S.units[c.X].tokens.dodge=dodge;let i=0;const r=run(c,[{mini:0,weapon:0}],(pd,key)=>{if(key==='jarkai')return String(Math.min(seq.length,dodge));if(/^jk\d/.test(key))return seq[+key.slice(2)]},0);return {r,dod:r.st&&r.st.units[c.X].tokens.dodge}};
+let a=jk(['blank','blank','blank','blank','blank','blank'],2,['bh','bh']);chk('Jar\'Kai: 2 Dodge sobre 2 Blank → 2 Hit (hits '+(a.r.sum&&a.r.sum.hits)+', crits '+(a.r.sum&&a.r.sum.crits)+', err '+a.r.err+')',!a.r.err&&a.r.sum.hits===2&&a.r.sum.crits===0&&a.dod===0);tick('bh');
+a=jk(['blank','blank','blank','blank','blank','blank'],2,['bh','hc']);chk('Jar\'Kai: un mismo dado puede elegirse 2 veces (Blank→Hit→Crit): hits 0, crits 1 (hits '+(a.r.sum&&a.r.sum.hits)+', crits '+(a.r.sum&&a.r.sum.crits)+')',!a.r.err&&a.r.sum.hits===0&&a.r.sum.crits===1);tick('twice');
+a=jk(['hit','blank','blank','blank','blank','blank'],1,['hc']);chk('Jar\'Kai: Hit→Crit con 1 Dodge (hits 0, crits 1; observado hits '+(a.r.sum&&a.r.sum.hits)+', crits '+(a.r.sum&&a.r.sum.crits)+')',!a.r.err&&a.r.sum.hits===0&&a.r.sum.crits===1&&a.dod===0);tick('hc');
+a=jk(['hit','blank','blank','blank','blank','blank'],2,[]);chk('Jar\'Kai: sin gastar Dodge no cambia nada y conserva fichas (hits '+(a.r.sum&&a.r.sum.hits)+', dodge '+a.dod+')',!a.r.err&&a.r.sum.hits===1&&a.dod===2);tick('none');
+a=jk(['crit','crit','crit','crit','crit','blank'],2,['bh','hc']);chk('Jar\'Kai: 1 Blank con 2 Dodge se puede mejorar dos veces (Blank→Hit→Crit): crits 6 (crits '+(a.r.sum&&a.r.sum.crits)+', dodge '+a.dod+')',!a.r.err&&a.r.sum.crits===6&&a.dod===0);tick('cap');
+/* a distancia: Jar'Kai no se ofrece (Ahsoka solo tiene arma melé: control con Ventress? no) -> Yoda control sin Jar'Kai con Dodge no pregunta */
+QA=['blank','blank','blank','blank'];const cy=mk(YO,ST,'Republic','Empire',true);cy.S.units[cy.X].tokens.dodge=2;let asked=0;const ry=run(cy,[{mini:0,weapon:0}],(pd,key)=>{if(/jarkai|^jk/.test(key))asked++});chk('control: unidad sin Jar\'Kai con Dodge no recibe la decisión (asked '+asked+', err '+ry.err+')',!ry.err&&asked===0);tick('ctl');
+/* Soresu: Stormtroopers disparan 4 hits a Obi-Wan; 1.ª tirada de defensa Blank, 2.ª Block */
+const so=(reroll)=>{QA=['hit','hit','hit','hit'];DF1='blank';DF2='block';const c=mk(ST,OB,'Empire','Republic',false);const r=run(c,c.S.units[c.X].minis.map((m,i)=>({mini:i,weapon:1})),(pd,key)=>key==='soresu'?(reroll?'reroll':'no'):undefined);const B=r.st&&r.st.units[c.Z];return {r,wb:B&&B.minis.reduce((s,m)=>s+(m.wounds||0)+(m.dead?1:0),0)}};
+let s1=so(true),s0=so(false);chk('Soresu: relanza todos los dados de defensa a distancia (1.ª Blank, 2.ª Block → 0 Heridas; wb '+s1.wb+', err '+s1.r.err+')',!s1.r.err&&s1.wb===0);tick('reroll');
+chk('Soresu: sin relanzar se aplican las Heridas de la 1.ª tirada (wb '+s0.wb+')',!s0.r.err&&s0.wb>0);tick('noReroll');
+{QA=['hit'];const c=mk(ST,OB,'Empire','Republic',true);let asked=0;const r=run(c,[{mini:0,weapon:0}],(pd,key)=>{if(key==='soresu')asked++});chk('Soresu no se ofrece contra ataques melé (asked '+asked+', err '+r.err+')',!r.err&&asked===0);tick('melee')}
+console.log('ORÁCULO 938 (Jar\'Kai y Soresu) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');
