@@ -3431,3 +3431,9 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - Mutaciones (8): sin Jink, sin humo del defensor, sin humo del atacante, humo de atacante sin comprobar Trooper, humo en Vehículos, alcance 2", Vehicle con cobertura, sin Unconcerned → las 8 detectadas (la del humo en Vehículos exigió añadir el caso del atacante Trooper vs AT-ST). `MUT=a MOD=3` → 5 violaciones.
 - UNVERIFIED (siguen sin probar): Dug In, Strongpoint Expertise, Hit the Dirt, Rock Hound, Death From Above, Pincer Attack, Lying in Wait, Trench (a224), In the Clouds, Urban Assault Experts, Duck And Cover.
 - Sin cambios de motor: sw legion-v794.
+
+## Oráculo 746 (Asignar Supresión al defensor)
+- `audit/oracle746/suppress_oracle.js` (arnés 732): 15 comprobaciones. Solo los ataques a distancia con algún Hit/Crit **tirado** dan 1 Supresión (aunque luego lo cancelen bloqueos o Dodge); sin Hit/Crit o cuerpo a cuerpo: 0; Suppressive +1; Overwhelm solo suma con Aim gastado; se acumula sobre fichas previas; Vehicle (sin Valentía) no gana Supresión; la Supresión retira Standby; Shien Mastery sin heridas no gana Supresión (con heridas sí). **0 bugs.**
+- Mutaciones (8): sin «rolledHit», sin «ranged», sin Suppressive, Suppressive +2, Overwhelm sin Aim, conservar Standby, sin Shien Mastery → detectadas; **equivalente**: quitar la exclusión explícita de Vehicle (la comprobación `courage!==null` ya lo excluye). `MUT=a MOD=3` → 5 violaciones.
+- UNVERIFIED: Boil, Garrison (ctGar), noSupp de cartas de mando, `enraged`, Tow Cable.
+- Sin cambios de motor: sw legion-v794.
