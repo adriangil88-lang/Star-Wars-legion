@@ -4430,3 +4430,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 - `audit/oracle990/scan_oracle.js` (13 comprobaciones, 3 mutaciones de motor detectadas: centro de mini 0, `any`→`all`, `some`→`every`).
 - Límites abiertos: caso multi-miniatura de Prepared Position (resto cruzando la frontera, mutación del 989 no detectada); despliegue normal sin Infiltrate sigue por centro (reglamento no lo aclara).
 - Auditor principal: la comprobación de Armor ya tolera ataques de cargas de área (atacante 'chgAchg*' no es unidad).
+
+## Oráculo 991 — Prepared Position con unidad multi-miniatura
+- `audit/oracle991/prep_multi_oracle.js` (2316 comprobaciones sobre todos los mapas estándar; esperado con geometría propia círculo-vs-celdas de 3″): líder COMPLETAMENTE dentro y resto «within» (alguna parte) aceptado; líder cruzando la frontera o alguna miniatura sin tocar el Territorio, rechazado. Sin bug nuevo (213 totales).
+- Cierra la mutación no detectada del oráculo 989: `t_.all` para todas, `t_.any` para todas e `i===li?any:any` se detectan (2050 / 197 / 197 violaciones).
