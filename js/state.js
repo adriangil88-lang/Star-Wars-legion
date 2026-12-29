@@ -848,7 +848,7 @@ const UPACT={
  'Ascension Cables':{tgt:null,ef:'self',kwAct:['Scale']},
  'Ki-Adi-Mundi':{tgt:'ally',d:6,max:1,ef:'kiadi'},
  'Force Drain':{tgt:'foe',d:0.05,max:1,ef:'drain'},
- 'Insatiable Curiosity':{expend:true,free:true,tgt:'foe',d:0.05,f:(D,V)=>trooper(D,V)&&(V.upgrades||[]).some(i=>/^(Heavy Weapon|Personnel)$/.test(D.upgrades[i].type)&&!(V.upx&&V.upx[D.upgrades[i].name]==='D')),max:1,ef:'curio'},
+ 'Insatiable Curiosity':{expend:true,free:true,tgt:'foe',d:0.05,f:(D,V)=>trooper(D,V)&&(V.upgrades||[]).some(i=>/^(Heavy Weapon|Personnel)$/.test(D.upgrades[i].type)&&!(D.upgrades[i].bul===1)&&!(V.upx&&V.upx[D.upgrades[i].name]==='D')),max:1,ef:'curio'},
  'C-3PO Human Cyborg Relations':{exhaust:false,tgt:'foe',d:12,los:true,f:trooper,max:1,ef:'distract'},
  'C-3PO Human Cyborg Relations (GAR)':{exhaust:false,tgt:'foe',d:12,los:true,f:trooper,max:1,ef:'distract'},
  'C-3PO':{exhaust:false,tgt:'foe',d:12,los:true,f:trooper,max:1,ef:'distract'},
