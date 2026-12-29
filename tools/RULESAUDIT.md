@@ -4374,3 +4374,6 @@ Mutaciones detectadas: MUT=a MOD 2..4, Cohesión, solape, campo, Heridas, posici
 
 ## Oráculo 978 — Concussive (arma inyectada en memoria; ningún arma de los datos lo tiene)
 `audit/oracle978/concussive_oracle.js` (4 comprobaciones, sin bug): +1 impacto si el defensor tiene Cobertura al inicio de Roll Cover Pool (por Cover X o barricada pesada); sin Cobertura tras reducirla Sharpshooter 1 no hay +1; sin Concussive no hay +1. Mutaciones detectadas: MUT=a MOD 2..4, quitar `val>0`, `hits+=2`. Límite: ningún arma real del juego/mejoras lo usa (código solo alcanzable con cartas que lo otorguen).
+
+## Oráculo 979 — Jink (keyword inyectada en memoria a Sun Fac; ningún dato la tiene)
+`audit/oracle979/jink_oracle.js` (9 comprobaciones, sin bug): ante ataque a distancia se ofrece ganar Jink (popup `atkAsk` kind jink, use/no); con ficha, la reserva de Cobertura usa dados rojos; sin ficha, blancos; máx. 1 ficha (no se vuelve a ofrecer); con Jink no puede atacar; pierde la ficha al final de su Activación; en cuerpo a cuerpo no se ofrece. Mutaciones detectadas: MUT=a MOD 2..4, dados siempre blancos, quitar el máx. 1, no borrar la ficha al final, permitir atacar con Jink. Límite: ningún dato del juego otorga Jink, código solo alcanzable con cartas futuras.
