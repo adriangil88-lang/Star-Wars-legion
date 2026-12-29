@@ -827,3 +827,4 @@ cd ../oracle819 && node jump_oracle.js | tail -3
 cd ../oracle820 && node kwact2_oracle.js | tail -3
 cd ../oracle821 && node upact_oracle.js | tail -3
 cd ../oracle822 && node upown_oracle.js | head -3
+cd ../oracle823 && node upfx_oracle.js | tail -3
