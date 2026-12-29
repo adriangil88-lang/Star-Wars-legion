@@ -969,3 +969,4 @@ cd ../oracle962 && node vdmg_oracle.js | tail -3
 cd ../oracle963 && node vdmg_gain_oracle.js | tail -3
 cd ../oracle964 && node tempted_oracle.js | tail -3
 cd ../oracle965 && node vdmg_attack_oracle.js | tail -3
+cd ../oracle966 && node heavydroid_oracle.js | tail -3
