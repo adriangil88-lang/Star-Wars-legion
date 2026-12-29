@@ -3558,3 +3558,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - `audit/oracle779/yoda_oracle.js` (1043 comprobaciones): la carta Yoda agotada vuelve a estar lista sólo cuando ESTA resolución de Heridas derrota ≥1 miniatura; no se prepara con 0 derrotas.
 - Sin bugs. Mutaciones 4/4. Lectura sin diferencias: Yoda defensa (cancelar 1 Crítico o hasta 2 Impactos, sólo Ranged), Yoda ataque (mejorar 4 dados), Cassian Andor (defeatFlipAsk).
 - **Límites documentados**: (1) si la miniatura de Yoda es derrotada, `upHas` desactiva la carta (efecto de «Add 1 … miniature», revisado en oráculos previos) y no se prueba aquí; (2) Insatiable Curiosity: el texto «non-unique or limited upgrades» es ambiguo y los datos no marcan únicas/limitadas en `D.upgrades`, así que el motor ofrece cualquier mejora Heavy Weapon/Personnel; la Herida sólo se aplica tras descartar (el texto la liga a «Then», pero el motor sólo permite elegir objetivos con candidatas).
+
+## Ciclo 780 (revisión de lectura, sin oráculo nuevo)
+- Comparado frase a frase con el código, sin diferencias: Go for Broke (conservar Supresión + 1 ficha verde), Poison X (Trooper no Droid, X fichas, Herida por ficha al terminar la Activación), Regenerate X (FAQ: 1 dado blanco de defensa por Herida hasta X; block o surge quitan 1 Herida), Extreme Discipline, Armored Assault, Advanced Intel.
+- Límite: «ficha verde» de Go for Broke = Aim/Dodge/Standby/Surge (el glosario del repo sólo confirma textualmente Aim, Dodge y Surge; Standby se asume verde).
