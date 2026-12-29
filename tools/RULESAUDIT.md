@@ -3726,3 +3726,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 812 (Velocidad / Coraje por mejoras)
 - `audit/oracle812/stats_oracle.js` (37 comprobaciones, 22 mejoras): speedAdd (+1/−1) de las mejoras que cambian la Velocidad máxima; +1 Coraje (cbonus) y umbral exacto de Suprimida (Coraje base+1) vía sState; Coraje «-» (Cassian Black Ops).
 - Sin bug. Mutaciones 3/3. Límite: Velocidad temporal por acción (Turbo-Charge, Imperial March) y Ryder Azadi (±1 elegido) no cubiertas aquí.
+
+## Oráculo 813 (armas de mejoras)
+- `audit/oracle813/upweap_oracle.js` (410 comprobaciones, 205 mejoras con armas): cada arma de D.upgrades[].weapons (excepto «(legacy)») aparece en u.xw con nombre, alcance, dados y keywords exactos; ninguna arma con dados no interpretables.
+- Sin bug. Mutaciones 2/2 aplicadas (keywords, alcance). Límite: el arma «(legacy)» se omite a propósito (retiradas); el uso en combate de cada arma (Fixed, Cycle…) lo cubren oráculos anteriores.
