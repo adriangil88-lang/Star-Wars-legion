@@ -4050,3 +4050,7 @@ Límite: la conversión es automática (el FAQ dice «may»); como un crit nunca
 ## Oráculo 880 — Pierce X, Impervious e Immune: Pierce con bloqueos reales (`audit/oracle880/pierce_oracle.js`)
 FAQ Pierce: cancela hasta X bloqueos (d) en Modificar Dados de Defensa. Ataques reales con dados de ataque forzados a hit y dados de defensa forzados a block: control sin Pierce → 0 heridas; Han Solo (Pierce 2, 2 dados) vs Lando → 2; Fifth Brother (Pierce 1, 3 dados) → 1; Immune: Pierce (Fifth Brother defiende) → 0; Impervious (Ursa Wren): Pierce 2 → 1 herida y Pierce 1 → 0; sin bloqueos Pierce no añade. 7 comprobaciones, sin bug. Mutaciones 4/4 detectadas (descuento +1, Impervious ignorado, Immune ignorado, Pierce nunca).
 Nota: Luke Skywalker tiene Immune: Pierce (primer intento con él daba 0, correcto).
+
+## Oráculo 881 — Lethal X (`audit/oracle881/lethal_oracle.js`)
+FAQ Lethal: puede gastar hasta X Aim; cada uno da Pierce 1. Ataques reales de Agent Kallus (Lethal 1) contra Lando Calrissian con hits y bloqueos forzados: sin Aim → 0 heridas; Aim 1 → Pierce 1 = 1 herida y la ficha se gasta; Aim 2 → solo se gasta 1 (tope X) y sobra otra; control sin Lethal con Aim → 0 heridas. 6 comprobaciones, sin bug. Mutaciones 3/3 detectadas (sin tope X, no gasta la ficha, sin Pierce).
+Límite: el gasto de Aim en Lethal es automático (el FAQ dice «can»); con dados ya perfectos nunca hay decisión; la competencia con el reroll de Aim (quién gasta primero la ficha) no se prueba.
