@@ -3641,3 +3641,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - Mutaciones 4/4 (+`MUT=a`).
 - Revisado sin cambios: comandos Aggression/Discretion (ordCut), Affirmative General, Deploy The Garrison, Lead from the Front, Sneaky Scouting, Brutal Enforcer, Double the Fall: todos con min:0/decisión del jugador.
 - Pendiente: Tip of the Spear (ya tiene 'skip'), Hatred, Din's Amban Rifle, Marksmen, Chewbacca 452.
+
+## Oráculo 795 (Backworld Medic / Herbal Medicine: «Remove 1 Wound or Poison token»)
+- 1402 comprobaciones: con Heridas y Veneno el jugador elige qué quitar (nueva decisión `capPk`); Herbal Medicine sólo quita Heridas (nunca Veneno); los dados de Supresión se tiran una sola vez.
+- **BUG 168 CORREGIDO**: `capDo` quitaba siempre Heridas primero y sólo después Veneno, así que con X=1 el Veneno nunca era elegible (Backworld Medic: «Wound or Poison»). Además Herbal Medicine («Remove 1 Wound») podía quitar Veneno si no había Heridas. Ahora: decisión Veneno/Herida cuando hay ambos (Backworld y Treat X), `noPoison` para Herbal Medicine. Repair no cambia. sw legion-v809.
+- Mutaciones 4/5 (+`MUT=a`); la mutación «canHeal con Veneno» en Herbal Medicine es equivalente (con 0 Heridas sólo cambia que se tiran dados de Supresión, sin efecto sobre Heridas/Veneno).
+- Límite: Treat X de la palabra clave comparte `capDo`; su elección Veneno/Herida sale con el mismo popup.
