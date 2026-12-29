@@ -825,3 +825,4 @@ cd ../oracle817 && node spd2_oracle.js | tail -3
 cd ../oracle818 && node spur_oracle.js | tail -3
 cd ../oracle819 && node jump_oracle.js | tail -3
 cd ../oracle820 && node kwact2_oracle.js | tail -3
+cd ../oracle821 && node upact_oracle.js | tail -3
