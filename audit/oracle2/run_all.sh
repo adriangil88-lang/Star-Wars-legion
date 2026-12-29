@@ -979,3 +979,4 @@ cd ../oracle972 && node restore_place_oracle.js | tail -3
 cd ../oracle973 && node medic_oracle.js | tail -3
 cd ../oracle974 && node clonemedic_oracle.js | tail -3
 cd ../oracle975 && node barricade_cover_oracle.js | tail -3
+cd ../oracle976 && node cover_oracle.js | tail -3

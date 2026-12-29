@@ -4365,3 +4365,6 @@ Mutaciones detectadas: MUT=a MOD 2..4, Cohesión, solape, campo, Heridas, posici
 
 ## Oráculo 975 — Barricadas y tipo de unidad (ataque real)
 `audit/oracle975/barricade_cover_oracle.js` (5 comprobaciones, sin bug): barricada da Cover pesada a Trooper normal (Weequay Pirates) y Emplacement (E-Web), no a Creature Trooper (Tauntaun Riders); sin barricada, sin Cover. Mutaciones detectadas: MUT=a MOD 2..4, quitar el filtro Creature/Heavy y quitar el filtro de barricadas. Límite/hallazgo: las únicas dos unidades Heavy (Droidekas #181, Aqua Droids #183) tienen Unconcerned (no se benefician de Cover), así que la exclusión Heavy es inobservable con los datos actuales (rama probada solo por lectura del código y oráculo 28).
+
+## Oráculo 976 — Cover X (Sun Fac #161, Cover 1) con ataque real
+`audit/oracle976/cover_oracle.js` (5 comprobaciones, sin bug): Cover 1 sin terreno = ligera; Cover 1 + barricada no pasa de 2 (pesada); Cover 1 + Panic (+1) = pesada; Sharpshooter 1 (Scout Troopers) reduce tras aplicar el tope 2 (ninguna / ligera). Mutaciones detectadas: MUT=a MOD 2..4, quitar Cover X, quitar el tope 2, quitar Sharpshooter. Límites: Cover X en Trooper por mejora (Portable Scanner «Take Cover 1» acción de carta), Blast ignora Cover, Cover X de Vehículo (no tiene Cover).
