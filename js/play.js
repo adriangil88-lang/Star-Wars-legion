@@ -295,7 +295,7 @@ function NET_NOCONF(){return false}
   return []}
  function onPick(id){if(replaying)return;
   if(S.pend&&S.pend.length){const pd=S.pend[0];if(pd.p===H&&pd.k==='units'&&pd.cand.includes(id)){const i=orders.indexOf(id);if(i>=0)orders.splice(i,1);else if(orders.length<pd.max)orders.push(id);BD.hl=new Set(orders);BD.draw();render()}return}
-  if(mode==='attack2'&&split){const cur=split.cur;if(id===split.t1){log('⚠ El segundo objetivo debe ser otra unidad');return}const W=root.Attack.weaponsOf(D,S.units[cur]);const used=new Set(split.c1.map(c=>c.mini)),ban=new Set(split.c1.map(c=>W[c.weapon].n));
+  if(mode==='attack2'&&split){const cur=split.cur;if(id===split.t1){log('⚠ El segundo objetivo debe ser otra unidad');return}const W=root.Attack.weaponsOf(D,S.units[cur]);const ars=root.Attack.kwVal(root.Attack.ukw(D,S.units[cur]),'Arsenal')||1,cntM={};split.c1.forEach(c=>{cntM[c.mini]=(cntM[c.mini]||0)+1});const used=new Set(Object.keys(cntM).filter(m=>cntM[m]>=ars).map(Number)),ban=new Set(split.c1.map(c=>W[c.weapon].n)); /* Arsenal X (FAQ): una miniatura que aún no ha aportado X armas puede aportar otra a la segunda reserva */
    const po=root.Attack.poolOptions(D,S,cur,id);const only=po.ok?po.eligible.filter(el=>!used.has(el.mini)&&el.weapons.some(wi=>!ban.has(W[wi].n))).map(el=>el.mini):[];if(!only.length){log('⚠ Ninguna miniatura libre puede atacar a ese objetivo');return}
    const auto=(root.Attack.autoChoices(D,S,cur,id)||[]).filter(c=>only.includes(c.mini)&&!ban.has(W[c.weapon].n));const sp=split;mode=null;
    weaponPicker(cur,id,false,auto,c2=>{split=null;dispatch({t:'attack',p:H,uid:cur,target:sp.t1,choices:sp.c1,longShot:sp.ls,extra:[{target:id,choices:c2}]})},{force:true,only,ban});return}
