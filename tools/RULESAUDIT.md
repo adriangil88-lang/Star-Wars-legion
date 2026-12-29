@@ -3547,3 +3547,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - **BUG 158 CORREGIDO**: Command Override ofrecía unidades que no podían recibir Órdenes (p. ej. a Range 1 de un Comms Scrambler enemigo, Irregulars, Disillusioned…) porque el filtro no llamaba a `canBeIssued`. Ahora `beginIssue` y `advIssue` filtran con `canBeIssued(D,S,id,id)`.
 - Mutaciones 6/6 (MUT=a, quitar filtro en beginIssue, quitar en advIssue, quitar !order, quitar filtro AI, quitar tok--).
 - Límite: Coordinated Strike (Republic: elige hasta 2 unidades de facción GAR; +Coordinate) no se ha cubierto con oráculo propio; sólo lectura del texto sin diferencias.
+
+## Oráculo 778 (Waxer)
+- `audit/oracle778/waxer_oracle.js` (1517 comprobaciones): «una vez por Turno, cuando una miniatura de la unidad es derrotada, la unidad gana 1 Surge».
+- **BUG 159 CORREGIDO**: la condición usaba un evento `down` previo del mismo `ev` (`waxSeen` nunca se marcaba) en vez de comprobar que ESTA resolución de Heridas derrotó una miniatura; con un `down` anterior en el mismo `ev` y un nuevo Turno (waxUsed reiniciado), una Herida sin derrota daba Surge. Ahora compara el nº de minis muertas antes/después (`dead0`).
+- Mutaciones 5/5 (incluida la reversión del arreglo).
+- Límite: los umbrales de Heridas > 1 no se prueban (todas las minis Clone Infantry tienen 1 Herida).

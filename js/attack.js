@@ -143,7 +143,7 @@ function woundUnit(D,U,n,ev,uid,ask,tag){let rem=n,step=0;const dead0=U.minis.fi
   let i=pool[0];if(pool.length>1&&ask){const optl={};pool.forEach(j=>{optl[j]=optLabel(U,j)});i=+ask('wu'+(tag||'')+(step++),pool.map(String),{txt:'Asigna una Herida: elige la miniatura de '+D.units[U.def].name,optl,unit:uid})}
   const m=U.minis[i],wt=wThr(D,U,i);const take=U.minis.some(x=>x.cp&&!x.dead)?Math.min(1,rem):Math.min(wt-(m.wounds||0),rem);if(take<=0){rem=0;break} /* Focused on the Kill: ya está en su umbral, las Heridas sobrantes se pierden */ m.wounds=(m.wounds||0)+take;rem-=take;if(m.wounds>=wt&&!upHas(D,U,'Focused on the Kill')){m.dead=true;U.lastDown={x:m.x,y:m.y,ang:m.ang};ev.push({t:'down',unit:uid,mini:i,waxSeen:false})}}
  yodaReady(D,U,uid,ev,dead0);
- if(!U.defeated&&upHas(D,U,'Waxer')&&!U.waxUsed&&U.minis.some(m=>m.dead)&&ev.some(e=>e.t==='down'&&e.unit===uid&&e.waxSeen!==true)){U.waxUsed=true;U.tokens.surge=(U.tokens.surge||0)+1;ev.push({t:'upfx',unit:uid,up:'Waxer',txt:'una miniatura derrotada: la unidad gana 1 Surge (1 vez por Turno)'})}
+ if(!U.defeated&&upHas(D,U,'Waxer')&&!U.waxUsed&&U.minis.filter(m=>m.dead).length>dead0){U.waxUsed=true;U.tokens.surge=(U.tokens.surge||0)+1;ev.push({t:'upfx',unit:uid,up:'Waxer',txt:'una miniatura derrotada: la unidad gana 1 Surge (1 vez por Turno)'})}
  if(U.minis.every(m=>m.dead)){U.defeated=true;U.order=null;ev.push({t:'defeated',unit:uid});return true}
  if(replaceLeader(U))ev.push({t:'newLeader',unit:uid});return false}
 // Guardian X: tropas aliadas a Range 1 y LOS del Guardian; devuelve los guardianes posibles (sin Suppression >= Coraje)
