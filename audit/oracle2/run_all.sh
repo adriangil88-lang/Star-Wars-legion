@@ -830,3 +830,4 @@ cd ../oracle822 && node upown_oracle.js | head -3
 cd ../oracle823 && node upfx_oracle.js | tail -3
 cd ../oracle824 && node upfx2_oracle.js | tail -3
 cd ../oracle825 && node cmdtok_oracle.js | tail -3
+cd ../oracle826 && node cmdkw_oracle.js | tail -3
