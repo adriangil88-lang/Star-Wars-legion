@@ -3612,3 +3612,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - **BUG 164 CORREGIDO**: el motor quitaba toda la Supresión automáticamente; la carta dice «any number», así que es decisión del jugador. Nueva decisión `bokatanN` en `cardfx.js` (con 1 sola ficha se quita sin preguntar; la IA elige el máximo). sw legion-v805.
 - Mutaciones 5/5 (+`MUT=a`).
 - Captains (exhaust: no quitar Supresión ni ser Suprimida) pendientes de oráculo ejecutable.
+
+## Oráculo 790 (Stormtrooper / Weequay / Rebel Trooper Captain)
+- 1355 comprobaciones: oferta sólo con Supresión>0; con la carta agotada no se quita Supresión y no hay Suprimida ni Pánico; sin ella, Rally/acciones normales (n−rem, acciones por Coraje).
+- Sin bug. Mutaciones 5/5 (+`MUT=a`).
+- Límite: la oferta exige Supresión>0 al inicio; con 0 fichas «no ser Suprimida» no tiene efecto observable porque el estado se evalúa al empezar Make Actions (equivalente).
