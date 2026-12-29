@@ -3617,3 +3617,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - 1355 comprobaciones: oferta sólo con Supresión>0; con la carta agotada no se quita Supresión y no hay Suprimida ni Pánico; sin ella, Rally/acciones normales (n−rem, acciones por Coraje).
 - Sin bug. Mutaciones 5/5 (+`MUT=a`).
 - Límite: la oferta exige Supresión>0 al inicio; con 0 fichas «no ser Suprimida» no tiene efecto observable porque el estado se evalúa al empezar Make Actions (equivalente).
+
+## Oráculo 791 (Secret Ingredients, Logray + revisión de kwTmp)
+- 603 comprobaciones: al inicio de cada Ronda la decisión es obligatoria (sólo Aim o Dodge), la ficha se añade y las de Cache se conservan en la Fase Final. Sin bug; mutaciones 4/4 (+`MUT=a`).
+- Revisión de `kwTmp` (tras el bug 163): sólo lo usan Wookiee Life Debt (hasta resolver el ataque, sin settle intermedio) y `tfx.refresh` (lo vacía); sin más usos que se pierdan.
+- Revisión de «any number/up to» en D.upgrades: Emergency Stims, Annul, Katarn, Force Barrier, Go for Broke ya son decisiones del jugador.
+- **Límite documentado**: Logistical Prowess (Tagge) y Secret Ingredients: «quitar cualquier número de fichas de la carta para ganar las equivalentes» — el motor modela Cache con las fichas ya en la unidad (`u.cache` ⊂ `u.tokens`), por lo que ese paso de «transferir» no existe como acción; no se puede demostrar una diferencia observable con las reglas disponibles (interpretación de Cache).

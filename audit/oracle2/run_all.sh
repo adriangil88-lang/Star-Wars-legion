@@ -795,3 +795,4 @@ cd ../oracle787 && node tactician_oracle.js | tail -3
 cd ../oracle788 && node wbc_oracle.js | tail -3
 cd ../oracle789 && node bokatan_oracle.js | tail -3
 cd ../oracle790 && node captain_oracle.js | tail -3
+cd ../oracle791 && node secret_oracle.js | tail -3
