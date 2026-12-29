@@ -3425,3 +3425,9 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - Mutaciones (9): tope 3, reducir antes del tope, sin Sharpshooter, sin Cover X, surge cuenta con ligera, surge nunca, Concussive sin cobertura, Low Profile 2, tirar con valor 0 → las 9 detectadas. `MUT=a MOD=3` → 10 violaciones.
 - UNVERIFIED: Jink (dados rojos), Dug In, Hit the Dirt, Rock Hound, Smoke, Death From Above, Pincer Attack y Lying in Wait no se probaron aquí.
 - Sin cambios de motor: sw legion-v794.
+
+## Oráculo 745 (Cobertura 2: Jink, fichas de Humo, Vehículo, Unconcerned)
+- `audit/oracle745/cover2_oracle.js` (arnés 732): 16 comprobaciones. Jink: con ficha los dados de cobertura son rojos (con la tirada 0.4 el rojo bloquea y el blanco no; con 0.8 ambos fallan). Humo: +1 por ficha a ≤6" del defensor Trooper o del líder atacante Trooper; una ficha cerca de ambos cuenta 1 vez; 2 fichas = pesada; ligero+1 = pesada; tope 2; ficha lejana nada; un defensor Vehicle no recibe Cobertura por humo (ni aunque el humo esté junto a un atacante Trooper); un atacante Vehicle no activa el humo de su lado. Vehículos sin Cobertura de terreno; Unconcerned sin fase de Cobertura. **0 bugs.**
+- Mutaciones (8): sin Jink, sin humo del defensor, sin humo del atacante, humo de atacante sin comprobar Trooper, humo en Vehículos, alcance 2", Vehicle con cobertura, sin Unconcerned → las 8 detectadas (la del humo en Vehículos exigió añadir el caso del atacante Trooper vs AT-ST). `MUT=a MOD=3` → 5 violaciones.
+- UNVERIFIED (siguen sin probar): Dug In, Strongpoint Expertise, Hit the Dirt, Rock Hound, Death From Above, Pincer Attack, Lying in Wait, Trench (a224), In the Clouds, Urban Assault Experts, Duck And Cover.
+- Sin cambios de motor: sw legion-v794.

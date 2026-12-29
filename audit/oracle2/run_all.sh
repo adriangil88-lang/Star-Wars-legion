@@ -750,3 +750,4 @@ cd ../oracle741 && node weakpoint_oracle.js | tail -3
 cd ../oracle742 && node kwbeh_oracle.js | tail -3
 cd ../oracle743 && node dodge_oracle.js | tail -3
 cd ../oracle744 && node cover_oracle.js | tail -3
+cd ../oracle745 && node cover2_oracle.js | tail -3
