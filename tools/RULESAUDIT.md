@@ -3562,3 +3562,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Ciclo 780 (revisión de lectura, sin oráculo nuevo)
 - Comparado frase a frase con el código, sin diferencias: Go for Broke (conservar Supresión + 1 ficha verde), Poison X (Trooper no Droid, X fichas, Herida por ficha al terminar la Activación), Regenerate X (FAQ: 1 dado blanco de defensa por Herida hasta X; block o surge quitan 1 Herida), Extreme Discipline, Armored Assault, Advanced Intel.
 - Límite: «ficha verde» de Go for Broke = Aim/Dodge/Standby/Surge (el glosario del repo sólo confirma textualmente Aim, Dodge y Surge; Standby se asume verde).
+
+## Oráculo 781 (Fin de Activación: Regenerate X, Poison, retirada de tokens)
+- `audit/oracle781/endact_oracle.js` (3916 comprobaciones; unidad Lando 6 Heridas con Regenerate X añadido por kwAdd y fichas de Poison): Regenerate quita ≤ min(X, Heridas) Heridas con éxito Block/Surge (frecuencia 0,331 ≈ 1/3 en 728 dados), Poison inflige tantas Heridas como fichas tras Regenerate (el motor resuelve Regenerate antes que Poison), se retiran Poison, Ion e Inmovilizar, y sin efectos las Heridas no cambian. Las Heridas de Poison pasan por la decisión `woundPick`.
+- Sin bugs. Mutaciones 6/7 (tirar `gx` dados en vez de `min(gx,w)` es equivalente: los éxitos están limitados por las Heridas).
+- Límite: la prueba de frecuencia es estadística (tolerancia ±0,12); Block-sólo/Surge-sólo se detectan con 1 violación.
