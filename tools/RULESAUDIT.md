@@ -3684,3 +3684,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - `audit/oracle802/guid_oracle.js`: Guidance de Lando (Trooper Unit), Yoda (Trooper) y Veers (Ground Vehicle): candidatos por tipo y Range 2, nunca la propia unidad, máx. 1, acción gratuita sin Ataque, la ficha la gana el elegido.
 - BUG 173: los keywords «Guidance: Trooper (action)» (Yoda) y «Guidance: Ground Vehicle (action)» (Veers) no quitaban el sufijo «(action)», así que NUNCA había candidatos y Guidance era inutilizable para ellos. Corregido en ucardCands (state.js). Mutaciones 3/3. sw v813.
 - Límites: los candidatos en el borde de rango sólo se ejercen por distancias claras (bases grandes de vehículos); Move gratuito de una unidad trabada no ejercido.
+
+## Oráculo 803 (cobertura de acciones de carta por keyword)
+- `audit/oracle803/kwact_oracle.js` (35 comprobaciones, 33 unidades): toda unidad con keyword de acción de carta (Spotter, Take Cover, Bolster, Strategize, Calculate Odds, Observe, Quick Thinking, Master Storyteller, Guidance, Pulling the Strings, Distract; «(action)», «(free action)») tiene esa acción disponible en el motor.
+- Sin bug (tras el bug 173). Mutaciones 3/3. Límite: Jump/Repair/Self-Destruct no incluidos (otras rutas).

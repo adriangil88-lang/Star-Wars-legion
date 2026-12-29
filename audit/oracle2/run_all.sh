@@ -807,3 +807,4 @@ cd ../oracle799 && node aid_oracle.js | tail -3
 cd ../oracle800 && node spotter_oracle.js | tail -3
 cd ../oracle801 && node obs_oracle.js | tail -3
 cd ../oracle802 && node guid_oracle.js | tail -3
+cd ../oracle803 && node kwact_oracle.js | tail -3
