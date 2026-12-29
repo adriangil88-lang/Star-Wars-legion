@@ -4131,3 +4131,6 @@ Límite: sin datos con Regenerate no se observa en partidas reales; no se prueba
 
 ## Oráculo 904 (facción y mercenarios en `Army.validate`)
 `audit/oracle904/fac_oracle.js`: para cada unidad no duplicada y las 4 facciones de ejército, `validate` da error «facción»/«mercenario no disponible» si y sólo si la unidad no pertenece a ese ejército (facs de la familia de cartas; si no, su facción; mercenarios: facciones de «Mercenary: …»). 716 comprobaciones, SIN VIOLACIONES; MUT=a (MOD 2..4) detecta; 3 mutaciones de `army.js` (facAllows, mercAllows, comprobación de facción) detectadas. Sin bug. Límite: no cubre Battle Forces (bfMerc, Irregulars IRRX), Allies of Convenience ni los Mercenary dentro de ejércitos con bf.
+
+## Oráculo 905 (Danger Sense X: dados extra de defensa)
+`audit/oracle905/ds_oracle.js`: ataque real con dados forzados contra Rebel Pathfinders (X=3), Ki-Adi-Mundi (X=1), Pyke Syndicate Foot Soldiers (X=2) y Cassian Andor (X=3) con 0..5 fichas de Supresión y 2 o 4 impactos: dados de defensa = impactos + min(X, Supresión); control Rebel Troopers sin Danger Sense. 50 comprobaciones, SIN VIOLACIONES; MUT=a (MOD 2..4) detecta; 3 mutaciones de `attack.js` (+1, sin tope X, ignorar X=1) detectadas. Sin bug. Límite: la otra mitad de la FAQ («puede no retirar hasta X fichas de Supresión», popup en state.js fase de rally/final) no se cubre aquí.
