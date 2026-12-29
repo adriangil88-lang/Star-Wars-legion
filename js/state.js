@@ -908,11 +908,11 @@ function ucardCands(D,S,uid,name){const U=S.units[uid];const ally=id=>{const V=S
  if(name==='Pulling the Strings'){const sp=(Attack.ukw(D,U).map(k=>/^Pulling the Strings(?:: (.+?))?(?: \(action\))?$/i.exec(k)).find(Boolean)||[])[1]||'Trooper';const FAC={imperial:'EMPIRE',rebel:'REBEL',republic:'REPUBLIC',separatist:'SEPARATIST'};const w=sp.trim().split(/\s+/)[0].toLowerCase();const fac=FAC[w];
   for(const id in S.units){if(!ally(id))continue;const d=D.units[S.units[id].def];if(!/Trooper$/.test((d.type||'').trim())||/Vehicle/.test(d.type))continue;if(fac&&(S.units[id].facOv||d.faction)!==fac)continue;if(Attack.standbyOk(D,S,uid,id,12.001,true))out.push(id)}return out}
  if(name==='Master Storyteller'){for(const id in S.units){const V=S.units[id];if(V.owner===U.owner&&!V.defeated&&V.deployed&&(V.aff||D.units[V.def].aff)==='Bright Tree'&&(id===uid||Attack.standbyOk(D,S,uid,id,12.001,true)))out.push(id)}return out} // FAQ: «hasta X unidades aliadas EWOK a Range 2» (Ewok = afiliación Bright Tree, como Onward to Victory)
- for(const id in S.units){const V=S.units[id];if(V.defeated||!V.deployed||id===uid)continue;
+ for(const id in S.units){const V=S.units[id];if(V.defeated||!V.deployed||(id===uid&&!/^(Spotter|Bolster|Strategize|Take Cover|Calculate Odds)$/.test(name)))continue; /* reglamento «Allied and Enemy»: las unidades que controla un jugador son aliadas; «An object is always within any Range of itself»; la propia unidad puede elegirse (Logistical Prowess: «When this unit chooses itself as part of a Calculate Odds action») */
   if(name==='Distract'){if(V.owner!==U.owner&&/Trooper$/.test(D.units[V.def].type.trim())&&Attack.standbyOk(D,S,uid,id,12.001))out.push(id)}
   else if(name==='Observe'){if(V.owner!==U.owner&&Attack.standbyOk(D,S,uid,id,18.001))out.push(id)}
-  else if(name==='Calculate Odds'){if(ally(id)&&/Trooper$/.test(D.units[V.def].type.trim())&&Attack.standbyOk(D,S,uid,id,12.001))out.push(id)}
-  else if(name==='Spotter'||name==='Bolster'||name==='Strategize'||name==='Take Cover'){if(ally(id)&&Attack.standbyOk(D,S,uid,id,12.001,true))out.push(id)}}
+  else if(name==='Calculate Odds'){if((id===uid||ally(id))&&/Trooper$/.test(D.units[V.def].type.trim())&&(id===uid||Attack.standbyOk(D,S,uid,id,12.001)))out.push(id)}
+  else if(name==='Spotter'||name==='Bolster'||name==='Strategize'||name==='Take Cover'){if((id===uid||ally(id))&&(id===uid||Attack.standbyOk(D,S,uid,id,12.001,true)))out.push(id)}}
  return out}
 function runUpAct(D,S,uid,name,ev){const U=S.units[uid],A_=UPACT[name];
   if(A_.ef==='hatred')CardFx.push(S,{k:'choice',p:U.owner,eff:'upActOpt',opts:['w1','w2','w3','skip'],data:{uid:uid,name:name,optl:{w1:'Sufrir 1 Herida',w2:'Sufrir 2 Heridas',w3:'Sufrir 3 Heridas'}}});

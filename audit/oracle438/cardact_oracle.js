@@ -8,7 +8,7 @@ const D=require(R0+'data/data.json'),E=require(R0+'js/state.js');
 const ui=(n,f)=>D.units.findIndex(u=>u.name===n&&u.img&&!u.dup_of&&(!f||String(u.faction).toUpperCase()===f.toUpperCase()));
 const CASES=[['Spotter',2,true,{aim:1}],['Spotter',1,false,{aim:1}],['Take Cover',2,true,{dodge:1}],['Bolster',2,true,{surge:1}],['Strategize',2,false,{aim:1,dodge:1},{supp:1}],['Calculate Odds',1,true,{aim:1,dodge:1,suppression:1}],['Quick Thinking',1,true,null,{aim:1,dodge:1}]];
 const tok=(U,t)=>U.tokens[t]||0;
-for(const [nm,X,free,perTgt,self] of CASES){
+for(const [nm,X,free,perTgt,self] of CASES){let pickedSelf=false;
  const kw=nm+(nm==='Calculate Odds'||nm==='Quick Thinking'?'':' '+X)+' ('+(free?'free ':'')+'action)';
  const S=E.newGame(D,[{faction:'Rebel',units:[{id:ui('Lando Calrissian','Rebel')},{id:ui('Rebel Troopers','Rebel')},{id:ui('Rebel Troopers','Rebel')},{id:ui('Rebel Troopers','Rebel')},{id:ui('Rebel Troopers','Rebel')}],hand:[]},{faction:'Empire',units:[{id:ui('Stormtroopers','Empire')}],hand:[]}],77,{mission:true});
  const [x,a1,a2,a3,a4]=S.players[0].units;const en=S.players[1].units[0];const place=(id,px,py)=>{const U=S.units[id];U.deployed=true;U.minis.forEach((m,i)=>{m.x=px+i*.4;m.y=py;m.dead=false})};
@@ -20,13 +20,13 @@ for(const [nm,X,free,perTgt,self] of CASES){
  R=E.apply(D,st,{t:'ucard',p:0,uid:x,name:nm});if(R.error){chk(nm+': usar '+R.error,false);continue}st=R.state;
  if(nm==='Quick Thinking'){}else{
   const pd=st.pend[0];chk(nm+': pide elegir unidades',!!pd&&pd.k==='units');if(!pd||pd.k!=='units')continue;
-  const near=[a1,a2].sort();const cand=(pd.cand||[]).slice().sort();chk(nm+': candidatos == aliados a Range 2 ('+cand.join(',')+' vs '+near.join(',')+')',JSON.stringify(cand)===JSON.stringify(near));
+  const near=[x,a1,a2].sort(); /* reglamento «Allied and Enemy» + «always within any Range of itself»: la propia unidad es candidata (Logistical Prowess: «chooses itself as part of a Calculate Odds action») */const cand=(pd.cand||[]).slice().sort();chk(nm+': candidatos == propia unidad + aliados a Range 2 ('+cand.join(',')+' vs '+near.join(',')+')',JSON.stringify(cand)===JSON.stringify(near));
   const expMax=Math.min(X,near.length);chk(nm+': máx de elegibles = '+expMax+' (es '+pd.max+')',pd.max===expMax);
-  const pick=pd.cand.slice(0,pd.max);R=E.apply(D,st,{t:'decide',p:0,uids:pick});if(R.error){chk(nm+': decide '+R.error,false);continue}st=R.state;
+  const pick=pd.cand.slice(0,pd.max);pickedSelf=pick.includes(x);R=E.apply(D,st,{t:'decide',p:0,uids:pick});if(R.error){chk(nm+': decide '+R.error,false);continue}st=R.state;
   let g=0;while(st.pend&&st.pend[0]&&g++<5){R=E.apply(D,st,{t:'decide',p:0,choice:(st.pend[0].opts||['ok'])[0]});if(R.error)break;st=R.state}
   [a1,a2].forEach((id,i)=>{const was=pick.includes(id);for(const t of ['aim','dodge','surge','suppression']){const exp=(was&&perTgt&&perTgt[t])||0;chk(nm+': '+id+' '+t+' '+(was?'elegida':'no elegida')+' +'+(tok(st.units[id],t)-tok(JSON.parse(JSON.stringify({tokens:before[i+1]})),t))+' (esperado +'+exp+')',tok(st.units[id],t)-(before[i+1][t]||0)===exp)}});
   for(const [id,ix] of [[a3,3],[a4,4],[en,5]])for(const t of ['aim','dodge','surge','suppression'])chk(nm+': '+id+' (fuera de rango/enemigo) '+t+' sin cambios',tok(st.units[id],t)===(before[ix][t]||0))}
- const sl=nm==='Strategize'?{suppression:1}:(self||{});for(const t of ['aim','dodge','surge','suppression']){const exp=(nm==='Quick Thinking'?{aim:1,dodge:1}:nm==='Strategize'?{suppression:1}:{})[t]||0;chk(nm+': la propia unidad '+t+' +'+(tok(st.units[x],t)-(before[0][t]||0))+' (esperado +'+exp+')',tok(st.units[x],t)-(before[0][t]||0)===exp)}
+ const sl=nm==='Strategize'?{suppression:1}:(self||{});for(const t of ['aim','dodge','surge','suppression']){const selfPicked=nm!=='Quick Thinking'&&(pickedSelf===true);const exp=((nm==='Quick Thinking'?{aim:1,dodge:1}:nm==='Strategize'?{suppression:1}:{})[t]||0)+((selfPicked&&perTgt&&perTgt[t])||0);chk(nm+': la propia unidad '+t+' +'+(tok(st.units[x],t)-(before[0][t]||0))+' (esperado +'+exp+')',tok(st.units[x],t)-(before[0][t]||0)===exp)}
  chk(nm+': coste de acciones '+(acts0-st.cur.actions)+' (esperado '+(free?0:1)+')',acts0-st.cur.actions===(free?0:1))}
 console.log('ORÁCULO 438 (acciones de carta: Spotter/Take Cover/Bolster/Strategize/Calculate Odds/Quick Thinking) : '+N+' comprobaciones');console.log(V.length?'VIOLACIONES '+V.length:'SIN VIOLACIONES');V.forEach(x=>console.log('  '+x));
 console.log('UNVERIFIED: 3 (una sola disposición geométrica; no se prueba el límite exacto de Range 2 (12") ni el LOS de Calculate Odds; Observe/Repair/Self-Destruct/Hunter no cubiertos)');
