@@ -4152,3 +4152,6 @@ Límite: sin datos con Regenerate no se observa en partidas reales; no se prueba
 
 ## Oráculo 911 (Pierce X e Impervious)
 `audit/oracle911/pierce_oracle.js`: Luke (Pierce 2) y Anakin (Pierce 1) en melee, defensores con todos los dados en bloqueo: contra un defensor normal las bajas = min(impactos, Pierce); contra Clan Kryze Veterans (Impervious) el Pierce efectivo baja en 1 (mínimo 0); control sin bloqueos. 10 comprobaciones, SIN VIOLACIONES; MUT=a (MOD 2..4) detecta; 3 mutaciones de `attack.js` (Impervious −2, sin Impervious, Pierce +1) detectadas. Sin bug. Se mide con miniaturas muertas (el contador `w` del banco suma herida+baja). Límites: Pierce sobre Guardian X (ejemplo de la FAQ), Makashi Mastery, Lethal (+Pierce) e Immune: Pierce no se cubren aquí.
+
+## Oráculo 912 (Lethal X)
+`audit/oracle912/lethal_oracle.js`: Chewbacca (Lethal 1, melee) y Luke «Lightsaber & Horn» (Pierce 1 + Lethal 1) con 0/1/2/3 fichas de Aim y defensa toda en bloqueo: bajas = Pierce base + min(X, Aim); contra Impervious baja en 1; contra Immune: Pierce (Luke) 0 heridas. 9 comprobaciones, SIN VIOLACIONES; MUT=a (MOD 2..4) detecta; 3 mutaciones de `attack.js` (sin tope X, sin Pierce, Pierce doble) detectadas. Sin bug. Límites: la cláusula «no puede repetir tiradas con esas fichas de Aim» (Lethal vs Aim-reroll) y Lethal a distancia no se cubren.
