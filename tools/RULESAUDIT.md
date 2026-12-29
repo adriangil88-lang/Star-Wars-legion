@@ -3634,3 +3634,10 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - **BUG 166 CORREGIDO**: `fowPick` quitaba min(2,n) a cada unidad automáticamente, aunque cada ficha quitada cuesta una Supresión a Ki-Adi-Mundi (elección con consecuencias). Nuevas decisiones `fowN` (una por unidad; la última aplica la Supresión de Ki-Adi y el enderezado de Fuerza). sw legion-v807.
 - Mutaciones 5/5 (+`MUT=a`).
 - Revisado sin cambios: I'm in Control y Our Fate is in Your Hands (ya eligen número), The Jedi Shall Fall (0–4), Witch Magick (limpieza total sin coste: no hay decisión con consecuencias).
+
+## Oráculo 794 (Ki-Adi-Mundi, mejora: «each may remove up to 1 Suppression token»)
+- 1373 comprobaciones: decisión del jugador (ambas / sólo Ki-Adi / sólo el elegido / ninguna, según quién tenga Supresión); +1 Surge por ficha quitada.
+- **BUG 167 CORREGIDO**: el motor quitaba 1 Supresión a ambas unidades automáticamente; «may each remove up to 1» es elección del jugador. Nueva decisión `kiN` en `cardfx.js` (IA: la primera opción = ambas). sw legion-v808.
+- Mutaciones 4/4 (+`MUT=a`).
+- Revisado sin cambios: comandos Aggression/Discretion (ordCut), Affirmative General, Deploy The Garrison, Lead from the Front, Sneaky Scouting, Brutal Enforcer, Double the Fall: todos con min:0/decisión del jugador.
+- Pendiente: Tip of the Spear (ya tiene 'skip'), Hatred, Din's Amban Rifle, Marksmen, Chewbacca 452.
