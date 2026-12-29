@@ -753,3 +753,4 @@ cd ../oracle744 && node cover_oracle.js | tail -3
 cd ../oracle745 && node cover2_oracle.js | tail -3
 cd ../oracle746 && node suppress_oracle.js | tail -3
 cd ../oracle747 && node endphase_oracle.js | tail -3
+cd ../oracle748 && node command_oracle.js | tail -3
