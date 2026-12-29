@@ -913,3 +913,4 @@ cd ../oracle905 && node ds_oracle.js | tail -3
 cd ../oracle906 && node lp_oracle.js | tail -3
 cd ../oracle907 && node cov_oracle.js | tail -3
 cd ../oracle908 && node sup_oracle.js | tail -3
+cd ../oracle909 && node nocour_oracle.js | tail -3
