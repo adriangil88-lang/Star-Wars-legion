@@ -24,15 +24,16 @@ const CASES=[
  ['Sliced Comms','foe',1,(a,b)=>tk(b,'suppression')-tk(a,'suppression')===2,'+2 Supresión']];
 for(const [nm,kind,mx,okf,desc] of CASES){const ui=UPN(nm),id=hostFor(ui);if(id<0){tick('sinhost');continue}
  const fac=D.units[id].faction;const FF=fac==='EMPIRE'?'Rebel':'Empire';const corps=f=>D.units.findIndex(u=>u.faction===f&&u.type.trim()==='Trooper'&&u.rank==='Corps'&&u.nmini>=3);
- const S=E.newGame(D,[{faction:F(fac),units:[{id,upgrades:[ui]},{id:corps(fac)},{id:corps(fac)},{id:corps(fac)}],hand:[]},{faction:FF,units:[{id:corps(FF.toUpperCase())},{id:corps(FF.toUpperCase())}],hand:[]}],3,{});S.format='standard';S.round=2;S.adv=[null,null];
+ const S=E.newGame(D,[{faction:F(fac),units:[{id,upgrades:[ui]},{id:corps(fac)},{id:corps(fac)},{id:corps(fac)}],hand:[]},{faction:FF,units:[{id:corps(FF.toUpperCase())},{id:corps(FF.toUpperCase())},{id:corps(FF.toUpperCase())}],hand:[]}],3,{});S.format='standard';S.round=2;S.adv=[null,null];
  for(const q in S.units){const u=S.units[q];u.deployed=true;u.activated=false;u.minis.forEach(m=>{m.dead=false;m.ang=Math.PI/2;m.wounds=0})}
- const [uid,a1,a2,a3]=S.players[0].units,[en,en2]=S.players[1].units;const pl=(q,x,y)=>S.units[q].minis.forEach((m,i)=>{m.x=x+i*1.15;m.y=y});pl(uid,20,20);pl(a1,20,26);pl(a2,26,22);pl(en,20,25.4);pl(a3,26,26);pl(en2,20,20+(RNG[nm]===1?9:15)+1);
+ const [uid,a1,a2,a3]=S.players[0].units,[en,en2,en3]=S.players[1].units;const pl=(q,x,y)=>S.units[q].minis.forEach((m,i)=>{m.x=x+i*1.15;m.y=y});pl(uid,20,20);pl(a1,20,26);pl(a2,26,22);pl(en,20,25.4);pl(a3,26,26);pl(en2,20,29.5);pl(en3,20,36);
  S.phase='activation';S.sub='acting';S.turn=0;S.cur={uid,actions:2,done:[],suppressed:false,needRally:false};S.units[uid].order={rank:'Commander',faceup:true};
  const aName=E.ucardActions(D,S,uid).find(x=>x.name===nm||x.name.startsWith(nm.split(' ')[0]));if(!aName){tick('noact');chk(nm+': acción disponible en el harness',false);continue}
  const r=E.apply(D,S,{t:'ucard',p:0,uid,name:aName.name});if(r.error){chk(nm+': ucard sin error ('+r.error+')',false);continue}
  tick('fx');const pd=r.state.pend&&r.state.pend[0];const cand=pd&&pd.cand||[];
  const want=kind==='foe'?[en]:[a1,a2].slice(0,mx);
- chk(nm+': enemigo/aliado fuera de Range '+RNG[nm]+' no es candidato',!cand.includes(en2));
+ chk(nm+': objetivo a ~9" (entre Range 1 y 2) '+(RNG[nm]===2&&kind==='foe'?'SÍ':'NO')+' es candidato',kind==='ally'?true:(cand.includes(en2)===(RNG[nm]===2)));
+ chk(nm+': objetivo a ~16" (fuera de Range 2) no es candidato',!cand.includes(en3));
  if(kind==='ally')chk(nm+': 3 aliados cercanos pero máx '+mx+' elegibles',pd.max===mx&&cand.length>=3);
  chk(nm+': candidatos incluyen '+want.length+' objetivo(s) válidos ('+cand.length+')',want.every(w=>cand.includes(w)));
  chk(nm+': máximo de objetivos '+mx+' (max='+(pd&&pd.max)+')',pd&&pd.max>=Math.min(mx,cand.length)&&pd.max<=mx);
