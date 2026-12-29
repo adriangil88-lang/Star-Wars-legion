@@ -3,6 +3,7 @@
 const J=require('path').resolve(__dirname,'../../js');const fs=require('fs');
 const D=JSON.parse(fs.readFileSync(J+'/../data/data.json'));
 const E=require(J+'/testprio.js')(require(J+'/state.js')),CC=require(J+'/cardcmd.js'),At=require(J+'/attack.js');
+const settleRec=S=>{for(let k=0;k<5;k++){const pd=(S.pend||[])[0];if(!pd||pd.eff!=='recoverN')break;const r=E.apply(D,S,{t:'decide',p:pd.p,choice:pd.opts[0]});if(r.error)break;Object.assign(S,r.state)}}; /* Recover = «cualquier número» de Supresión: popup recoverN, se elige quitar todas */
 const viol=[];let ran=0;const V=(c,m)=>viol.push('«'+c+'»: '+m);let cases=0;
 const ui=n=>D.units.findIndex(u=>u.name===n&&!u.dup_of&&u.img);const ci=n=>D.commands.find(c=>c.name===n).i;const so=ci('Standing Orders');
 const place=(S,id,x,y)=>{const u=S.units[id];u.deployed=true;u.minis.forEach((m,i)=>{m.x=x+(i%4)*1.1;m.y=y+Math.floor(i/4)*1.1;m.ang=0})};
@@ -329,7 +330,7 @@ for(const [card,fcToo] of [['Overwhelming Barrage',false],['Orbital Strike',true
   const S2=game('Rebel',['Ewok Skirmishers','Rebel Troopers'],'Log Traps',['Stormtroopers']);const w=ids(S2);w.forEach((i,k)=>place(S2,i,10+k*5,10));S2.players[1].played=so;S2.pend=[];CC.actStart(D,S2,{rnd:Math.random},[]);
   if((S2.pend||[]).some(p=>p.eff==='cmdAtkUnit'))V('Log Traps','sin miniatura Ewok Trapper no hay ataque')}
  // Concussive Blast: Iden Versio hace Recover al empezar su Activación
- for(const [nm,want] of [['Iden Versio',0],['Stormtroopers',2]]){cases++;const [S,u]=reveal('Empire',['Iden Versio','Stormtroopers'],'Concussive Blast');const a=u.find(i=>D.units[S.units[i].def].name===nm);S.units[a].tokens.suppression=2;S.phase='activation';S.turn=0;S.sub='acting';S.cur={uid:a,actions:2,done:[]};CC.onAct(D,S,{rnd:Math.random},a,'start',[]);
+ for(const [nm,want] of [['Iden Versio',0],['Stormtroopers',2]]){cases++;const [S,u]=reveal('Empire',['Iden Versio','Stormtroopers'],'Concussive Blast');const a=u.find(i=>D.units[S.units[i].def].name===nm);S.units[a].tokens.suppression=2;S.phase='activation';S.turn=0;S.sub='acting';S.cur={uid:a,actions:2,done:[]};CC.onAct(D,S,{rnd:Math.random},a,'start',[]);settleRec(S);
   if(tk(S,a,'suppression')!==want)V('Concussive Blast',nm+': Supresión tras empezar su Activación '+tk(S,a,'suppression')+' (esperado '+want+'; Recover quita la Supresión solo a Iden Versio)')}
  // Maximum Firepower: al final de la PRÓXIMA Activación de Veers, puede atacar (una sola vez)
  {cases++;const [S,u]=reveal('Empire',['General Veers','Stormtroopers'],'Maximum Firepower',['Rebel Troopers']);const v=u[0];const e=u.find(i=>S.units[i].owner===1);place(S,e,50,10);S.terrain=[];
@@ -350,7 +351,7 @@ for(const [card,fcToo] of [['Overwhelming Barrage',false],['Orbital Strike',true
   place(S,u[0],10,10);place(S,u[1],10,40);place(S,u[2],18,10);place(S,u[3],10,100);place(S,u[4],60,60);S.players[1].played=so;S.terrain=[];CC.onReveal(D,S,{rnd:Math.random},[]);S.pend=[];CC.actStart(D,S,{rnd:Math.random},[]);
   const pd=(S.pend||[]).find(p=>p.eff==='evasiveOrder');if(!pd)V('Evasive Action','debe ofrecer elegir unidades SF/Corps con Speeder X');else{if(pd.cand.join()!==sp)V('Evasive Action','solo las unidades SF/Corps con Speeder X son candidatas: '+pd.cand);if(pd.max>2)V('Evasive Action','hasta 2 unidades: max='+pd.max);noAsk(()=>CFXm.effects.evasiveOrder(D,S,{rnd:Math.random},pd,{uids:[sp]},[]));
    if(!hasK(S,sp,/^Outmaneuver$/i))V('Evasive Action','la unidad elegida debe ganar Outmaneuver');if(!(S.units[sp].order&&S.units[sp].order.faceup))V('Evasive Action','la unidad elegida se emite una Orden a sí misma')}
-  CC.refreshDyn(D,S);if(hasK(S,u[2],/^Nimble$/i)&&!At.ukw(D,{...S.units[u[2]],kwAdd:[]}).some(k=>/^Nimble$/i.test(k)))V('Evasive Action','sin Orden boca arriba el vehículo no debe tener Nimble ("while it has a faceup Order" no aplica pero la carta lo da a unidades con Orden)');S.units[u[2]].order={faceup:true,rank:'Heavy'};CC.refreshDyn(D,S);if(!hasK(S,u[2],/^Nimble$/i))V('Evasive Action','un Heavy Vehicle aliado con Orden boca arriba a Range 2 de la unidad Speeder debe tener Nimble');place(S,u[2],10,32);CC.refreshDyn(D,S);;if(!At.ukw(D,{...S.units[u[2]],kwAdd:[]}).some(k=>/^Nimble$/i.test(k))&&hasK(S,u[2],/^Nimble$/i))V('Evasive Action','fuera de Range 2 el vehículo no debe tener Nimble');if(!hasK(S,u[3],/^Nimble$/i)&&0)V('x','x');if(hasK(S,u[1],/^Nimble$/i)&&!At.ukw(D,{...S.units[u[1]],kwAdd:[]}).some(k=>/^Nimble$/i.test(k)))V('Evasive Action','una unidad no vehículo no debe ganar Nimble')}
+  CC.refreshDyn(D,S);if(!hasK(S,u[2],/^Nimble$/i))V('Evasive Action','el texto de la carta no exige Orden boca arriba: un Support/Heavy Vehicle aliado a Range 2 de la unidad Speeder tiene Nimble aunque no tenga Orden');S.units[u[2]].order={faceup:true,rank:'Heavy'};CC.refreshDyn(D,S);if(!hasK(S,u[2],/^Nimble$/i))V('Evasive Action','un Heavy Vehicle aliado con Orden boca arriba a Range 2 de la unidad Speeder debe tener Nimble');place(S,u[2],10,32);CC.refreshDyn(D,S);;if(!At.ukw(D,{...S.units[u[2]],kwAdd:[]}).some(k=>/^Nimble$/i.test(k))&&hasK(S,u[2],/^Nimble$/i))V('Evasive Action','fuera de Range 2 el vehículo no debe tener Nimble');if(!hasK(S,u[3],/^Nimble$/i)&&0)V('x','x');if(hasK(S,u[1],/^Nimble$/i)&&!At.ukw(D,{...S.units[u[1]],kwAdd:[]}).some(k=>/^Nimble$/i.test(k)))V('Evasive Action','una unidad no vehículo no debe ganar Nimble')}
  // Drive Them Out: los Vehículos aliados ganan Demoralize 1
  for(const [nm,want] of [[VEHN,true],['Rebel Troopers',false]]){cases++;const [S,u]=reveal('Rebel',[nm],'Drive Them Out');if(hasK(S,u[0],/^Demoralize 1$/i)!==want)V('Drive Them Out',nm+(want?': un Vehículo debe ganar Demoralize 1':': solo los Vehículos ganan Demoralize 1'))}
  // Focused on the Kill: IG-88 no es derrotado por Heridas = umbral; si al inicio de la Fase Final las tiene, es derrotado
@@ -410,7 +411,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 }
 
 // ====== LOTE 26: Crack Shot, I Rebel, Last Stand, There Is No Try, Swift Protector ======
-{const act=(S,uid)=>{S.pend=[];S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};CC.onAct(D,S,{rnd:Math.random},uid,'start',[])};
+{const act=(S,uid)=>{S.pend=[];S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};CC.onAct(D,S,{rnd:Math.random},uid,'start',[]);settleRec(S)};
  // Crack Shot: Cassian gana 1 Aim y Gunslinger esta Ronda, puede ganar 1 Supresión; en su próxima Activación puede hacer 1 ataque gratuito
  for(const [nm,want] of [['Cassian Andor',true],['Rebel Troopers',false]]){cases++;const [S,u]=reveal('Rebel',[nm,'Rebel Troopers'],'Crack Shot',['Stormtroopers']);const a=u[0],e=u.find(i=>S.units[i].owner===1);
   const g=hasK(S,a,/^Gunslinger$/i),aim=tk(S,a,'aim');if(want&&(aim!==1||!g))V('Crack Shot','Cassian debe ganar 1 Aim y Gunslinger (aim='+aim+', gunslinger='+g+')');if(!want&&(aim!==0||g&&!At.ukw(D,{...S.units[a],kwAdd:[]}).some(k=>/^Gunslinger$/i.test(k))))V('Crack Shot','otra unidad no gana Aim/Gunslinger');
@@ -470,7 +471,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 }
 
 // ====== LOTE 29: Implacable, Squadron On Me, Armored Cavalry ======
-{const CFXm=require(J+'/cardfx.js');const startAct=(S,uid)=>{S.pend=[];S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};CC.onAct(D,S,{rnd:Math.random},uid,'start',[])};
+{const CFXm=require(J+'/cardfx.js');const startAct=(S,uid)=>{S.pend=[];S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};CC.onAct(D,S,{rnd:Math.random},uid,'start',[]);settleRec(S)};
  // Implacable: al inicio de cada Activación de Vader gana 1 Dodge; al final de la primera puede sufrir 1 Herida y barajar su Orden; en la segunda hace 1 acción menos
  {cases++;const [S,u]=reveal('Empire',['Darth Vader','Stormtroopers'],'Implacable',['Rebel Troopers']);const v=u[0],t=u[1];
   startAct(S,v);if(tk(S,v,'dodge')!==1)V('Implacable','al inicio de su 1ª Activación Vader gana 1 Dodge; tiene '+tk(S,v,'dodge'));if(S.cur.actions!==2)V('Implacable','en la 1ª Activación realiza sus 2 acciones; tiene '+S.cur.actions);
@@ -489,7 +490,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 
 // ====== LOTE 30: Common Cause, Deploy The Garrison, Aerial Assault, Tactical Strike ======
 {const CFXm=require(J+'/cardfx.js');const noAsk=f=>{try{return f()}catch(x){if(!x||!x.ask)throw x}};const gain=(S,i,re)=>hasK(S,i,re)&&!At.ukw(D,{...S.units[i],kwAdd:[]}).some(k=>re.test(k));
- const startAct=(S,uid)=>{S.pend=[];S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};CC.onAct(D,S,{rnd:Math.random},uid,'start',[])};
+ const startAct=(S,uid)=>{S.pend=[];S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};CC.onAct(D,S,{rnd:Math.random},uid,'start',[]);settleRec(S)};
  // Common Cause: al final de la Activación de Chewbacca, si Luke tiene Orden boca arriba, puede activarse (y viceversa)
  for(const [tag,from,to,faceup,activated,want] of [['Chewbacca→Luke con Orden boca arriba',0,1,true,false,true],['Luke→Chewbacca con Orden boca arriba',1,0,true,false,true],['Orden boca abajo',0,1,false,false,false],['ya activado',0,1,true,true,false]]){cases++;const [S,u]=reveal('Rebel',['Chewbacca','Luke Skywalker'],'Common Cause',['Stormtroopers']);S.units[u[to]].order={faceup,rank:'Commander'};S.units[u[to]].activated=activated;S.units[u[from]].order={faceup:true,rank:'Commander'};startAct(S,u[from]);S.pend=[];CC.onAct(D,S,{rnd:Math.random},u[from],'end',[]);
   const pd=(S.pend||[]).find(p=>p.eff==='chainAct');if(want&&(!pd||pd.data.uid!==u[to]||pd.opts.join()!=='use,skip'))V('Common Cause',tag+': debe ofrecer activar al otro (use,skip)');if(!want&&pd)V('Common Cause',tag+': no debe ofrecerse')}
@@ -509,7 +510,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 
 // ====== LOTE 31: Brutal Enforcer, Ferocious Leadership, Not Out of it Yet, In the Trenches ======
 {const CFXm=require(J+'/cardfx.js');const noAsk=f=>{try{return f()}catch(x){if(!x||!x.ask)throw x}};const gain=(S,i,re)=>hasK(S,i,re)&&!At.ukw(D,{...S.units[i],kwAdd:[]}).some(k=>re.test(k));
- const startAct=(S,uid)=>{S.pend=[];S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};CC.onAct(D,S,{rnd:Math.random},uid,'start',[])};
+ const startAct=(S,uid)=>{S.pend=[];S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};CC.onAct(D,S,{rnd:Math.random},uid,'start',[]);settleRec(S)};
  // Brutal Enforcer: Sun Fac gana Agile 1 y Demoralize 1; al inicio de la Fase de Activación elige hasta 2 Geonosian Warriors a Range 2 (Jump 3)
  {cases++;const [S,u]=reveal('Separatist',['Sun Fac','Geonosian Warriors','Geonosian Warriors','Geonosian Warriors','Rebel Troopers'],'Brutal Enforcer',['Stormtroopers']);place(S,u[0],10,10);place(S,u[1],10,16);place(S,u[2],10,19);place(S,u[3],10,40);place(S,u[4],10,14);
   const A=At.ukw(D,{...S.units[u[0]],kwAdd:[]});for(const [re,n] of [[/^Agile 1$/i,'Agile 1'],[/^Demoralize 1$/i,'Demoralize 1']])if(!hasK(S,u[0],re))V('Brutal Enforcer','Sun Fac debe ganar '+n);
@@ -608,7 +609,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 
 // ====== LOTE 35: Sorry About the Mess, Reckless Diversion, Symbol of Rebellion, Family Reunion, Z-6 Jetpack Rocket, Impromptu Immolation ======
 {const CFXm=require(J+'/cardfx.js');const noAsk=f=>{try{return f()}catch(x){if(!x||!x.ask)throw x}};
- const actS=(S,uid)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,'start',[])};
+ const actS=(S,uid)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,'start',[]);settleRec(S)};
  // Sorry About the Mess: cuando Han Solo recibe una Orden con esta carta gana 1 Aim y 1 Dodge (solo Han)
  for(const [tag,idx,want] of [['Han Solo',0,1],['otra unidad',1,0]]){cases++;const [S,u]=reveal('Rebel',['Han Solo','Rebel Troopers'],'Sorry About the Mess',['Stormtroopers']);place(S,u[0],10,10);place(S,u[1],20,10);issue(S,[u[idx]]);
   if(tk(S,u[idx],'aim')!==want||tk(S,u[idx],'dodge')!==want)V('Sorry About the Mess','Orden a '+tag+': Aim/Dodge esperados '+want+' y tiene '+tk(S,u[idx],'aim')+'/'+tk(S,u[idx],'dodge'))}
@@ -639,7 +640,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 
 // ====== LOTE 36: Coordinated Bombardment, No Time For Sorrows, Volunteer Mission, Trust Goes Both Ways, Have I Ever Let You Down?, Hello There! ======
 {const CFXm=require(J+'/cardfx.js');const noAsk=f=>{try{return f()}catch(x){if(!x||!x.ask)throw x}};
- const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[])};
+ const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[]);settleRec(S)};
  const fp=S=>(S.pend||[]).filter(p=>p.eff==='freeatk');
  // Coordinated Bombardment: al final de la próxima Activación de Leia puede hacer hasta 3 ataques contra unidades distintas con el arma Bombardment (alcance 4-infinito)
  {cases++;const [S,u]=reveal('Rebel',['Leia Organa','Rebel Troopers'],'Coordinated Bombardment',['Stormtroopers','Stormtroopers','Stormtroopers']);const en=u.filter(i=>S.units[i].owner===1);place(S,u[0],10,10);place(S,u[1],20,10);place(S,en[0],10,12);place(S,en[1],10,48);place(S,en[2],10,100);S.terrain=[];
@@ -673,7 +674,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 
 // ====== LOTE 37: General Skywalker, Knowledge and Defense, We Serve the Queen, We Make Weapons, I Am Fear ======
 {const CFXm=require(J+'/cardfx.js');const noAsk=f=>{try{return f()}catch(x){if(!x||!x.ask)throw x}};
- const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[])};
+ const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[]);settleRec(S)};
  // General Skywalker: Anakin gana Inspire 2; cada unidad que recibe una Orden con esta carta gana 1 Aim
  {const [S,u]=reveal('Republic',['Anakin Skywalker',PHASE1],'General Skywalker',['Stormtroopers']);S.players[0].commander=u[0];place(S,u[0],10,10);place(S,u[1],20,10);cases++;if(!hasK(S,u[0],/^Inspire 2$/i))V('General Skywalker','Anakin gana Inspire 2');if(hasK(S,u[1],/^Inspire/i))V('General Skywalker','solo Anakin gana Inspire 2');
   cases++;issue(S,[u[1]]);if(tk(S,u[1],'aim')!==1)V('General Skywalker','la unidad con Orden gana 1 Aim: '+tk(S,u[1],'aim'));if(tk(S,u[0],'aim')!==0)V('General Skywalker','Anakin sin Orden no gana Aim')}
@@ -701,7 +702,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 
 // ====== LOTE 38: You Disappoint Me, Fear Surprise Intimidation, Preservation Protocols, Aggressive Negotiations, Trained in Your Jedi Arts, The Sith Will Rule ======
 {const CFXm=require(J+'/cardfx.js');const noAsk=f=>{try{return f()}catch(x){if(!x||!x.ask)throw x}};
- const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[])};
+ const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[]);settleRec(S)};
  const after=(S,a,t,ranged)=>{S.pend=[];CC.afterAttack(D,S,{rnd:Math.random},0,a,t,{wounds:0,ranged,events:[]},[])};
  // You Disappoint Me: la unidad con Orden de la carta gana 1 Dodge; tras un ataque A DISTANCIA de Dooku contra un Trooper, ese Trooper hace un Move de Velocidad 2 (lo resuelves tú)
  {const [S,u]=reveal('Separatist',['Count Dooku','Geonosian Warriors'],'You Disappoint Me',['Stormtroopers','AT-ST']);const [e1,e2]=u.filter(i=>S.units[i].owner===1);S.players[0].commander=u[0];place(S,u[0],10,10);place(S,u[1],20,10);place(S,e1,10,30);place(S,e2,30,30);cases++;issue(S,[u[1]]);if(tk(S,u[1],'dodge')!==1)V('You Disappoint Me','la unidad con Orden gana 1 Dodge: '+tk(S,u[1],'dodge'));
@@ -728,7 +729,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 
 // ====== LOTE 39: This is the Way, A New Beginning, Our Fate is in Your Hands, Somebody Has to Save Our Skins, Rebellions Are Built on Hope ======
 {const CFXm=require(J+'/cardfx.js');const noAsk=f=>{try{return f()}catch(x){if(!x||!x.ask)throw x}};
- const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[])};
+ const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[]);settleRec(S)};
  // This is the Way: Din Djarin gana 1 Dodge y Relentless esta Ronda (solo él)
  {cases++;const [S,u]=reveal('Mercenary',['Din Djarin','Stormtroopers'],'This is the Way',['Rebel Troopers']);if(tk(S,u[0],'dodge')!==1)V('This is the Way','Din Djarin gana 1 Dodge: '+tk(S,u[0],'dodge'));if(!hasK(S,u[0],/^Relentless$/i))V('This is the Way','Din Djarin gana Relentless');if(tk(S,u[1],'dodge')!==0||hasK(S,u[1],/^Relentless$/i))V('This is the Way','solo Din Djarin')}
  // A New Beginning: Trooper de base pequeña con Orden de la carta elige 1 Aim o 1 Dodge; Ahsoka gana Inspire 2 y al inicio de su próxima Activación hace Recover
@@ -756,7 +757,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 
 // ====== LOTE 40: A Machine Made For Killing, Lying in Wait, Making His Way in the Galaxy, A Simple Man, I'm in Control, Independent Programming ======
 {const CFXm=require(J+'/cardfx.js');const noAsk=f=>{try{return f()}catch(x){if(!x||!x.ask)throw x}};
- const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[])};
+ const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[]);settleRec(S)};
  // A Machine Made For Killing: la unidad con la Orden gana 1 Aim, Demoralize 3 y Steady
  {cases++;const [S,u]=reveal('Empire',['General Veers','Stormtroopers','Stormtroopers'],'A Machine Made For Killing',['Rebel Troopers']);S.players[0].commander=u[0];u.slice(0,3).forEach((i,k)=>place(S,i,10+k*10,10));issue(S,[u[1]]);
   if(tk(S,u[1],'aim')!==1)V('A Machine Made For Killing','gana 1 Aim: '+tk(S,u[1],'aim'));for(const k of [/^Demoralize 3$/i,/^Steady$/i])if(!hasK(S,u[1],k))V('A Machine Made For Killing','gana '+k);if(tk(S,u[2],'aim')!==0||hasK(S,u[2],/^Steady$/i))V('A Machine Made For Killing','solo la unidad con la Orden')}
@@ -786,7 +787,7 @@ for(const [card,nmax,tok] of [['Aggression',2,'aim'],['Discretion',3,'dodge']]){
 
 // ====== LOTE 41: New Ways To Motivate Them, I'm Your Worst Nightmare, Anti-Capture Protocols, The Phantom Menace, Mechanical Carnage ======
 {const CFXm=require(J+'/cardfx.js');const noAsk=f=>{try{return f()}catch(x){if(!x||!x.ask)throw x}};
- const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[])};
+ const actS=(S,uid,w)=>{S.phase='activation';S.turn=S.units[uid].owner;S.sub='acting';S.cur={uid,actions:2,done:[]};S.pend=[];CC.onAct(D,S,{rnd:Math.random},uid,w||'start',[]);settleRec(S)};
  // New Ways To Motivate Them: cuando un Trooper aliado (no Darth Vader) con Orden boca arriba empieza su Activación puede sufrir 1 Herida para hacer 1 acción adicional
  {const [S,u]=reveal('Empire',['Emperor Palpatine','Stormtroopers','Darth Vader','TX-225 GAVw Occupier Tank'],'New Ways To Motivate Them',['Rebel Troopers']);u.slice(0,4).forEach((i,k)=>place(S,i,10+k*10,10));
   const T=D.units[S.units[u[1]].def].type;const vname=n=>n;for(const [tag,idx,ord,want] of [['Trooper con Orden boca arriba',1,{faceup:true,rank:'Corps'},1],['Trooper con Orden boca abajo',1,{faceup:false,rank:'Corps'},0],['Darth Vader',2,{faceup:true,rank:'Commander'},0],['vehículo',3,{faceup:true,rank:'Heavy'},0],['Commander Trooper',0,{faceup:true,rank:'Commander'},1]]){cases++;S.units[u[idx]].order=ord;actS(S,u[idx]);const o=(S.pend||[]).filter(p=>p.eff==='cmdOpt'&&p.opts.join()==='woundAct,skip'&&p.data.uid===u[idx]);if(o.length!==want)V('New Ways To Motivate Them',tag+': ofertas esperadas '+want+' y hay '+o.length)}

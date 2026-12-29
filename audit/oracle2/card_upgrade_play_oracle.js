@@ -13,7 +13,7 @@ D.upgrades.forEach((up,idx)=>{if(!up||up.retired||(idx-START)%STEP)return;
   let S;try{S=E.newGame(D,[{faction:fac,units:[{id:h,upgrades:[idx]},{id:trooper}],hand:[SO]},{faction:'Rebel',units:['Luke Skywalker','Rebel Troopers','Rebel Troopers'].map(n=>({id:ui(n)})),hand:[SO]}],11+idx,{})}catch(e){V('EQUIPAR','«'+up.name+'»: '+e.message,'');return}
   const U0=S.units[S.players[0].units[0]];const nm0=U0.minis.length;
   if(!U0.upgrades.includes(idx))V('EQUIPAR','«'+up.name+'» no queda equipada','');
-  const addN=(/Add (\d+) [^.]*?miniatures?/.exec(up.txt||'')||[])[1];const base=D.units[h].nmini||1;
+  const addN=(/Add (\d+) [^.]*?miniatures?/.exec(up.txt||'')||[])[1];const base=D.units[h].nmini==null?1:D.units[h].nmini; /* nmini 0 = unidad sin miniaturas propias (Bad Batch, Han & Chewie): todas vienen de mejoras */
   if(addN&&nm0!==base+ +addN&&!up.cpw)V('MINIS','«'+up.name+'»: «Add '+addN+' miniatures» → '+nm0+' minis, esperadas '+(base+ +addN),D.units[h].name);
   const rr=AI.mk(3);let g=0,err=null;
   try{while(g++<400){let done=false;for(const p of[0,1]){const pd=S.pend&&S.pend[0];if(pd&&pd.p!==p)continue;const a=AI.choose(D,S,p,'easy',rr);if(a){const R=E.apply(D,S,a);if(R.error){err=R.error+' '+JSON.stringify(a).slice(0,90);break}S=R.state;done=true;acts++;break}}
