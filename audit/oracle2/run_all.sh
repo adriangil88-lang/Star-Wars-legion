@@ -782,3 +782,4 @@ cd ../oracle773 && node cond_oracle.js | tail -3
 cd ../oracle774 && node sec_oracle.js | tail -3
 cd ../oracle775 && node scr_oracle.js | tail -3
 cd ../oracle776 && node strafe_oracle.js | tail -3
+cd ../oracle777 && node cmdov_oracle.js | tail -3

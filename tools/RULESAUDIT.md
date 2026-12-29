@@ -3541,3 +3541,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - `audit/oracle776/strafe_oracle.js` (813 comprobaciones): unidades afectadas (minis solapadas por la Range Tool o por la ficha), 1 Supresión por cada impacto y crítico de 4 dados negros, ficha retirada. Geometría independiente (distancia punto-segmento + radio de base).
 - Sin bugs. Mutaciones: 4/5 (la eliminación del solape con la ficha es equivalente: el segmento arranca en el centro de la ficha y su tolerancia ½ ya la cubre).
 - **Límite documentado**: el ancho de la Range Tool se toma como 1" (semiancho ½) del motor; el texto no lo fija. Casos a menos de 0,05" del borde se excluyen. Vehículos y unidades sin valor de coraje no ganan Supresión (regla general).
+
+## Oráculo 777 (Command Override)
+- `audit/oracle777/cmdov_oracle.js` (1309 comprobaciones): candidatos de la Ventaja COMMAND OVERRIDE (unidad aliada con AI, sin Orden, a la que se puedan emitir Órdenes), gasto de 1 ficha, orden a sí misma.
+- **BUG 158 CORREGIDO**: Command Override ofrecía unidades que no podían recibir Órdenes (p. ej. a Range 1 de un Comms Scrambler enemigo, Irregulars, Disillusioned…) porque el filtro no llamaba a `canBeIssued`. Ahora `beginIssue` y `advIssue` filtran con `canBeIssued(D,S,id,id)`.
+- Mutaciones 6/6 (MUT=a, quitar filtro en beginIssue, quitar en advIssue, quitar !order, quitar filtro AI, quitar tok--).
+- Límite: Coordinated Strike (Republic: elige hasta 2 unidades de facción GAR; +Coordinate) no se ha cubierto con oráculo propio; sólo lectura del texto sin diferencias.

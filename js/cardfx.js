@@ -198,7 +198,7 @@ function afterPools(D,S,X,ev){
 // Empieza el turno de emitir órdenes de p
 function beginIssue(D,S,X,p,ev){const a=S.adv[p];if(!a||a.tok<=0)return;
  if(a.name==='COORDINATED STRIKE'){const cand=alive(S,p).filter(id=>unitFac(D,S.units[id])==='GAR');if(cand.length)push(S,{k:'choice',p,eff:'advIssue',opts:['use','skip'],data:{}})}
- if(a.name==='COMMAND OVERRIDE'){const cand=alive(S,p).filter(id=>!S.units[id].order&&hasKw(D,S.units[id],/^AI(:|$)/));if(cand.length)push(S,{k:'choice',p,eff:'advIssue',opts:['use','skip'],data:{}})}}
+ if(a.name==='COMMAND OVERRIDE'){const cand=alive(S,p).filter(id=>!S.units[id].order&&canBeIssued(D,S,id,id)&&hasKw(D,S.units[id],/^AI(:|$)/));if(cand.length)push(S,{k:'choice',p,eff:'advIssue',opts:['use','skip'],data:{}})}}
 // ¿puede esta unidad recibir una Orden? (Scrambled Orders enemigo)
 function gapUnits(D,a,b){let g=1e9;const A=AttackL();a.minis.forEach((m,i)=>{if(m.dead)return;const sa=A.miniShape(D,a,i).shape;b.minis.forEach((n,j)=>{if(n.dead)return;g=Math.min(g,Geo.gap(sa,A.miniShape(D,b,j).shape))})});return g}
 function canBeIssued(D,S,uid,issuer){const u=S.units[uid];{const CL=(typeof require!=='undefined')?require('./calamity.js'):root.Calamity;if(CL&&S.cal&&!CL.orderOk(D,S,uid))return false}
@@ -645,7 +645,7 @@ const effects={
  reinf:(D,S,X,pd,ans,ev)=>{if(ans.skip)return;X.moveFree(D,S,pd.uid,ans,1,ev)},
  advIssue:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const p=pd.p,a=S.adv[p];
   if(a.name==='COORDINATED STRIKE'){a.tok--;const cand=alive(S,p).filter(id=>unitFac(D,S.units[id])==='GAR');unshiftMany(S,[{k:'units',p,eff:'csUnits',cand,min:0,max:2,data:{}}])}
-  else if(a.name==='COMMAND OVERRIDE'){a.tok--;const cand=alive(S,p).filter(id=>!S.units[id].order&&hasKw(D,S.units[id],/^AI(:|$)/));unshiftMany(S,[{k:'units',p,eff:'coUnit',cand,min:1,max:1,data:{}}])}},
+  else if(a.name==='COMMAND OVERRIDE'){a.tok--;const cand=alive(S,p).filter(id=>!S.units[id].order&&canBeIssued(D,S,id,id)&&hasKw(D,S.units[id],/^AI(:|$)/));unshiftMany(S,[{k:'units',p,eff:'coUnit',cand,min:1,max:1,data:{}}])}},
  csUnits:(D,S,X,pd,ans)=>{unshiftMany(S,ans.uids.map(id=>({k:'choice',p:pd.p,eff:'csKw',opts:['Clone Trooper','Vehicle'],data:{uid:id}})))},
  csKw:(D,S,X,pd,ans)=>{const u=S.units[pd.data.uid];(u.kwAdd=u.kwAdd||[]).push('Coordinate: '+ans.choice);(u.kwRound=u.kwRound||[]).push('Coordinate: '+ans.choice)},
  coUnit:(D,S,X,pd,ans,ev)=>{const id=ans.uids[0];S.units[id].order={rank:rankOf(D,S.units[id]),faceup:true};ev.push({t:'selfOrder',uid:id});orderFx(D,S,id,ev);afterIssued(D,S,X,id,ev)},
