@@ -4443,3 +4443,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 - Bug 215: `asideAble` (cardfx.js) buscaba una posición legal en una rejilla de 1,5″ limitada a [3, W-3]×[3, H-3]; con bolsillos legales estrechos o pegados al borde decía «no cabe» y permitía omitir un despliegue obligatorio. Ahora barre 0,25″ hasta el borde del campo (x>1).
 - `audit/oracle993/aside_skip_oracle.js` (114 comprobaciones; layouts de enemigos aleatorios; clasificación independiente robusto/ninguno/resquicio; con el código anterior daba 11 violaciones; mutaciones de motor detectadas: rejilla 1,5″ y rejilla limitada a [3,W-3]).
 - Límite: bolsillos legales más finos que ~0,4″ (resquicios) no se exigen: hay infinitos posibles y el motor los trata por rejilla de 0,25″.
+
+## Oráculo 994 — Teamwork: «the other unit gains 1 token of the same type»
+- Bug 216: `teamCheck` (state.js) daba a la otra unidad TANTAS fichas como había ganado la primera (p. ej. Chewbacca gana 2 Aim → Han Solo recibía 2). El reglamento dice «gains 1 token of the same type»: siempre 1 por tipo. Corregido; `teamCheck` exportado en la API del motor para el oráculo.
+- `audit/oracle994/teamwork_oracle.js` (31 comprobaciones: ambos sentidos Chewbacca/Han Solo, Aim y Dodge, ganancia simultánea, Range 2 en el límite y a ~14″, unidad sin el nombre, sin ganancia; con el código anterior 10 violaciones; mutaciones de motor detectadas: n en vez de 1, Range 3, requisito solo desde la unidad con Teamwork).
