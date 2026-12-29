@@ -9,7 +9,7 @@ const rawCell=(name,x,y,blue)=>{const m=D.maps[name];const flip=(blue===0)!==bTo
 const allied=(name,x,y,p,blue)=>{const c=rawCell(name,x,y,blue);return c!=='.'&&((c==='B')===(p===blue))};
 // SECRET INGREDIENTS (193, Logray): «At the start of each Round, put 1 Aim token or 1 Dodge token on this card.» (obligatoria; elige el jugador). Cache: las fichas no se quitan en la Fase Final.
 for(let it=0;it<200;it++){const S=E.newGame(D,[{faction:'Rebel',units:[{id:32,upgrades:[193]},{id:47,upgrades:[]}],hand:[]},{faction:'Empire',units:[{id:60,upgrades:[]}],hand:[]}],3,{});S.format='standard';S.round=2;S.rng=Math.floor(rnd()*4294967296);
- const [lid,oid]=S.players[0].units;const L=S.units[lid];const a0=Math.floor(rnd()*3),d0=Math.floor(rnd()*3);L.cache={aim:a0,dodge:d0};L.tokens.aim=a0;L.tokens.dodge=d0;
+ const [lid,oid]=S.players[0].units;const L=S.units[lid];const a0=Math.floor(rnd()*3),d0=Math.floor(rnd()*3);L.siCard={aim:a0,dodge:d0};L.tokens.aim=0;L.tokens.dodge=0; /* Secret Ingredients no tiene Cache: las fichas están en la carta */
  for(const k in S.units){const u=S.units[k];u.deployed=true;u.activated=true;u.order=null;u.minis.forEach((m,j)=>{m.dead=false;m.x=10+j;m.y=10+(+k.slice(1))*3})}
  S.players.forEach(p=>{p.pool=[];p.pass=0});S.phase='activation';S.sub='choose';S.turn=0;S.lastPass=[true,true];S.passed=[true,true];
  let r=E.apply(D,S,{t:'pass',p:0});if(r.error){chk('pass '+r.error,false);continue}let st=r.state,g=0,seen=null;
@@ -17,6 +17,6 @@ for(let it=0;it<200;it++){const S=E.newGame(D,[{faction:'Rebel',units:[{id:32,up
  chk('it'+it+' decisión de Secret Ingredients al inicio de la Ronda',!!seen);if(!seen)continue;
  chk('it'+it+' obligatoria: sólo Aim o Dodge, sin saltar',seen.opts.length===2&&seen.opts.includes('aim')&&seen.opts.includes('dodge'));
  const U=st.units[lid];const ea=a0+(seen.ch==='aim'?1:0),ed=d0+(seen.ch==='dodge'?1:0);
- chk('it'+it+' la ficha elegida ('+seen.ch+') se añade y las de Cache se conservan ('+U.tokens.aim+'/'+U.tokens.dodge+' vs '+ea+'/'+ed+')',U.tokens.aim===ea&&U.tokens.dodge===ed&&st.round>=3);tick('ok')}
+ chk('it'+it+' la ficha elegida ('+seen.ch+') se pone en la CARTA (no en la unidad) y las anteriores se conservan ('+U.siCard.aim+'/'+U.siCard.dodge+' vs '+ea+'/'+ed+')',U.siCard.aim===ea&&U.siCard.dodge===ed&&U.tokens.aim===0&&U.tokens.dodge===0&&st.round>=3);tick('ok')}
 for(const k of ['aim','dodge','ok'])chk('cobertura '+k,(cnt[k]||0)>10);
 console.log('ORÁCULO 791 (Secret Ingredients):',nchk,'comprobaciones',JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,8).forEach(v=>console.log(v))
