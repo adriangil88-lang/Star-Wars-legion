@@ -433,7 +433,7 @@ function goDeployCheck(D,S,pd,ans){const u=S.units[pd.uid];const ramp=S.mission.
  return null}
 function asideAble(D,S,pd){const [W,H]=Geo.FIELD[S.format];for(let x=3;x<=W-3;x+=1.5)for(let y=3;y<=H-3;y+=1.5)if(!prepDeployCheck(D,S,pd,{x,y},true))return true;return false}
 function prepDeployCheck(D,S,pd,ans,free){const u=S.units[pd.uid];const pos=formation(D,u,ans.x,ans.y,pd.p===0?Math.PI/2:-Math.PI/2);
- if(!free&&!pos.every((q,i)=>u.minis[i].dead||Mission.inAllied(S,pd.p,q.x,q.y)))return 'fuera del Territorio aliado';
+ if(!free){const k_=Geo.baseKey(D.units[u.def]);const li=u.minis.findIndex(m=>!m.dead);if(!pos.every((q,i)=>{if(u.minis[i].dead)return true;const t_=Mission.baseTerr(S,pd.p,Geo.baseShape(k_,q.x,q.y,q.ang||0));return i===li?t_.all:t_.any}))return 'fuera del Territorio aliado (Prepared Position: el líder COMPLETAMENTE dentro; el resto, alguna parte de la peana dentro)'}
  if(free){const key0=Geo.baseKey(D.units[u.def]);for(const id in S.units){const o=S.units[id];if(o.owner===u.owner||o.defeated||!o.deployed)continue;for(const m of o.minis){if(m.dead)continue;const sh=Geo.baseShape(Geo.baseKey(D.units[o.def]),m.x,m.y,m.ang);if(pos.some((q,i)=>!u.minis[i].dead&&Geo.gap(Geo.baseShape(key0,q.x,q.y,q.ang),sh)<=12.001))return 'a Range 2 o menos de una unidad enemiga'}}}
  const [W,H]=Geo.FIELD[S.format];if(!pos.every(q=>q.x>1&&q.y>1&&q.x<W-1&&q.y<H-1))return 'fuera del campo';
  // sin solape con otras unidades / fichas

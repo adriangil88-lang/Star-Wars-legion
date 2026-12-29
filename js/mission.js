@@ -16,6 +16,7 @@ function orient(m,blueTop){let rows=m.t.slice(),poi=m.poi.map(p=>p.slice());cons
  return {rows,poi}}
 const colorOf=(S,p)=>p===S.blue?'B':'R';
 function cell(S,x,y){const M=S.mission;if(!M)return '.';const i=Math.floor(x/3),j=Math.floor(y/3);const r=M.t[j];return r&&r[i]?r[i]:'.'}
+function baseTerr(S,p,sh){const M=S.mission;if(!M||!M.t)return {any:false,all:false};const col=colorOf(S,p),e=0.001;let pts=sh.t==='c'?[[sh.x-sh.r,sh.y-sh.r],[sh.x+sh.r,sh.y+sh.r]]:sh.pts;const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);let any=false,all=true,hit=false;for(let j=Math.max(0,Math.floor(Math.min(...ys)/3));j<=Math.floor(Math.max(...ys)/3);j++)for(let i=Math.max(0,Math.floor(Math.min(...xs)/3));i<=Math.floor(Math.max(...xs)/3);i++){const r=M.t[j];const c=r&&r[i]?r[i]:null;if(c===null)continue;const rect={t:'p',pts:[[i*3+e,j*3+e],[i*3+3-e,j*3+e],[i*3+3-e,j*3+3-e],[i*3+e,j*3+3-e]],x:i*3+1.5,y:j*3+1.5};if(Geo.gap(sh,rect)<1e-9){hit=true;if(c===col)any=true;else all=false}}return {any:any,all:hit&&all}} /* «within» = alguna parte de la peana; «completely within» = toda la peana (reglamento p.12) */
 const inAllied=(S,p,x,y)=>cell(S,x,y)===colorOf(S,p);
 // POI respecto a un jugador: 'ally' (alguna parte dentro de su Territorio) | 'enemy' (alguna parte en el del rival) | 'contested' (por completo en Disputado); «within» = alguna parte, «completely within» = por completo
 function terrOfPoi(S,poi,p){const cs=poiCells(S,poi),col=colorOf(S,p);if(cs.length){if(cs.some(x=>x===col))return 'ally';if(cs.some(x=>x!=='.'))return 'enemy';return 'contested'}const c=cell(S,poi.x,poi.y);return c==='.'?'contested':c===colorOf(S,p)?'ally':'enemy'}
@@ -253,6 +254,6 @@ function objTouch(D,S,uid){const u=S.units[uid];if(!u||u.defeated||!u.deployed)r
  return [].concat(M.assets||[],(M.holos||[]).filter(h=>!h.holder),M.bombs||[],M.prisoners||[],(S.objs||[]).filter(o=>!o.holder&&o.x!==undefined)).some(t=>t.x!==undefined&&near(t,t.r));}
 function contestingAny(D,S,uid){const M=S.mission;if(!M||M.name!=='CAULDRON')return false;return M.poi.some(q=>contesting(D,S,q).some(a=>a.includes(uid)))}
 function cellsOf(S,p){const out=[];const M=S.mission;M.t.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]===colorOf(S,p))out.push([i*3+1.5,j*3+1.5])});return out}
-const API={cacheRefill,collectDrops,curD,setD,duelProtected,wtoSync,bbRallyReroll,rallyDelta,holoActivationEnd,finalize,paragonOf,afterAction,actions,actionRun,endRoundFx,edgePoints,contestingPoi,objTouch,payloadBonus,shortPortion,inShortPortion,orient,setup,available,scoreEndPhase,contesting,securedBy,inAllied,cell,colorOf,terrOfPoi,contestingAny,cellsOf,poiCells,panicked,panicCourage,POI_R};
+const API={baseTerr,cacheRefill,collectDrops,curD,setD,duelProtected,wtoSync,bbRallyReroll,rallyDelta,holoActivationEnd,finalize,paragonOf,afterAction,actions,actionRun,endRoundFx,edgePoints,contestingPoi,objTouch,payloadBonus,shortPortion,inShortPortion,orient,setup,available,scoreEndPhase,contesting,securedBy,inAllied,cell,colorOf,terrOfPoi,contestingAny,cellsOf,poiCells,panicked,panicCourage,POI_R};
 if(typeof module!=='undefined')module.exports=API;else root.Mission=API;
 })(this);
