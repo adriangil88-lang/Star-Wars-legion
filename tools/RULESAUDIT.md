@@ -3722,3 +3722,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 811 («Add N X miniature(s)», Noncombatant, Sidearm)
 - `audit/oracle811/minis_oracle.js` (568 comprobaciones, 189 mejoras): cada mejora que añade miniaturas deja exactamente N minis con `up` = esa mejora, marca Noncombatant sólo si el texto lo dice y copia «Sidearm: …» a las miniaturas añadidas (también cuando el Leader intercambia el índice 0).
 - Sin bug. Mutaciones 3/3. Límite: 4 mejoras de War Grove (Wookiee) no probadas por requerir Battleforce para ser legales.
+
+## Oráculo 812 (Velocidad / Coraje por mejoras)
+- `audit/oracle812/stats_oracle.js` (37 comprobaciones, 22 mejoras): speedAdd (+1/−1) de las mejoras que cambian la Velocidad máxima; +1 Coraje (cbonus) y umbral exacto de Suprimida (Coraje base+1) vía sState; Coraje «-» (Cassian Black Ops).
+- Sin bug. Mutaciones 3/3. Límite: Velocidad temporal por acción (Turbo-Charge, Imperial March) y Ryder Azadi (±1 elegido) no cubiertas aquí.

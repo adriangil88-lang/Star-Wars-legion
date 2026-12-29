@@ -816,3 +816,4 @@ cd ../oracle808 && node cap_oracle.js | tail -3
 cd ../oracle809 && node captype_oracle.js | tail -3
 cd ../oracle810 && node loses_oracle.js | tail -3
 cd ../oracle811 && node minis_oracle.js | tail -3
+cd ../oracle812 && node stats_oracle.js | tail -3
