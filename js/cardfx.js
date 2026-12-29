@@ -663,6 +663,7 @@ const effects={
   else if(ch==='ready'){const ex=Object.keys(V.upx||{}).filter(k=>V.upx[k]==='x');if(ex.length===1){delete V.upx[ex[0]];ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'endereza «'+ex[0]+'»'})}else if(ex.length>1)push(S,{k:'choice',p:V.owner,eff:'limReady',opts:ex,data:{uid:d.uid,name:d.name}})}},
  limN:(D,S,X,pd,ans,ev)=>{const V=S.units[pd.data.uid];if(!V||V.defeated)return;const n=Math.max(0,Math.min(3,V.tokens.suppression||0,parseInt(ans.choice,10)||0));V.tokens.suppression-=n;ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.name,txt:'quita '+n+' Supresión'})},
  kiN:(D,S,X,pd,ans,ev)=>{const me=S.units[pd.data.uid],V=S.units[pd.data.tgt];if(!me||!V)return;const ch=ans.choice;let n=0;if((ch==='both'||ch==='me')&&me.tokens.suppression>0){me.tokens.suppression--;n++}if((ch==='both'||ch==='tgt')&&V.tokens.suppression>0){V.tokens.suppression--;n++}me.tokens.surge=(me.tokens.surge||0)+n;ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.name,txt:'quita '+n+' Supresión y gana '+n+' Surge'})},
+ capRp:(D,S,X,pd,ans,ev)=>{effects.capDo(D,S,X,{p:pd.p,data:Object.assign({},pd.data)},{choice:'heal',rp:String(ans.choice)},ev)},
  capPk:(D,S,X,pd,ans,ev)=>{effects.capDo(D,S,X,{p:pd.p,data:Object.assign({},pd.data,{pkDone:true})},{choice:'heal',pk:parseInt(ans.choice,10)||0},ev)},
  limReady:(D,S,X,pd,ans,ev)=>{const V=S.units[pd.data.uid];if(V&&V.upx&&V.upx[ans.choice]==='x'){delete V.upx[ans.choice];ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.name,txt:'endereza «'+ans.choice+'»'})}},
  upActMove:(D,S,X,pd,ans,ev)=>{if(!ans.skip){ev.push({t:'upfx',unit:pd.uid,up:pd.data.name,txt:'hace un Move de Velocidad '+pd.data.speed});X.moveFree(D,S,pd.uid,ans,pd.data.speed,ev)}if(!X.upActTgt(D,S,pd.uid,pd.data.name))ev.push({t:'upfx',unit:pd.uid,up:pd.data.name,txt:'no hay unidad enemiga en LOS: sin efecto'})},
@@ -717,6 +718,11 @@ const effects={
  capDo:(D,S,X,pd,ans,ev)=>{const d=pd.data,V=S.units[d.uid];if(!V||V.defeated)return;const w=D.units[V.def].w||1;
   if(d.medic&&!d.pkDone){let n=0;const fs=[];for(let i=0;i<2;i++){const r=Math.floor(X.rnd()*6);fs.push(r<1?'block':r<2?'surge':'blank');if(r<2)n++}addSupp(D,S,d.uid,n,ev);ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'dados '+fs.join(', ')+': gana '+n+' Supresión'})}
   if(ans.choice==='heal'&&d.kind!=='Repair'&&ans.pk===undefined&&!d.pkDone){const wc=AttackL().woundsOn(V),pz=V.tokens.poison||0,nx=d.x,np=d.noPoison?0:pz;if(np>0&&wc>0){const kmin=Math.max(0,Math.min(nx,np+wc)-wc),kmax=Math.min(nx,np);if(kmax>kmin){const o=[],ol={};for(let k=kmax;k>=kmin;k--){o.push(String(k));ol[k]=k+' ficha(s) de Veneno y '+(Math.min(nx,wc+k)-k)+' Herida(s)'}push(S,{k:'choice',p:pd.p,eff:'capPk',opts:o,data:Object.assign({},d,{optl:ol,pkDone:true,txt:(d.name||d.kind)+': ¿cuántas fichas de Veneno quitas (el resto, Heridas)?'})});return}}}
+  /* Repair X (FAQ): «Remove a total of up to X Wound, Ion, and/or Vehicle Damage tokens»: el JUGADOR elige cuántas de cada tipo (el motor no decide por él) */
+  if(ans.choice==='heal'&&d.kind==='Repair'&&ans.rp===undefined){const wc=AttackL().woundsOn(V),ic=V.tokens.ion||0,vc=V.tokens.vdmg||0,nx=Math.min(d.x,wc+ic+vc),Lr=[],ol={};
+   for(let a_=Math.min(nx,wc);a_>=0;a_--)for(let b_=Math.min(nx-a_,ic);b_>=0;b_--){const c_=nx-a_-b_;if(c_>=0&&c_<=vc){const k=a_+'-'+b_+'-'+c_;Lr.push(k);ol[k]=a_+' Herida(s), '+b_+' Ion, '+c_+' Daño de Vehículo'}}
+   if(Lr.length>1){push(S,{k:'choice',p:pd.p,eff:'capRp',opts:Lr,data:Object.assign({},d,{optl:ol,txt:(d.name||'Repair')+': elige qué fichas quitas (en total hasta '+d.x+')'})});return}if(Lr.length===1)ans=Object.assign({},ans,{rp:Lr[0]})}
+  if(ans.choice==='heal'&&d.kind==='Repair'&&ans.rp!==undefined){const [ra,rb,rc]=String(ans.rp).split('-').map(Number);let rm=0;for(const m of V.minis){if(m.dead)continue;while(ra-rm>0&&m.wounds>0){m.wounds--;rm++}}let w0=rm;while(rm-w0<rb&&V.tokens.ion>0){V.tokens.ion--;rm++}let i0=rm;while(rm-i0<rc&&V.tokens.vdmg>0){V.tokens.vdmg--;rm++}ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'quita '+rm+' ficha(s)'});return}
   if(ans.choice==='heal'){let n=d.x,rm=0; /* Repair X y Treat X: quitan en total hasta X fichas (glosario p.66-67) */const pk=ans.pk!==undefined?ans.pk:null;if(pk!==null&&!d.noPoison){const q=Math.min(pk,V.tokens.poison||0,n);V.tokens.poison-=q;n-=q;rm+=q}for(const m of V.minis){if(m.dead)continue;while(n>0&&m.wounds>0){m.wounds--;n--;rm++}}
    if(d.kind==='Repair'){while(n>0&&V.tokens.ion>0){V.tokens.ion--;n--;rm++}while(n>0&&V.tokens.vdmg>0){V.tokens.vdmg--;n--;rm++}}else if(!d.noPoison)while(n>0&&V.tokens.poison>0){V.tokens.poison--;n--;rm++}
    ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'quita '+rm+' ficha(s)'})}
@@ -809,7 +815,7 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
  if(pd.k==='choice'&&pd.eff==='flawPlay')return {choice:'play'};
  if(pd.k==='choice'&&pd.eff==='bnRes')return {choice:'ok'};
  if(pd.k==='choice'&&pd.eff==='upActOpt'&&pd.opts.includes('w1'))return {choice:'skip'};
- if(pd.k==='choice'&&pd.eff==='capPk')return {choice:pd.opts[0]};
+ if(pd.k==='choice'&&(pd.eff==='capPk'||pd.eff==='capRp'))return {choice:pd.opts[0]};
  if(pd.k==='choice'&&pd.eff==='kiN')return {choice:pd.opts[0]};
  if(pd.k==='choice'&&pd.eff==='limN')return {choice:pd.opts[0]};
  if(pd.k==='choice'&&pd.eff==='bokatanN')return {choice:pd.opts[pd.opts.length-1]};

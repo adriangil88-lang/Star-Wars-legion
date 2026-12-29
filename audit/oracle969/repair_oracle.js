@@ -1,0 +1,22 @@
+// ORÁCULO 969: Repair X: Capacity Y (FAQ: «choose an allied Droid Trooper or Vehicle unit within 1 and LOS and place 1 Wound token on the card that has the Repair X: Capacity Y keyword. Remove a total of up to X Wound, Ion, and/or Vehicle Damage tokens from the chosen unit or Restore up to X miniatures… This ability cannot be used if the card has a number of Wound tokens equal to or exceeding Y.»). R2-D2 #57 (Repair 2: Capacity 2) + X-34 #25 aliado (Vehículo). El JUGADOR elige cuántas fichas de cada tipo quita (decisión libre).
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const mk=(o)=>{o=o||{};const S=E.newGame(D,[{faction:'Rebel',units:[{id:57},{id:o.ally||25}],hand:[]},{faction:'Empire',units:[{id:103}],hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const [X,V]=S.players[0].units,Z=S.players[1].units[0];S.units[X].minis.forEach(m=>{m.x=30;m.y=10;m.ang=Math.PI/2;m.dead=false});S.units[V].minis.forEach(m=>{m.x=o.far?60:30;m.y=o.far?60:14;m.ang=Math.PI/2;m.dead=false});S.units[Z].minis.forEach((m,i)=>{m.x=60+i*1.2;m.y=80;m.ang=-Math.PI/2;m.dead=false});
+ const w=o.w===undefined?2:o.w;S.units[V].minis[0].wounds=w;S.units[V].tokens.ion=o.ion===undefined?1:o.ion;S.units[V].tokens.vdmg=o.vd===undefined?1:o.vd;
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Corps',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};if(o.used)S.units[X].caps[0].used=2;return {S,X,V}};
+const use=(c,pick)=>{const acts=E.ucardActions(D,c.S,c.X).filter(x=>x.cap);if(!acts.length)return {err:'sin acción Repair disponible (sin candidatos)'};let r=E.apply(D,c.S,{t:'ucard',p:0,uid:c.X,name:acts[0].name});if(r.error)return {err:r.error};const log=[];let g=0;while(r.state&&r.state.pend&&r.state.pend.length&&g++<10){const pd=r.state.pend[0];let ch;if(pd.k==='units'||pd.eff==='capTgt'){const q=E.apply(D,r.state,{t:'decide',p:pd.p,uids:[c.V]});r=q;if(r.error)return {err:r.error};continue}
+  log.push({eff:pd.eff,opts:pd.opts.slice()});ch=pick&&pd.opts.includes(pick)?pick:pd.opts[0];r=E.apply(D,r.state,{t:'decide',p:pd.p,choice:ch});if(r.error)return {err:r.error}}
+ const u=r.state.units[c.V];return {err:null,w:u.minis.reduce((s,m)=>s+(m.wounds||0),0),ion:u.tokens.ion||0,vd:u.tokens.vdmg||0,log,used:r.state.units[c.X].caps[0].used,S:r.state}};
+let c=mk();let a=use(c);chk('Repair 2 sobre X-34 con 2 Heridas, 1 Ion y 1 Daño: se ofrece elegir la distribución (log '+JSON.stringify(a.log)+', err '+a.err+')',!a.err&&a.log.some(l=>l.eff==='capRp'&&l.opts.length>=3));tick('offer');
+c=mk();a=use(c,'0-1-1');chk('Elegir 0 Heridas, 1 Ion, 1 Daño: quedan 2 Heridas, 0 Ion, 0 Daño (w '+a.w+', ion '+a.ion+', vd '+a.vd+')',!a.err&&a.w===2&&a.ion===0&&a.vd===0);tick('pick011');
+c=mk();a=use(c,'2-0-0');chk('Elegir 2 Heridas: quedan 0 Heridas, 1 Ion, 1 Daño (w '+a.w+', ion '+a.ion+', vd '+a.vd+')',!a.err&&a.w===0&&a.ion===1&&a.vd===1);tick('pick200');
+c=mk();a=use(c,'1-1-0');chk('Elegir 1 Herida + 1 Ion: quedan 1 Herida, 0 Ion, 1 Daño (w '+a.w+', ion '+a.ion+', vd '+a.vd+')',!a.err&&a.w===1&&a.ion===0&&a.vd===1);tick('pick110');
+c=mk({w:0,ion:1,vd:0});a=use(c);chk('Solo 1 Ion que quitar: sin elección, quita 1 Ion (w '+a.w+', ion '+a.ion+', log '+JSON.stringify(a.log)+')',!a.err&&a.ion===0&&!a.log.some(l=>l.eff==='capRp'));tick('single');
+c=mk({w:1,ion:1,vd:0});a=use(c);chk('Total de fichas 2 = X: las quita todas sin preguntar (w '+a.w+', ion '+a.ion+', vd '+a.vd+')',!a.err&&a.w===0&&a.ion===0&&a.vd===0);tick('allfit');
+c=mk();a=use(c,'1-0-1');chk('Capacidad: tras usarla queda 1/2 usada o más (used '+a.used+')',!a.err&&a.used===1);tick('cap1');
+c=mk({used:true});a=use(c);chk('Capacity agotada (2/2): no se puede usar (err '+a.err+')',!!a.err);tick('capmax');
+c=mk({far:true});a=use(c);chk('Aliado a más de Range 1: sin objetivo válido (err '+a.err+', ion '+a.ion+')',!!a.err||(a.ion===1&&a.w===2&&a.vd===1));tick('far');
+c=mk({ally:103});a=use(c);chk('Trooper no Droid (Stormtroopers aliados) no es objetivo válido (err '+a.err+')',!!a.err||(a.w===2));tick('badtype');
+console.log('ORÁCULO 969 (Repair X) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');
