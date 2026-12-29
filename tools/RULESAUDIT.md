@@ -3601,3 +3601,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - **BUG 162 CORREGIDO**: la decisión se ofrecía con `min:0` (el jugador podía elegir menos aliadas); la carta dice «For each block or surge result, choose a different allied unit» (obligatorio, sin «may»). Ahora `min = max = min(resultados, aliadas disponibles)` en state.js.
 - Mutaciones 6/6 (MUT=a, min:0, Range 2, max+1, sólo block, 2 dados).
 - Límite: «a different allied unit» se interpreta como distinta entre sí y distinta de la propia unidad (`withinAllies` excluye la unidad activa).
+
+## Oráculo 788 (Wookiee Battle Cries: Rallying Cry / Terrible Howl / Call to Battle)
+- 1025 comprobaciones: opciones ofrecidas según haya otro Wookiee Trooper aliado a Range 1; Inspire 2/Demoralize 2 «hasta el final de la Ronda».
+- **BUG 163 CORREGIDO**: `wbcPick` guardaba el keyword en `kwTmp`, que `tfx.refresh` vacía en cada settle, así que Inspire 2 / Demoralize 2 desaparecían de inmediato. Ahora se guarda en `kwAdd` y se retira al final de la Ronda (`kwRound`).
+- Mutaciones: 5/5 (incl. `MUT=a`); sw legion-v804. Límite: el borrado de `kwRound` al final de la Ronda se verifica sólo por el efecto observable (keyword ausente en la Ronda siguiente).
