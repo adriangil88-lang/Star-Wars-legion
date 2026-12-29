@@ -861,7 +861,7 @@ function upActCands(D,S,uid,sp){const U=S.units[uid];const um=U.minis.map((m,i)=
 // Repair: Droid Trooper o Vehículo aliado; Treat: Trooper no droide aliado; a Range 1 y con LOS, con algo que quitar o miniaturas derrotadas esta ronda
 function capCands(D,S,uid,c){const U=S.units[uid];const um=U.minis.map((m,i)=>m.dead?null:Attack.miniShape(D,U,i).shape).filter(Boolean);return Object.keys(S.units).filter(id=>{const V=S.units[id];if(V.owner!==U.owner||V.defeated||!V.deployed)return false;const ty=D.units[V.def].type.trim();
   const okT=c.kind==='Repair'?(/Droid Trooper$/.test(ty)||/Vehicle$/.test(ty)):(/Trooper$/.test(ty)&&!/Droid/.test(ty));if(!okT)return false;
-  const need=Attack.woundsOn(V)>0||(c.kind==='Repair'?(V.tokens.ion>0||V.tokens.vdmg>0):V.tokens.poison>0)||V.minis.some(m=>m.dead&&!m.old);if(!need)return false;
+  const unc=Attack.hasK(D,V,/^Unconcerned$/);if(unc&&c.kind==='Repair')return false;const need=Attack.woundsOn(V)>0||(c.kind==='Repair'?(V.tokens.ion>0||V.tokens.vdmg>0):V.tokens.poison>0)||(!unc&&V.minis.some(m=>m.dead&&!m.old));if(!need)return false;
   if(id!==uid&&!V.minis.some((m,i)=>!m.dead&&um.some(s=>Geo.gap(s,Attack.miniShape(D,V,i).shape)<=6.001)))return false;if(id!==uid&&!Attack.standbyOk(D,S,uid,id,99))return false;return true})}
 function ucardActions(D,S,uid){const U=S.units[uid];if(!U||U.defeated||!U.deployed)return [];const out=[];
  for(const c of U.caps||[]){if(c.used>=c.cap)continue;if(c.up!==null&&/Add \d+ /.test(D.upgrades[c.up].txt||'')&&!U.minis.some(m=>m.up===c.up&&!m.dead))continue;if(!capCands(D,S,uid,c).length)continue;if(!out.some(o=>o.key==='cap:'+c.name))out.push({name:c.kind+' '+c.x+' ('+c.name+')',x:c.x,free:c.free!==false,key:'cap:'+c.name,cap:c.name})}

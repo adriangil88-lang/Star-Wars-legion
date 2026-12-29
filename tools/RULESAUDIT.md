@@ -3654,3 +3654,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - Mutaciones 4/5 (+`MUT=a`); la mutación «elegir la última en vez de la primera» es equivalente con un único candidato (con varios se pregunta).
 - Nota de reglas: el orden de la carta (primero la Supresión pasa al enemigo, después se le quitan las fichas verdes) hace que la ficha de Standby del enemigo se pierda al ganar Supresión (addSupp la retira) y Hondo no la reciba; el oráculo lo refleja. Si en el reglamento la ganancia de Supresión no retirara el Standby esto cambiaría (límite documentado).
 - Hunter: «non-Commander or non-Operative» (texto) vs filtro actual «ni Commander ni Operative»: ambigüedad literal, se mantiene el filtro restrictivo (límite).
+
+## Oráculo 797 (FAQ «Unconcerned»: las miniaturas no pueden ser Reparadas ni Restauradas)
+- 302 comprobaciones: Repair X sobre una unidad Unconcerned (Imperial Dark Troopers) no quita Heridas/Ion ni restaura; el control (B1) sí se repara.
+- **BUG 170 CORREGIDO**: el motor ignoraba esa frase de la FAQ. Ahora `capTgt`, el ef `medic` (Backworld/Herbal) y `capCands` (state.js: la unidad Unconcerned no es objetivo de Repair y no cuenta como «necesita» por miniaturas derrotadas) lo respetan. sw legion-v811.
+- Mutaciones 3/3 (+`MUT=a`). Límite: la parte `capCands` (lista de acciones disponibles) está cubierta por inspección, no por mutación.
+- Aclaración de reglas: sólo Repair queda bloqueado para curar Heridas (Treat no se aplica a Droid); Restaurar está prohibido con cualquier fuente.
