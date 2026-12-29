@@ -93,7 +93,7 @@ function applyUpgrades(D,u){const def=D.units[u.def];
   // Sidearm / Noncombatant en la miniatura añadida; Coraje y Velocidad modificados por la carta
   {const sd=/Sidearm: ([A-Za-z, ]+)\./.exec(txt);if(sd)(add.length?add:[0]).forEach(i=>{u.minis[i].sidearm=sd[1].toLowerCase();u.minis[i].sideUp=ui});if(/(^|\s)Noncombatant\./.test(txt)&&add.length)add.forEach(i=>{u.minis[i].nc=true});
    if(/Increase this unit's Courage by 1|courage is increased by 1|increases its \[courage icon\] by 1|increases its Courage(?: value)? by 1/i.test(txt))u.cbonus=(u.cbonus||0)+1;
-   {const g2=/increases its Courage(?: value)? by 1 and gains ([^.]+)\./i.exec(txt);if(g2)for(const k of g2[1].split(/,\s*(?:and\s+)?|\s+and\s+/))if(KWOK.test(k.trim()))(u.kwAdd=u.kwAdd||[]).push(k.trim())}
+   {const g2=/(?:increases its Courage(?: value)? by 1|loses AI) and gains ([^.]+)\./i.exec(txt);if(g2)for(const k of g2[1].split(/,\s*(?:and\s+)?|\s+and\s+/))if(KWOK.test(k.trim()))(u.kwAdd=u.kwAdd||[]).push(k.trim())}
    if(up.name==='Double-Bladed Lightsaber'){const hasC=((def.kw||[]).concat(u.kwAdd||[])).some(k=>/^Charge$/.test(k));(u.kwAdd=u.kwAdd||[]).push(hasC?'Tactical 1':'Charge')}
    {const c2=/Cache: (Aim|Dodge|Surge) \d and (Aim|Dodge|Surge) (\d)/.exec(txt);if(c2){const t=c2[2].toLowerCase(),n=+c2[3];u.cache=u.cache||{};u.cache[t]=(u.cache[t]||0)+n;u.tokens[t]=(u.tokens[t]||0)+n}}
    if(/changes its (?:Courage|\[courage icon\]) to "-"/i.test(txt))u.courDash=true;

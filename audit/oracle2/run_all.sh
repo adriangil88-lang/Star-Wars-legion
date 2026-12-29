@@ -810,3 +810,4 @@ cd ../oracle802 && node guid_oracle.js | tail -3
 cd ../oracle803 && node kwact_oracle.js | tail -3
 cd ../oracle804 && node kwcov_oracle.js | tail -3
 cd ../oracle805 && node slots_oracle.js | grep -v ERR | tail -3
+cd ../oracle806 && node upkw_oracle.js | tail -3

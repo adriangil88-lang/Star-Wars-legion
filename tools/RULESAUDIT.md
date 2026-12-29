@@ -3697,3 +3697,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - `audit/oracle805/slots_oracle.js` (49 comprobaciones, 24 mejoras): para cada mejora que concede «gains 1 X upgrade slot/icon» el validador admite exactamente una mejora X más (descontando la propia carta si es del mismo tipo) y no dos.
 - Sin bug (falsos positivos del oráculo: la carta que se equipa ocupa su propia ranura; Imperial Probe Droid concede otra ranura Heavy Weapon). Mutaciones 2/2. Revisado también el filtro KWOK de state.js para keywords concedidos por mejoras: todos los items «This unit gains …» que no pasan KWOK son ranuras, fichas, Cache, Surge, Repair/Treat o acciones temporales con soporte propio por nombre.
 - Límite: sólo 24 de ~35 mejoras con ranuras probadas (el resto sin suficientes cartas compatibles); ranuras condicionales «If this unit is a Corps unit» omitidas.
+
+## Oráculo 806 (keywords concedidos/perdidos por mejoras)
+- `audit/oracle806/upkw_oracle.js` (206 comprobaciones, 153 mejoras): toda mejora con «This unit gains K1, K2, and K3» deja esos keywords en ukw de la unidad equipada; Asajj Ventress / General Grievous / Kraken pierden AI.
+- BUG 174: Asajj Ventress («This unit loses AI and gains 1 Force upgrade icon, Charge, and Demoralize 1») no concedía Charge ni Demoralize 1: el parser sólo leía «increases its Courage by 1 and gains …». Corregido en applyUpgrades (state.js). Mutaciones 3/3. sw v814.
+- Falsos positivos del oráculo: Cache «Dodge 1» (Tech). Límite: concesiones temporales «[exhaust][free action]» no incluidas.
