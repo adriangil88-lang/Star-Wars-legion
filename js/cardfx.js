@@ -789,6 +789,7 @@ const effects={
   if(pd.data.kind==='captain'){if(S.cur&&S.cur.uid===pd.data.uid)S.cur.noSupp=true;ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.up,txt:'se agota: no quita Supresión ni está Suprimida en esta activación'})}
   if(pd.data.kind==='bokatan'){const n_=u.tokens.suppression||0;if(n_>1){push(S,{k:'choice',p:u.owner,eff:'bokatanN',opts:Array.from({length:n_+1},(_,i)=>String(i)),data:{uid:pd.data.uid,up:pd.data.up,txt:'Bo-Katan Kryze: ¿cuántas fichas de Supresión quita? (cualquier número)'}})}else u.tokens.suppression=0;(u.kwAdd=u.kwAdd||[]).push('Charge');(u.kwAct=u.kwAct||[]).push('Charge');ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.up,txt:'se agota: quita la Supresión y gana Charge'})}},
  upGive:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const V=S.units[ans.choice];if(!V||V.defeated)return;if(pd.data.tok==='unsupp2'){const n=Math.min(2,V.tokens.suppression);V.tokens.suppression-=n;ev.push({t:'upfx',unit:ans.choice,up:pd.data.up,txt:'quita '+n+' Supresión'});return}if(pd.data.tok==='unsupp'){V.tokens.suppression=Math.max(0,V.tokens.suppression-1);ev.push({t:'upfx',unit:ans.choice,up:pd.data.up,txt:'quita 1 Supresión'});return}V.tokens[pd.data.tok]=(V.tokens[pd.data.tok]||0)+1;ev.push({t:'upfx',unit:ans.choice,up:pd.data.up,txt:'gana 1 '+pd.data.tok})},
+ recoverUp:(D,S,X,pd,ans,ev)=>{const u=S.units[pd.data.uid];if(!u||ans.choice!=='ready'||!u.upx||u.upx[pd.data.up]!=='x')return;delete u.upx[pd.data.up];ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.up,txt:'se prepara (Recover)'})},
  recoverN:(D,S,X,pd,ans,ev)=>{const u=S.units[pd.data.uid];const n=Math.min(u.tokens.suppression,+String(ans.choice).slice(3)||0);u.tokens.suppression-=n;ev.push({t:'recoverN',unit:pd.data.uid,n})},
  motf:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const U=S.units[pd.data.uid];if(!U||!U.upx||U.upx[ans.choice]!=='x')return;delete U.upx[ans.choice];ev.push({t:'upfx',unit:pd.data.uid,up:ans.choice,txt:'Master of the Force: se endereza'});
   const left=pd.data.left-1;const el=pd.data.el.filter(n=>U.upx[n]==='x');if(left>0&&el.length)push(S,{k:'choice',p:pd.p,eff:'motf',opts:el.concat(['skip']),data:{uid:pd.data.uid,left,el,txt:'Master of the Force: puedes enderezar otra mejora Force agotada ('+left+' restante/s).'}})},
@@ -832,7 +833,7 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
  if(pd.k==='choice'&&pd.eff==='limN')return {choice:pd.opts[0]};
  if(pd.k==='choice'&&pd.eff==='bokatanN')return {choice:pd.opts[pd.opts.length-1]};
  if(pd.k==='choice'&&pd.eff==='upStart')return {choice:pd.opts.includes('use')?'use':pd.opts[Math.min(1,pd.opts.length-1)]};
- if(pd.k==='choice'&&(pd.eff==='atkAsk'||pd.eff==='recoverN'||pd.eff==='inspire'||pd.eff==='motf'))return {choice:pd.opts[0]};
+ if(pd.k==='choice'&&(pd.eff==='atkAsk'||pd.eff==='recoverN'||pd.eff==='recoverUp'||pd.eff==='inspire'||pd.eff==='motf'))return {choice:pd.opts[0]};
  if(pd.k==='choice'&&(pd.eff==='demoralize'||pd.eff==='aiOverride'||pd.eff==='guidAct'||pd.eff==='newLeader'||pd.eff==='woundPick'))return {choice:pd.opts[0]};
  if(pd.k==='choice'&&pd.eff==='terrPick'){const ts=S.terrSetup,tot=ts.n[0]+ts.n[1],o=pd.opts.filter(x=>x!=='done');if(!o.length||tot>=6&&r()<0.35+0.1*(tot-6)||ts.done[1-pd.p]&&r()<0.5)return {choice:'done'};return {choice:pickR(r,o)}}
  if(pd.k==='choice'&&pd.eff==='scatter')return {choice:'place'};
@@ -1013,7 +1014,8 @@ function standbyOk(D,u){const A=AttackL();return /Trooper$|Ground Vehicle$/.test
 function standbyFx(D,S,uid,ev){const u=S.units[uid],A=AttackL();if(!standbyOk(D,u))return false;u.tokens.standby=1;const rx=A.kwVal(A.ukw(D,u),'Ready');if(rx){u.tokens.aim+=rx;ev.push({t:'kwtok',unit:uid,kw:'Ready',n:rx,tok:'Aim'})}return true}
 let _flipP=null;function setFlipPartner(f){_flipP=f}
 // Acción de Recuperar (p.23): ruta ÚNICA para toda «Recover action» (propia, gratuita, de carta, Independent, NTL, Saxon...). Quita CUALQUIER número de Supresión (elige el jugador), endereza mejoras agotadas, Recharge X, Reconfigure y Baron Rudor.
-function recoverFx(D,S,uid,ev,p){const u=S.units[uid];if(!u||u.defeated)return;const A=AttackL();A.upRecover(u);
+function recoverFx(D,S,uid,ev,p){const u=S.units[uid];if(!u||u.defeated)return;const A=AttackL();
+ for(const k_ of Object.keys(u.upx||{}))if(u.upx[k_]==='x')push(S,{k:'choice',p:p!=null?p:u.owner,eff:'recoverUp',opts:['ready','keep'],data:{uid,up:k_,txt:'Recover: ¿preparar «'+k_+'» (agotada)?',optl:{ready:'Preparar',keep:'Dejar agotada'}}}); /* «readies any number of exhausted Upgrade Cards»: el jugador elige cuáles */
  for(const i_ of u.upgrades||[]){const x_=D.upgrades[i_];if(x_&&/(^|\s)Reconfigure/.test(x_.txt||'')&&_flipP&&_flipP(D,x_.name)>=0)push(S,{k:'choice',p:p!=null?p:u.owner,eff:'upFlip',opts:['flip','skip'],data:{uid,up:x_.name,txt:'Reconfigure: ¿voltear «'+x_.name+'» a «'+D.upgrades[_flipP(D,x_.name)].name+'»?',optl:{flip:'Voltear',skip:'No'}}})}
  if(A.upHas(D,u,'Baron Rudor')){u.tokens.aim++;ev.push({t:'upfx',unit:uid,up:'Baron Rudor',txt:'gana 1 Aim'})}
  if(u.tokens.suppression>0){const L=[];for(let k=u.tokens.suppression;k>=0;k--)L.push('sup'+k);push(S,{k:'choice',p:p!=null?p:u.owner,eff:'recoverN',opts:L,data:{uid}})}
