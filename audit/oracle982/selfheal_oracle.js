@@ -1,0 +1,22 @@
+// ORÁCULO 982: acciones de MEJORA que eligen «allied unit» sin decir «another»: la propia unidad es candidata (Reglamento «Allied and Enemy»; «always within any Range of itself»). Force Guidance (hasta 2 unidades aliadas a Range 2 ganan Surge), Herbal Medicine (Logray: Ewok Trooper aliado a Range 1 y LOS: quitar 1 Herida). «Another» (Overclock, Limiter Override, Ki-Adi-Mundi) sigue excluyendo a la propia unidad
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const FG=D.upgrades[440].i,HM=D.upgrades[194].i;
+const mk=(src,fac,up,o)=>{o=o||{};const S=E.newGame(D,[{faction:fac,units:[{id:src,upgrades:[up]},{id:o.ally||47}],hand:[]},{faction:fac==='Empire'?'Rebel':'Empire',units:[{id:o.foe||103}],hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const [X,A]=S.players[0].units,Z=S.players[1].units[0];S.units[X].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10;m.ang=1.57;m.dead=false});S.units[A].minis.forEach((m,i)=>{m.x=33+i*1.2;m.y=10;m.ang=1.57;m.dead=false});S.units[Z].minis.forEach((m,i)=>{m.x=60+i*4;m.y=80;m.ang=-1.57;m.dead=false});
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Commander',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};return {S,X,A,Z}};
+const tk=(S,id,t)=>(S.units[id].tokens[t]||0);
+const act=(c,pre,pick)=>{const sp=E.ucardActions(D,c.S,c.X).find(x=>pre.test(x.name));if(!sp)return {err:'sin acción '+pre};let r=E.apply(D,c.S,{t:'ucard',p:0,uid:c.X,name:sp.name});if(r.error)return {err:r.error};let cand=[];let g=0;while(r.state.pend&&r.state.pend.length&&g++<8){const pd=r.state.pend[0];if(pd.k==='units'&&!cand.length)cand=(pd.cand||[]).slice();r=E.apply(D,r.state,{t:'decide',p:pd.p,uids:pd.k==='units'?pick(pd.cand):undefined,choice:pd.k==='units'?undefined:(pd.opts||[])[0]});if(r.error)return {err:r.error,cand}}return {err:null,cand,S:r.state}};
+let c=mk(158,'Republic',FG,{ally:244});let a=act(c,/Force Guidance/,cand=>cand);
+chk('Force Guidance (Obi-Wan): candidatas = propia unidad + aliada a Range 2 ('+JSON.stringify(a.cand)+', err '+a.err+')',!a.err&&a.cand.includes(c.X)&&a.cand.includes(c.A)&&a.cand.length===2);tick('fgcand');
+chk('Force Guidance: se elige a sí mismo y a la aliada: ambos ganan 1 Surge ('+(a.S&&[tk(a.S,c.X,'surge'),tk(a.S,c.A,'surge')])+')',!a.err&&tk(a.S,c.X,'surge')===1&&tk(a.S,c.A,'surge')===1);tick('fgtok');
+c=mk(32,'Rebel',HM,{ally:47});c.S.units[c.X].minis[0].wounds=1;a=act(c,/Herbal Medicine/,cand=>[c.X]);
+chk('Herbal Medicine (Logray herido, Ewok Trooper): candidatas incluyen a sí mismo ('+JSON.stringify(a.cand)+', err '+a.err+')',!a.err&&a.cand.includes(c.X));tick('hmcand');
+chk('Herbal Medicine sobre sí mismo: quita la Herida ('+(a.S&&a.S.units[c.X].minis[0].wounds)+')',!a.err&&a.S.units[c.X].minis[0].wounds===0);tick('hmheal');
+const KI=D.upgrades.find(u=>u.name==='Ki-Adi-Mundi').i;
+c=mk(244,'Republic',KI,{ally:245});a=act(c,/Ki-Adi-Mundi/,cand=>cand.slice(0,1));
+chk('Ki-Adi-Mundi («Choose another allied unit»): la propia unidad NO es candidata ('+JSON.stringify(a.cand)+', err '+a.err+')',!a.err&&!a.cand.includes(c.X)&&a.cand.includes(c.A));tick('kicand');
+c=mk(158,'Republic',FG,{ally:244});c.S.units[c.A].minis.forEach(m=>{m.x=60;m.y=60});a=act(c,/Force Guidance/,cand=>cand);
+chk('Force Guidance con la aliada lejos: solo queda la propia unidad ('+JSON.stringify(a.cand)+', err '+a.err+')',!a.err&&a.cand.length===1&&a.cand[0]===c.X);tick('fgfar');
+console.log('ORÁCULO 982 (autoelección en acciones de mejora) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');

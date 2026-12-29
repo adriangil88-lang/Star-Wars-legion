@@ -841,8 +841,8 @@ const UPACT={
  'Stormtrooper Marksman':{exhaust:false,free:false,tgt:'foe',d:999,los:true,f:(D,V,S)=>trooper(D,V)&&!Attack.isEngaged(D,S,V),f0:(D,U,S)=>!Attack.isEngaged(D,S,U),max:1,ef:'die',die:'red',on:['hit','surge'],wound:1,supp:1},
  'Whipcord Launcher':{expend:true,tgt:'foe',d:6,los:true,max:1,ef:'immob2supp2'},
  'Herbal Medicine':{tgt:'ally',d:6,los:true,f:(D,V)=>trooper(D,V)&&['Ewok Slingers','Ewok Skirmishers','Logray','Wicket'].includes(D.units[V.def].name),max:1,ef:'medic'},
- 'Overclock':{tgt:'ally',d:12,f:(D,V)=>Attack.hasK(D,V,/^AI\b/),max:1,ef:'overclock'},
- 'Limiter Override':{tgt:'ally',d:12,f:(D,V)=>Attack.hasK(D,V,/^AI\b/),max:1,ef:'limiter'},
+ 'Overclock':{other:true,tgt:'ally',d:12,f:(D,V)=>Attack.hasK(D,V,/^AI\b/),max:1,ef:'overclock'},
+ 'Limiter Override':{other:true,tgt:'ally',d:12,f:(D,V)=>Attack.hasK(D,V,/^AI\b/),max:1,ef:'limiter'},
  'Agent Kallus':{tgt:'foe',d:1,f:(D,V,S,U)=>engagedPair(D,U,V),max:1,ef:'immob2'}, // [agotar][acción de carta gratuita] (icono verificado con la imagen de la carta, 23-nov; antes se leyó como acción doble sin agotar): enemigo Engaged con esta unidad gana 2 Inmovilización
  'Backworld Medic':{exhaust:false,free:true,tgt:'ally',d:6,los:true,f:(D,V)=>trooper(D,V)&&!/Droid/.test(D.units[V.def].type),max:1,ef:'medic'},
  'Caught in a Web':{exhaust:false,free:false,twice:true,tgt:'foe',d:30,los:true,max:2,ef:'ploy'}, // Admiral Trench: [card action x1] hasta 2 enemigos a Range 5 y LOS ganan 1 ficha Ploy; 2 veces por Activación
@@ -856,7 +856,7 @@ const UPACT={
  'Call to Arms':{tgt:null,ef:'self',kwRound:['Charge'],supp:1},
  'Plo Koon':{tgt:null,ef:'self',kwAct:['Agile 2']},
  'Ascension Cables':{tgt:null,ef:'self',kwAct:['Scale']},
- 'Ki-Adi-Mundi':{tgt:'ally',d:6,max:1,ef:'kiadi'},
+ 'Ki-Adi-Mundi':{other:true,tgt:'ally',d:6,max:1,ef:'kiadi'},
  'Force Drain':{tgt:'foe',d:0.05,max:1,ef:'drain'},
  'Insatiable Curiosity':{expend:true,free:true,tgt:'foe',d:0.05,f:(D,V)=>trooper(D,V)&&(V.upgrades||[]).some(i=>/^(Heavy Weapon|Personnel)$/.test(D.upgrades[i].type)&&!(D.upgrades[i].bul===1)&&!(V.upx&&V.upx[D.upgrades[i].name]==='D')),max:1,ef:'curio'},
  'C-3PO Human Cyborg Relations':{exhaust:false,tgt:'foe',d:12,los:true,f:trooper,max:1,ef:'distract'},
@@ -868,8 +868,8 @@ const UPACT={
 // Acción gratuita concedida (p.ej. Clone Captain Rex): la siguiente acción de cualquier tipo no gasta acciones (los límites de repetición de acciones siguen aplicándose)
 function spendAct(S,n){if(S.cur.freeGrant>0){S.cur.freeGrant--;return}S.cur.actions-=n}
 function engagedPair(D,U,V){const tr=x=>/Trooper$/.test(D.units[x.def].type.trim());if(!tr(U)||!tr(V))return false;for(let i=0;i<U.minis.length;i++){if(U.minis[i].dead)continue;const a=Attack.miniShape(D,U,i).shape;for(let j=0;j<V.minis.length;j++){if(V.minis[j].dead)continue;if(Geo.inContact(a,Attack.miniShape(D,V,j).shape))return true}}return false}
-function upActCands(D,S,uid,sp){const U=S.units[uid];const um=U.minis.map((m,i)=>m.dead?null:Attack.miniShape(D,U,i).shape).filter(Boolean);return Object.keys(S.units).filter(id=>{const V=S.units[id];if(id===uid||V.defeated||!V.deployed)return false;if((V.owner===U.owner)!==(sp.tgt==='ally'))return false;if(sp.f&&!sp.f(D,V,S,U))return false;
-  if(!V.minis.some((m,i)=>!m.dead&&um.some(s=>Geo.gap(s,Attack.miniShape(D,V,i).shape)<=sp.d+0.001)))return false;if(sp.los&&!Attack.standbyOk(D,S,uid,id,99))return false;return true})}
+function upActCands(D,S,uid,sp){const U=S.units[uid];const um=U.minis.map((m,i)=>m.dead?null:Attack.miniShape(D,U,i).shape).filter(Boolean);return Object.keys(S.units).filter(id=>{const V=S.units[id];if(V.defeated||!V.deployed)return false;if(id===uid&&(sp.tgt!=='ally'||sp.other))return false /* reglamento «Allied and Enemy»: la propia unidad es aliada y está siempre a cualquier Range de sí misma; solo se excluye cuando la carta dice «another/other» (sp.other) */;if((V.owner===U.owner)!==(sp.tgt==='ally'))return false;if(sp.f&&!sp.f(D,V,S,U))return false;
+  if(!V.minis.some((m,i)=>!m.dead&&um.some(s=>Geo.gap(s,Attack.miniShape(D,V,i).shape)<=sp.d+0.001)))return false;if(sp.los&&id!==uid&&!Attack.standbyOk(D,S,uid,id,99))return false;return true})}
 // Repair: Droid Trooper o Vehículo aliado; Treat: Trooper no droide aliado; a Range 1 y con LOS, con algo que quitar o miniaturas derrotadas esta ronda
 function capCands(D,S,uid,c){const U=S.units[uid];const um=U.minis.map((m,i)=>m.dead?null:Attack.miniShape(D,U,i).shape).filter(Boolean);return Object.keys(S.units).filter(id=>{const V=S.units[id];if(V.owner!==U.owner||V.defeated||!V.deployed)return false;const ty=D.units[V.def].type.trim();
   const okT=c.kind==='Repair'?(/Droid Trooper$/.test(ty)||/Vehicle$/.test(ty)):(/Trooper$/.test(ty)&&!/Droid/.test(ty));if(!okT)return false;
