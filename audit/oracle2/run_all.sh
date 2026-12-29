@@ -910,3 +910,4 @@ cd ../oracle902 && node pts_oracle.js | tail -3
 cd ../oracle903 && node slots_oracle.js | tail -3
 cd ../oracle904 && node fac_oracle.js | tail -3
 cd ../oracle905 && node ds_oracle.js | tail -3
+cd ../oracle906 && node lp_oracle.js | tail -3
