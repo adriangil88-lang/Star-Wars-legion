@@ -876,3 +876,4 @@ cd ../oracle868 && node gimm_oracle.js | tail -3
 cd ../oracle869 && node hoverlos_oracle.js | tail -3
 cd ../oracle870 && node cumb_oracle.js | tail -3
 cd ../oracle871 && node snip_oracle.js | tail -3
+cd ../oracle872 && node snipl_oracle.js | tail -3
