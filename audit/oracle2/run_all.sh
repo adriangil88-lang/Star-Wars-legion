@@ -942,3 +942,4 @@ cd ../oracle935 && node ataru_oracle.js | tail -3
 cd ../oracle936 && node makashi_oracle.js | tail -3
 cd ../oracle937 && node shien_djemso_oracle.js | tail -3
 cd ../oracle938 && node jarkai_soresu_oracle.js | tail -3
+cd ../oracle939 && node vaapad_oracle.js | tail -3
