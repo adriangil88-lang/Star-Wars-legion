@@ -101,6 +101,8 @@ function validate(D,army,opts){
   for(const t in used){const cap=((u.upgrades||{})[t]||0)+(extra[t]||0);if(used[t]>cap)errs.push(`${u.name}: ranuras ${t} ${used[t]}/${cap}`)}
   const names=ups.map(i=>D.upgrades[i]&&D.upgrades[i].name);if(new Set(names).size<names.length)errs.push(u.name+': mejora repetida');
  }
+ // «This upgrade may not be included in an army that contains 1 or more [X icon] units» (The Darksaber (Gar): sin unidades Clan Wren)
+ for(const e of army.units){for(const id of (e.upgrades||[])){const up=D.upgrades[id];const m=up&&/may not be included in an army that contains 1 or more \[([^\]]+?) icon\] units/.exec(up.txt||'');if(!m)continue;const bad=army.units.some(o=>{const v=D.units[o.id];return v&&effAff(v,(o.upgrades||[]).map(i=>D.upgrades[i]&&D.upgrades[i].name))===m[1]});if(bad)errs.push(`«${up.name}» no puede incluirse en un ejército con unidades [${m[1]}]`)}}
  // Únicas y limitadas (reglamento p.17 «Unique and Limited»): nº de bullets (•) = máximo de cartas con ese nombre, también entre tipos de carta (unidad + mejora).
  // Unidades y mejoras: campo `bul` leído de cada carta (• = 1, •• = 2), verificado carta por carta.
  {const cnt={},cap={};
