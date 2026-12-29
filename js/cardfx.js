@@ -657,10 +657,11 @@ const effects={
  changePlans:(D,S,X,pd,ans,ev)=>{if(ans.choice!=='use')return;const Q=S.players[pd.p],O=S.players[1-pd.p];if(Q.played===null||D.commands[Q.played].name!=='Change of Plans'||O.played===null)return;const cp=Q.played;Q.discard.push(cp);Q.hand=Q.hand.filter(c=>c!==cp);Q.played=null;(O.noSel=O.noSel||[]).push(O.played);const nm=D.commands[O.played].name;O.played=null;S.sub='select';S.turn=null;S.priority=null;ev.push({t:'cmdfx',card:'Change of Plans',txt:'se descarta: la carta «'+nm+'» del rival vuelve a su mano y se vuelve a elegir carta de mando; el rival no puede elegirla'})},
  uplink:(D,S,X,pd,ans,ev)=>{if(ans.choice!=='use')return;const U=S.units[pd.data.uid];if(!U||U.defeated)return;AttackL().upExhaust(U,'Command and Control Uplink',true);S.pipAdj=S.pipAdj||[0,0];S.pipAdj[U.owner]=(S.pipAdj[U.owner]||0)+1;ev.push({t:'upfx',unit:pd.data.uid,up:'Command and Control Uplink',txt:'se gasta: su carta de mando cuenta 1 pip menos hasta el final de la Ronda'})},
  limOpt:(D,S,X,pd,ans,ev)=>{const d=pd.data,V=S.units[d.uid];if(!V||V.defeated)return;const ch=ans.choice;
-  if(ch==='supp'){const n=Math.min(3,V.tokens.suppression||0);V.tokens.suppression-=n;ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'quita '+n+' Supresión'})}
+  if(ch==='supp'){const m=Math.min(3,V.tokens.suppression||0);if(m>1){push(S,{k:'choice',p:V.owner,eff:'limN',opts:Array.from({length:m},(_,i)=>String(m-i)),data:{uid:d.uid,name:d.name,txt:d.name+': ¿cuántas fichas de Supresión quita (hasta 3)?'}})}else{V.tokens.suppression-=m;ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'quita '+m+' Supresión'})}}
   else if(ch==='immob'){V.tokens.immobilize=Math.max(0,(V.tokens.immobilize||0)-1);ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'quita 1 Inmovilización'})}
   else if(ch==='aim'||ch==='dodge'){V.tokens[ch]=(V.tokens[ch]||0)+1;ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'gana 1 '+(ch==='aim'?'Aim':'Dodge')})}
   else if(ch==='ready'){const ex=Object.keys(V.upx||{}).filter(k=>V.upx[k]==='x');if(ex.length===1){delete V.upx[ex[0]];ev.push({t:'upfx',unit:d.uid,up:d.name,txt:'endereza «'+ex[0]+'»'})}else if(ex.length>1)push(S,{k:'choice',p:V.owner,eff:'limReady',opts:ex,data:{uid:d.uid,name:d.name}})}},
+ limN:(D,S,X,pd,ans,ev)=>{const V=S.units[pd.data.uid];if(!V||V.defeated)return;const n=Math.max(0,Math.min(3,V.tokens.suppression||0,parseInt(ans.choice,10)||0));V.tokens.suppression-=n;ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.name,txt:'quita '+n+' Supresión'})},
  limReady:(D,S,X,pd,ans,ev)=>{const V=S.units[pd.data.uid];if(V&&V.upx&&V.upx[ans.choice]==='x'){delete V.upx[ans.choice];ev.push({t:'upfx',unit:pd.data.uid,up:pd.data.name,txt:'endereza «'+ans.choice+'»'})}},
  upActMove:(D,S,X,pd,ans,ev)=>{if(!ans.skip){ev.push({t:'upfx',unit:pd.uid,up:pd.data.name,txt:'hace un Move de Velocidad '+pd.data.speed});X.moveFree(D,S,pd.uid,ans,pd.data.speed,ev)}if(!X.upActTgt(D,S,pd.uid,pd.data.name))ev.push({t:'upfx',unit:pd.uid,up:pd.data.name,txt:'no hay unidad enemiga en LOS: sin efecto'})},
  tranq:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const V=S.units[pd.data.uid],R=S.units[pd.data.ally];if(!V||V.defeated||!R||R.defeated||(!pd.data._paid&&!AttackL().upReady(D,V,'Tranquility')))return;const red=ans.choice==='expend';
@@ -805,6 +806,7 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
  if(pd.k==='choice'&&pd.eff==='flawPlay')return {choice:'play'};
  if(pd.k==='choice'&&pd.eff==='bnRes')return {choice:'ok'};
  if(pd.k==='choice'&&pd.eff==='upActOpt'&&pd.opts.includes('w1'))return {choice:'skip'};
+ if(pd.k==='choice'&&pd.eff==='limN')return {choice:pd.opts[0]};
  if(pd.k==='choice'&&pd.eff==='bokatanN')return {choice:pd.opts[pd.opts.length-1]};
  if(pd.k==='choice'&&pd.eff==='upStart')return {choice:pd.opts.includes('use')?'use':pd.opts[Math.min(1,pd.opts.length-1)]};
  if(pd.k==='choice'&&(pd.eff==='atkAsk'||pd.eff==='recoverN'||pd.eff==='inspire'||pd.eff==='motf'))return {choice:pd.opts[0]};

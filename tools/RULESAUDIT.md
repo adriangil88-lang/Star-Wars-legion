@@ -3623,3 +3623,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - Revisión de `kwTmp` (tras el bug 163): sólo lo usan Wookiee Life Debt (hasta resolver el ataque, sin settle intermedio) y `tfx.refresh` (lo vacía); sin más usos que se pierdan.
 - Revisión de «any number/up to» en D.upgrades: Emergency Stims, Annul, Katarn, Force Barrier, Go for Broke ya son decisiones del jugador.
 - **Límite documentado**: Logistical Prowess (Tagge) y Secret Ingredients: «quitar cualquier número de fichas de la carta para ganar las equivalentes» — el motor modela Cache con las fichas ya en la unidad (`u.cache` ⊂ `u.tokens`), por lo que ese paso de «transferir» no existe como acción; no se puede demostrar una diferencia observable con las reglas disponibles (interpretación de Cache).
+
+## Oráculo 792 (Limiter Override: «remove up to 3 Suppression tokens»)
+- 516 comprobaciones: con >1 ficha el jugador elige cuántas quitar (1..min(3,n)); con 1 ficha se quita sin preguntar; Inmovilización intacta.
+- **BUG 165 CORREGIDO**: el motor quitaba siempre min(3,n) sin dejar elegir («up to» = decisión del jugador). Nueva decisión `limN` en `cardfx.js`; la IA elige el máximo. sw legion-v806.
+- Mutaciones 4/4 (+`MUT=a`).
