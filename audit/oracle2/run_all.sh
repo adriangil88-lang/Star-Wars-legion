@@ -833,3 +833,4 @@ cd ../oracle825 && node cmdtok_oracle.js | tail -3
 cd ../oracle826 && node cmdkw_oracle.js | tail -3
 cd ../oracle827 && node cmdexec_oracle.js | tail -3
 cd ../oracle828 && node cmdcond_oracle.js | tail -3
+cd ../oracle829 && node cmdrest_oracle.js | tail -3

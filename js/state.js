@@ -467,6 +467,7 @@ function grDelta(D,S,uid){const u=S.units[uid];let al=false,en=false;const W={te
  return (al?1:0)-(en?1:0)+Mission.rallyDelta(D,S,uid)}
 function doRally(D,S,ev){const u=S.units[S.cur.uid];
  if((CardCmd.eminence&&CardCmd.eminence(D,S,S.cur.uid,ev))||CardCmd.noSuppAct(D,S,S.cur.uid))S.cur.noSupp=true; // His Eminence: salta Rally y no puede ser Suprimida ni Entrar en Pánico
+ if(CardCmd.noSupp(D,S,S.cur.uid))S.cur.noSupp2=true; // Rebellions Are Built on Hope: hace el Rally, pero con Orden boca arriba no está Suprimida ni Entra en Pánico
  let ionLoss=0;if((u.tokens.ion||0)>0){let bl=false;for(let i=0;i<u.tokens.ion;i++)if(rollWhiteDef(S)==='blank')bl=true;if(bl){ionLoss=1;ev.push({t:'ion',unit:S.cur.uid})}}
 
  let rem=0;const rr=Attack.hasK(D,u,/^Indomitable$/i)?rollRedDef:rollWhiteDef;
@@ -483,13 +484,13 @@ function tranqAsk(D,S,ev){const rid=S.cur.uid,r=S.units[rid];let any=false;
  if(any)S.cur.rally2=true;return any}
 function doRally2(D,S,ev){const u=S.units[S.cur.uid],ionLoss=S.cur.ionLoss||0;delete S.cur.ionLoss;
  const cou=Attack.enraged(D,u)?null:(u.courDash?'-':cbase(D,u)),sup=u.tokens.suppression;
- if(!S.cur.noSupp&&cou!==null&&cou!==undefined&&cou!==''&&cou!=='-'){const cb=cou+(u.cbonus||0);const pc=Mission.panicCourage(D,u,S);if(sup>=2*pc){S.cur.actions=0;S.cur.panicked=true;CardCmd.onPanic(D,S,S.cur.uid,ev);if(S.sec)CardFx.onPanic(D,S,S.cur.uid,ev)}else if(sup>=cb&&!/Droid/.test(D.units[u.def].type))S.cur.actions=1} // p.39: los Droid Trooper no pierden acción por estar Suprimidos
+ if(!S.cur.noSupp&&!S.cur.noSupp2&&cou!==null&&cou!==undefined&&cou!==''&&cou!=='-'){const cb=cou+(u.cbonus||0);const pc=Mission.panicCourage(D,u,S);if(sup>=2*pc){S.cur.actions=0;S.cur.panicked=true;CardCmd.onPanic(D,S,S.cur.uid,ev);if(S.sec)CardFx.onPanic(D,S,S.cur.uid,ev)}else if(sup>=cb&&!/Droid/.test(D.units[u.def].type))S.cur.actions=1} // p.39: los Droid Trooper no pierden acción por estar Suprimidos
  if(ionLoss)S.cur.actions=Math.max(0,S.cur.actions-1);
  // p.40 Resiliency: Vehículo (sin AI) con ficha de Daño de Vehículo tira 1 dado blanco de defensa; en blanco hace 1 acción menos
  if(u.tokens.vdmg&&/Vehicle$/.test(D.units[u.def].type.trim())&&!Attack.hasK(D,u,/^AI\b/))if(Attack.tfx(u,'Scrambled')){S.cur.actions=Math.max(0,S.cur.actions-1);ev.push({t:'upfx',unit:S.cur.uid,up:'Scrambled',txt:'Vehículo con ficha de Daño: no tira el dado blanco, hace 1 acción menos'})}else{const r=rollWhiteDef(S);ev.push({t:'vdmgRoll',unit:S.cur.uid,face:r});if(r==='blank')S.cur.actions=Math.max(0,S.cur.actions-1)}
  // AI: Action — sin Orden boca arriba y (Suprimida sin Pánico / Daño de Vehículo / Vehículo con la mitad de minis caídas) debe hacer una de sus acciones AI
  {const aik=Attack.ukw(D,u).find(k=>/^AI: /.test(k));const ty0=(D.units[u.def].type||'').trim();
-  if(aik&&u.deployed&&!(u.order&&u.order.faceup)&&!S.cur.panicked){const cou3=Attack.enraged(D,u)?null:(u.courDash?'-':cbase(D,u));const supd3=typeof cou3==='number'&&u.tokens.suppression>=cou3+(u.cbonus||0);const dead=u.minis.filter(m=>m.dead).length;
+  if(aik&&u.deployed&&!(u.order&&u.order.faceup)&&!S.cur.panicked){const cou3=Attack.enraged(D,u)?null:(u.courDash?'-':cbase(D,u));const supd3=!S.cur.noSupp&&!S.cur.noSupp2&&typeof cou3==='number'&&u.tokens.suppression>=cou3+(u.cbonus||0);const dead=u.minis.filter(m=>m.dead).length;
    const cond=supd3||(u.tokens.vdmg||0)>0||(/Vehicle$/.test(ty0)&&dead*2>=u.minis.length&&dead>0);
    if(cond){const list=aik.slice(4).split(/\s*,\s*/).map(x=>x.trim().toLowerCase());S.cur.aiList=list;
     const ovs=withinAllies(D,S,S.cur.uid,18).filter(id=>Attack.hasK(D,S.units[id],/^Override$/i)&&!isPanicked(D,S,id));
@@ -498,10 +499,10 @@ function doRally2(D,S,ev){const u=S.units[S.cur.uid],ionLoss=S.cur.ionLoss||0;de
  // Demoralize X: tras el Rally, hasta X Supresión en total a unidades enemigas a Range 2
  {const dm=Attack.kwVal(Attack.ukw(D,u),'Demoralize');if(dm&&u.deployed&&withinFoes(D,S,S.cur.uid,12).length)CardFx.push(S,{k:'choice',p:u.owner,eff:'demoralize',opts:withinFoes(D,S,S.cur.uid,12).concat(['skip']),data:{uid:S.cur.uid,left:dm}})}
  // Dauntless: Suppressed pero no Panicked, Trooper no Droide: puede ganar 1 Supresión para un Move gratuito
- {const ty=(D.units[u.def].type||'').trim();const cou2=Attack.enraged(D,u)?null:(u.courDash?'-':cbase(D,u));const supd=typeof cou2==='number'&&u.tokens.suppression>=cou2+(u.cbonus||0);
+ {const ty=(D.units[u.def].type||'').trim();const cou2=Attack.enraged(D,u)?null:(u.courDash?'-':cbase(D,u));const supd=!S.cur.noSupp&&!S.cur.noSupp2&&typeof cou2==='number'&&u.tokens.suppression>=cou2+(u.cbonus||0);
   if((Attack.hasK(D,u,/^Dauntless$/i)||withinAllies(D,S,S.cur.uid,6).some(id=>Attack.upHas(D,S.units[id],'Frontline Commander')))&&/Trooper$/.test(ty)&&!/Droid/.test(ty)&&supd&&!S.cur.panicked&&u.deployed)CardFx.push(S,{k:'choice',p:u.owner,eff:'dauntless',opts:['use','skip'],data:{uid:S.cur.uid}})}
  // Compel: Rango/Tipo (glosario): tras el Rally de otra unidad aliada Trooper no Droide del Rango o tipo indicado, a Range 2 de una unidad aliada con Compel, Suprimida pero no en Pánico, al empezar su paso Make Actions puede ganar 1 Supresión para un Move gratuito. Dauntless no se ve afectada
- {const ty=(D.units[u.def].type||'').trim();const cou2=Attack.enraged(D,u)?null:(u.courDash?'-':cbase(D,u));const supd=typeof cou2==='number'&&u.tokens.suppression>=cou2+(u.cbonus||0);
+ {const ty=(D.units[u.def].type||'').trim();const cou2=Attack.enraged(D,u)?null:(u.courDash?'-':cbase(D,u));const supd=!S.cur.noSupp&&!S.cur.noSupp2&&typeof cou2==='number'&&u.tokens.suppression>=cou2+(u.cbonus||0);
   if(/Trooper$/.test(ty)&&!/Droid/.test(ty)&&supd&&!S.cur.panicked&&u.deployed&&!Attack.hasK(D,u,/^Dauntless$/i)){
    const cd=withinAllies(D,S,S.cur.uid,12).filter(id=>id!==S.cur.uid&&S.units[id].deployed&&!S.units[id].defeated&&compelMatch(D,S,id,S.cur.uid));
    if(cd.length)CardFx.push(S,{k:'choice',p:u.owner,eff:'compel',opts:['use','skip'],data:{uid:S.cur.uid,src:cd[0]}})}}}
@@ -510,7 +511,7 @@ function compelMatch(D,S,srcId,uid){const sv=S.units[srcId],u=S.units[uid],du=D.
   let need=null;for(const r of ['special forces','corps','commander','operative','support','heavy'])if(sp===r||sp.startsWith(r+' ')){need=r;sp=sp.slice(r.length).trim();break}
   if(need&&need!==rk)continue;if(!sp||sp===fc||t.split(' ').includes(sp)||t.startsWith(sp+' '))return true}
  return false}
-function isPanicked(D,S,id){const U=S.units[id];const c=Attack.enraged(D,U)?null:(U.courDash?'-':cbase(D,U));if(c===null||c===undefined||c===''||c==='-')return false;const pc=Mission.panicCourage(D,U,S);return U.tokens.suppression>=2*pc}
+function isPanicked(D,S,id){const U=S.units[id];if(CardCmd.noSupp(D,S,id))return false;const c=Attack.enraged(D,U)?null:(U.courDash?'-':cbase(D,U));if(c===null||c===undefined||c===''||c==='-')return false;const pc=Mission.panicCourage(D,U,S);return U.tokens.suppression>=2*pc}
 let AIF_K=null,AIF_R=false;
 function aiFeasible(D,S){const k=JSON.stringify([S.units,S.cur,S.round,S.pend&&S.pend.length,S.mission&&S.mission.name]); // misma posición -> mismo resultado (la IA prueba muchos candidatos desde el mismo estado)
  if(k===AIF_K)return AIF_R;const r=aiFeasible0(D,S);AIF_K=k;AIF_R=r;return r}
