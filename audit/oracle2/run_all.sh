@@ -820,3 +820,4 @@ cd ../oracle812 && node stats_oracle.js | tail -3
 cd ../oracle813 && node upweap_oracle.js | tail -3
 cd ../oracle814 && node datasane_oracle.js | tail -3
 cd ../oracle815 && node restr_oracle.js | tail -3
+cd ../oracle816 && node spd_oracle.js | tail -3

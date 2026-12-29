@@ -3738,3 +3738,7 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 ## Oráculo 815 (restricciones de mejoras y datos de cartas de mando)
 - `audit/oracle815/restr_oracle.js` (2811 comprobaciones): todas las referencias de `restr` de las 510 mejoras apuntan a una unidad o tipo existente (la coincidencia del motor ignora mayúsculas: «ARC Troopers», «CoTW»); puntos y tipo; 254 cartas de mando: pip 1-3 (o 4 solo para «Standing Orders» y cartas con «treat this card as though it has N pips»), texto, facción; `handPip` coincide con el texto «treat as N pips» en las 9 cartas.
 - Sin bug. Mutación de datos (handPip erróneo, unidad inexistente en restr) detectada; `MUT=a` 937 violaciones. Límite: no se comprueba el efecto de cada carta en cardcmd.js (idea para 816).
+
+## Oráculo 816 (Velocidad temporal: Imperial March, Turbo-Charge, Ryder Azadi)
+- `audit/oracle816/spd_oracle.js` (19 comprobaciones): se sondea qué Velocidades (1-3) acepta el motor en un Move. Imperial March: 1.er Move máx 2, 2.º Move máx 3, `march:true` da Charge y agota la mejora, sin la mejora no hay +1. Turbo-Charge: máx 2 → 3 solo con `turbo:true`, se agota, no se reutiliza, rechazado sin la mejora. Ryder Azadi: +1 → 3, −1 → 1, valor 2 rechazado, se agota, rechazado sin la mejora.
+- Sin bug. Mutaciones del motor 3/3 (March en 1.er Move, Turbo a 2, Ryder |±1|); `MUT=a` 6 violaciones. Límites: unidades con Velocidad base 3 (tope 3), Immobilize combinada y Pivot/Withdraw no ejercidos.
