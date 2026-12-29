@@ -965,3 +965,4 @@ cd ../oracle958 && node juyo_oracle.js | tail -3
 cd ../oracle959 && node juyo_sup_oracle.js | tail -3
 cd ../oracle960 && node juyo_ion_oracle.js | tail -3
 cd ../oracle961 && node droid_sup_oracle.js | tail -3
+cd ../oracle962 && node vdmg_oracle.js | tail -3
