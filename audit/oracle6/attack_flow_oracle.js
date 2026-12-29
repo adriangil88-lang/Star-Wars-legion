@@ -105,7 +105,7 @@ const act=(T,f,uid)=>settle(ap(T,{t:'activate',p:f,uid}).state);
    if(ex!==1)V('POOL','una segunda reserva debe producir exactamente 1 evento extraPool; hay '+ex);if(sums.length<1||sums.length>2)V('POOL','resultado de ataque por reserva: '+sums.length);
    const dA=r.events.filter(e=>e.t==='atkSum').map(e=>e.def);if(new Set(dA).size!==dA.length)V('POOL','cada reserva debe resolverse contra un defensor distinto')}}
  run('el mismo defensor en las dos reservas',(a,x)=>{a.extra[0].target=x.A},/defensor distinto/);
- run('misma miniatura en las dos reservas',(a,x)=>{a.extra[0].choices=[{mini:1,weapon:x.H}]},/miniatura solo puede/);
+ run('misma miniatura en las dos reservas',(a,x)=>{a.extra[0].choices=[{mini:1,weapon:x.H}]},/miniatura no puede aportar más armas/);
  run('arma con el mismo nombre en dos reservas',(a,x)=>{a.extra[0].choices=[{mini:2,weapon:x.R}]},/mismo nombre/);
  run('reserva adicional sin armas',(a,x)=>{a.extra[0].choices=[]},/reserva adicional/);
  run('defensor aliado como objetivo',(a,x)=>{a.extra[0].target=x.uidAlly||null},/objetivo/);

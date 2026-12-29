@@ -989,9 +989,9 @@ function doAction(D,S,a,ev,err){
    for(const id of Object.keys(S.units)){const t=S.units[id];if(t.owner===a.p||t.defeated||!t.deployed||!u.deployed)continue;if(!t.minis.some((m,i)=>!m.dead&&Geo.gap(lsh,Attack.miniShape(D,t,i).shape)<=12.001))continue;const ch=Attack.autoChoices(D,S,a.uid,id);if(!ch||!ch.length)continue;const given=pools.find(q=>q.target===id&&(q.choices||[]).length);lst.push({target:id,choices:given?given.choices:ch})}
    if(lst.length){pools=lst;S.cur.carnageUsed=true;u.carnage=null;ev.push({t:'cmdfx',card:'Mechanical Carnage',unit:a.uid,txt:'IG-11 hace 1 ataque contra cada unidad enemiga a Range 2 en LOS ('+lst.length+')'})}}
   {const me=CardCmd.mustTarget(D,S,a.uid,pools.map(pl=>pl.target));if(me)return err(me)}
-  if(pools.some(pl=>(pl.choices||[]).some((c,i,arr)=>arr.findIndex(z=>z.mini===c.mini)!==i))){if(S.cur.done.includes('attack')&&!Attack.hasK(D,u,/^Double Attack$/i))return err('Barrage: no puede usar Arsenal');S.cur.arsenalUsed=true}
+  if((()=>{const all=[].concat(...pools.map(pl=>pl.choices||[]));return all.some((c,i)=>all.findIndex(z=>z.mini===c.mini)!==i)})()){if(S.cur.done.includes('attack')&&!Attack.hasK(D,u,/^Double Attack$/i))return err('Barrage: no puede usar Arsenal');S.cur.arsenalUsed=true}
   for(const dd of (S.distract||[]).filter(x=>x.tgt===a.uid)){const L_=S.units[dd.src];if(L_&&!L_.defeated&&L_.deployed&&!pools.some(q=>q.target===dd.src)&&Attack.autoChoices(D,S,a.uid,dd.src))return err('Distract: la unidad debe atacar a la que usó Distract si puede')} // keyword Distract (core.txt)
-  {const W=Attack.weaponsOf(D,u),tg=new Set(),mn=new Set(),names={};for(let k=0;k<pools.length;k++){const pl=pools[k];const t=S.units[pl.target];if(!t||t.owner===a.p||t.defeated||!t.deployed||!u.deployed)return err('objetivo no válido');
+  {const W=Attack.weaponsOf(D,u),tg=new Set(),mn={},names={},ARS=Attack.kwVal(Attack.ukw(D,u),'Arsenal')||1;for(let k=0;k<pools.length;k++){const pl=pools[k];const t=S.units[pl.target];if(!t||t.owner===a.p||t.defeated||!t.deployed||!u.deployed)return err('objetivo no válido');
     if(tg.has(pl.target))return err('cada reserva de ataque debe tener un defensor distinto');tg.add(pl.target);
     if(Attack.hasK(D,t,/^Inconspicuous$/i)&&t.tokens.suppression>0&&Object.keys(S.units).some(id=>{const E_=S.units[id];return E_.owner!==a.p&&!E_.defeated&&E_.deployed&&id!==pl.target&&!pools.some(q=>q.target===id)&&Attack.autoChoices(D,S,a.uid,id)}))return err('Inconspicuous: la unidad está Suprimida; debes atacar a otra unidad si puedes',pl.target);if(k>0&&!(pl.choices||[]).length)return err('reserva adicional vacía');
     if(pl.gun){ // Gunslinger (FAQ): defensor adicional con una reserva formada SOLO por 1 arma a distancia ya aportada a otra reserva; 1 vez por ataque; no con Beam
@@ -1007,8 +1007,8 @@ function doAction(D,S,a,ev,err){
      if(Attack.hasK(D,u,/^Gunslinger$/i)&&S.cur.gunslingerUsed)return err('Beam y Gunslinger no pueden usarse en el mismo ataque');
      if(pools.filter(q=>q.beam).indexOf(pl)>=bx)return err('Beam '+bx+': demasiados ataques adicionales');
      const prev=S.units[pools[k-1].target];const near=prev.minis.some((m,i)=>!m.dead&&t.minis.some((n,j)=>!n.dead&&Geo.gap(Attack.miniShape(D,prev,i).shape,Attack.miniShape(D,t,j).shape)<=6.001));if(!near)return err('Beam: el nuevo defensor debe estar a Range 1 del anterior');continue}
-    const here=new Set();for(const ch of pl.choices||[]){if(mn.has(ch.mini))return err('una miniatura solo puede aportar armas a una reserva');here.add(ch.mini);const nm=W[ch.weapon]&&W[ch.weapon].n;if(nm&&names[nm]!==undefined&&names[nm]!==k)return err('un arma con el mismo nombre ('+nm+') no puede estar en dos reservas');if(nm)names[nm]=k}
-    here.forEach(m=>mn.add(m))}}
+    const here={};for(const ch of pl.choices||[]){here[ch.mini]=(here[ch.mini]||0)+1;if((mn[ch.mini]||0)+here[ch.mini]>ARS)return err('una miniatura no puede aportar más armas que su Arsenal X ('+ARS+') entre todas las reservas'); /* FAQ Arsenal X: cada arma o combinación forma una reserva nueva, cada arma en 1 sola reserva */const nm=W[ch.weapon]&&W[ch.weapon].n;if(nm&&names[nm]!==undefined&&names[nm]!==k)return err('un arma con el mismo nombre ('+nm+') no puede estar en dos reservas');if(nm)names[nm]=k}
+    for(const m in here)mn[m]=(mn[m]||0)+here[m]}}
   let ucp=false;
   for(let k=0;k<pools.length;k++){const pl=pools[k];const t=S.units[pl.target];if(u.defeated||t.defeated)continue;
    const prevC=Attack.poolOptions(D,S,a.uid,pl.target).melee?meleeContacts(D,S):null;
