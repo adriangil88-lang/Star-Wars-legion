@@ -712,7 +712,7 @@ function doMove(D,S,a,ev,err){
  if(!a.pivot&&S.units[a.uid].noMoveRd===S.round)return err('Size Matters Sometimes: Yoda no puede hacer Moves esta Ronda');
  if(!a.pivot&&CardCmd.pivotOnly(D,S,a.uid))return err('Face Me!: una unidad Engaged con Agent Kallus solo puede Pivotar');
  if(!a.free&&!a.compulsory&&!a.pivot&&Attack.hasK(D,u,/^Plodding$/i)&&S.cur.done.includes('move'))return err('Plodding: solo 1 acción de Movimiento por activación');
- if(!a.compulsory&&!a.pivot&&S.cur&&S.cur.uid===a.uid&&(S.cur.nonCompMoves||0)>=1&&(u.assets||[]).length&&Attack.hasK(D,u,/^Mobile$/i))return err('Mobile: una unidad que ha reclamado un Asset solo puede hacer 1 acción de Movimiento no obligatoria por Activación');
+ if(!a.compulsory&&!a.pivot&&S.cur&&S.cur.uid===a.uid&&(S.cur.nonCompMoves||0)>=1&&(u.assets||[]).length&&Attack.hasK(D,u,/^(Mobile|Speeder( \d+)?)$/i))return err('Mobile/Speeder: una unidad que ha reclamado un Asset solo puede hacer 1 acción de Movimiento no obligatoria por Activación');
  if(a.compulsory){if(a.free||a.pivot||a.reverse||a.withdraw||a.jump)return err('movimiento obligatorio: debe ser un Movimiento estándar');if(!speeder||!u.deployed)return err('la unidad no tiene movimiento obligatorio');if(S.cur.comp)return err('movimiento obligatorio ya hecho');
   if(S.cur.done.length&&!a.atEnd)return err('movimiento obligatorio: al inicio o al final de sus acciones')}
  if(a.pivot){ // p.39: Pivot en lugar de otro movimiento: girar el líder hasta 90° sin mover el centro; todas las minis con la misma orientación

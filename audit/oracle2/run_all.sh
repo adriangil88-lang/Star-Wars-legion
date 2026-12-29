@@ -871,3 +871,4 @@ cd ../oracle863 && node nc_oracle.js | tail -3
 cd ../oracle864 && node strafe_oracle.js | tail -3
 cd ../oracle865 && node entbk_oracle.js | tail -3
 cd ../oracle866 && node soreg_oracle.js | tail -3
+cd ../oracle867 && node speeder_asset_oracle.js | tail -3
