@@ -3628,3 +3628,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - 516 comprobaciones: con >1 ficha el jugador elige cuántas quitar (1..min(3,n)); con 1 ficha se quita sin preguntar; Inmovilización intacta.
 - **BUG 165 CORREGIDO**: el motor quitaba siempre min(3,n) sin dejar elegir («up to» = decisión del jugador). Nueva decisión `limN` en `cardfx.js`; la IA elige el máximo. sw legion-v806.
 - Mutaciones 4/4 (+`MUT=a`).
+
+## Oráculo 793 (Force of Will, Ki-Adi-Mundi: «each chosen unit may remove up to 2 Suppression tokens»)
+- 1322 comprobaciones: se pregunta por cada unidad elegida con Supresión (0..min(2,n)); Ki-Adi gana 1 Supresión por ficha quitada.
+- **BUG 166 CORREGIDO**: `fowPick` quitaba min(2,n) a cada unidad automáticamente, aunque cada ficha quitada cuesta una Supresión a Ki-Adi-Mundi (elección con consecuencias). Nuevas decisiones `fowN` (una por unidad; la última aplica la Supresión de Ki-Adi y el enderezado de Fuerza). sw legion-v807.
+- Mutaciones 5/5 (+`MUT=a`).
+- Revisado sin cambios: I'm in Control y Our Fate is in Your Hands (ya eligen número), The Jedi Shall Fall (0–4), Witch Magick (limpieza total sin coste: no hay decisión con consecuencias).
