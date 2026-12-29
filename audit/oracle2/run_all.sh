@@ -903,3 +903,4 @@ cd ../oracle895 && node side_oracle.js | tail -3
 cd ../oracle896 && node addmini_oracle.js | tail -3
 cd ../oracle897 && node stat_oracle.js | tail -3
 cd ../oracle898 && node kwcov_oracle.js | tail -3
+cd ../oracle899 && node txtes_nums_oracle.js | tail -3
