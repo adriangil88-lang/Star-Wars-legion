@@ -3437,3 +3437,9 @@ UNVERIFIED: Terror con la unidad Terror Engaged, LOS bloqueada por terreno, Terr
 - Mutaciones (8): sin «rolledHit», sin «ranged», sin Suppressive, Suppressive +2, Overwhelm sin Aim, conservar Standby, sin Shien Mastery → detectadas; **equivalente**: quitar la exclusión explícita de Vehicle (la comprobación `courage!==null` ya lo excluye). `MUT=a MOD=3` → 5 violaciones.
 - UNVERIFIED: Boil, Garrison (ctGar), noSupp de cartas de mando, `enraged`, Tow Cable.
 - Sin cambios de motor: sw legion-v794.
+
+## Oráculo 747 (Fase Final y fin de partida, a nivel de estado)
+- `audit/oracle747/endphase_oracle.js`: 31 comprobaciones sobre estados reales (`E.newGame` + `E.endPhase3`). Se quitan Aim/Dodge/Surge/Standby/Observation/Patience de todas las unidades de ambos jugadores; la Supresión baja 1 (0→0, 1→0, 3→2); `activated`/`actN` se reinician; las fichas de Humo desaparecen; rondas 1–4 pasan a la siguiente ronda en Fase de Mando; fin de partida: ≥12 VP **y** más que el rival termina al instante (12-12 antes de la ronda 5 no), ronda 5 gana quien tiene más VP, empate de VP → gana quien perdió menos puntos de unidades derrotadas (ambos sentidos), empate total → empate; la carta de mando jugada se descarta (o pasa a permanentes), se reinician issued/pool/pass/played. **0 bugs.**
+- Mutaciones (14): sin quitar Observation/Aim, Supresión −2/−0, activated sin reiniciar, humo no se retira, 12 VP sin exigir ventaja, 13 VP, ronda 6/ronda 4 como final, desempate invertido/ausente, pool sin reiniciar, ronda +2 → las 14 detectadas. `MUT=a MOD=3` → 10 violaciones.
+- UNVERIFIED (siguen sin probar): excepciones de la Fase Final (Cache, keepTok, Recon Division, Endurance, In the Trenches, Cauldron/contestingAny, losingFaith, bfNoSupp), puntuación de misiones (`Mission.endRoundFx`, `finalize`), Calamity.
+- Sin cambios de motor: sw legion-v794.
