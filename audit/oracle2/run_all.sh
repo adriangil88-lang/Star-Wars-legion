@@ -951,3 +951,4 @@ cd ../oracle944 && node suppress_oracle.js | tail -3
 cd ../oracle945 && node tokens_oracle.js | tail -3
 cd ../oracle946 && node immob_ion_oracle.js | tail -3
 cd ../oracle947 && node cover_oracle.js | tail -3
+cd ../oracle948 && node blast_smoke_oracle.js | tail -3
