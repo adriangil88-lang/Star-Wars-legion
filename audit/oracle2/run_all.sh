@@ -925,3 +925,4 @@ cd ../oracle917 && node ram_oracle.js | tail -3
 cd ../oracle918 && node blast_oracle.js | tail -3
 cd ../oracle919 && node jink_oracle.js | tail -3
 cd ../oracle920 && node conc_oracle.js | tail -3
+cd ../oracle921 && node htd_oracle.js | tail -3
