@@ -937,3 +937,4 @@ cd ../oracle929 && node inconsp_oracle.js | tail -3
 cd ../oracle930 && node gun_oracle.js | tail -3
 cd ../oracle931 && node distract_oracle.js | tail -3
 cd ../oracle932 && node arsenal_oracle.js | tail -3
+cd ../oracle934 && node barrage_oracle.js | tail -3

@@ -1,0 +1,21 @@
+// ORÁCULO 934: Barrage (reglamento p.~31): «may make 2 Attack actions during its Activation instead of 1 if it does not use the Arsenal keyword during that Activation.» AAT Battle Tank #179 (Barrage, Arsenal 2; armas Anti-Personnel Lasers 1-2 y Artillery Cannon 2-4) contra Stormtroopers; Chewbacca (#14, sin Barrage) de control.
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const AAT=179,CH=14,ST=103;
+const setup=(atk)=>{const S=E.newGame(D,[{faction:atk===AAT?'Separatist':'Rebel',units:[{id:atk}],hand:[]},{faction:'Empire',units:[{id:ST},{id:ST}],hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const X=S.players[0].units[0],Z=S.players[1].units;S.units[X].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10;m.dead=false;m.ang=Math.PI/2});
+ Z.forEach((id,j)=>S.units[id].minis.forEach((m,i)=>{m.x=26+j*8+i*1.2;m.y=(atk===AAT?22:19);m.dead=false}));
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Corps',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};return {S,X,Z}};
+const act=(ctx,a)=>{let r=E.apply(D,ctx.S,Object.assign({t:'attack',p:0,uid:ctx.X},a));if(r.error)return r.error;let g=0;while(r.state&&r.state.pend&&r.state.pend.length&&g++<60){const pd=r.state.pend[0];r=E.apply(D,r.state,{t:'decide',p:pd.p,choice:pd.opts&&pd.opts[0]});if(r.error)return r.error}ctx.S=r.state;return null};
+const c=w=>({mini:0,weapon:w});
+const seq=(atk,steps)=>{const ctx=setup(atk);const errs=[];for(const f of steps)errs.push(act(ctx,f(ctx)));return errs};
+const plain=w=>ctx=>({target:ctx.Z[0],choices:[c(w)]}),ars=ctx=>({target:ctx.Z[0],choices:[c(0),c(1)]}),arsSplit=ctx=>({target:ctx.Z[0],choices:[c(1)],extra:[{target:ctx.Z[1],choices:[c(0)]}]});
+let e=seq(AAT,[plain(1),plain(1)]);chk('Barrage: 2 Ataques sin Arsenal (err '+e+')',!e[0]&&!e[1]);tick('two');
+e=seq(AAT,[plain(1),plain(1),plain(1)]);chk('Barrage: un tercer Ataque se rechaza (err '+e[2]+')',!e[0]&&!e[1]&&!!e[2]);tick('three');
+e=seq(AAT,[ars,plain(1)]);chk('Barrage: tras usar Arsenal (2 armas en una reserva) no hay segundo Ataque (err '+e[1]+')',!e[0]&&!!e[1]);tick('arsFirst');
+e=seq(AAT,[plain(1),ars]);chk('Barrage: segundo Ataque con Arsenal se rechaza (err '+e[1]+')',!e[0]&&!!e[1]&&/Barrage|ya se hizo/.test(e[1]));tick('arsSecond');
+e=seq(AAT,[arsSplit,plain(1)]);chk('Barrage: Arsenal repartido en 2 reservas también cuenta como usar Arsenal (err '+e[1]+')',!e[0]&&!!e[1]);tick('split');
+e=seq(AAT,[plain(1),arsSplit]);chk('Barrage: segundo Ataque con Arsenal repartido en 2 reservas se rechaza (err '+e[1]+')',!e[0]&&!!e[1]);tick('splitSecond');
+e=seq(CH,[ctx=>({target:ctx.Z[0],choices:[c(2)]}),ctx=>({target:ctx.Z[0],choices:[c(2)]})]);chk('control: sin Barrage/Double Attack solo 1 Ataque (err '+e[1]+')',!e[0]&&!!e[1]);tick('ctl');
+console.log('ORÁCULO 934 (Barrage y Arsenal) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');
