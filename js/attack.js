@@ -95,7 +95,7 @@ function upgrade(cols,n,dir){// mejora (dir=1) o empeora (dir=-1) n dados; los q
  return cols}
 // Reúne las armas de la reserva aplicando Spray, Cumbersome, Anti-Materiel/Personnel, Assault y Sniper Team
 function buildPool(D,S,atkId,defId,choices,po,ask){const A=S.units[atkId],B=S.units[defId],dA=D.units[A.def],dB=D.units[B.def];const colors=[],kws=[];
- const moved=!!(S.cur&&S.cur.uid===atkId&&(S.cur.moved||(S.cur.done||[]).includes('move')));
+ const moved=!!(S.cur&&S.cur.uid===atkId&&(S.cur.moved||(S.cur.nMoves||0)>0||(S.cur.done||[]).includes('move')));
  const sniperLOS=(()=>{const am=liveMinis(D,A),dm=liveMinis(D,B);return am.length>0&&am.every(a=>dm.some(d=>Los.hasLOS(a,d,po.W)))})(); // Sniper Team: cada miniatura de la unidad atacante tiene LOS a 1 o más miniaturas de la defensora
  const sniperOnly=choices.length>0&&choices.every(ch=>(weaponsOf(D,A)[ch.weapon].kw||[]).includes('Sniper Team'));
  {const ars=kwVal(ukw(D,A),'Arsenal')||1,per={};for(const ch of choices){const k=ch.mini;per[k]=per[k]||[];if(per[k].includes(ch.weapon))return {error:'arma repetida'};per[k].push(ch.weapon);if(per[k].length>ars)return {error:'demasiadas armas por miniatura (Arsenal '+ars+')'}}}
