@@ -1,0 +1,21 @@
+// ORÁCULO 930: Gunslinger (FAQ): «may declare an additional defender and create an Attack Pool consisting solely of a Ranged weapon that has already been contributed to another Attack Pool. Can only be used once per attack sequence.» Han Solo #17 (arma a distancia «Han's DL-44 Blaster» índice 1) contra Stormtroopers; Rebel Troopers (#47, sin Gunslinger) como control.
+const R='/home/claude/star-wars-legion/',J=R+'js/';global.window=global;
+const D=require(R+'data/data.json'),E=require(J+'state.js');
+const MUT=process.env.MUT==='a';let nchk=0,viol=[];const cnt={};const tick=k=>cnt[k]=(cnt[k]||0)+1;const chk=(m,ok)=>{nchk++;if(MUT&&nchk%(+process.env.MOD||3)===0)ok=!ok;if(!ok)viol.push(m)};
+const IG=10,HAN=17,RT=47,ST=103;
+const run=(atk,mk,oy)=>{const S=E.newGame(D,[{faction:'Rebel',units:[{id:atk}],hand:[]},{faction:'Empire',units:[{id:ST},{id:ST},{id:ST}],hand:[]}],3,{});for(const k in S.units)S.units[k].deployed=true;
+ const X=S.players[0].units[0],Z=S.players[1].units;S.units[X].minis.forEach((m,i)=>{m.x=30+i*1.2;m.y=10;m.dead=false;m.ang=Math.PI/2});
+ Z.forEach((id,j)=>S.units[id].minis.forEach((m,i)=>{m.x=20+j*10+i*1.2;m.y=(oy&&oy[j])||17;m.dead=false}));
+ S.phase='activation';S.sub='acting';S.turn=0;S.units[X].order={rank:'Corps',faceup:true};S.cur={uid:X,actions:2,done:[],suppressed:false,needRally:false};
+ const w=1;const act=mk(X,Z,w);let r=E.apply(D,S,Object.assign({t:'attack',p:0,uid:X},act));let g=0;while(!r.error&&r.state&&r.state.pend&&r.state.pend.length&&g++<60){const pd=r.state.pend[0];r=E.apply(D,r.state,{t:'decide',p:pd.p,choice:pd.opts&&pd.opts[0]})}return r.error||null};
+const P=(id,w)=>({target:id,choices:[{mini:0,weapon:w}]}),G=(id,w)=>Object.assign(P(id,w),{gun:true});
+const a=run(HAN,(X,Z,w)=>Object.assign(P(Z[0],w),{extra:[G(Z[1],w)]}));chk('Gunslinger: arma a distancia ya aportada a otra reserva, defensor adicional (err '+a+')',!a);tick('ok');
+const b=run(HAN,(X,Z,w)=>Object.assign(P(Z[0],w),{extra:[G(Z[1],w),G(Z[2],w)]}));chk('Gunslinger solo una vez por ataque (err '+b+')',!!b&&/una vez/.test(b));tick('once');
+const c=run(RT,(X,Z,w)=>Object.assign(P(Z[0],w),{extra:[G(Z[1],w)]}));chk('unidad sin Gunslinger no puede (err '+c+')',!!c&&/no tiene Gunslinger/.test(c));tick('nokw');
+const e=run(HAN,(X,Z,w)=>Object.assign(P(Z[0],w),{extra:[Object.assign(P(Z[1],w),{})]}));chk('control: sin declarar Gunslinger, la misma miniatura no puede estar en dos reservas (err '+e+')',!!e&&/una miniatura/.test(e));tick('nogun');
+const f=run(HAN,(X,Z,w)=>Object.assign(P(Z[0],w),{extra:[G(Z[1],0)]}));chk('Gunslinger con un arma que no se aportó a otra reserva (err '+f+')',!!f);tick('notcontrib');
+const g=run(HAN,(X,Z,w)=>Object.assign(P(Z[0],w),{extra:[G(Z[1],w)]}),[17,17,200]);chk('control de alcance: Gunslinger sobre defensor a la misma distancia sigue válido (err '+g+')',!g);tick('ctl');
+const h=run(HAN,(X,Z,w)=>Object.assign(P(Z[0],w),{extra:[G(Z[2],w)]}),[17,17,60]);chk('Gunslinger contra un defensor fuera del alcance del arma se rechaza (err '+h+')',!!h);tick('range');
+const i=run(IG,(X,Z,w)=>Object.assign(P(Z[0],1),{extra:[G(Z[1],0)]}));chk('IG-11: Gunslinger con un arma a distancia distinta que no aportó a otra reserva se rechaza (err '+i+')',!!i);tick('ig_notcontrib');
+const j=run(IG,(X,Z,w)=>Object.assign(P(Z[0],1),{extra:[G(Z[1],1)]}));chk('IG-11: Gunslinger con el mismo DLT-20A ya aportado es válido (err '+j+')',!j);tick('ig_ok');
+console.log('ORÁCULO 930 (Gunslinger) : '+nchk+' comprobaciones '+JSON.stringify(cnt));console.log(viol.length?'VIOLACIONES '+viol.length+'\n'+viol.slice(0,20).join('\n'):'SIN VIOLACIONES');

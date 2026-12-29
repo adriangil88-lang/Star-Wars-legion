@@ -934,3 +934,4 @@ cd ../oracle926 && node comma_oracle.js | tail -3
 cd ../oracle927 && node dupw_oracle.js | tail -3
 cd ../oracle928 && node beam_oracle.js | tail -3
 cd ../oracle929 && node inconsp_oracle.js | tail -3
+cd ../oracle930 && node gun_oracle.js | tail -3
