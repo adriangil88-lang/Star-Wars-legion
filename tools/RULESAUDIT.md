@@ -4197,3 +4197,10 @@ Límite: sin datos con Regenerate no se observa en partidas reales; no se prueba
 
 ## Oráculo 922 (Backup, p.31)
 `audit/oracle922/backup_oracle.js` (9 comprobaciones, ataques reales con dados forzados): defensor Trooper Commander/Operative (Jyn Erso) con Corps Trooper aliado a media distancia y LOS cancela hasta 2 impactos (1 si solo hay 1); sin proveedor, proveedor Suprimido (≥ Courage), proveedor fuera de media distancia, líder atacante a Range ≤2 y defensor Corps → no hay Backup. SIN VIOLACIONES; MUT=a (MOD 2..4) detecta; mutaciones del motor detectadas: cancela 1 en vez de 2, Range 2, rango Corps admitido, Supresión `>` en vez de `>=`, media distancia. Sin bug de motor (total sigue en 196). Límites: Retinue/Entourage/Strike Team Leader y Tarkin/Vader las cubren oráculos 484, 733, 865; LOS bloqueada por terreno no probada aquí.
+
+## Oráculo 923 (cobertura de palabras clave + arcos Fixed múltiples) — BUG REAL 197
+`audit/oracle923/kwcov_oracle.js` (5 comprobaciones): (a) toda keyword que llevan unidades/armas/mejoras tiene texto en faq.json; (b) tiene traducción en kw_es.json; (c) info: entradas de FAQ sin portador (se prueban por inyección en otros oráculos); (d) ataque real: armas «Fixed: Front, Rear».
+- **BUG REAL 197** (motor): las mejoras BARC Ion Gunner (#20) y BARC Twin Laser Gunner llevan «Fixed: Front, Rear» (imagen de la carta verificada). `fixedOk` solo leía el primer arco, así que no podían disparar al arco trasero. Ahora el defensor ha de estar parcialmente dentro de CUALQUIERA de los arcos indicados (regla p.62: «1 of the specified firing arcs»). Delante y detrás elegibles, lateral no.
+- SIN VIOLACIONES; MUT=a (MOD 2..4) detecta; mutaciones del motor `some→solo primer arco` y `some→every` detectadas.
+- Nota: `js/rules.test.js` tiene 25 FALLOS previos (mismos con y sin este cambio; test antiguo fuera de la lista habitual), sin relación.
+- Total de bugs reales: 197.

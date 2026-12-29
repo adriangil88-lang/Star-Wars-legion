@@ -31,7 +31,7 @@ function inArc(am,dm,kind,ang){const q=Math.PI/4,E=1e-9;const WG=kind==='Front'?
   // polígono: algún lado de la cuña lo cruza, o el vértice de la cuña (la peana atacante) está dentro del polígono
   for(const [lo,hi] of WG)for(const e of [lo+a0,hi+a0]){const far=[am.x+Math.cos(e)*200,am.y+Math.sin(e)*200];for(let k=0;k<sh.pts.length;k++){if(Geo.segDist([am.x,am.y],far,sh.pts[k],sh.pts[(k+1)%sh.pts.length])<=E)return true}}
   return false})}
-function fixedOk(w,mi,dm,A){const k=(w.kw||[]).find(x=>/^Fixed: (Front|Sides|Rear)$/.test(x));if(!k)return true;const idx=+mi.id.split(':')[1];return inArc(mi,dm,k.split(': ')[1],A.minis[idx].ang)}
+function fixedOk(w,mi,dm,A){const kws=w.kw||[],k=kws.find(x=>/^Fixed: (Front|Sides|Rear)$/.test(x));if(!k)return true;const idx=+mi.id.split(':')[1];const arcs=[k.split(': ')[1]].concat(kws.filter(x=>/^(Front|Sides|Rear)$/.test(x))); /* «Fixed: Front, Rear» (BARC Ion Gunner, BARC Twin Laser Gunner): defensor parcialmente dentro de CUALQUIERA de los arcos indicados */return arcs.some(ar=>inArc(mi,dm,ar,A.minis[idx].ang))}
 // Pasos 1-2: objetivos válidos y minis/armas elegibles
 function worldOf(D,S){const W={terrain:S.terrain,blockers:[],pois:((S.mission&&S.mission.poi)||[]).filter(q=>!q.destroyed).map(q=>({x:q.x,y:q.y,r:1}))};
  for(const id in S.units){const o=S.units[id];if(!o.deployed||o.defeated)continue;if(/Ground Vehicle$/.test(D.units[o.def].type.trim())||hasK(D,o,/^Hover: Ground$/i))W.blockers.push(...liveMinis(D,o).map(m=>({...m,h:undefined})))}
