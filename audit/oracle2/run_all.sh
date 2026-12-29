@@ -838,3 +838,4 @@ cd ../oracle830 && node nosupp_oracle.js | tail -3
 cd ../oracle831 && node eminence_oracle.js | tail -3
 cd ../oracle832 && node cmdround_oracle.js | tail -3
 cd ../oracle833 && node noescape_oracle.js | tail -3
+cd ../oracle834 && node cpi_oracle.js | tail -3
