@@ -3572,3 +3572,9 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - `audit/oracle782/stuckin_oracle.js` (1000 comprobaciones, 5 misiones estándar): al final de la Activación la unidad con Stuck In que está Contesting ≥1 POI gana 1 Dodge (evento y ficha); sin carta, sin contacto o Panicked no gana. Geometría de contacto independiente (hueco base-líder / círculo del POI ≤ 3").
 - Sin bugs. Mutaciones 5/5 (MUT=a, quitar contacto, contestingAny, quitar upHas, quitar `dodge++`).
 - Límite: casos a menos de 0,12" del umbral de Range ½ excluidos; la Activación se cierra con otras unidades con Orden para que el fin de ronda no borre las fichas.
+
+## Oráculo 783 (Tyrannical Taskmaster)
+- `audit/oracle783/taskm_oracle.js` (1282 comprobaciones): «al final de la Activación, endereza hasta 1 de sus mejoras Programming agotadas» — con 0 agotadas no hay decisión, con 1 se endereza sola, con ≥2 el JUGADOR elige (o ninguna) y sólo se endereza la elegida.
+- **BUG 160 CORREGIDO**: con varias mejoras Programming agotadas el motor enderezaba siempre la primera de la lista (`[0]`), sin dejar elegir al jugador (norma del usuario: la libertad de elección la tiene el jugador). Ahora `state.js` empuja la decisión `tmReady` (nueva en `cardfx.js`) cuando hay ≥2.
+- Mutaciones 5/5 (MUT=a, sin decisión, enderezar siempre al haber ≥1, quitar la carta, enderezar todas).
+- Límite: Battlemind y Helping Hand («at the end of this unit's Activation, ready this card») siguen siendo automáticos (sólo una carta, sin elección).

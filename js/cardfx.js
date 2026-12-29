@@ -789,6 +789,7 @@ const effects={
  osa:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const u=S.units[ans.choice];if(!u||u.defeated||!u.deployed)return;ev.push({t:'upfx',unit:ans.choice,up:'One Step Ahead',txt:'puede hacer un Movimiento de Velocidad 1'});push(S,{k:'place',p:pd.p,eff:'cmdMove',uid:ans.choice,r:0,optional:true,c:{},data:{speed:1,card:'One Step Ahead'}})},
  scout:(D,S,X,pd,ans,ev)=>{if(ans.choice!=='use')return;const u=S.units[pd.data.uid];if(u.deployed)return;u.ignoreDiffOnce=true;push(S,{k:'place',p:pd.p,eff:'cmdMove',uid:pd.data.uid,r:0,optional:true,c:{},data:{speed:pd.data.x,card:'Scout '+pd.data.x}})},
  disciplined:(D,S,X,pd,ans,ev)=>{const n=+ans.choice,u=S.units[pd.data.uid];if(n>0){u.tokens.suppression=Math.max(0,u.tokens.suppression-n);ev.push({t:'kwtok',unit:pd.data.uid,kw:'Disciplined',n:-n,tok:'Supresión'})}},
+ tmReady:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const u=S.units[pd.data.uid];if(u&&u.upx&&u.upx[ans.choice]==='x'){delete u.upx[ans.choice];ev.push({t:'upfx',unit:pd.data.uid,up:'Tyrannical Taskmaster',txt:'endereza '+ans.choice})}},
  xd:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const a=S.adv[pd.p],u=S.units[pd.data.uid];if(u.defeated||a.tok<=0)return;a.tok--;u.tokens.suppression=0;ev.push({t:'xd',uid:pd.data.uid});wound(D,S,pd.data.uid,1,ev,null)}};
 function segGap(A,B,sh){// distancia del segmento AB a la base
  const P={t:'p',pts:[[A.x,A.y],[B.x,B.y],[B.x+0.01,B.y+0.01],[A.x+0.01,A.y+0.01]],x:A.x,y:A.y};return Geo.gap(P,sh)}
