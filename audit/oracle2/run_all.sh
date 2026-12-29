@@ -767,3 +767,4 @@ cd ../oracle758 && node panic_oracle.js | tail -3
 cd ../oracle759 && node comp_oracle.js | tail -3
 cd ../oracle760 && node compel_oracle.js | tail -3
 cd ../oracle761 && node pancou_oracle.js | tail -3
+cd ../oracle762 && node pancou2_oracle.js | tail -3
