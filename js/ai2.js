@@ -48,7 +48,7 @@ const OCL=['atk','adv','away','ret','hold','card','end'];
 function foeDist(S,owner,x,y){let b=99;for(const id in S.units){const e=S.units[id];if(e.owner===owner||e.defeated||!e.deployed||e.cardTok)continue;const m=e.minis.find(q=>!q.dead&&q.x!==null&&q.x!==undefined);if(m){const d=Math.hypot(m.x-x,m.y-y);if(d<b)b=d}}return b}
 // clase de una acción (para el modelo del rival y la política aprendida): atk, adv (acercarse), chg (cargar), away (alejarse), ret (retirada), hold (apuntar/esquivar/standby/recuperar), card, end, obj (hacia objetivo)
 function actClass(D,S,a){const c=actClass0(D,S,a);if(!c)return c;if(a&&a.tl&&c==='atk')return c+':'+a.tl;if(a&&a.v)return c+':'+a.v;return c}
-function actClass0(D,S,a){if(!a)return null;switch(a.t){case'attack':return'atk';case'aim':case'dodge':case'standby':case'recover':return'hold';case'ucard':case'card':case'smoke':case'graffiti':return'card';case'endActivation':return'end';
+function actClass0(D,S,a){if(!a)return null;switch(a.t){case'attack':return'atk';case'aim':case'dodge':case'standby':case'recover':return'hold';case'ucard':case'card':case'smoke':case'graffiti':case'loseIncog':return'card';case'endActivation':return'end';
  case'move':{if(a.withdraw)return'ret';if(a.pivot)return'hold';const u=S.units[a.uid];if(!u||!u.deployed)return null;const m=u.minis.find(q=>!q.dead&&q.x!==null&&q.x!==undefined);if(!m||!a.pos)return'adv';const i=u.minis.indexOf(m),q=a.pos[i]||a.pos[0];
   const d0=foeDist(S,u.owner,m.x,m.y),d1=foeDist(S,u.owner,q.x,q.y);if(d1>=99)return'adv';
   if(S.mission&&S.mission.poi){let bo=99,bn=99;for(const o of S.mission.poi){if(o.destroyed)continue;bo=Math.min(bo,Math.hypot(m.x-o.x,m.y-o.y));bn=Math.min(bn,Math.hypot(q.x-o.x,q.y-o.y))}if(bo<99&&bo-bn>1.2&&d0-d1<=bo-bn)return'obj'}

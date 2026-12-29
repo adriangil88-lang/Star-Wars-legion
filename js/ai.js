@@ -216,6 +216,7 @@ function enumerate(D,S,p,r){const out=[];const add=a=>{if(a&&tryApply(D,S,a))out
   const X=Attack.kwVal(Attack.ukw(D,u),'Smoke')||0;const mk=(n,rad,spread)=>{const pts=[];for(let k=0;k<n;k++){const off=n===1?0:(k-(n-1)/2)*spread;pts.push({x:Math.round((lm.x+Math.cos(ang)*rad-Math.sin(ang)*off)*4)/4,y:Math.round((lm.y+Math.sin(ang)*rad+Math.cos(ang)*off)*4)/4})}return pts};
   if(X&&!done.includes('smoke'))for(const rad of[0.9,0.6,1.2])for(const sp of[1.1,1.6]){add({t:'smoke',p,uid,pts:mk(X,rad,sp)})}
   if(Attack.upReady(D,u,'Smoke Grenades'))for(const rad of[0.9,0.6])add({t:'smoke',p,uid,up:'Smoke Grenades',pts:mk(1,rad,1)})}
+ if(Attack.hasK(D,u,/^Incognito$/)&&!u.incogLost&&!(S.cur.done&&S.cur.done.length))add({t:'loseIncog',p,uid});
  if(foes.length&&Engine.grFree&&Engine.grFree(D,S,uid)&&!S.cur.grDone&&u.minis[liveMini(S,u)]){const lm=u.minis[liveMini(S,u)],ne=nearest(S,u,foes),nm=ne.minis[liveMini(S,ne)],ang=Math.atan2(nm.y-lm.y,nm.x-lm.x);for(const rad of[2,3,4,5])for(const da of[0,0.5,-0.5,1,-1])add({t:'graffiti',p,uid,pos:{x:Math.round((lm.x+Math.cos(ang+da)*rad)*4)/4,y:Math.round((lm.y+Math.sin(ang+da)*rad)*4)/4}})}
  for(const t of['aim','dodge','recover','standby'])if(!done.includes(t)&&!(t==='standby'&&(done.includes('attack')))){const a={t,p,uid};add(a)}
  for(const x of Engine.ucardActions(D,S,uid)){if(done.includes(x.key))continue;if(x.name==='Hard Break'){for(const dg of[-90,-45,45,90])add({t:'ucard',p,uid,name:x.name,deg:dg});continue}add({t:'ucard',p,uid,name:x.name})}

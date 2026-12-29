@@ -420,6 +420,12 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   if(!R.error&&S.cur&&S.cur.aiList&&S.cur.uid===a.uid&&(a.t==='move'||a.t==='dodge'||a.t==='attack'))S.cur.aiList=null;if(!R.error&&S.cur&&S.cur.uid===a.uid&&a.t==='attack')S.cur.didAtk=true;if(!R.error&&S.cur&&a.t==='move'&&a.withdraw&&S.cur.uid===a.uid)S.cur.wdDone=true;if(!R.error&&S.cur&&a.t==='attack'&&a.target)(S.cur.attacked=S.cur.attacked||[]).push(a.target);
   return R}
 
+ case 'loseIncog':{ // Incognito (FAQ): «al inicio de la Activación de esta unidad puede elegir perder Incognito»
+  if(S.sub!=='acting'||S.turn!==a.p||!S.cur||S.cur.uid!==a.uid)return err('no es su activación');if(S.cur.needRally)return err('espere a resolver el inicio de la activación');
+  const u=S.units[a.uid];if(!u||!u.deployed||u.defeated)return err('la unidad debe estar desplegada');
+  if(!Attack.hasK(D,u,/^Incognito$/)||u.incogLost)return err('la unidad no tiene Incognito');
+  if((S.cur.done&&S.cur.done.length)||S.cur.nMoves||S.cur.didAtk)return err('Incognito: solo se puede perder al inicio de la Activación');
+  u.incogLost=true;const ev=[{t:'incogLost',unit:a.uid,txt:'pierde Incognito voluntariamente al inicio de su Activación'}];return {state:S,events:ev}}
  case 'graffiti':{ // Symbol of Rebellion: Sabine Wren gana la acción libre «coloca 1 ficha Graffiti a Range 1 y en LOS de Sabine, tocando terreno que no sea de área» (Graffiti: reglas p.64, Fichas Graffiti)
   if(S.sub!=='acting'||S.turn!==a.p||!S.cur||S.cur.uid!==a.uid)return err('no es su activación');if(S.cur.needRally)return err('espere a resolver el inicio de la activación');
   const u=S.units[a.uid];if(!u||!u.deployed||u.defeated)return err('la unidad debe estar desplegada');

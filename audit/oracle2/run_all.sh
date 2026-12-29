@@ -866,3 +866,4 @@ cd ../oracle858 && node smoke_oracle.js | tail -3
 cd ../oracle859 && node clank_oracle.js | tail -3
 cd ../oracle860 && node hb_oracle.js | tail -3
 cd ../oracle861 && node mobile_oracle.js | tail -3
+cd ../oracle862 && node incog_oracle.js | tail -3
