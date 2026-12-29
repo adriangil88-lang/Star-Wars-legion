@@ -863,3 +863,4 @@ cd ../oracle855 && node nonf_oracle.js | tail -3
 cd ../oracle856 && node incap_oracle.js | tail -3
 cd ../oracle857 && node vm_oracle.js | tail -3
 cd ../oracle858 && node smoke_oracle.js | tail -3
+cd ../oracle859 && node clank_oracle.js | tail -3
