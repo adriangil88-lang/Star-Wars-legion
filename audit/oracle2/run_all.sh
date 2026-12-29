@@ -955,3 +955,4 @@ cd ../oracle948 && node blast_smoke_oracle.js | tail -3
 cd ../oracle949 && node overwhelm_scatter_oracle.js | tail -3
 cd ../oracle950 && node shield_dfa_oracle.js | tail -3
 cd ../oracle951 && node versatile_oracle.js | tail -3
+cd ../oracle952 && node withdraw_oracle.js | tail -3
