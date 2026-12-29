@@ -856,3 +856,4 @@ cd ../oracle848 && node upact_oracle.js | tail -3
 cd ../oracle849 && node upact2_oracle.js | tail -3
 cd ../oracle850 && node upact3_oracle.js | tail -3
 cd ../oracle851 && node drain_oracle.js | tail -3
+cd ../oracle852 && node filters_oracle.js | tail -3
