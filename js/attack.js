@@ -500,7 +500,7 @@ function standbyOk(D,S,eid,xid,gapMax,noLos){gapMax=gapMax||(ukw(D,S.units[eid])
  const em=liveMinis(D,E),xm=liveMinis(D,X);for(const a of em)for(const b of xm)if(Geo.gap(a.shape,b.shape)<=gapMax&&(noLos||Los.hasLOS(a,b,W)))return true;return false}
 // Si cae el líder (miniatura 0) y quedan otras, otra miniatura (la más cercana) lo sustituye ocupando su posición
 function replaceLeader(U){if(!U.minis[0].dead||U.minis.every(m=>m.dead))return false;const L=U.minis[0];let k=-1,bd=1e9;
- U.minis.forEach((m,i)=>{if(i===0||m.dead||m.cp)return;const d=Math.hypot(m.x-L.x,m.y-L.y);if(d<bd){bd=d;k=i}});if(k<0)return false;
+ const anyNn=U.minis.some((m,i)=>i>0&&!m.dead&&!m.cp&&!m.nc);U.minis.forEach((m,i)=>{if(i===0||m.dead||m.cp||(anyNn&&m.nc))return;const d=Math.hypot(m.x-L.x,m.y-L.y);if(d<bd){bd=d;k=i}});if(k<0)return false;
  const nm=U.minis[k];U.minis[k]=L;U.minis[0]=nm;return true} // el jugador elige el nuevo líder (decisión newLeader); la miniatura elegida conserva su posición
 // Elección automática de armas (la mejor por miniatura): usada por la IA y por el ataque gratuito de Standby
 function autoChoices(D,S,uid,tid,ls,ov){const po=poolOptions(D,S,uid,tid,ls,ov);if(!po.ok)return null;const def=D.units[S.units[uid].def];const ch=[];

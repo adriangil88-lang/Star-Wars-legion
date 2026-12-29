@@ -218,7 +218,7 @@ function vehicleDamage(D,S,ev){for(const id in S.units){const u=S.units[id];if(u
 function lostUpgrades(D,S,ev){for(const id in S.units){const u=S.units[id];if(!u.kwUp||!u.kwUp.length)continue;const keep=[];for(const e of u.kwUp){if(u.minis.some(m=>m.up===e.up&&!m.dead)){keep.push(e);continue}
    const j=(u.kwAdd||[]).indexOf(e.k);if(j>=0)u.kwAdd.splice(j,1);ev.push({t:'upLost',unit:id,kw:e.k,up:e.up})}u.kwUp=keep}}
 function newLeaderAsk(D,S,ev){const seen={};for(const e of ev){if(e.t!=='newLeader'||e.done||seen[e.unit])continue;seen[e.unit]=1;const U=S.units[e.unit];if(!U||U.defeated||S.pend.some(x=>x.eff==='newLeader'&&x.data.uid===e.unit))continue;
-  const live=U.minis.map((m,i)=>m.dead||m.cp?-1:i).filter(i=>i>=0);if(live.length<2)continue;const optl={};live.forEach(i=>{const m=U.minis[i];optl[i]='Miniatura '+(i+1)+' ('+Math.round(m.x*10)/10+', '+Math.round(m.y*10)/10+')'+((m.wounds||0)?' · '+m.wounds+' heridas':'')});
+  let live=U.minis.map((m,i)=>m.dead||m.cp?-1:i).filter(i=>i>=0);if(live.some(i=>!U.minis[i].nc))live=live.filter(i=>!U.minis[i].nc);if(live.length<2)continue;const optl={};live.forEach(i=>{const m=U.minis[i];optl[i]='Miniatura '+(i+1)+' ('+Math.round(m.x*10)/10+', '+Math.round(m.y*10)/10+')'+((m.wounds||0)?' · '+m.wounds+' heridas':'')});
   CardFx.push(S,{k:'choice',p:U.owner,eff:'newLeader',opts:live.map(String),data:{uid:e.unit,optl,name:D.units[U.def].name+': el líder fue derrotado; elige la nueva miniatura líder'}})}}
 // Cartas que se pueden voltear cuando miniaturas de la unidad son derrotadas (Cassian Andor): el jugador decide
 function defeatFlipAsk(D,S,ev){const seen={};for(const e of ev){if(e.t!=='down'||e.dfDone||seen[e.unit])continue;seen[e.unit]=1;const U=S.units[e.unit];if(!U||U.defeated)continue;
