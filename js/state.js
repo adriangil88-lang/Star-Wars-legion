@@ -466,7 +466,7 @@ function grDelta(D,S,uid){const u=S.units[uid];let al=false,en=false;const W={te
   for(let i=0;i<u.minis.length;i++){if(u.minis[i].dead)continue;const sh=Attack.miniShape(D,u,i);if(Geo.gap(sh.shape,{t:'c',x:o.x,y:o.y,r:0.01})>12.001)continue;if(!LosM.hasLOS(sh,{shape:{t:'c',x:o.x,y:o.y,r:o.r||0.5},id:o.id},W))continue;if(o.owner===u.owner)al=true;else en=true;break}}
  return (al?1:0)-(en?1:0)+Mission.rallyDelta(D,S,uid)}
 function doRally(D,S,ev){const u=S.units[S.cur.uid];
- if((CardCmd.eminence&&CardCmd.eminence(D,S,S.cur.uid,ev))||CardCmd.noSuppAct(D,S,S.cur.uid))S.cur.noSupp=true; // His Eminence: salta Rally y no puede ser Suprimida ni Entrar en Pánico
+ if(CardCmd.eminence&&CardCmd.eminence(D,S,S.cur.uid,ev))S.cur.noSupp=true; // His Eminence: salta Rally y no puede ser Suprimida ni Entrar en Pánico
  if(CardCmd.noSupp(D,S,S.cur.uid))S.cur.noSupp2=true; // Rebellions Are Built on Hope: hace el Rally, pero con Orden boca arriba no está Suprimida ni Entra en Pánico
  let ionLoss=0;if((u.tokens.ion||0)>0){let bl=false;for(let i=0;i<u.tokens.ion;i++)if(rollWhiteDef(S)==='blank')bl=true;if(bl){ionLoss=1;ev.push({t:'ion',unit:S.cur.uid})}}
 
