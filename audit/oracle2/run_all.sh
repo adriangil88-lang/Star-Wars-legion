@@ -878,3 +878,4 @@ cd ../oracle870 && node cumb_oracle.js | tail -3
 cd ../oracle871 && node snip_oracle.js | tail -3
 cd ../oracle872 && node snipl_oracle.js | tail -3
 cd ../oracle873 && node enrage_oracle.js | tail -3
+cd ../oracle874 && node outm_oracle.js | tail -3
