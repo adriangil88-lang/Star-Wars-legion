@@ -889,3 +889,4 @@ cd ../oracle881 && node lethal_oracle.js | tail -3
 cd ../oracle882 && node ls_oracle.js | tail -3
 cd ../oracle883 && node ion_oracle.js | tail -3
 cd ../oracle884 && node poison_oracle.js | tail -3
+cd ../oracle885 && node regen_oracle.js | tail -3
