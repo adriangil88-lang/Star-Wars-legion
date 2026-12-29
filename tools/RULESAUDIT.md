@@ -3553,3 +3553,8 @@ Carta BLACK OPS: «choose an allied Corps or Special Forces Trooper unit with 6 
 - **BUG 159 CORREGIDO**: la condición usaba un evento `down` previo del mismo `ev` (`waxSeen` nunca se marcaba) en vez de comprobar que ESTA resolución de Heridas derrotó una miniatura; con un `down` anterior en el mismo `ev` y un nuevo Turno (waxUsed reiniciado), una Herida sin derrota daba Surge. Ahora compara el nº de minis muertas antes/después (`dead0`).
 - Mutaciones 5/5 (incluida la reversión del arreglo).
 - Límite: los umbrales de Heridas > 1 no se prueban (todas las minis Clone Infantry tienen 1 Herida).
+
+## Oráculo 779 (Yoda: preparar al derrotar una miniatura)
+- `audit/oracle779/yoda_oracle.js` (1043 comprobaciones): la carta Yoda agotada vuelve a estar lista sólo cuando ESTA resolución de Heridas derrota ≥1 miniatura; no se prepara con 0 derrotas.
+- Sin bugs. Mutaciones 4/4. Lectura sin diferencias: Yoda defensa (cancelar 1 Crítico o hasta 2 Impactos, sólo Ranged), Yoda ataque (mejorar 4 dados), Cassian Andor (defeatFlipAsk).
+- **Límites documentados**: (1) si la miniatura de Yoda es derrotada, `upHas` desactiva la carta (efecto de «Add 1 … miniature», revisado en oráculos previos) y no se prueba aquí; (2) Insatiable Curiosity: el texto «non-unique or limited upgrades» es ambiguo y los datos no marcan únicas/limitadas en `D.upgrades`, así que el motor ofrece cualquier mejora Heavy Weapon/Personnel; la Herida sólo se aplica tras descartar (el texto la liga a «Then», pero el motor sólo permite elegir objetivos con candidatas).

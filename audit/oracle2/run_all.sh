@@ -784,3 +784,4 @@ cd ../oracle775 && node scr_oracle.js | tail -3
 cd ../oracle776 && node strafe_oracle.js | tail -3
 cd ../oracle777 && node cmdov_oracle.js | tail -3
 cd ../oracle778 && node waxer_oracle.js | tail -3
+cd ../oracle779 && node yoda_oracle.js | tail -3
