@@ -887,3 +887,4 @@ cd ../oracle879 && node crit_oracle.js | tail -3
 cd ../oracle880 && node pierce_oracle.js | tail -3
 cd ../oracle881 && node lethal_oracle.js | tail -3
 cd ../oracle882 && node ls_oracle.js | tail -3
+cd ../oracle883 && node ion_oracle.js | tail -3
