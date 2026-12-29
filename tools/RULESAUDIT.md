@@ -4423,3 +4423,10 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 - Bug 212: state.js (Infiltrate) y cardfx.js `prepDeployCheck` usaban el centro de cada peana. Corregido con `Mission.baseTerr` (any/all sobre las celdas de 3″ que toca la peana). Oráculo 765 ajustado (posiciones interiores con margen > radio de peana).
 - Mutación no detectada (documentada): en `prepDeployCheck` cambiar «resto = any» por «todos = all» no se detecta porque el oráculo prueba Prepared Position con una unidad de 1 miniatura (id 52); límite: falta caso de unidad multi-miniatura con el resto cruzando la frontera.
 - Límite abierto: despliegue normal sin Infiltrate sigue por centro (el reglamento no lo aclara); Surface Scan (cardsec.js ~133) usa el centro de la miniatura 0.
+
+## Oráculo 990 — Surface Scan «not within allied Territory» con peanas
+- Regla (reglamento p.12): una unidad está «not within» solo si TODAS sus miniaturas están enteramente fuera; con alguna parte de una peana dentro la unidad está «within».
+- Bug 213: cardsec.js (SURFACE SCAN) usaba solo el centro de la miniatura 0. Corregido con `Mission.baseTerr(...).any` para todas las miniaturas vivas.
+- `audit/oracle990/scan_oracle.js` (13 comprobaciones, 3 mutaciones de motor detectadas: centro de mini 0, `any`→`all`, `some`→`every`).
+- Límites abiertos: caso multi-miniatura de Prepared Position (resto cruzando la frontera, mutación del 989 no detectada); despliegue normal sin Infiltrate sigue por centro (reglamento no lo aclara).
+- Auditor principal: la comprobación de Armor ya tolera ataques de cargas de área (atacante 'chgAchg*' no es unidad).

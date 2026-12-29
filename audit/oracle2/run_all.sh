@@ -993,3 +993,4 @@ cd ../oracle986 && node secret_card_oracle.js | tail -3
 cd ../oracle987 && node logistical_oracle.js | tail -3
 cd ../oracle988 && node dugin_oracle.js | tail -3
 cd ../oracle989 && node deploy_base_oracle.js | tail -3
+cd ../oracle990 && node scan_oracle.js | tail -3

@@ -131,7 +131,7 @@ function endScore(D,S,X,ev){const nm=nameOf(S);if(!nm)return;const st=S.sec.st,p
     if(Geo.gap(Geo.baseShape(Geo.baseKey(D.units[u.def]),m.x,m.y,m.ang),{t:'c',x:ex.x,y:ex.y,r:ex.r})<=6+0.001)n++}vp(S,ev,p,n,nm)}}break;
   case 'SURFACE SCAN':{st.scanVp=st.scanVp||[0,0]; // el 1 VP de «2 Scanners» empieza en la 2ª Ronda; los 2 VP por Scanner enemigo sin reclamar puntúan en cualquier Fase Final (el texto no los limita)
    for(const p of ps){const sc=alive(S,p).filter(id=>{const u=S.units[id];if(!u.deployed||!holding(S,u,'Scanner').length)return false;const m=mini0(u);if(!m)return false;
-     if(Mission.inAllied(S,p,m.x,m.y))return false;
+     if(u.minis.some(q=>!q.dead&&q.x!=null&&Mission.baseTerr(S,p,Geo.baseShape(Geo.baseKey(D.units[u.def]),q.x,q.y,q.ang||0)).any))return false; /* «not within» (p.12): TODAS las miniaturas enteramente fuera; basta una peana con alguna parte dentro para estar «within» */
      const sh=Geo.baseShape(Geo.baseKey(D.units[u.def]),m.x,m.y,m.ang);
      const poiAllied=(S.mission.poi||[]).filter(q=>!q.destroyed&&Mission.terrOfPoi(S,q,p)==='ally');
      return !poiAllied.some(q=>Geo.gap(sh,{t:'c',x:q.x,y:q.y,r:1})<=Geo.HALF+0.001&&!Mission.panicked(D,u,S)&&!hasIncog(D,u))});
