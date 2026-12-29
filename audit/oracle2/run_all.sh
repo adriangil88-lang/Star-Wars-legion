@@ -759,3 +759,4 @@ cd ../oracle750 && node draw_oracle.js | tail -3
 cd ../oracle751 && node rally_oracle.js | tail -3
 cd ../oracle752 && node actions_oracle.js | tail -3
 cd ../oracle753 && node move_oracle.js | tail -3
+cd ../oracle754 && node coh_oracle.js | tail -3
