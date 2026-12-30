@@ -1050,3 +1050,4 @@ cd ../oracle1045 && timeout 100 node points_oracle.js | tail -3
 cd ../oracle1046 && node discount_oracle.js | tail -3
 cd ../oracle1047 && node skies_oracle.js | tail -3
 cd ../oracle1048 && node alltests_oracle.js | tail -3
+cd ../oracle1049 && node creed_oracle.js | tail -3
