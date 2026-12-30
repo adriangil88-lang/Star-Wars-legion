@@ -32,7 +32,7 @@ const SPEC={
  'A Higher Purpose':{reveal:[{who:'Bo-Katan Kryze',kw:['Barrage','Relentless'],nexts:[{when:'start',choose:['recover','skip']}]}]},
  'Revenge Is Not the Jedi Way':{reveal:[{who:'Ahsoka Tano',tok:{dodge:3},kw:["Jar'Kai Mastery"],kwLose:['Shien Mastery']}]},
  'You Are Beaten':{reveal:[{who:'Ahsoka Tano',kw:['Charge']}]},
- 'Inexorable Advance':{issued:[{only:'corpsTrooper',wkw:['Suppressive']}],round:{inex:true}},
+ 'Inexorable Advance':{issued:[{only:'corpsTrooper',wkwR:['Suppressive']}],round:{inex:true}},
  'Fear Will Keep Them in Line':{reveal:[{all:'empire',kw:['Demoralize 1']}]},
  'See You In Hell':{reveal:[{who:'Han Solo',tok:{aim:1,dodge:1},kw:['Disengage']}],round:{noSuppWho:'Han Solo'}},
  "I Go Where I'm Needed":{reveal:[{who:'Ahsoka Tano',kw:['Guardian 3','Disengage'],moveNow:3,speedSet:1}]},
@@ -240,6 +240,7 @@ const SPEC={
 const has=name=>!!SPEC[name];
 function give(S,uid,tok,ev,card){const u=S.units[uid];const parts=[];for(const t in tok){if(tok[t]>0){if(t==='suppression'){const b=u.tokens.suppression;CardFx.addSupp(give.D,S,uid,tok[t],ev);if(u.tokens.suppression===b)continue}else u.tokens[t]=(u.tokens[t]||0)+tok[t];parts.push(tok[t]+' '+TOK[t])}}
  if(parts.length)ev.push({t:'cmdfx',card,unit:uid,txt:'gana '+parts.join(' y ')})}
+function addWkwR(S,uid,kws,ev,card){const u=S.units[uid];u.wkRoundR=(u.wkRoundR||[]).concat(kws);ev.push({t:'cmdfx',card,unit:uid,txt:'sus armas a distancia ganan '+kws.join(', ')+' esta ronda'})}
 function addWkw(S,uid,kws,ev,card){const u=S.units[uid];u.wkRound=(u.wkRound||[]).concat(kws);ev.push({t:'cmdfx',card,unit:uid,txt:'sus armas ganan '+kws.join(', ')+' esta ronda'})}
 function addKw(S,uid,kws,ev,card){const u=S.units[uid];kws.forEach(k=>{(u.kwAdd=u.kwAdd||[]).push(k);(u.kwRound=u.kwRound||[]).push(k)});ev.push({t:'cmdfx',card,unit:uid,txt:'gana '+kws.join(', ')+' esta ronda'})}
 function byName(D,S,p,who){const k=key(who);return S.players[p].units.filter(id=>!S.units[id].defeated&&key(D.units[S.units[id].def].name)===k)}
@@ -271,7 +272,7 @@ function onIssue(D,S,X,p,card,uids,ev){give.D=D;
  for(const id of uids){const u=S.units[id];for(const cl of sp.issued){
    if(cl.only&&!FILT[cl.only](D,u))continue;if(cl.who&&key(D.units[u.def].name)!==key(cl.who))continue;if(cl.notWho&&key(D.units[u.def].name)===key(cl.notWho))continue;if(cl.other&&id===S.players[p].commander)continue;if(cl.cond&&!COND[cl.cond](D,S,p,u))continue;if(cl.rank&&rankU(D,u)!==cl.rank)continue;if(cl.ranks&&!cl.ranks.includes(rankU(D,u)))continue;if(cl.condU&&!COND[cl.condU](D,S,p,u))continue;
    if(cl.ednf){let r=(S.cmdRound=S.cmdRound||[]).find(q=>q.ednf&&q.p===p&&q.card===card.name);if(!r){r={p,card:card.name,ednf:{uids:[],vp:false}};S.cmdRound.push(r)}if(!r.ednf.uids.includes(id))r.ednf.uids.push(id)}
-   if(cl.recover)recoverU(D,S,id,ev,card.name);if(cl.tok)give(S,id,cl.tok,ev,card.name);if(cl.kw)addKw(S,id,cl.kw,ev,card.name);if(cl.wkw)addWkw(S,id,cl.wkw,ev,card.name);
+   if(cl.recover)recoverU(D,S,id,ev,card.name);if(cl.tok)give(S,id,cl.tok,ev,card.name);if(cl.kw)addKw(S,id,cl.kw,ev,card.name);if(cl.wkw)addWkw(S,id,cl.wkw,ev,card.name);if(cl.wkwR)addWkwR(S,id,cl.wkwR,ev,card.name);
    if(cl.woundTok){const nW=Math.min(cl.woundTok,Attack.woundsOn(u));for(let i=0;i<nW;i++)CardFx.push(S,{k:'choice',p,eff:'cmdOpt',opts:['aim','dodge','suppression'],data:{uid:id,card:card.name,txt:card.name+': ficha '+(i+1)+'/'+nW+' (1 por Herida, máx. '+cl.woundTok+')'}})}
    if(cl.woundChoice)CardFx.push(S,{k:'choice',p,eff:'pwoundN',opts:['0','1','2','3'].slice(0,cl.woundChoice+1),data:{uid:id,card:card.name,txt:card.name+': Mace Windu puede sufrir 1-'+cl.woundChoice+' Herida(s) (más dados con Vaapad Mastery)'}});
    if(cl.patrol)CardFx.push(S,{k:'choice',p,eff:'patrol',opts:['use','skip'],data:{uid:id,card:card.name,txt:card.name+': '+D.units[u.def].name+' puede hacer un Move de Velocidad 1 y después una acción Observe 4'}});

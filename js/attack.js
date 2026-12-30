@@ -102,7 +102,7 @@ function buildPool(D,S,atkId,defId,choices,po,ask){const A=S.units[atkId],B=S.un
  {const ars=kwVal(ukw(D,A),'Arsenal')||1,per={};for(const ch of choices){const k=ch.mini;per[k]=per[k]||[];if(per[k].includes(ch.weapon))return {error:'arma repetida'};per[k].push(ch.weapon);if(per[k].length>ars)return {error:'demasiadas armas por miniatura (Arsenal '+ars+')'}}}
  {const cnt={};for(const ch of choices){const w=weaponsOf(D,A)[ch.weapon];if(w&&w.one){cnt[ch.weapon]=(cnt[ch.weapon]||0)+1;if(cnt[ch.weapon]>1)return {error:w.n+': solo 1 miniatura puede usarla por ataque'}}}}
  for(const ch of choices){const el=po.eligible.find(e=>e.mini===ch.mini);if(!el||!el.weapons.includes(ch.weapon))return {error:'arma no válida'};
-  const w=weaponsOf(D,A)[ch.weapon];let wk=(w.kw||[]).concat(A.wkRound||[],A.wkPerm||[],A.bbSupp?['Suppressive']:[]);let cols=[];for(const c of['red','black','white'])for(let i=0;i<(w.dice[c]||0);i++)cols.push(c);
+  const w=weaponsOf(D,A)[ch.weapon];let wk=(w.kw||[]).concat(A.wkRound||[],/melee/.test(w.rng)?[]:(A.wkRoundR||[]),A.wkPerm||[],A.bbSupp?['Suppressive']:[]);let cols=[];for(const c of['red','black','white'])for(let i=0;i<(w.dice[c]||0);i++)cols.push(c);
   if(w.upName==='Saber Throw'){ // elige 1 arma Melee de la unidad: sus dados por color se reducen a la mitad (redondeando arriba) y la reserva gana sus keywords
    const Wl=weaponsOf(D,A),cand=[];Wl.forEach((x,i)=>{if(x!==w&&x.upName!=='Saber Throw'&&(x.rng==='melee'||/^melee-/.test(x.rng)))cand.push(String(i))});
    if(!cand.length)return {error:'Saber Throw: la unidad no tiene armas Melee'};
