@@ -1078,3 +1078,4 @@ cd ../oracle1072 && node spec_oracle.js | tail -3
 cd ../oracle1073 && node indep_oracle.js | tail -3
 cd ../oracle1074 && node kwact_oracle.js | tail -3
 cd ../oracle1075 && node xref_oracle.js | tail -3
+cd ../oracle1076 && node gains_oracle.js | tail -3
