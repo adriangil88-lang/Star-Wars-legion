@@ -953,7 +953,7 @@ const ADVL={'spd':'+1 de Velocidad en su próximo Movimiento','spd+':'+1 de Velo
 
 // Battle Force: unidades a las que NO se les quita la Supresión del paso Quitar fichas («retiran 1 menos»; la base es 1)
 function bfNoSupp(D,S,id){const u=S.units[id],bf=S.players[u.owner].bf;if(!bf)return false;const def=D.units[u.def];
- if(bf==='brighttree')return /Ewok|^Wicket$|^Logray$/.test(def.name); // las unidades Ewok retiran 1 Supresión menos
+ if(bf==='brighttree')return (u.aff||def.aff)==='Bright Tree'&&/Trooper$/.test((def.type||'').trim()); // las unidades Ewok retiran 1 Supresión menos
  if(bf==='tempest'){if((u.upgrades||[]).some(i=>D.upgrades[i]&&D.upgrades[i].type==='Comms'))return false; // sin mejora Comms equipada y a más de Range 3 de un Commander aliado
   return !alive(S,u.owner).some(x=>x!==id&&rankOf(D,S.units[x])==='Commander'&&S.units[x].deployed&&gapUnits(D,u,S.units[x])<=18.001)}
  return false}
