@@ -1084,3 +1084,4 @@ cd ../oracle1078 && node cache_oracle.js | tail -3
 cd ../oracle1079 && node equip_oracle.js | tail -3
 cd ../oracle1080 && node loses_oracle.js | tail -3
 cd ../oracle1081 && node weap_oracle.js | tail -3
+cd ../oracle1082 && node edge_oracle.js | tail -3
