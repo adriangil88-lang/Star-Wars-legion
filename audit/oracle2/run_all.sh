@@ -1072,3 +1072,4 @@ cd ../oracle1067 && node disill_oracle.js | tail -3
 cd ../oracle1068 && node hand_oracle.js | tail -3
 cd ../oracle1068 && node hand_oracle.js | tail -3
 cd ../oracle1068 && node hand_oracle.js | tail -3
+cd ../oracle1070 && node fillcards_oracle.js | tail -4
