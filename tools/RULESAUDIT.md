@@ -4666,3 +4666,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 - `audit/oracle1040/restr2_oracle.js` (7057 comprobaciones, 45 mejoras × todas las unidades legales incl. mercenarias): legal sii cumple TODAS las claves presentes (tipo, rango, título, unidad). Cubre Personal Combat Shield / Whipcord Launcher / Champion of the Watch (Mandalorian Trooper + Commander/Operative), Combat Shields, Programming/Comms de Vehicle y los Sniper de Strike Team. Mutación (anular upgradeAllowed) detectada (5847).
 - Falsos positivos del oráculo resueltos: «Trooper» abarca cualquier subtipo …Trooper (coherente con el oráculo 1037); nombres de unidad comparados sin distinguir mayúsculas («ARC Troopers» del restr = «Arc Troopers» del dato).
 - Límites: restr con kw (Dug In, Lying in Wait), afiliación (Raiders) y `or` quedan sin cubrir. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1041 (`restr` con ramas `or` y `include.kw`)
+- `audit/oracle1041/restror_oracle.js` (918 comprobaciones, 6 mejoras: Turbo-Charge, Dug In, Strike and Fade, Lying in Wait, Yoda, Gas Grenades × todas las unidades legales): legal sii cumple alguna rama (AND de tipo/rango/título/unidad/kw del dato). Mutación (anular upgradeAllowed) detectada (853).
+- Límite: los kw se leen del dato de la unidad (sin mejoras equipadas que otorguen Infiltrate/Prepared Position). Yoda: restr por tipo (UNVERIFIED frente al texto, ver oráculo 1038). Sin cambios en js (sw legion-v869). Bugs reales: 225.
