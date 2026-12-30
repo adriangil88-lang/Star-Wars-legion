@@ -4591,3 +4591,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 - `audit/oracle1022/upgw_oracle.js` (600 comprobaciones: 201 mejoras con `weapons`, 200 armas, 10 sin anfitrión legal): al equipar cada mejora, `At.weaponsOf` contiene el arma con el mismo nombre, alcance, dados (rojo/negro/blanco) y palabras clave del dato. Se omiten las armas «(legacy…)» (placeholders marcados «verify» en data, el motor las ignora a propósito). Mutaciones (kws, alcance) detectadas.
 - DT-F16 coexiste con el E-11D Blaster Rifle propio de Imperial Death Troopers (misma denominación, dados distintos): correcto. Sin cambios en js (sw legion-v869). Bugs reales: 225.
 - Límite: no se compara el arma de unidad base (data→weaponsOf es identidad) ni los placeholders legacy J-19 Bo-Rifle (dados sin verificar en data).
+
+## Oráculo 1023 (ranuras/iconos extra concedidos por mejoras)
+- `audit/oracle1023/slots_oracle.js` (30 comprobaciones, 15 mejoras de las 22 con «gains N <Tipo> upgrade slot/icon», 7 omitidas por falta de anfitrión legal o de cartas genéricas del tipo): con la mejora equipada, Army.validate admite capacidad nativa + N mejoras genéricas del tipo y rechaza una más. Mutación de army.js (no sumar la ranura) detectada.
+- Límite: «gains 2 …» no aparece en los datos actuales (rama N=2 sin ejercitar). Sin cambios en js (sw legion-v869). Bugs reales: 225.
