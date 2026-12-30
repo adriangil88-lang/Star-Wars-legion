@@ -4611,3 +4611,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1027 (efectos por miniatura de las mejoras con «Add N … miniature»)
 - `audit/oracle1027/minfx_oracle.js` (75 comprobaciones: Leader 48, Sidearm 16, Noncombatant 9, Tough 2; 1 omitida): la miniatura añadida pasa a ser minis[0] (líder), lleva sidearm/nc según el texto y las de «This miniature has Tough» referencian su carta (attack.js permite así que reciban heridas). Mutaciones (swap de líder, sidearm en mayúsculas, nc) detectadas.
 - Límite: la comprobación de Leader es débil si el anfitrión tiene 1 sola miniatura. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1028 (mejoras que modifican el Coraje)
+- `audit/oracle1028/courage_oracle.js` (30 comprobaciones: 14 mejoras de +1 Coraje, 1 de Coraje «-» —Cassian Andor (Black Ops)—): cbonus=1 / courDash al equiparlas y nada sin ellas. Mutaciones (+2, regex, courDash) detectadas.
+- Pendiente de ampliar: efecto de cbonus en la comprobación de «suprimida» (attack.js usa c+(cbonus||0)) con ataque real, y mejoras que cambian Velocidad. Sin cambios en js (sw legion-v869). Bugs reales: 225.
