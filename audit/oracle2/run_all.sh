@@ -1044,3 +1044,4 @@ cd ../oracle1039 && node restr_oracle.js | head -3
 cd ../oracle1040 && node restr2_oracle.js | head -3
 cd ../oracle1041 && node restror_oracle.js | tail -3
 cd ../oracle1042 && node faction_oracle.js | tail -3
+cd ../oracle1043 && node align_oracle.js | tail -3

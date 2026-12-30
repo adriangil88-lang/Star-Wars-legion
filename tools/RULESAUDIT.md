@@ -4674,3 +4674,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1042 (`restr.include.faction` + tipo/rango/unidad/ranura)
 - `audit/oracle1042/faction_oracle.js` (3825 comprobaciones, 25 mejoras): legal en una unidad no mercenaria sii facción, tipo, rango, unidad y ranura (Pilot…) coinciden; las unidades con kw «Mercenary…» (Weequay Pirates, Ewok Skirmishers, Bo-Katan…) o afiliación mercenaria (Raiders, Black Sun, clanes) NO cuentan como de la facción del ejército (Reglamento, Mercenary). «Trooper» abarca subtipos (Emplacement Trooper incluido, coherente con 1037). Mutaciones: anular upgradeAllowed y quitar la regla `_strictMerc` detectadas (25 + MUT=a).
 - Falsos positivos del oráculo resueltos: los de unidades mercenarias/afiliadas y Emplacement Trooper; el motor ya cumplía. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1043 (alineamiento Light/Dark de mejoras de Fuerza)
+- `audit/oracle1043/align_oracle.js` (286 comprobaciones, 13 mejoras de Fuerza × unidades con ranura Force): no mercenarias: Rebel/Republic = Light, Empire/Separatist = Dark; Mercenary (Maul): Shadow Collective solo Dark, Ohnaka Gang y Mandalorian Clans ambos. Mutación (anular el filtro Shadow) detectada (5).
+- Límite: solo Maul es Mercenary con ranura Force en los datos (Mandalorianos con Force no hay); la regla de Ohnaka/Mando «eligen Lado Oscuro/Luminoso al montar» sale de la Hoja de Battle Forces ya citada en army.js. Sin cambios en js (sw legion-v869). Bugs reales: 225.
