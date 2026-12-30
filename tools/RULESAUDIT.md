@@ -4651,3 +4651,8 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1037 («Trooper / Droid / Clone / Mandalorian / Wookiee Trooper Only.»)
 - `audit/oracle1037/trooper_oracle.js` (3366 comprobaciones, 22 mejoras × todas las unidades no mercenarias): legal sii el tipo del dato coincide con el subtipo (Trooper = cualquier tipo …Trooper). Regla citada del Reglamento: los Heavy Droid Troopers (Droidekas, Aqua Droids) son también Droid Troopers (primera pasada: 10 falsos positivos del oráculo, el motor ya lo cumplía). Mutación (anular upgradeAllowed) detectada (2719).
 - Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1038 («A, B or C Only.» con varios términos)
+- `audit/oracle1038/multi_oracle.js` (6732 comprobaciones, 44 mejoras × todas las unidades no mercenarias): cada término es nombre de unidad, tipo, rango o bando; legal sii cumple alguno (unión). Mutación (anular upgradeAllowed) detectada (6539). 25 mejoras con términos no clasificables quedan fuera.
+- **UNVERIFIED (Yoda, Heavy Weapon):** el texto del dato dice «Clone Trooper Infantry or Wookiee Trooper Only» pero su `restr` estructurado es tipo Clone Trooper (todos los clones) o Wookiee Trooper, y el motor sigue `restr`. No hay texto oficial de la carta en los PDF (solo aparece Yoda como unidad en la Errata); queda excluida del oráculo y señalada aquí. Si el usuario aporta la carta, decidir.
+- Sin cambios en js (sw legion-v869). Bugs reales: 225.
