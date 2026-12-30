@@ -1059,3 +1059,4 @@ cd ../oracle1054 && node rally_oracle.js | tail -3
 cd ../oracle1055 && node droid_oracle.js | tail -3
 cd ../oracle1056 && node panicend_oracle.js | tail -3
 cd ../oracle1057 && node dauntless_oracle.js | tail -3
+cd ../oracle1058 && node compel_oracle.js | tail -3
