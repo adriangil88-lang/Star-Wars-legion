@@ -1052,3 +1052,4 @@ cd ../oracle1047 && node skies_oracle.js | tail -3
 cd ../oracle1048 && node alltests_oracle.js | tail -3
 cd ../oracle1049 && node creed_oracle.js | tail -3
 cd ../oracle1050 && node panic_oracle.js | tail -3
+cd ../oracle1051 && node cmdcour_oracle.js | tail -3
