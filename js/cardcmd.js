@@ -5,8 +5,8 @@ const req=n=>(typeof require!=='undefined')?require(n):null;
 const CardFx=req('./cardfx.js')||root.CardFx, Attack=req('./attack.js')||root.Attack;
 const Geo=req('./geometry.js')||root.Geo;
 // unidades (propias u=1 / enemigas u=0) con alguna mini a distancia <= d pulgadas del líder de uid
-function near(D,S,uid,d,own,pred){const u=S.units[uid];const li=u.minis.findIndex(m=>!m.dead);if(li<0||!u.deployed)return [];const lm=Attack.miniShape(D,u,li).shape;
- return Object.keys(S.units).filter(id=>{const V=S.units[id];return id!==uid&&(V.owner===u.owner)===!!own&&!V.defeated&&V.deployed&&(!pred||pred(D,V))&&V.minis.some((m,i)=>!m.dead&&Geo.gap(lm,Attack.miniShape(D,V,i).shape)<=d+0.001)})}
+function near(D,S,uid,d,own,pred){const u=S.units[uid];const li=u.minis.findIndex(m=>!m.dead);if(li<0||!u.deployed)return [];const lms=u.minis.map((m,i)=>m.dead?null:Attack.miniShape(D,u,i).shape).filter(Boolean); /* p.12: una unidad está «within» si CUALQUIER miniatura lo está (medido desde cualquier miniatura del origen, no solo el líder) */
+ return Object.keys(S.units).filter(id=>{const V=S.units[id];return id!==uid&&(V.owner===u.owner)===!!own&&!V.defeated&&V.deployed&&(!pred||pred(D,V))&&V.minis.some((m,i)=>!m.dead&&lms.some(lm=>Geo.gap(lm,Attack.miniShape(D,V,i).shape)<=d+0.001))})}
 /* nearSelf: como near() pero INCLUYE a la propia unidad (p.12: un objeto siempre está dentro de cualquier Range de sí mismo) — para textos «an allied unit within Range N of X» SIN «other/another» */
 function nearSelf(D,S,uid,d,own,pred){const r=near(D,S,uid,d,own,pred),u=S.units[uid];if(own&&u&&!u.defeated&&u.deployed&&u.minis.some(m=>!m.dead)&&(!pred||pred(D,u)))r.unshift(uid);return r}
 const key=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');

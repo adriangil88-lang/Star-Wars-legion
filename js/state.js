@@ -389,8 +389,8 @@ function apply0(D,S0,a){const S=JSON.parse(JSON.stringify(S0));const ev=[];const
   {const gx=Attack.kwVal(Attack.ukw(D,u),'Regenerate');const w=Attack.woundsOn(u);if(gx&&w>0&&!u.defeated){let n=0;for(let i=0;i<Math.min(gx,w);i++)if(rollWhiteDef(S)!=='blank')n++;let left=n;for(const m of u.minis){if(m.dead||!left)continue;const k=Math.min(left,m.wounds||0);m.wounds-=k;left-=k}ev.push({t:'regen',unit:S.cur.uid,n:n-left})}}
   CardCmd.onAct(D,S,mkX(S),S.cur.uid,'end',ev);
   {const ix=Attack.kwVal(Attack.ukw(D,u),'Inspire');if(ix&&u.deployed&&!u.defeated){ // "remove UP TO X total" -> el jugador reparte (o no) ficha a ficha
-    const lm=Attack.miniShape(D,u,u.minis.findIndex(m=>!m.dead)).shape;const el=[];for(const id in S.units){const V=S.units[id];if(id===S.cur.uid||V.owner!==u.owner||V.defeated||!V.deployed||!(V.tokens.suppression>0))continue;
-     if(V.minis.some((m,i)=>!m.dead&&Geo.gap(lm,Attack.miniShape(D,V,i).shape)<=12.001))el.push(id)}
+    const lms=u.minis.map((m,i)=>m.dead?null:Attack.miniShape(D,u,i).shape).filter(Boolean);const el=[];for(const id in S.units){const V=S.units[id];if(id===S.cur.uid||V.owner!==u.owner||V.defeated||!V.deployed||!(V.tokens.suppression>0))continue;
+     if(V.minis.some((m,i)=>!m.dead&&lms.some(lm=>Geo.gap(lm,Attack.miniShape(D,V,i).shape)<=12.001)))el.push(id)}
     if(el.length){el.sort((x,y)=>S.units[y].tokens.suppression-S.units[x].tokens.suppression);CardFx.push(S,{k:'choice',p:u.owner,eff:'inspire',opts:el.concat(['skip']),data:{uid:S.cur.uid,left:ix,el}})}}}
   {const px=/Droid/.test(D.units[u.def].type||'')?0:(u.tokens.poison||0) /* Droid Troopers no ganan ni resuelven fichas de Poison */;u.tokens.poison=0;u.tokens.ion=0;u.tokens.immobilize=0;u.tokens.jink=0;if(px>0&&!u.defeated){CardFx.wound(D,S,S.cur.uid,px,ev,null);ev.push({t:'poison',unit:S.cur.uid,n:px})}}
   TFX.actEnd(D,S,S.cur.uid,ev);CardFx.upEndAct(D,S,mkX(S),S.cur.uid,ev);
@@ -534,8 +534,8 @@ function aiFeasible0(D,S){const u=S.units[S.cur.uid],L=S.cur.aiList||[];
 function unitWithin(D,S,a,b,d){const A=S.units[a],B=S.units[b];return A.minis.some((m,i)=>!m.dead&&B.minis.some((n,j)=>!n.dead&&Geo.gap(Attack.miniShape(D,A,i).shape,Attack.miniShape(D,B,j).shape)<=d+0.001))}
 function withinFoes(D,S,uid,d){const u=S.units[uid];const li=u.minis.findIndex(m=>!m.dead);if(li<0)return [];if(!u.deployed||u.minis[li].x===null||u.minis[li].x===undefined)return [];
  // (una unidad aún fuera del campo, en reserva, no está a Range de nadie: antes se medía desde (0,0))
- const lm=Attack.miniShape(D,u,li).shape;
- return Object.keys(S.units).filter(id=>{const V=S.units[id];return V.owner!==u.owner&&!V.defeated&&V.deployed&&V.minis.some((m,i)=>!m.dead&&Geo.gap(lm,Attack.miniShape(D,V,i).shape)<=d+0.001)})}
+ const lms=u.minis.map((m,i)=>m.dead?null:Attack.miniShape(D,u,i).shape).filter(Boolean); /* cualquier miniatura del origen (p.12) */
+ return Object.keys(S.units).filter(id=>{const V=S.units[id];return V.owner!==u.owner&&!V.defeated&&V.deployed&&V.minis.some((m,i)=>!m.dead&&lms.some(lm=>Geo.gap(lm,Attack.miniShape(D,V,i).shape)<=d+0.001))})}
 // Unstoppable (Nov-2026, legion.takras.net/unstoppable): puede activarse con 1 o menos fichas de Orden, nunca más de 1 boca arriba, añade a la reserva una ficha extra de su Rango y cuenta como dos unidades para la Pass Pool
 const isUnst=(D,u)=>Attack.hasK(D,u,/^Unstoppable$/i);
 function drawOk(D,S,id,rank){const u=S.units[id];if(!u||u.defeated||rankOf(D,u)!==rank)return false;if(!u.activated&&!u.order)return true;return isUnst(D,u)&&(u.actN||0)<2&&!(u.order&&u.order.faceup&&u.activated)}
@@ -1018,7 +1018,7 @@ function doAction(D,S,a,ev,err){
    const r=Attack.resolve(D,S,()=>rnd(S),a.uid,pl.target,pl.choices,{aim:a.aim,longShot:k===0&&a.longShot,guardian:!(S.noGuardian&&S.noGuardian[t.owner]),beam:!!pl.beam,single:pools.length===1});
    if(r.error)return err(r.error);
    CardFx.rngNote(S,a.uid,pl.target,r);
-   if(r.ranged&&!u.defeated){const lm=Attack.miniShape(D,u,Math.max(0,u.minis.findIndex(m=>!m.dead))).shape;if(t.minis.some((m,i)=>Geo.gap(lm,Attack.miniShape(D,t,i).shape)<=12.001))ucp=true}
+   if(r.ranged&&!u.defeated){const lms=u.minis.map((m,i)=>m.dead?null:Attack.miniShape(D,u,i).shape).filter(Boolean);if(t.minis.some((m,i)=>lms.some(lm=>Geo.gap(lm,Attack.miniShape(D,t,i).shape)<=12.001)))ucp=true}
    if(k>0)ev.push({t:'extraPool',unit:a.uid,target:pl.target});ev.push(...r.events);
    CardFx.atkPost(D,S,a.uid,r,ev); // Veteran Operators / Eyes and Ears / Despair / Up Close and Personal: ruta única (CardFx.atkPost), también en ataques gratuitos
    if(prevC){r.prevC=prevC;CardFx.meleeAfter(D,S,mkX(S),a.uid,pl.target,r,ev)}

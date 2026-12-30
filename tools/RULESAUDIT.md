@@ -4472,3 +4472,8 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 
 ## Oráculo 999 — «another/other» (inverso del 997) con comprobación ejecutable
 - `audit/oracle999/other_oracle.js` (11 comprobaciones): **Vengeful Strike** (inicio de la Fase de Activación, «another allied [Clan Saxon] unit within Range 2 of Rook Kast»: Rook Kast no puede elegirse; otra Clan Saxon a 6″ y a 10″ sí; Gar Saxon a 50″ no) y **Squadron, On Me** («each other allied Vehicle»: Marquand no cuenta, el AT-ST cercano sí). Sin bugs (total 218). Mutaciones de motor (usar `nearSelf` en ambas) detectadas.
+
+## Oráculo 1000 — «within Range N of this unit» se mide desde CUALQUIER miniatura (p.12), no solo el líder
+- Bug 219: `near()` (cardcmd.js, todas las cartas de mando con alcance), `withinFoes` (Demoralize X, Into the Fray, Relay), Inspire X (fin de Activación) y Up Close and Personal (state.js/cardfx.js) medían la distancia solo desde la primera miniatura viva (líder). Regla p.12: una unidad está «within» un Range si ≥1 de sus miniaturas lo está; el rango se mide entre bases (cualquier miniatura de ambas unidades). Ahora se toman todas las miniaturas vivas del origen (como ya hacían `withinAllies`, Guardian y Teamwork). Las reglas que citan expresamente al líder (Backup «unit leader», Contest, LOS) NO se tocan.
+- `audit/oracle1000/anymini_oracle.js` (4 comprobaciones: General Kenobi e Inspire 1 con aliada a Range solo del último mini y con aliada lejana). Código anterior: 2 violaciones; mutaciones de motor (volver a `[lms[0]]`) detectadas en ambos sitios.
+- Pendiente de revisar: otros sitios con `findIndex(m=>!m.dead)` usados como origen de un Range (ai.js, calamity.js, state.js 673 Spur/…) en ciclos siguientes.
