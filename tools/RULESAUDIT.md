@@ -4595,3 +4595,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1023 (ranuras/iconos extra concedidos por mejoras)
 - `audit/oracle1023/slots_oracle.js` (30 comprobaciones, 15 mejoras de las 22 con «gains N <Tipo> upgrade slot/icon», 7 omitidas por falta de anfitrión legal o de cartas genéricas del tipo): con la mejora equipada, Army.validate admite capacidad nativa + N mejoras genéricas del tipo y rechaza una más. Mutación de army.js (no sumar la ranura) detectada.
 - Límite: «gains 2 …» no aparece en los datos actuales (rama N=2 sin ejercitar). Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1024 (unidades base y armas Cycle)
+- `audit/oracle1024/cycle_unit_oracle.js` (1327 comprobaciones: 166 unidades, 201 mejoras con arma): para TODAS las unidades newGame da el nº de miniaturas del dato y At.ukw contiene cada kw del dato (con las normalizaciones deliberadas del motor: `Immune: A, B, Range 1 Weapons` → 3 kws con «1 Weapons»; `X` sustituida por el valor en Hondo/My Mood Is Based On Profit); el arma de una mejora tiene `cycle:true` si y solo si su texto contiene «Cycle.». Mutaciones (cycle, immX) detectadas.
+- Sin cambios en js (sw legion-v869). Bugs reales: 225.
