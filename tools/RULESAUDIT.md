@@ -4619,3 +4619,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1029 (mejoras que quitan kw o afiliación)
 - `audit/oracle1029/loses_oracle.js` (14 comprobaciones: 7 «This unit loses X» —Lok Durd, T-Series Tactical Droid (Pilot), Asajj Ventress, General Grievous, Kraken, Shaak Ti—, 2 de afiliación —Pyke Syndicate Crew, Black Sun Crew—): `At.ukw` ya no contiene la kw (parcial en AI listas, total en «loses AI») y u.aff pasa a la nueva afiliación. Mutaciones (kwLost, afiliación) detectadas.
 - B1 Security Droid («loses AI: Attack until the end of its Activation») es temporal: queda fuera (su efecto dinámico lo cubren oráculos de cartas). Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1030 (mejoras que cambian la Velocidad máxima)
+- `audit/oracle1030/speed_oracle.js` (14 comprobaciones, 7 mejoras: Din's Jetpack +1, Imperial TIE Pilot +1, BARC Ion/RPS-6/Twin Laser Gunner -1, Repeating Blaster -1, Battle Shield Wookiee (Defensive) -1): speedOf = velocidad del dato ±1 con la mejora y = dato sin ella. Mutaciones (quitar -1, quitar +1) detectadas.
+- Cubierto por otros oráculos: Imperial March, Ryder Azadi, Turbo-Charge, Burst of Speed (acciones de Movimiento dinámicas). Sin cambios en js (sw legion-v869). Bugs reales: 225.
