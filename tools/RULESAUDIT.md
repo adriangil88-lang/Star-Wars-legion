@@ -4748,3 +4748,6 @@ Quién puede usar el Coraje de otra unidad para el Pánico (65 comprobaciones): 
 
 ## Oráculo 1064
 Gang Boss (Command Vehicle 2 solo para unidades Raiders) y Hondo Ohnaka en Ohnaka Gang (unidades Raiders a Range 3 usan su Coraje) para el Pánico: 45 comprobaciones, SIN VIOLACIONES, sin bugs nuevos (total 226). Mutaciones del motor detectadas: restricción Raiders de Gang Boss, Afiliación Raiders de Hondo, bf Ohnaka, nombre Hondo (esta última requirió añadir un caso con un Operativo que no es Hondo). Sin verificar: Paz Vizsla Field Commander por Afiliación, Frontline Commander.
+
+## Oráculo 1065
+Frontline Commander (Rebel Officer, Doctrine: «allied Trooper units within Range 1 gain Dauntless»): 70 comprobaciones sobre la oferta Dauntless (Suprimida, no Pánico, Trooper no Droide) según distancia (3″ dentro, 9″ fuera), portadora aliada/enemiga, con/sin la mejora, Droid Trooper. SIN VIOLACIONES, sin bugs nuevos (total 226). Mutaciones detectadas: cláusula anulada, Range 1→2, sin filtro de aliada. Límite UNVERIFIED: borde exacto de Range 1 (6″) no probado; la mejora no da Dauntless a la propia portadora (su tipo no es Trooper en los datos: no comprobado); Field Commander ya cubierto en el oráculo 1053.
