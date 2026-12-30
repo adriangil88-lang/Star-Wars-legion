@@ -1054,3 +1054,4 @@ cd ../oracle1049 && node creed_oracle.js | tail -3
 cd ../oracle1050 && node panic_oracle.js | tail -3
 cd ../oracle1051 && node cmdcour_oracle.js | tail -3
 cd ../oracle1052 && node cvx_oracle.js | tail -3
+cd ../oracle1053 && node fc_oracle.js | tail -3

@@ -4712,3 +4712,6 @@ Coraje compartido de Commanders («Commanders and Checking for Panic», rulebook
 
 ## Oráculo 1052
 Command Vehicle X (Jedi Knight CV2, Obi-Wan CV3, General Grievous CV2; 105 comprobaciones): una unidad aliada a Range 3 de la misma Facción lo trata como Commander con Coraje X para el Pánico (también con Coraje nulo del vehículo); fuera de Range 3, derrotado o sin desplegar no ayuda. Mutaciones detectadas (X+1, sameAF, cvOk). UNVERIFIED (interpretación literal, sin FAQ que lo aclare): un vehículo Command Vehicle de OTRA Facción a Range 3 sigue siendo un p con Coraje nulo, por lo que sus aliados nunca entran en Pánico (el motor devuelve Infinity; el oráculo lo acepta como regla de Coraje nulo del reglamento). Sin bugs nuevos (225).
+
+## Oráculo 1053
+Field Commander (Cassian Andor, Major Marquand; 25 comprobaciones): al inicio de la Fase de Mando sin Commander vivo ni token aliado la unidad gana el Commander token (con varias, el jugador elige); con Commander vivo, token aliado o keyword perdida no; con token, aliados a Range 3 de la misma Facción usan Coraje 2 para el Pánico; sin token o fuera de rango no. Mutaciones detectadas (Coraje 2, token, token aliado, varias, Commander vivo). Sin bugs nuevos (225). No cubierto: Paz Vizsla (Mercenary: Afiliación), «cuenta como Commander para el Command Hand», ignorar el mínimo de rango en Army Building.
