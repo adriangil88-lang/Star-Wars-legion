@@ -4599,3 +4599,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1024 (unidades base y armas Cycle)
 - `audit/oracle1024/cycle_unit_oracle.js` (1327 comprobaciones: 166 unidades, 201 mejoras con arma): para TODAS las unidades newGame da el nº de miniaturas del dato y At.ukw contiene cada kw del dato (con las normalizaciones deliberadas del motor: `Immune: A, B, Range 1 Weapons` → 3 kws con «1 Weapons»; `X` sustituida por el valor en Hondo/My Mood Is Based On Profit); el arma de una mejora tiene `cycle:true` si y solo si su texto contiene «Cycle.». Mutaciones (cycle, immX) detectadas.
 - Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1025 (cartas de mejora con cara B)
+- `audit/oracle1025/flip_oracle.js` (46 comprobaciones, 8 parejas FLIP, 13 cartas con texto «flip this card»/Reconfigure no legacy): la tabla FLIP de state.js cubre todas las cartas con texto de volteo, sin repetidos, con ambas caras existentes y activas en data, mismo tipo y puntos. Mutaciones (quitar pareja, nombre erróneo) detectadas.
+- Límite: estático (el volteo dinámico lo cubren oráculos anteriores de Offensive/Defensive Stance, Force Pike Warrior, Config de DC-17m/A280/E-11D). Exhaust por carta (54 cartas) cubierto por oráculos previos carta a carta. Sin cambios en js (sw legion-v869). Bugs reales: 225.
