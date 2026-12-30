@@ -4607,3 +4607,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1026 (frases «This unit gains <kw>» en cualquier parte del texto + Cache)
 - `audit/oracle1026/gains2_oracle.js` (167 comprobaciones, 119 mejoras con frase «This unit gains …» en cualquier posición —incluye Clone Comms Technician (Fire Support), DC-15, Tech, Pyke/Black Sun, etc.—, más las fichas de Cache): `At.ukw` contiene cada palabra clave; «Cache: X N» no es una kw sino fichas sobre la carta (tokens y u.cache, 8 mejoras). Mutaciones (kw split, tokens de Cache) detectadas.
 - Cierra los pendientes Clone Comms Technician (Fire Support) y DC-15 (Critical 1) a nivel de keyword concedida (su efecto en el combate lo cubren oráculos de keywords). Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1027 (efectos por miniatura de las mejoras con «Add N … miniature»)
+- `audit/oracle1027/minfx_oracle.js` (75 comprobaciones: Leader 48, Sidearm 16, Noncombatant 9, Tough 2; 1 omitida): la miniatura añadida pasa a ser minis[0] (líder), lleva sidearm/nc según el texto y las de «This miniature has Tough» referencian su carta (attack.js permite así que reciban heridas). Mutaciones (swap de líder, sidearm en mayúsculas, nc) detectadas.
+- Límite: la comprobación de Leader es débil si el anfitrión tiene 1 sola miniatura. Sin cambios en js (sw legion-v869). Bugs reales: 225.
