@@ -1003,3 +1003,4 @@ cd ../oracle997 && node self_cmd_oracle.js | tail -3
 cd ../oracle999 && node other_oracle.js | tail -3
 cd ../oracle1000 && node anymini_oracle.js | tail -3
 cd ../oracle1001 && node demoralize_oracle.js | tail -3
+cd ../oracle1002 && node ruthless_oracle.js | tail -3

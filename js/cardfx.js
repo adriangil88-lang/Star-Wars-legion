@@ -715,6 +715,7 @@ const effects={
   const left=pd.data.left-1;const foes=X.withinFoes(D,S,pd.data.uid,12);if(left>0&&foes.length)push(S,{k:'choice',p:pd.p,eff:'demoralize',opts:foes.concat(['skip']),data:{uid:pd.data.uid,left}})},
  compel:(D,S,X,pd,ans,ev)=>{if(ans.choice!=='use')return;const u=S.units[pd.data.uid];addSupp(D,S,pd.data.uid,1,ev);ev.push({t:'kwtok',unit:pd.data.uid,kw:'Compel',n:1,tok:'Supresión'});
   push(S,{k:'place',p:pd.p,eff:'cmdMove',uid:pd.data.uid,r:0,optional:true,c:{},data:{speed:D.units[u.def].speed,card:'Compel'}})},
+ ruthless:(D,S,X,pd,ans,ev)=>{if(ans.choice!=='use')return;const u=S.units[pd.data.uid];if(!u||u.defeated)return;wound(D,S,pd.data.uid,1,ev,null);ev.push({t:'kwtok',unit:pd.data.uid,kw:'Ruthless',n:1,tok:'Herida'});if(!u.defeated&&S.cur&&S.cur.uid===pd.data.uid)S.cur.freeGrant=(S.cur.freeGrant||0)+1},
  dauntless:(D,S,X,pd,ans,ev)=>{if(ans.choice!=='use')return;const u=S.units[pd.data.uid];addSupp(D,S,pd.data.uid,1,ev);ev.push({t:'kwtok',unit:pd.data.uid,kw:'Dauntless',n:1,tok:'Supresión'});
   push(S,{k:'place',p:pd.p,eff:'cmdMove',uid:pd.data.uid,r:0,optional:true,c:{},data:{speed:D.units[u.def].speed,card:'Dauntless'}})},
  kryzeKeep:(D,S,X,pd,ans,ev)=>{if(ans.choice==='skip')return;const [id,t]=ans.choice.split(':'),u=S.units[id];if(!u)return;u.keepTok=u.keepTok||{};if((u.keepTok[t]||0)>=(u.tokens[t]||0))return;u.keepTok[t]=(u.keepTok[t]||0)+1;ev.push({t:'cmdfx',card:'Clan Kryze',unit:id,txt:'conserva 1 ficha de '+t})},
