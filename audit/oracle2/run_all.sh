@@ -1000,3 +1000,4 @@ cd ../oracle993 && node aside_skip_oracle.js | tail -3
 cd ../oracle994 && node teamwork_oracle.js | tail -3
 cd ../oracle996 && node tip_spear_oracle.js | tail -3
 cd ../oracle997 && node self_cmd_oracle.js | tail -3
+cd ../oracle999 && node other_oracle.js | tail -3
