@@ -4572,3 +4572,8 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1018 (Comms Technician)
 - `audit/oracle1018/comms_oracle.js` (4 comprobaciones): Rebel/Imperial Comms Technician sin Comms → error «debe equipar al menos 1 mejora Comms»; con 1 Comms genérica el ejército acepta la ranura extra. Mutación de army.js (regex de «must equip») detectada.
 - Clone Comms Technician (Fire Support) y DC-15 (Critical 1) siguen sin caso dinámico. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1019 (cartas de mando sin referencias previas)
+- Barrido: de todas las cartas de mando solo 6 no aparecían en ningún oráculo/test: Corellian Spike, Diplomatic Cover, A Higher Purpose, Fearsome Oration, I Go Where I'm Needed, Revenge Is Not the Jedi Way.
+- `audit/oracle1019/cmd_batch7_oracle.js` (13 comprobaciones): Fearsome Oration (solo Imperial Agent: Demoralize 2 + Inspire 2), A Higher Purpose (Barrage, Relentless, Pierce 1 solo Engaged), Revenge Is Not the Jedi Way (3 Dodge, Jar'Kai, pierde Shien), I Go Where I'm Needed (Guardian 3, Disengage). 5 mutaciones del motor detectadas.
+- Sin cubrir dinámicamente: Corellian Spike (tirada de 2 dados rojos, efectos de Immobilize), Diplomatic Cover (Divulge), el Speed-3 Move de I Go Where I'm Needed y el Recover de A Higher Purpose. Sin cambios en js (sw legion-v869). Bugs reales: 225.

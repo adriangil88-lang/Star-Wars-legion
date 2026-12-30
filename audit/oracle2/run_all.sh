@@ -1020,3 +1020,4 @@ cd ../oracle1015 && node pcs_oracle.js | tail -3
 cd ../oracle1016 && node kallus_oracle.js | tail -3
 cd ../oracle1017 && node cmd_batch6_oracle.js | tail -3
 cd ../oracle1018 && node comms_oracle.js | tail -3
+cd ../oracle1019 && node cmd_batch7_oracle.js | tail -3
