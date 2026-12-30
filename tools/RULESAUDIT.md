@@ -4582,3 +4582,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 - Barrido: 135 mejoras y 2 unidades (DRK-1 Sith Probe Droids, Pyke Syndicate Capo) no aparecían por nombre en ningún oráculo/test (muchas son mejoras de solo miniatura/arma cubiertas por bucles genéricos).
 - `audit/oracle1020/gains_oracle.js` (51 comprobaciones, 35 mejoras con texto «<Restricción> Only. This unit gains <kw>…», 1 sin anfitrión legal): al equiparlas, `At.ukw` contiene cada palabra clave (Attack/Defense Protocols, Dual Armaments, Hotshot Pilot, Linked Targeting Array, Mobility Upgrade, etc.). Falso positivo del parser propio resuelto (`AI: Attack, Move` es UNA palabra clave). Mutación del split «and» detectada.
 - Límite: los textos con «has» en lugar de «gains» y los de ranuras/Surge/fichas no entran en este oráculo. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1021 (miniaturas añadidas, Surge de mejoras, 2 unidades nunca referenciadas)
+- `audit/oracle1021/minis_oracle.js` (174 comprobaciones: 167 «Add N … miniature», 3 «Surge: block/crit/hit», unidades DRK-1 Sith Probe Droids y Pyke Syndicate Capo): al equipar cada mejora la unidad tiene N miniaturas más (en unidades sin miniaturas propias —Han & Chewie, The Bad Batch— la mejora sustituye a la marcadora: 1→1). Mutaciones (N-1 miniaturas, quitar surgeDef) detectadas.
+- Sin cambios en js (sw legion-v869). Bugs reales: 225.
