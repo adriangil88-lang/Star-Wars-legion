@@ -818,7 +818,7 @@ const INDTOK={Aim:'aim',Dodge:'dodge',Surge:'surge',Standby:'standby'};
 function applyIndep(D,S,id,ev,U,txt){for(const part of txt.split(/ and /)){const m=/^(Aim|Dodge|Surge|Standby|Recover)(?: (\d+|X))?$/.exec(part.trim());if(!m)continue;const n=m[2]&&m[2]!=='X'?+m[2]:1;if(m[1]==='Recover'){CardFx.recoverFx(D,S,id,ev,U.owner)}else U.tokens[INDTOK[m[1]]]=(U.tokens[INDTOK[m[1]]]||0)+n}}
 function independentStart(D,S,ev){for(const id in S.units){const U=S.units[id];const rem=S.players[U.owner].bf==='remnant';if(U.defeated||(!U.deployed&&!rem)||U.order)continue;
   let k=Attack.ukw(D,U).find(x=>/^Independent: /.test(x));if(!k&&rem&&(!U.deployed||!alive(S,U.owner).some(x=>x!==id&&S.units[x].deployed&&rankOf(D,S.units[x])==='Commander'&&U.deployed&&unitWithin(D,S,id,x,12))))k='Independent: Aim 1 or Dodge 1'; // Imperial Remnant
-  if(!k)continue;const txt=k.replace(/^Independent: /,'');if(/^Move/.test(txt))continue;
+  if(!k)continue;const txt=k.replace(/^Independent: /,'');if(/^Move/.test(txt)){if(U.deployed&&!Attack.isEngaged(D,S,U))CardFx.push(S,{k:'place',p:U.owner,eff:'cmdMove',uid:id,r:0,optional:true,c:{},data:{speed:D.units[U.def].speed,card:'Independent: Move'}});continue}
   const opts=txt.split(/ or /);if(opts.length===1){applyIndep(D,S,id,ev,U,txt);ev.push({t:'independent',unit:id,what:txt})}
   else CardFx.push(S,{k:'choice',p:U.owner,eff:'indep',opts,data:{uid:id}})}}
 // Acciones de carta propias de keywords: Observe X, Spotter X, Bolster X, Strategize X, Calculate Odds, Quick Thinking ("(action)" o "(free action)")
