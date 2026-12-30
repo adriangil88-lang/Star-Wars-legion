@@ -4603,3 +4603,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1025 (cartas de mejora con cara B)
 - `audit/oracle1025/flip_oracle.js` (46 comprobaciones, 8 parejas FLIP, 13 cartas con texto «flip this card»/Reconfigure no legacy): la tabla FLIP de state.js cubre todas las cartas con texto de volteo, sin repetidos, con ambas caras existentes y activas en data, mismo tipo y puntos. Mutaciones (quitar pareja, nombre erróneo) detectadas.
 - Límite: estático (el volteo dinámico lo cubren oráculos anteriores de Offensive/Defensive Stance, Force Pike Warrior, Config de DC-17m/A280/E-11D). Exhaust por carta (54 cartas) cubierto por oráculos previos carta a carta. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1026 (frases «This unit gains <kw>» en cualquier parte del texto + Cache)
+- `audit/oracle1026/gains2_oracle.js` (167 comprobaciones, 119 mejoras con frase «This unit gains …» en cualquier posición —incluye Clone Comms Technician (Fire Support), DC-15, Tech, Pyke/Black Sun, etc.—, más las fichas de Cache): `At.ukw` contiene cada palabra clave; «Cache: X N» no es una kw sino fichas sobre la carta (tokens y u.cache, 8 mejoras). Mutaciones (kw split, tokens de Cache) detectadas.
+- Cierra los pendientes Clone Comms Technician (Fire Support) y DC-15 (Critical 1) a nivel de keyword concedida (su efecto en el combate lo cubren oráculos de keywords). Sin cambios en js (sw legion-v869). Bugs reales: 225.

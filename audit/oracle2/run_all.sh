@@ -1027,3 +1027,4 @@ cd ../oracle1022 && timeout 100 node upgw_oracle.js | tail -3
 cd ../oracle1023 && timeout 100 node slots_oracle.js | tail -3
 cd ../oracle1024 && timeout 100 node cycle_unit_oracle.js | tail -3
 cd ../oracle1025 && node flip_oracle.js | tail -3
+cd ../oracle1026 && timeout 100 node gains2_oracle.js | tail -3
