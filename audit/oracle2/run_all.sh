@@ -1005,3 +1005,4 @@ cd ../oracle1000 && node anymini_oracle.js | tail -3
 cd ../oracle1001 && node demoralize_oracle.js | tail -3
 cd ../oracle1002 && node ruthless_oracle.js | tail -3
 cd ../oracle1003 && node kw_impl_oracle.js | tail -3
+cd ../oracle1004 && node kw_dyn_oracle.js | tail -3
