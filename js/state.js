@@ -515,10 +515,10 @@ function doRally2(D,S,ev){const u=S.units[S.cur.uid],ionLoss=S.cur.ionLoss||0;de
   if(/Trooper$/.test(ty)&&!/Droid/.test(ty)&&supd&&!S.cur.panicked&&u.deployed&&!Attack.hasK(D,u,/^Dauntless$/i)){
    const cd=withinAllies(D,S,S.cur.uid,12).filter(id=>id!==S.cur.uid&&S.units[id].deployed&&!S.units[id].defeated&&compelMatch(D,S,id,S.cur.uid));
    if(cd.length)CardFx.push(S,{k:'choice',p:u.owner,eff:'compel',opts:['use','skip'],data:{uid:S.cur.uid,src:cd[0]}})}}}
-function compelMatch(D,S,srcId,uid){const sv=S.units[srcId],u=S.units[uid],du=D.units[u.def];const t=(du.type||'').trim().toLowerCase(),fc=String(u.facOv||du.faction||'').toLowerCase(),rk=String(du.rank||'').toLowerCase();
+function compelMatch(D,S,srcId,uid){const sv=S.units[srcId],u=S.units[uid],du=D.units[u.def];const t=(du.type||'').trim().toLowerCase(),fc=String(u.facOv||du.faction||'').toLowerCase(),rk=String(du.rank||'').toLowerCase(),af=String(u.aff||du.aff||'').toLowerCase();
  for(const k of Attack.ukw(D,sv)){const m=/^Compel(?::\s*(.+))?$/i.exec(k);if(!m)continue;let sp=(m[1]||'').replace(/\(action\)/i,'').trim().toLowerCase().replace(/\s+units?$/,'').replace(/\s*trooper$/,'').trim();if(!sp)return true;
   let need=null;for(const r of ['special forces','corps','commander','operative','support','heavy'])if(sp===r||sp.startsWith(r+' ')){need=r;sp=sp.slice(r.length).trim();break}
-  if(need&&need!==rk)continue;if(!sp||sp===fc||t.split(' ').includes(sp)||t.startsWith(sp+' '))return true}
+  if(need&&need!==rk)continue;if(!sp||sp===fc||t.split(' ').includes(sp)||t.startsWith(sp+' ')||(sp==='ewok'&&af==='bright tree')||sp===af)return true} /* «Compel: Ewok Trooper» (C-3PO): Ewok = Afiliación Bright Tree (los Ewoks son Trooper de esa Afiliación, no un tipo de unidad) */
  return false}
 function isPanicked(D,S,id){const U=S.units[id];if(CardCmd.noSupp(D,S,id))return false;const c=Attack.enraged(D,U)?null:(U.courDash?'-':cbase(D,U));if(c===null||c===undefined||c===''||c==='-')return false;const pc=Mission.panicCourage(D,U,S);return U.tokens.suppression>=2*pc}
 let AIF_K=null,AIF_R=false;
