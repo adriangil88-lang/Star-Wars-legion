@@ -402,7 +402,7 @@ function placeCheck(D,S,X,pd,ans){const x=ans.x,y=ans.y;if(typeof x!=='number'||
   for(const q of (S.smoke||[]))if(Math.hypot(q.x-x,q.y-y)<2*SR-1e-9)return 'no puede solaparse con otra ficha de Humo';return null}
  if(pd.eff==='mtPlace'||pd.eff==='tokDrop'){const [W,H]=Geo.FIELD[S.format];if(dist(pd.data.from,{x,y})>pd.data.max+0.001)return 'fuera del alcance permitido';if(x<0||y<0||x>W||y>H)return 'fuera del campo';return null}
  if(pd.eff==='reinf'){return X.testFree(D,S,pd.uid,{x,y},1)?null:'movimiento no válido'}
- if(pd.eff==='sbMove'||pd.eff==='calBuckleMove'||pd.eff==='cmdMove'||pd.eff==='upActMove'||pd.eff==='ocMove'||pd.eff==='irrMove'){return X.testFree(D,S,pd.uid,{x,y},pd.data.speed)?null:'movimiento no válido'}
+ if(pd.eff==='sbMove'||pd.eff==='calBuckleMove'||pd.eff==='cmdMove'||pd.eff==='upActMove'||pd.eff==='ocMove'||pd.eff==='irrMove'){return X.testFree(D,S,pd.uid,{x,y},pd.data.speed,pd.data.withdraw?{withdraw:true}:null)?null:'movimiento no válido'}
  if(pd.eff==='flMove'){const t=(S.terrain||[]).find(q=>q.id===pd.data.bar);if(!t)return 'barricada inexistente';if(dist({x:t.cx,y:t.cy},{x,y})>6.001)return 'fuera de Range 1 de su posición';const ang=ans.ang||0,c=Math.cos(ang),s_=Math.sin(ang);
   const S2=Object.assign({},S,{terrain:(S.terrain||[]).filter(q=>q.id!==t.id)});{const T_=Terr(),bp=(px,py,a_)=>({t:'p',x:px,y:py,pts:[[-1.5,-.5],[1.5,-.5],[1.5,.5],[-1.5,.5]].map(([qx,qy])=>[px+qx*Math.cos(a_)-qy*Math.sin(a_),py+qx*Math.sin(a_)+qy*Math.cos(a_)])});const z0=T_.elev(S2,{t:'p',x:t.cx,y:t.cy,pts:t.poly}),z1=T_.elev(S2,bp(x,y,ans.ang||0));if(Math.abs(z1-z0)>1.001)return 'Force Lift: la altura de destino difiere más de 1 de la actual'}return placeOk(D,S2,x,y,1.5,{...pd.c,near:{names:['Barricade'],d:6}})?null:'posición no válida'}
  if(pd.eff==='flBar'){const U=S.units[pd.data.uid];const ang=ans.ang||0,c=Math.cos(ang),s_=Math.sin(ang);const pts=[[-1.5,-.5],[1.5,-.5],[1.5,.5],[-1.5,.5]].map(([px,py])=>[x+px*c-py*s_,y+px*s_+py*c]);
@@ -874,7 +874,8 @@ function autoAnswer(D,S,X,pd){const r=X.rnd;
 function autoMove(D,S,X,pd){const u=S.units[pd.uid],m=mini0(u);if(!m||m.x===null){ // unidad transportada que despliega con un Movimiento de Velocidad 1 desde la peana del transporte: la IA prueba posiciones a su alrededor
   const T=u.transportFrom&&S.units[u.transportFrom],tm=T&&mini0(T);if(tm&&X.testFree)for(const d of[3,4.5,6,7.5,9])for(let a=0;a<24;a++){const ang=a*Math.PI/12,x=tm.x+Math.cos(ang)*d,y=tm.y+Math.sin(ang)*d;if(X.testFree(D,S,pd.uid,{x,y},1))return {x,y}}
   return {skip:true}}const foes=Object.values(S.units).filter(o=>o.owner!==pd.p&&o.deployed&&!o.defeated);
- if(!foes.length)return {skip:true};const f=foes.reduce((b,o)=>dist(m,mini0(o))<dist(m,mini0(b))?o:b);const fm=mini0(f);const d=Math.hypot(fm.x-m.x,fm.y-m.y)||1;
+ if(!foes.length)return {skip:true};if(pd.data&&pd.data.withdraw){const f0=foes.reduce((b,o)=>dist(m,mini0(o))<dist(m,mini0(b))?o:b);const fm0=mini0(f0);const d0=Math.hypot(fm0.x-m.x,fm0.y-m.y)||1;for(const k of[1,0.7,0.4]){const x=m.x-(fm0.x-m.x)/d0*6*k,y=m.y-(fm0.y-m.y)/d0*6*k;if(X.testFree&&X.testFree(D,S,pd.uid,{x,y},1,{withdraw:true}))return {x,y}}return {skip:true}}
+ const f=foes.reduce((b,o)=>dist(m,mini0(o))<dist(m,mini0(b))?o:b);const fm=mini0(f);const d=Math.hypot(fm.x-m.x,fm.y-m.y)||1;
  for(const k of[1,0.7,0.4]){const step=Math.min(3*k,Math.max(0,d-6));if(step<0.3)continue;const x=m.x+(fm.x-m.x)/d*step,y=m.y+(fm.y-m.y)/d*step;const t=X.testFree&&X.testFree(D,S,pd.uid,{x,y},1);if(t)return {x,y}}
  return {skip:true}}
 let Sec=null;function setSec(m){Sec=m}
