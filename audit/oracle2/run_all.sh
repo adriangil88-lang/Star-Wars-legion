@@ -1007,3 +1007,4 @@ cd ../oracle1002 && node ruthless_oracle.js | tail -3
 cd ../oracle1003 && node kw_impl_oracle.js | tail -3
 cd ../oracle1004 && node kw_dyn_oracle.js | tail -3
 cd ../oracle1005 && node card_ref_oracle.js | tail -3
+cd ../oracle1006 && node cmd_batch_oracle.js | tail -3
