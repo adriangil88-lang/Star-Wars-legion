@@ -1041,3 +1041,4 @@ cd ../oracle1036 && node side_oracle.js | tail -3
 cd ../oracle1037 && node trooper_oracle.js | tail -3
 cd ../oracle1038 && node multi_oracle.js | tail -3
 cd ../oracle1039 && node restr_oracle.js | head -3
+cd ../oracle1040 && node restr2_oracle.js | head -3
