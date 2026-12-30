@@ -1034,3 +1034,4 @@ cd ../oracle1029 && node loses_oracle.js | tail -3
 cd ../oracle1030 && node speed_oracle.js | tail -3
 cd ../oracle1031 && node cardact_oracle.js | tail -3
 cd ../oracle1032 && node jump_oracle.js | tail -3
+cd ../oracle1033 && node one_oracle.js | tail -3
