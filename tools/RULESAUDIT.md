@@ -4555,3 +4555,8 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 - Corrección de fidelidad (no cuenta como bug nuevo; total sigue en 225): deduplicación de objetivos en 327th Star Corps.
 - Revisado por lectura: Hacked Comms Unit (cardfx.js afterIssued) coincide con el texto (enemigo a Range 1, tras ser emitida su Orden, fase de Mando). Sin caso dinámico aún.
 - Barrido nombre/afiliación: regex restantes (army.js Bright Tree construcción, Mandalorian Warriors/Initiates → Creedless, nombres propios en attack.js) son reglas por nombre en el texto de la carta; sin cambios.
+
+## Oráculo 1015 (Personal Combat Shield)
+- `audit/oracle1015/pcs_oracle.js` (5 comprobaciones): Shielded 1, Recharge 1, y el volteo opcional de 1 Escudo inactivo en la Fase Final solo si no se volteó ninguno activo esa Ronda (`shUsed`), vía `endPhase3`. Mutaciones (quitar `shUsed`, voltear 2) detectadas.
+- Revisado por lectura, sin cambio: Door Gunners (solo si no usó esa arma en el ataque, ataque gratuito) y Swashbuckler (según kw_es). Strike and Fade no filtra ataques gratuitos de carta (el texto «makes an Attack action» los incluye, se deja) — duda documentada.
+- Sin cambios en js: no se regenera sw (sigue legion-v869). Bugs reales: 225.
