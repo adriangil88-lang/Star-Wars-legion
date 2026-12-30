@@ -1017,3 +1017,4 @@ cd ../oracle1012 && node upg2_oracle.js | tail -3
 cd ../oracle1013 && node name_cmp_oracle.js | tail -3
 cd ../oracle1014 && node starcorps_oracle.js | tail -3
 cd ../oracle1015 && node pcs_oracle.js | tail -3
+cd ../oracle1016 && node kallus_oracle.js | tail -3

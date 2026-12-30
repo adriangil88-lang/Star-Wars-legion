@@ -4560,3 +4560,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 - `audit/oracle1015/pcs_oracle.js` (5 comprobaciones): Shielded 1, Recharge 1, y el volteo opcional de 1 Escudo inactivo en la Fase Final solo si no se volteó ninguno activo esa Ronda (`shUsed`), vía `endPhase3`. Mutaciones (quitar `shUsed`, voltear 2) detectadas.
 - Revisado por lectura, sin cambio: Door Gunners (solo si no usó esa arma en el ataque, ataque gratuito) y Swashbuckler (según kw_es). Strike and Fade no filtra ataques gratuitos de carta (el texto «makes an Attack action» los incluye, se deja) — duda documentada.
 - Sin cambios en js: no se regenera sw (sigue legion-v869). Bugs reales: 225.
+
+## Oráculo 1016 (Developing Sympathies)
+- `audit/oracle1016/kallus_oracle.js` (4 comprobaciones): Agent Kallus gana 4 Supresión solo si la carta se jugó esa Ronda y atacó; el resultado observable es 3 porque la Fase Final (última activación) retira 1. Mutaciones (quitar didAtk, quitar la Ronda, 3 fichas) detectadas.
+- Revisado por lectura, sin cambio: OOM-Series Battle Droid (Coordinate a Range 2), Hacked Comms Unit, Personal Combat Shield. Sin cambios en js: sw sigue en legion-v869. Bugs reales: 225.
