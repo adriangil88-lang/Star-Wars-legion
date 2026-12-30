@@ -4678,3 +4678,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1043 (alineamiento Light/Dark de mejoras de Fuerza)
 - `audit/oracle1043/align_oracle.js` (286 comprobaciones, 13 mejoras de Fuerza × unidades con ranura Force): no mercenarias: Rebel/Republic = Light, Empire/Separatist = Dark; Mercenary (Maul): Shadow Collective solo Dark, Ohnaka Gang y Mandalorian Clans ambos. Mutación (anular el filtro Shadow) detectada (5).
 - Límite: solo Maul es Mercenary con ranura Force en los datos (Mandalorianos con Force no hay); la regla de Ohnaka/Mando «eligen Lado Oscuro/Luminoso al montar» sale de la Hoja de Battle Forces ya citada en army.js. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1044 (`restr.aff` + unidad: Raiders y clanes mandalorianos)
+- `audit/oracle1044/aff_oracle.js` (777 comprobaciones, 5 mejoras): legal sii la unidad figura en la lista y su afiliación del dato pertenece a `restr.aff`; Mandalorian Warriors/Initiates sin clan elegido = Creedless, con Clan Kryze/Wren/Saxon/Children of the Watch equipado = ese clan (effAff). Mutaciones detectadas: quitar el filtro `r.aff` (9) y anular upgradeAllowed.
+- UNVERIFIED (ya anotado): Tristan Wren texto con iconos vs restr. Sin cambios en js (sw legion-v869). Bugs reales: 225.
