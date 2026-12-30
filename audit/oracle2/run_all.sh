@@ -1013,3 +1013,4 @@ cd ../oracle1008 && node cmd_batch3_oracle.js | tail -3
 cd ../oracle1009 && node cmd_batch4_oracle.js | tail -3
 cd ../oracle1010 && node cmd_batch5_oracle.js | tail -3
 cd ../oracle1011 && node upg_oracle.js | tail -3
+cd ../oracle1012 && node upg2_oracle.js | tail -3
