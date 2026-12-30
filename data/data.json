@@ -25777,9 +25777,11 @@
    "points": 25,
    "restr": {
     "include": {
-     "unit": [
-      "Rebel Troopers",
-      "Rebel Commandos"
+     "faction": [
+      "Rebel"
+     ],
+     "rank": [
+      "Corps"
      ]
     }
    },
@@ -28334,9 +28336,11 @@
    "points": 25,
    "restr": {
     "include": {
-     "unit": [
-      "Rebel Troopers",
-      "Rebel Commandos"
+     "faction": [
+      "Rebel"
+     ],
+     "rank": [
+      "Corps"
      ]
     }
    },
@@ -28672,11 +28676,14 @@
    "restr": {
     "or": [
      {
-      "type": [
-       "Clone Trooper"
+      "unit": [
+       "Clone Trooper Infantry"
       ]
      },
      {
+      "faction": [
+       "Republic"
+      ],
       "type": [
        "Wookiee Trooper"
       ]

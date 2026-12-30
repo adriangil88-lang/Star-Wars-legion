@@ -1087,3 +1087,5 @@ cd ../oracle1081 && node weap_oracle.js | tail -3
 cd ../oracle1082 && node edge_oracle.js | tail -3
 cd ../oracle1083 && node zone_oracle.js | tail -3
 cd ../oracle1084 && node tokens_oracle.js | tail -3
+cd ../oracle1085 && node treat_oracle.js | tail -3
+cd ../oracle1086 && node cassian_oracle.js | tail -3

@@ -5,7 +5,7 @@ const MUT=process.env.MUT==='a';let nchk=0;const viol=[];const chk=(m,ok)=>{nchk
 const good=D.units.map((x,h)=>[x,h]).filter(([x])=>x&&!x.dup_of&&x.img&&!x.old&&!x.retired&&x.faction!=='MERCENARY');
 const facN={REBEL:'Rebel',EMPIRE:'Galactic Empire',REPUBLIC:'Republic',SEPARATIST:'Separatist'};
 const bad=(h,f,i)=>(A.validate(D,{format:'standard',limit:3000,faction:f,units:[{id:h,upgrades:[i]}]}).errors||[]).some(z=>/no permitida/i.test(z));
-const UNV={'Cassian Andor (Sniper Config)':'texto «[Rebel, Corps] Unit» vs restr Rebel Troopers/Rebel Commandos','Tristan Wren':'texto con iconos de Clan Wren/Phoenix vs restr de 4 unidades','Jyn Erso':'texto «Guerrilla» vs nombre de dato «Guerilla Troopers»'};
+const UNV={'Tristan Wren':'texto con iconos de Clan Wren/Phoenix vs restr de 4 unidades','Jyn Erso':'texto «Guerrilla» vs nombre de dato «Guerilla Troopers»'};
 let n=0;const unv=[];
 D.upgrades.forEach((u,i)=>{if(!u||u.retired||!u.restr||!u.restr.include)return;const inc=u.restr.include;if(u.restr.aff||inc.faction||!inc.unit||inc.title||inc.aff||inc.type||inc.rank||inc.kw||inc.alignment)return;if(!/ Only\./.test(u.txt||''))return;if(/^[^.]+\. [^.]+ Only\./.test(u.txt||''))return;
  const hs=good.filter(([x])=>inc.unit.includes(x.name));if(!hs.length)return;n++;if(UNV[u.name])unv.push(u.name+': '+UNV[u.name]);

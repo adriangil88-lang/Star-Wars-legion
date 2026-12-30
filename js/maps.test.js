@@ -1,3 +1,4 @@
+const PK=new Set(Object.keys(JSON.parse(require('fs').readFileSync(__dirname+'/../pack/idx2.json')))); /* los archivos sueltos duplicados ya solo viven en pack/ */
 // Prueba: mapas del mod (maps.js) -> terreno predefinido válido y partida jugable con IA
 const Engine=require('./state.js'),fs=require('fs'),AI=require('./ai.js'),M=require('./maps.js');const D=JSON.parse(fs.readFileSync('../data/data.json'));
 let fail=0;const ok=(c,m)=>{if(!c){console.log('FALLO',m);fail++}};
@@ -6,7 +7,7 @@ for(const id of M.ORDER){
  const m=M.MAPS[id];ok(m.p.length>5&&m.tex.length>0,id+' datos');
  for(const p of m.p){ok(p[7].length>=3&&isFinite(p[4])&&isFinite(p[5]),id+' pieza '+p[0]);}
  const ex=['models3d/t/G_'+m.g+'.jpg'].concat(m.tex.map(t=>'models3d/maps/'+id+'/M_'+t+'.glb'));
- for(const f of ex)ok(fs.existsSync('../'+f),id+' falta '+f);
+ for(const f of ex)ok(fs.existsSync('../'+f)||PK.has(f),id+' falta '+f);
  let S;try{S=Engine.newGame(D,[mk('EMPIRE'),mk('REBEL')],77,{format:'standard',mission:'PAYLOAD',ground:id,terrainPreset:true})}catch(e){ok(0,id+' newGame '+e.message);continue}
  ok(S.terrain&&S.terrain.length===m.p.length,id+' terreno '+(S.terrain&&S.terrain.length));
 }
