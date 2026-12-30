@@ -4724,3 +4724,6 @@ Droid Troopers y Suprimida (756 comprobaciones; B1 Battle Droids, Droidekas —H
 
 ## Oráculo 1056
 Fin de activación en Pánico (240 comprobaciones, `activate` + `endActivation` reales; 5 unidades × cbonus 0/1 × Supresión 0..8 × 3 semillas): una unidad en Pánico quita al terminar tantas fichas de Supresión como su Coraje (+cbonus), mínimo 0; sin Pánico no quita ninguna. Mutaciones detectadas (−1 extra, sin cbonus, sin quitar). Sin bugs nuevos (225). Poison al terminar la activación ya lo cubre el oráculo 10. Nota de método: con una sola unidad por bando el fin de activación dispara la Fase Final (el oráculo da al rival una unidad con Orden boca arriba).
+
+## Oráculo 1057
+Dauntless tras el Rally (234 comprobaciones, activación real): se ofrece solo a Troopers no Droid con Dauntless (de datos o añadido), Suprimidos (Supresión ≥ Coraje) y sin Pánico (< 2×Coraje) tras el Rally; no a Droid/Heavy Droid, sin Dauntless, Coraje «-», sin Supresión o en Pánico; al aceptar +1 Supresión y Move gratuito con su Velocidad. Rebel Pathfinders (Inconspicuous) resuelve primero su elección de Rally. Mutaciones detectadas (Pánico, Droid, +2, Velocidad 1). Sin bugs nuevos (225). No cubierto: Compel (Dauntless inmune), Frontline Commander.
