@@ -4801,3 +4801,7 @@ Compel por tipo/Afiliación (glosario «COMPEL: RANK/UNIT TYPE»), 72 comprobaci
 ## Oráculo 1078
 `audit/oracle1078/cache_oracle.js` (48 comprobaciones; MUT=a MOD 2..4 → 24/16/12; mutación de motor detectada): para CADA mejora con «Cache: …» (8) la unidad equipada empieza con las fichas del texto (esperado calculado de la frase completa hasta el punto) y `u.cache` las registra.
 - **Bug #231 (corregido, js/state.js ~110)**: «Cache: Aim 1, Dodge 1.» (Logistical Prowess) solo daba el Aim: el motor leía únicamente «Cache: <tipo> N» y el caso con «and» por una regex aparte. Ahora se analiza toda la frase de Cache («Aim 1, Dodge 1», «Aim 1 and Dodge 1», «Aim 1 and loses…») y se elimina la regex duplicada.
+
+## Oráculo 1079
+`audit/oracle1079/equip_oracle.js` (221 comprobaciones; MUT=a MOD 2..4 → 110/73/55; 2 mutaciones de motor detectadas): efectos del TEXTO de cada mejora al equiparla, con esperado calculado por regex independientes: «Add N … miniature(s)» (193 mejoras; mini base + N, caso nmini=0 de las unidades de Operativos como The Bad Batch), «Increase … Courage by 1», «Increase … Speed by 1», «changes its Affiliation to [X icon]» (hammers = Children of the Watch) y «Noncombatant.». SIN VIOLACIONES; sin bugs (total 231).
+- LÍMITES: DH-447 Sniper y Rook Kast (Saxon) sin anfitrión automático; mejoras condicionales de Speed/Courage («if/while/during…», p. ej. Turbo-Charge, Imperial March, Ryder Azadi «increase or decrease») y Sidearm/Leader/«loses X» sin oráculo aquí (Sidearm y Leader cubiertos por oráculos previos de unidades/Operativos).
