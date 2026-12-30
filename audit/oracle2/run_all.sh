@@ -1023,3 +1023,4 @@ cd ../oracle1018 && node comms_oracle.js | tail -3
 cd ../oracle1019 && node cmd_batch7_oracle.js | tail -3
 cd ../oracle1020 && timeout 100 node gains_oracle.js | tail -3
 cd ../oracle1021 && timeout 100 node minis_oracle.js | tail -3
+cd ../oracle1022 && timeout 100 node upgw_oracle.js | tail -3

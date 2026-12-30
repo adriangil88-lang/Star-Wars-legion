@@ -4586,3 +4586,8 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1021 (miniaturas añadidas, Surge de mejoras, 2 unidades nunca referenciadas)
 - `audit/oracle1021/minis_oracle.js` (174 comprobaciones: 167 «Add N … miniature», 3 «Surge: block/crit/hit», unidades DRK-1 Sith Probe Droids y Pyke Syndicate Capo): al equipar cada mejora la unidad tiene N miniaturas más (en unidades sin miniaturas propias —Han & Chewie, The Bad Batch— la mejora sustituye a la marcadora: 1→1). Mutaciones (N-1 miniaturas, quitar surgeDef) detectadas.
 - Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1022 (armas de cartas de mejora)
+- `audit/oracle1022/upgw_oracle.js` (600 comprobaciones: 201 mejoras con `weapons`, 200 armas, 10 sin anfitrión legal): al equipar cada mejora, `At.weaponsOf` contiene el arma con el mismo nombre, alcance, dados (rojo/negro/blanco) y palabras clave del dato. Se omiten las armas «(legacy…)» (placeholders marcados «verify» en data, el motor las ignora a propósito). Mutaciones (kws, alcance) detectadas.
+- DT-F16 coexiste con el E-11D Blaster Rifle propio de Imperial Death Troopers (misma denominación, dados distintos): correcto. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+- Límite: no se compara el arma de unidad base (data→weaponsOf es identidad) ni los placeholders legacy J-19 Bo-Rifle (dados sin verificar en data).
