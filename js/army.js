@@ -81,7 +81,7 @@ function validate(D,army,opts){
   const u=D.units[e.id];if(!u){errs.push('Unidad inexistente '+e.id);continue}
   if(u.retired)errs.push(u.name+': carta retirada');
   if(u.old&&!warns.includes(u.name+(u.title?' «'+u.title+'»':'')+': versión retirada, ya no existe en Legion 2.0'))warns.push(u.name+(u.title?' «'+u.title+'»':'')+': versión retirada, ya no existe en Legion 2.0');
-  pts+=u.points||0;{const rk_=bfRankOf(bf,u);ranks[rk_]=(ranks[rk_]||0)+1};seen[u.name]=(seen[u.name]||0)+1;
+  pts+=(army.battleForce==='mando'&&mCR.includes('Rule the Skies')&&/Flying Vehicle/.test(String(u.type))?Math.max(0,(u.points||0)-10):(u.points||0)); /* Creedless «Rule the Skies»: −10 puntos a las unidades Flying Vehicle (Hoja de Battle Forces) */{const rk_=bfRankOf(bf,u);ranks[rk_]=(ranks[rk_]||0)+1};seen[u.name]=(seen[u.name]||0)+1;
   const merc=isMerc(u);
   if(merc){mercCount[u.rank]=(mercCount[u.rank]||0)+1;if(faction&&!mercAllows(u,faction)&&!bfMerc)errs.push(`${u.name}: mercenario no disponible para ${faction}`)}
   else if(faction&&facOf(irrF(bf&&bf.id,u))!==faction&&!facAllows(u,faction)&&!bfMerc)errs.push(`${u.name}: facción ${facOf(u)} ≠ ${faction}`);
