@@ -1047,3 +1047,4 @@ cd ../oracle1042 && node faction_oracle.js | tail -3
 cd ../oracle1043 && node align_oracle.js | tail -3
 cd ../oracle1044 && node aff_oracle.js | tail -3
 cd ../oracle1045 && timeout 100 node points_oracle.js | tail -3
+cd ../oracle1046 && node discount_oracle.js | tail -3
