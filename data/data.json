@@ -15291,7 +15291,10 @@
       "Mandalorian Initiates",
       "Mandalorian Warriors"
      ]
-    }
+    },
+    "aff": [
+     "Children of the Watch"
+    ]
    },
    "txt": "[Mandalorian Clan icon] Only. Add 1 Paz Vizsla miniature. Leader. This unit gains This Is the Way: Aim 1.",
    "weapons": [
@@ -16895,7 +16898,10 @@
       "Mandalorian Warriors",
       "Clan Wren Veterans"
      ]
-    }
+    },
+    "aff": [
+     "Clan Wren"
+    ]
    },
    "txt": "[Clan Wren icon] Only. Add 1 Ursa Wren miniature. This unit increases its Courage value by 1 and gains Defend 1. Leader.",
    "weapons": [],
@@ -17178,7 +17184,10 @@
       "Mandalorian Warriors",
       "Super Commandos"
      ]
-    }
+    },
+    "aff": [
+     "Clan Saxon"
+    ]
    },
    "txt": "[Clan Saxon icon] Only. Add 1 Gar Saxon miniature. This unit gains Compel. Leader.",
    "weapons": [
@@ -18681,7 +18690,10 @@
       "Mandalorian Initiates",
       "Mandalorian Warriors"
      ]
-    }
+    },
+    "aff": [
+     "Children of the Watch"
+    ]
    },
    "txt": "[Armorer icon] Only. Add 1 The Armorer miniature. Leader. This unit increases its Courage value by 1 and gains Reliable 2.",
    "weapons": [
@@ -21462,7 +21474,10 @@
       "Mandalorian Initiates",
       "Mandalorian Warriors"
      ]
-    }
+    },
+    "aff": [
+     "Children of the Watch"
+    ]
    },
    "txt": "[Mandalorian hammers icon] Only. Add 1 Din Djarin miniature. Once per Round, when this unit is chosen as a target of the This Is the Way keyword, it gains 1 Surge token. Leader.",
    "weapons": [
@@ -24112,10 +24127,13 @@
      "unit": [
       "Mandalorian Initiates",
       "Mandalorian Warriors",
-      "Clan Wren Veterans",
-      "Super Commandos"
+      "Clan Wren Veterans"
      ]
-    }
+    },
+    "aff": [
+     "Clan Wren",
+     "Phoenix Cell"
+    ]
    },
    "txt": "[Clan Wren icon] or [Phoenix/Rebel icon] Only. Add 1 Tristan Wren miniature. Leader. This unit gains Precise 2. Allied Corps units may issue Orders to this unit regardless of Affiliation.",
    "weapons": [],
@@ -25300,13 +25318,22 @@
    "type": "Heavy Weapon",
    "points": 22,
    "restr": {
-    "include": {
-     "unit": [
-      "Rebel Commandos",
-      "Rebel Troopers",
-      "Guerilla Troopers"
-     ]
-    }
+    "or": [
+     {
+      "unit": [
+       "Rebel Troopers",
+       "Guerilla Troopers"
+      ]
+     },
+     {
+      "unit": [
+       "Rebel Commandos"
+      ],
+      "rank": [
+       "Special Forces"
+      ]
+     }
+    ]
    },
    "txt": "Guerrilla Troopers, Rebel Commandos, or Rebel Troopers Only. Add 1 Jyn Erso miniature. This unit gains Danger Sense 2, Dauntless, and gains 1 Force upgrade icon. Leader. Sidearm: Melee, Ranged.",
    "weapons": [
@@ -27855,7 +27882,10 @@
       "Mandalorian Warriors",
       "Clan Kryze Veterans"
      ]
-    }
+    },
+    "aff": [
+     "Clan Kryze"
+    ]
    },
    "txt": "[Clan Kryze icon] Unit Only. Add 1 Bo-Katan Kryze miniature. Leader. At the start of this unit's Activation, you may exhaust this card. If you do, this unit removes any number of Suppression tokens and gains Charge until the end of its Activation.",
    "weapons": [],
