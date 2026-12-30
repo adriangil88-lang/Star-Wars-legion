@@ -4627,3 +4627,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1031 (acciones de carta/gratuitas que dan las mejoras)
 - `audit/oracle1031/cardact_oracle.js` (34 comprobaciones, 14 mejoras): con la mejora equipada `ucardActions` ofrece Observe/Spotter/Bolster/Strategize/Calculate Odds/Take Cover/Distract con su X y su coste (carta vs gratuita); sin ella no. Mutaciones (quitar Calculate Odds de la regex, ignorar X) detectadas.
 - Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1032 (Jump y Guidance de mejoras)
+- `audit/oracle1032/jump_oracle.js` (11 comprobaciones, 4 mejoras: Din's Jetpack, Jedi Training Force Adept → Jump X como acción; Tactical Acumen → Guidance: Trooper): ukw lleva «Jump X (action)», kwVal correcto, ucardActions ofrece Guidance con su especificación; sin mejora no. Mutaciones (quitar Jump del marcado de acción, anular Guidance) detectadas.
+- Sin cambios en js (sw legion-v869). Bugs reales: 225.
