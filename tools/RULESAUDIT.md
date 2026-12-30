@@ -4639,3 +4639,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1034 («X Only.» por nombre de unidad en army.validate)
 - `audit/oracle1034/only_oracle.js` (874 comprobaciones, 268 mejoras): cuando todos los términos de «<A, B o C> Only.» son nombres exactos de unidad, la mejora es legal en esas unidades (hasta 3 por mejora) y NO permitida en Rebel Troopers / Stormtroopers si no figuran. Mutación (desactivar upgradeAllowed) detectada (517).
 - Límites: se excluyen las mejoras con segunda cláusula «… Only.» de afiliación (War Grove, 224th…) y las que usan tipo/rango/facción (Trooper, Light Side, Vehicle…), que cubren otros oráculos de army. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1035 (mejoras «<Battle Force> Only.»)
+- `audit/oracle1035/bfonly_oracle.js` (24 comprobaciones, 8 mejoras; nombres de Battle Force tomados de data.battleforces, independientes de BFONLY): sin su Battle Force → no permitida; con ella → sin error de restricción; con otra → no permitida. Mutación (anular el filtro BFONLY) detectada (16).
+- Límite: las mejoras cuya cláusula de Battle Force no encaja con un nombre de data.battleforces (p. ej. 224th con otra redacción) y las de tipo/rango/facción siguen sin cubrir. Sin cambios en js (sw legion-v869). Bugs reales: 225.

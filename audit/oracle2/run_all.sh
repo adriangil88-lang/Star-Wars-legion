@@ -1036,3 +1036,4 @@ cd ../oracle1031 && node cardact_oracle.js | tail -3
 cd ../oracle1032 && node jump_oracle.js | tail -3
 cd ../oracle1033 && node one_oracle.js | tail -3
 cd ../oracle1034 && node only_oracle.js | tail -3
+cd ../oracle1035 && node bfonly_oracle.js | tail -3
