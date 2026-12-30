@@ -1071,3 +1071,4 @@ cd ../oracle1066 && node scrambled_oracle.js | tail -3
 cd ../oracle1067 && node disill_oracle.js | tail -3
 cd ../oracle1068 && node hand_oracle.js | tail -3
 cd ../oracle1068 && node hand_oracle.js | tail -3
+cd ../oracle1068 && node hand_oracle.js | tail -3
