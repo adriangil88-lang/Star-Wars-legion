@@ -4635,3 +4635,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1033 (armas «one» de Gear/Grenades)
 - `audit/oracle1033/one_oracle.js` (10 comprobaciones, 9 mejoras): el arma de una mejora Gear/Grenades sin «Add N miniature» es de una sola miniatura por ataque (`one`), el resto no. Mutación (one:false) detectada (9 violaciones). Límite: el rechazo en un ataque real con 2 elecciones de la misma arma (attack.js:103) lo cubre oracle1000; aquí solo la marca. Jump real ya cubierto por oracle757.
 - Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1034 («X Only.» por nombre de unidad en army.validate)
+- `audit/oracle1034/only_oracle.js` (874 comprobaciones, 268 mejoras): cuando todos los términos de «<A, B o C> Only.» son nombres exactos de unidad, la mejora es legal en esas unidades (hasta 3 por mejora) y NO permitida en Rebel Troopers / Stormtroopers si no figuran. Mutación (desactivar upgradeAllowed) detectada (517).
+- Límites: se excluyen las mejoras con segunda cláusula «… Only.» de afiliación (War Grove, 224th…) y las que usan tipo/rango/facción (Trooper, Light Side, Vehicle…), que cubren otros oráculos de army. Sin cambios en js (sw legion-v869). Bugs reales: 225.
