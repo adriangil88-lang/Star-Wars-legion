@@ -4733,3 +4733,6 @@ Compel: Rank/Type (540 comprobaciones, activación real; Darth Vader «Corps Tro
 
 ## Oráculo 1059
 Keywords de Rally (679 comprobaciones, activaciones reales): Indomitable tira dados rojos en el Rally (media con 6 fichas ≈ 4, blanco ≈ 2; Wookiee Warriors lo trae de serie); Danger Sense X ofrece quitar entre rem y max(0, rem−X) fichas (Pathfinders X=3, Pyke Foot Soldiers X=2, Danger Sense 1 añadido); Inconspicuous (R2-D2, o añadido) ofrece 0..rem; sin keyword no hay elección; elegir una opción deja la Supresión resultante exacta. Mutaciones detectadas (dados blancos, X+1, Inconspicuous sin opciones). Sin bugs nuevos (225). Estadístico: media con 60 semillas, tolerancia ±0.55.
+
+## Oráculo 1060
+Inconspicuous, objetivos de ataque (24 comprobaciones, ataque real `apply attack`): una unidad con Inconspicuous y ≥1 Supresión no puede ser atacada si hay otra unidad enemiga atacable; sin fichas, sin la keyword o siendo el único objetivo sí. Mutaciones detectadas (umbral >1, sin exigir Supresión). Mutación equivalente: quitar `id!==pl.target` (el pool actual ya está en `pools`). Sin bugs nuevos (225). No cubierto: «si puede» con LOS/alcance parciales y reservas de ataque múltiples.
