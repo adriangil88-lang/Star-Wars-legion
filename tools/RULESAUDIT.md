@@ -4670,3 +4670,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1041 (`restr` con ramas `or` y `include.kw`)
 - `audit/oracle1041/restror_oracle.js` (918 comprobaciones, 6 mejoras: Turbo-Charge, Dug In, Strike and Fade, Lying in Wait, Yoda, Gas Grenades × todas las unidades legales): legal sii cumple alguna rama (AND de tipo/rango/título/unidad/kw del dato). Mutación (anular upgradeAllowed) detectada (853).
 - Límite: los kw se leen del dato de la unidad (sin mejoras equipadas que otorguen Infiltrate/Prepared Position). Yoda: restr por tipo (UNVERIFIED frente al texto, ver oráculo 1038). Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1042 (`restr.include.faction` + tipo/rango/unidad/ranura)
+- `audit/oracle1042/faction_oracle.js` (3825 comprobaciones, 25 mejoras): legal en una unidad no mercenaria sii facción, tipo, rango, unidad y ranura (Pilot…) coinciden; las unidades con kw «Mercenary…» (Weequay Pirates, Ewok Skirmishers, Bo-Katan…) o afiliación mercenaria (Raiders, Black Sun, clanes) NO cuentan como de la facción del ejército (Reglamento, Mercenary). «Trooper» abarca subtipos (Emplacement Trooper incluido, coherente con 1037). Mutaciones: anular upgradeAllowed y quitar la regla `_strictMerc` detectadas (25 + MUT=a).
+- Falsos positivos del oráculo resueltos: los de unidades mercenarias/afiliadas y Emplacement Trooper; el motor ya cumplía. Sin cambios en js (sw legion-v869). Bugs reales: 225.
