@@ -241,7 +241,7 @@ function NET_NOCONF(){return false}
   const build=()=>{if(fmt){const a=army&&root.Builder.playable(D,army)?army:root.Builder.gen(D,fac,fmt,0,r,m.bf||null);return a?{army:a,spec:{faction:fac,bf:a.battleForce||null,units:a.units.map(e=>({id:e.id,upgrades:(e.upgrades||[]).slice(),tours:e.tours})),assets:(a.assets||[]).slice(),pcards:(a.pcards||[]).slice()}}:null}
    const find=(rk)=>D.units.filter(u=>(u.faction||'').toUpperCase()===fac.toUpperCase()&&u.rank===rk&&u.img&&u.dup_of==null&&!/Vehicle/.test(u.type||''));const cmd=find('Commander'),corps=find('Corps');const pk=a=>a[Math.floor(r()*a.length)];const us=[pk(cmd),corps[0],corps[Math.min(1,corps.length-1)],pk(corps)];return {army:null,spec:{faction:fac,units:us.map(x=>({id:D.units.indexOf(x),upgrades:[]}))}}};
   if(fmt)box.append(btn('Construir mi ejército…',()=>{out.innerHTML='';out.append(root.Builder.ui(D,fac,fmt,army,a=>{army=a},m.bf||null))}),$('span','',' (si no construyes uno, se genera al azar)'));
-  box.append(out,btn('Continuar: elegir mano',()=>{const b=build();if(!b){log('No se pudo generar un ejército');return}const sp=b.spec;sp.hand=root.AI.buildHand(D,fac,r,sp.units.map(e=>e.id),sp.bf||null);
+  box.append(out,btn('Continuar: elegir mano',()=>{const b=build();if(!b){log('No se pudo generar un ejército');return}const sp=b.spec;sp.hand=root.AI.buildHand(D,fac,r,sp.units.map(e=>e.id),sp.bf||null,sp.units.filter(e=>e.tours&&e.tours.atrait==='Disillusioned').map(e=>root.Engine.cardKey(D.units[e.id].name)));
    pickHand(sp,fac,()=>{NET.send({t:'spec',spec:sp,army:b.army});panel.innerHTML='';panel.append($('div','','Ejército y mano enviados. Esperando al anfitrión…'))})},'pri'))}
  function hostGotSpec(m){const o=netO;if(!o||!m||!m.spec)return;const fac=(o.factions||['Empire','Rebel'])[1],fmt=o.format&&o.format!=='demo'?o.format:null;const bad=e=>{NET.send({t:'err',e:'Ejército o mano no válidos: '+e})};
   try{const sp=m.spec;if(!Array.isArray(sp.units)||!sp.units.length||!Array.isArray(sp.hand))return bad('formato');
@@ -268,7 +268,7 @@ function NET_NOCONF(){return false}
    if(px.includes(pso)){const lab=$('label','','<input type="checkbox"'+(usePS?' checked':'')+'> Usar «Standing Orders (Paragon)» en lugar de Standing Orders');lab.querySelector('input').onchange=e=>{usePS=e.target.checked;render()};m.append(lab)}
    if(!v.ok)row.append($('div','hmsg',v.errors.join(' · ')));
    const ok=btn('Confirmar mano ▶',()=>{if(!v.ok)return;m.remove();spec.hand=hand;done()},'pri');if(!v.ok)ok.disabled=true;
-   row.append(btn('🎲 Automática',()=>{sel=new Set(root.AI.buildHand(D,fac,Math.random,defs,spec.bf||null).filter(i=>i!==so));render()}),ok);m.append(row);m.scrollTop=sc};render()}
+   row.append(btn('🎲 Automática',()=>{sel=new Set(root.AI.buildHand(D,fac,Math.random,defs,spec.bf||null,ban).filter(i=>i!==so));render()}),ok);m.append(row);m.scrollTop=sc};render()}
  root.PlayAPI={start:o=>start(o)};
  function start(o){if(!o){if(S&&S.phase!=='over'){}menu();return}if(/^tp:/.test(String(o.mission))&&o.format!=='standard')o=Object.assign({},o,{format:'standard'});if(!o.net){if(NET){NET.close();NET=null}H=0;A=1}const r=root.AI.mk((Math.random()*2**32)>>>0);rng=r;
   const find=(fac,rank)=>D.units.filter(u=>(u.faction||'').toUpperCase()===fac.toUpperCase()&&u.rank===rank&&u.img&&u.dup_of==null&&!/Vehicle/.test(u.type||''));
