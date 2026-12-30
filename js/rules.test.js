@@ -175,7 +175,7 @@ console.log(fails?('rules(mejoras) FALLOS '+fails):'rules(mejoras) ok')
  const acts=E.ucardActions(D,S,v.uid);ok(acts.some(x=>x.name==='Force Choke'&&x.free),'Force Choke: acción gratuita disponible');
  let R=E.apply(D,S,{t:'ucard',p:0,uid:v.uid,name:'Force Choke'});const pd=R.state&&R.state.pend[0];ok(!R.error&&pd&&pd.eff==='upAct'&&pd.cand.includes(rb.uid)&&!pd.cand.includes(lk.uid)&&R.state.cur.actions===2,'Force Choke: objetivos (no Commander) y sin gastar acción '+(R.error||''));
  if(pd){R=E.apply(D,R.state,{t:'decide',p:0,uids:[rb.uid]});{const q=R.state.pend[0];if(q&&q.eff==='woundPick'){ok(q.p===1,'Force Choke: el dueño de la unidad elige la miniatura');R=E.apply(D,R.state,{t:'decide',p:1,choice:q.opts[0]})}}const T=R.state.units[rb.uid];ok(!R.error&&T.minis.some(m=>m.dead||m.wounds>0),'Force Choke: 1 Herida '+(R.error||''));
-  ok(!E.ucardActions(D,R.state,v.uid).some(x=>x.name==='Force Choke'),'Force Choke: carta agotada');const R2=E.apply(D,R.state,{t:'recover',p:0,uid:v.uid});ok(!R2.error&&E.ucardActions(D,R2.state,v.uid).some(x=>x.name==='Force Choke'),'Force Choke: Recover la endereza')}}
+  ok(!E.ucardActions(D,R.state,v.uid).some(x=>x.name==='Force Choke'),'Force Choke: carta agotada');let R2=E.apply(D,R.state,{t:'recover',p:0,uid:v.uid});{const q=R2.state&&R2.state.pend&&R2.state.pend[0];if(q&&q.eff==='recoverUp')R2=E.apply(D,R2.state,{t:'decide',p:0,choice:'ready'})}ok(!R2.error&&E.ucardActions(D,R2.state,v.uid).some(x=>x.name==='Force Choke'),'Force Choke: Recover la endereza')}}
 console.log(fails?('rules(acción mejora) FALLOS '+fails):'rules(acción mejora) ok')
 // --- Leader / Sidearm / el arma de una carta con habilidad agotable NO agota la carta ---
 {const plo=D.upgrades.find(u=>u.name==='Plo Koon (Squad Leader)');const host=D.units.find(u=>u.dup_of==null&&/Clone Trooper/.test(u.type)&&u.rank==='Corps');
@@ -193,7 +193,7 @@ console.log(fails?('rules(leader/sidearm) FALLOS '+fails):'rules(leader/sidearm)
   c2.minis[2].dead=true;S.phase='activation';S.sub='acting';S.turn=0;S.cur={uid:m1.uid,actions:2,done:[],moved:false};S.pend=[];
   const act=E.ucardActions(D,S,m1.uid).find(x=>x.cap);ok(!!act,'Treat: acción disponible con una aliada dañada ('+med.name+')');
   if(act){let R=E.apply(D,S,{t:'ucard',p:0,uid:m1.uid,name:act.name});ok(!R.error&&R.state.pend[0]&&R.state.pend[0].eff==='capTgt','Treat: elegir unidad '+(R.error||''));
-   R=E.apply(D,R.state,{t:'decide',p:0,uids:[c2.uid]});const V=R.state&&R.state.units[c2.uid];ok(!R.error&&V&&!V.minis[2].dead,'Treat: restaura la miniatura derrotada esta ronda '+(R.error||''));
+   R=E.apply(D,R.state,{t:'decide',p:0,uids:[c2.uid]});{const q=R.state&&R.state.pend&&R.state.pend[0];if(q&&q.eff==='restPlace'){const L=R.state.units[c2.uid].minis[0];const base=R.state;for(const [dx,dy] of [[1.2,0],[-1.2,0],[0,1.2],[0,-1.2],[2.4,0],[0,2.4],[-2.4,0],[0,-2.4],[1.8,1.8],[-1.8,1.8]]){const T=E.apply(D,base,{t:'decide',p:0,x:L.x+dx,y:L.y+dy});if(!T.error){R=T;break}}}}const V=R.state&&R.state.units[c2.uid];ok(!R.error&&V&&!V.minis[2].dead,'Treat: restaura la miniatura derrotada esta ronda '+(R.error||''));
    ok(!E.ucardActions(D,R.state,m1.uid).some(x=>x.cap),'Treat: capacidad agotada (o ya usada esta activación)')}}
  else console.log('(sin carta Treat de clones en datos)')}
 console.log(fails?('rules(treat) FALLOS '+fails):'rules(treat) ok')
@@ -434,7 +434,7 @@ console.log(fails?('rules(forma Jedi) FALLOS '+fails):'rules(forma Jedi) ok')
 }
 console.log(fails?('rules(AI) FALLOS '+fails):'rules(AI) ok')
 // --- Master Storyteller ---
-{const S=game(['Stormtroopers','Stormtroopers'],['Rebel Troopers']);const [i1,i2]=S.players[0].units;const a=S.units[i1],b=S.units[i2];(a.kwAdd=a.kwAdd||[]).push('Master Storyteller (action)');place(a,30,10);place(b,34,10);place(S.units[S.players[1].units[0]],60,10);
+{const S=game(['Ewok Skirmishers','Ewok Slingers'],['Rebel Troopers']);const [i1,i2]=S.players[0].units;const a=S.units[i1],b=S.units[i2];(a.kwAdd=a.kwAdd||[]).push('Master Storyteller (action)');place(a,30,10);place(b,34,10);place(S.units[S.players[1].units[0]],60,10);
  S.phase='activation';S.sub='acting';S.turn=0;S.round=2;S.cur={uid:a.uid,actions:2,done:[]};S.pend=[];S.lastPass=[false,false];
  let R=E.apply(D,S,{t:'ucard',p:0,uid:a.uid,name:'Master Storyteller'});ok(!R.error&&R.state.pend[0]&&R.state.pend[0].eff==='ucardTgt','Master Storyteller: acción de carta ofrece unidades aliadas '+(R.error||''));
  if(!R.error&&R.state.pend[0]){const pd=R.state.pend[0];ok(pd.max===2&&pd.cand.includes(i2),'Master Storyteller: hasta X=Ronda (2) unidades');const R2=E.apply(D,R.state,{t:'decide',p:0,uids:[i2]});ok(!R2.error&&R2.state.units[i2].tokens.surge===2,'Master Storyteller: la unidad gana 2 Surge '+(R2.error||''))}}
@@ -714,7 +714,7 @@ for(const nm of['Herbal Medicine']){const x=D.upgrades.find(u=>u.name===nm&&!u.r
   {const {S,a,b}=mk(false);const w0=A.woundsOn(b);let R=E.apply(D,S,{t:'ucard',p:0,uid:a.uid,name:nm});ok(!R.error&&R.state.cur.actions===S.cur.actions,nm+': acción gratuita con agotar (icono verificado) '+(R.error||''));
    let st=R.state;for(let i=0;i<4&&st.pend&&st.pend.length;i++){const pd=st.pend[0];const ans=pd.k==='units'?{uids:[b.uid]}:pd.k==='choice'?{choice:pd.opts[0]}:{skip:true};R=E.apply(D,st,Object.assign({t:'decide',p:0},ans));if(R.error){ok(false,nm+': '+R.error);break}st=R.state}
    ok(A.woundsOn(st.units[b.uid])<w0&&st.units[a.uid].upx&&st.units[a.uid].upx[nm]==='x',nm+': quita 1 Herida al Ewok y agota la carta')}
-  {const {S,a}=mk(true);const R=E.apply(D,S,{t:'ucard',p:0,uid:a.uid,name:nm});ok(R.error||!(R.state.pend&&R.state.pend.length&&R.state.pend[0].cand&&R.state.pend[0].cand.includes&&R.state.pend[0].cand.includes(a.uid)),nm+': con el Ewok fuera de Range 1 no hay objetivo válido')}}}
+  {const {S,a,b}=mk(true);const R=E.apply(D,S,{t:'ucard',p:0,uid:a.uid,name:nm});ok(R.error||!(R.state.pend&&R.state.pend.length&&R.state.pend[0].cand&&R.state.pend[0].cand.includes&&R.state.pend[0].cand.includes(b.uid)),nm+': con el Ewok fuera de Range 1 no es objetivo válido (Logray, Ewok Trooper, sí puede elegirse a sí mismo: un objeto está siempre dentro de cualquier Range de sí mismo)')}}}
 // --- Overclock / Limiter Override: [agotar][acción gratuita], aliado con AI a Range 2 ---
 for(const nm of['Overclock','Limiter Override']){const x=D.upgrades.find(u=>u.name===nm&&!u.retired);const st=ui('Super Tactical Command Droid'),b2=ui('B2 Super Battle Droids');
  if(x&&st>=0&&b2>=0){const mk=()=>{const S=E.newGame(D,[{faction:'Separatist',units:[{id:st,upgrades:[x.i]},{id:b2}],hand:[so]},{faction:'Imperial',units:[{id:ui('Stormtroopers')}],hand:[so]}],5,{});const a=S.units[S.players[0].units[0]],b=S.units[S.players[0].units[1]];place(a,30,10);place(b,34,10);place(S.units[S.players[1].units[0]],30,30);b.tokens.suppression=2;S.phase='activation';S.sub='acting';S.turn=0;S.cur={uid:a.uid,actions:2,done:[],moved:false};S.pend=[];S.lastPass=[false,false];S.passed=[false,false];return {S,a,b}};

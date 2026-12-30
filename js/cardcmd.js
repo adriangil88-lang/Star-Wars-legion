@@ -610,13 +610,14 @@ function boring(D,S,atkId){const A=S.units[atkId];if(!A||pname(D,S,A.owner)!=='B
  if(nameIs(D,A,'Han & Chewie'))return true;if(!hc||!(nameIs(D,A,'Leia Organa')||nameIs(D,A,'Luke Skywalker')))return false;return gapU(D,A,S.units[hc])<=12.001&&Attack.losUnits(D,S,hc,atkId)}
 function vaapadRed(D,S,uid){const U=S.units[uid];return !!U&&pname(D,S,U.owner)==="This Party's Over"&&nameIs(D,U,'Mace Windu')&&Attack.isEngaged(D,S,U)}
 // modificadores de la carta de CUALQUIERA de los dos jugadores (ataque y defensa)
-function atkMods2(D,S,atkId,defId,po,ev){const A=S.units[atkId],B=S.units[defId];const r={upg:0,down:0,aim:0,kws:[]};if(!A||!B||A.token)return r;const p=A.owner,q=B.owner;
+function atkMods2(D,S,atkId,defId,po,ev){const A=S.units[atkId],B=S.units[defId];const r={upg:0,down:0,aim:0,addW:0,kws:[]};if(!A||!B||A.token)return r;const p=A.owner,q=B.owner;
  const say=(card,u,t)=>ev.push({t:'cmdfx',card,unit:u,txt:t});
  const cA=pname(D,S,p),cB=pname(D,S,q);
  if(cA==='I Want You to Know Failure'&&FILT.empire(D,A)&&!(B.order&&!B.order.faceup)){A.tokens.aim=(A.tokens.aim||0)+1;say(cA,atkId,'gana 1 Aim (el defensor no tiene Orden boca abajo)')}
  if(cA==="I'll Do it Myself!"&&nameIs(D,A,'General Grievous')){let n=0;for(const t of ['aim','dodge','surge','standby']){n+=B.tokens[t]||0;B.tokens[t]=0}if(n)say(cA,defId,'quita del defensor todas las fichas de Aim, Dodge, Surge y Standby ('+n+')')}
  if(cA==='Honor and Strength'){const c=S.players[p].commander;if(c&&c!==atkId&&S.units[c]&&!S.units[c].defeated&&S.units[c].deployed&&!sState(D,S,c).sup&&FILT.mandTrooper(D,A)&&gapU(D,A,S.units[c])<=12.001){r.upg+=2;say(cA,atkId,'mejora 2 dados de ataque (Commander nominado cerca y sin Supresión/Pánico)')}}
  if(cB==='Honor and Strength'){const c=S.players[q].commander;if(c&&S.units[c]&&!S.units[c].defeated&&S.units[c].deployed&&!sState(D,S,c).sup&&gapU(D,A,S.units[c])<=6.001){r.down+=1;say(cB,atkId,'empeora 1 dado de ataque (a Range 1 del Commander nominado enemigo)')}}
+ if(cA==='Courageous Counterattack'&&FILT.brightTree(D,A)&&/Trooper$/.test(typeOf(D,A).trim())&&A.order&&A.order.faceup){const n=A.minis.reduce((t,m)=>t+(m.dead?1:(m.wounds||0)),0);if(n>0){r.addW=n;say(cA,atkId,'añade '+n+' dado(s) blanco(s) de ataque (Heridas y miniaturas derrotadas previamente)')}}
  if(cA==='A Higher Purpose'&&nameIs(D,A,'Bo-Katan Kryze')&&Attack.isEngaged(D,S,A)){r.kws.push('Pierce 1');say(cA,atkId,'sus armas ganan Pierce 1 (Engaged)')}
  return r}
 

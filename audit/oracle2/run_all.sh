@@ -1009,3 +1009,4 @@ cd ../oracle1004 && node kw_dyn_oracle.js | tail -3
 cd ../oracle1005 && node card_ref_oracle.js | tail -3
 cd ../oracle1006 && node cmd_batch_oracle.js | tail -3
 cd ../oracle1007 && node cmd_batch2_oracle.js | tail -3
+cd ../oracle1008 && node cmd_batch3_oracle.js | tail -3
