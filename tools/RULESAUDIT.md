@@ -4745,3 +4745,6 @@ Alcance del Coraje compartido para el Pánico (78 comprobaciones, márgenes ±6�
 
 ## Oráculo 1063
 Quién puede usar el Coraje de otra unidad para el Pánico (65 comprobaciones): Self-Preservation (solo Afiliación igual), Self-Serving, Faltering Loyalty (ni usa ni es usada), Feared Not Respected (su Coraje no lo usan las aliadas; sí puede usar el de otras), Battle Force Irregulars (propia, no la del rival). Sin bugs nuevos (total 226). Mutaciones del motor detectadas: Self-Preservation anulada, Irregulars, Feared/Faltering en la fuente, Self-Serving/Faltering en el receptor. UNVERIFIED: Self-Preservation con ambas Afiliaciones ausentes se trata como misma Afiliación (literal); Hondo/Ohnaka, Gang Boss y Paz Vizsla sin cubrir.
+
+## Oráculo 1064
+Gang Boss (Command Vehicle 2 solo para unidades Raiders) y Hondo Ohnaka en Ohnaka Gang (unidades Raiders a Range 3 usan su Coraje) para el Pánico: 45 comprobaciones, SIN VIOLACIONES, sin bugs nuevos (total 226). Mutaciones del motor detectadas: restricción Raiders de Gang Boss, Afiliación Raiders de Hondo, bf Ohnaka, nombre Hondo (esta última requirió añadir un caso con un Operativo que no es Hondo). Sin verificar: Paz Vizsla Field Commander por Afiliación, Frontline Commander.
