@@ -1038,3 +1038,4 @@ cd ../oracle1033 && node one_oracle.js | tail -3
 cd ../oracle1034 && node only_oracle.js | tail -3
 cd ../oracle1035 && node bfonly_oracle.js | tail -3
 cd ../oracle1036 && node side_oracle.js | tail -3
+cd ../oracle1037 && node trooper_oracle.js | tail -3

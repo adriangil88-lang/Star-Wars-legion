@@ -4647,3 +4647,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1036 («Light/Dark Side, Vehicle, Operative, Commander Only.»)
 - `audit/oracle1036/side_oracle.js` (3213 comprobaciones, 21 mejoras × todas las unidades no mercenarias): legalidad (sin «no permitida») sii bando (Rebel/Republic = Light; Empire/Separatist = Dark), tipo (…Vehicle) o rango del dato lo cumple. Mutación (anular alignment) detectada (1014).
 - Límites: mercenarios (alineamiento por Battle Force: Shadow/Ohnaka/Mando) y mejoras con segunda cláusula quedan fuera. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1037 («Trooper / Droid / Clone / Mandalorian / Wookiee Trooper Only.»)
+- `audit/oracle1037/trooper_oracle.js` (3366 comprobaciones, 22 mejoras × todas las unidades no mercenarias): legal sii el tipo del dato coincide con el subtipo (Trooper = cualquier tipo …Trooper). Regla citada del Reglamento: los Heavy Droid Troopers (Droidekas, Aqua Droids) son también Droid Troopers (primera pasada: 10 falsos positivos del oráculo, el motor ya lo cumplía). Mutación (anular upgradeAllowed) detectada (2719).
+- Sin cambios en js (sw legion-v869). Bugs reales: 225.
