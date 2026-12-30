@@ -4682,3 +4682,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1044 (`restr.aff` + unidad: Raiders y clanes mandalorianos)
 - `audit/oracle1044/aff_oracle.js` (777 comprobaciones, 5 mejoras): legal sii la unidad figura en la lista y su afiliación del dato pertenece a `restr.aff`; Mandalorian Warriors/Initiates sin clan elegido = Creedless, con Clan Kryze/Wren/Saxon/Children of the Watch equipado = ese clan (effAff). Mutaciones detectadas: quitar el filtro `r.aff` (9) y anular upgradeAllowed.
 - UNVERIFIED (ya anotado): Tristan Wren texto con iconos vs restr. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1045 (puntos del ejército)
+- `audit/oracle1045/points_oracle.js` (750 comprobaciones: todas las unidades legales, 457 mejoras sobre su anfitrión, 127 pares de mejoras): `validate().points` = puntos de la unidad + suma de los de sus mejoras (sin Battle Force). Mutación (+1 por unidad) detectada (750) y MUT=a MOD 2..4.
+- Pendiente (siguiente idea): descuentos por Battle Force en army.js:90 (Tools of the Trade gratis la 1ª vez, GALAAR-15 −5 con Veterans, Personnel con bullets −5 en Children of the Watch, Tenacity gratis en Treetop Defenders de Wookiee War Grove, Jyn's SE-14…) sin oráculo propio hasta ahora. Sin cambios en js (sw legion-v869). Bugs reales: 225.
