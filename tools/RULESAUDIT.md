@@ -4577,3 +4577,8 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 - Barrido: de todas las cartas de mando solo 6 no aparecían en ningún oráculo/test: Corellian Spike, Diplomatic Cover, A Higher Purpose, Fearsome Oration, I Go Where I'm Needed, Revenge Is Not the Jedi Way.
 - `audit/oracle1019/cmd_batch7_oracle.js` (13 comprobaciones): Fearsome Oration (solo Imperial Agent: Demoralize 2 + Inspire 2), A Higher Purpose (Barrage, Relentless, Pierce 1 solo Engaged), Revenge Is Not the Jedi Way (3 Dodge, Jar'Kai, pierde Shien), I Go Where I'm Needed (Guardian 3, Disengage). 5 mutaciones del motor detectadas.
 - Sin cubrir dinámicamente: Corellian Spike (tirada de 2 dados rojos, efectos de Immobilize), Diplomatic Cover (Divulge), el Speed-3 Move de I Go Where I'm Needed y el Recover de A Higher Purpose. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1020 (mejoras «This unit gains …»)
+- Barrido: 135 mejoras y 2 unidades (DRK-1 Sith Probe Droids, Pyke Syndicate Capo) no aparecían por nombre en ningún oráculo/test (muchas son mejoras de solo miniatura/arma cubiertas por bucles genéricos).
+- `audit/oracle1020/gains_oracle.js` (51 comprobaciones, 35 mejoras con texto «<Restricción> Only. This unit gains <kw>…», 1 sin anfitrión legal): al equiparlas, `At.ukw` contiene cada palabra clave (Attack/Defense Protocols, Dual Armaments, Hotshot Pilot, Linked Targeting Array, Mobility Upgrade, etc.). Falso positivo del parser propio resuelto (`AI: Attack, Move` es UNA palabra clave). Mutación del split «and» detectada.
+- Límite: los textos con «has» en lugar de «gains» y los de ranuras/Surge/fichas no entran en este oráculo. Sin cambios en js (sw legion-v869). Bugs reales: 225.
