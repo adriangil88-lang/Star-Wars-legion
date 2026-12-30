@@ -1056,3 +1056,4 @@ cd ../oracle1051 && node cmdcour_oracle.js | tail -3
 cd ../oracle1052 && node cvx_oracle.js | tail -3
 cd ../oracle1053 && node fc_oracle.js | tail -3
 cd ../oracle1054 && node rally_oracle.js | tail -3
+cd ../oracle1055 && node droid_oracle.js | tail -3
