@@ -4797,3 +4797,7 @@ Compel por tipo/Afiliación (glosario «COMPEL: RANK/UNIT TYPE»), 72 comprobaci
 ## Oráculo 1077
 `audit/oracle1077/hosted_oracle.js` (15 comprobaciones; MUT=a MOD 2..4 detecta; mutación de motor en `ukw` detectada): las 8 mejoras «This unit gains …» que 1076 no podía alojar automáticamente (restricción por lado/icono/Vehicle), con anfitrión elegido a mano: Hope (Luke → Inspire 1), Fear (Vader → Demoralize 1), Engagement Protocols (AT-ST → AI: Attack, Move), Clan Saxon (Gar Saxon → Victory or Death), Paz Vizsla (This Is the Way: Aim 1), Gar Saxon (Compel), Viper Recon Droid (B1 → Observe 2 (action), que además aparece en ucardActions), Squadron Leader (equipa). SIN VIOLACIONES; sin bugs (total 230).
 - La keyword de acción se almacena como «Observe 2 (action)» (no «[card action] Observe 2»): es la forma que consume `ucardActions` (oráculo 1074).
+
+## Oráculo 1078
+`audit/oracle1078/cache_oracle.js` (48 comprobaciones; MUT=a MOD 2..4 → 24/16/12; mutación de motor detectada): para CADA mejora con «Cache: …» (8) la unidad equipada empieza con las fichas del texto (esperado calculado de la frase completa hasta el punto) y `u.cache` las registra.
+- **Bug #231 (corregido, js/state.js ~110)**: «Cache: Aim 1, Dodge 1.» (Logistical Prowess) solo daba el Aim: el motor leía únicamente «Cache: <tipo> N» y el caso con «and» por una regex aparte. Ahora se analiza toda la frase de Cache («Aim 1, Dodge 1», «Aim 1 and Dodge 1», «Aim 1 and loses…») y se elimina la regex duplicada.

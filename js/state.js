@@ -95,7 +95,6 @@ function applyUpgrades(D,u){const def=D.units[u.def];
    if(/Increase this unit's Courage by 1|courage is increased by 1|increases its \[courage icon\] by 1|increases its Courage(?: value)? by 1/i.test(txt))u.cbonus=(u.cbonus||0)+1;
    {const g2=/(?:increases its Courage(?: value)? by 1|loses AI) and gains ([^.]+)\./i.exec(txt);if(g2)for(const k of g2[1].split(/,\s*(?:and\s+)?|\s+and\s+/))if(KWOK.test(k.trim()))(u.kwAdd=u.kwAdd||[]).push(k.trim())}
    if(up.name==='Double-Bladed Lightsaber'){const hasC=((def.kw||[]).concat(u.kwAdd||[])).some(k=>/^Charge$/.test(k));(u.kwAdd=u.kwAdd||[]).push(hasC?'Tactical 1':'Charge')}
-   {const c2=/Cache: (Aim|Dodge|Surge) \d and (Aim|Dodge|Surge) (\d)/.exec(txt);if(c2){const t=c2[2].toLowerCase(),n=+c2[3];u.cache=u.cache||{};u.cache[t]=(u.cache[t]||0)+n;u.tokens[t]=(u.tokens[t]||0)+n}}
    if(/changes its (?:Courage|\[courage icon\]) to "-"/i.test(txt))u.courDash=true;
    if(up.name!=='Trusted Agent'&&/regardless of Affiliation|even if they do not have the same Affiliation/i.test(txt)){ /* Trusted Agent: la carta permite EMITIR una Orden (no recibirla): se aplica solo al Comandante elegido (cardfx) */ const mAny=/Allied (Corps|\[faction icon\]) units (?:may|can) issue (?:this unit )?Orders?(?: to this unit)?|Allied (Corps|\[faction icon\]) units can issue this unit Orders/i.exec(txt);u.anyOrders=mAny?((mAny[1]||mAny[2])==='Corps'?{rank:'Corps'}:{fac:1}):true} // Tristan Wren: solo unidades Corps aliadas; Shaak Ti: solo unidades aliadas de su Facción; (Trusted Agent y similares: cualquiera)
    if(/(^|\s)Treat this unit's rank as Commander\./.test(txt))u.rank='Commander';
@@ -107,7 +106,7 @@ function applyUpgrades(D,u){const def=D.units[u.def];
   /* Repair X: Capacity Y / Treat X: Capacity Y: contador de usos en la unidad */
   for(const g of txt.matchAll(/(Repair|Treat) (\d): Capacity (\d)/g))(u.caps=u.caps||[]).push({kind:g[1],x:+g[2],cap:+g[3],used:0,name:up.name,up:ui});
   // Cache: X N — fichas sobre la carta que la unidad puede gastar (persisten entre rondas hasta gastarse)
-  for(const g of txt.matchAll(/Cache: (Aim|Dodge|Surge) (\d)/g)){const t=g[1].toLowerCase(),n=+g[2];u.cache=u.cache||{};u.cache[t]=(u.cache[t]||0)+n;u.tokens[t]=(u.tokens[t]||0)+n}
+  for(const cs of txt.matchAll(/Cache: ([^.]+)\./g))for(const g of cs[1].matchAll(/(Aim|Dodge|Surge) (\d)/g)){const t=g[1].toLowerCase(),n=+g[2];u.cache=u.cache||{};u.cache[t]=(u.cache[t]||0)+n;u.tokens[t]=(u.tokens[t]||0)+n} /* Cache: toda la frase hasta el punto («Aim 1, Dodge 1», «Aim 1 and Dodge 1») */
   for(const g of txt.matchAll(/(?:[Tt]his unit|\band) loses ([^.]+)\./g)){if(/Affiliation|until/i.test(g[1]))continue;const part=g[1].split(/\s+and gains\s/)[0].trim();(u.kwLost=u.kwLost||[]).push(/^AI(: .+)?$/.test(part)?part:part)}
   if(/^Combat Armor/.test(up.name)){u.defCol='red';u.noSurgeDef=true} // icono verificado en la carta: dado de defensa rojo (relleno) en lugar de blanco (contorno); pierde Surge: block
   // acciones de carta escritas sin «This unit gains» (p. ej. Imperial Probe Droid: «[free action] Observe 1.»); no para Counterpart ni cartas con miniatura propia de contrapartida

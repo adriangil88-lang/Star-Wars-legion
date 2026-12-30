@@ -1080,3 +1080,4 @@ cd ../oracle1074 && node kwact_oracle.js | tail -3
 cd ../oracle1075 && node xref_oracle.js | tail -3
 cd ../oracle1076 && node gains_oracle.js | tail -3
 cd ../oracle1077 && node hosted_oracle.js | tail -3
+cd ../oracle1078 && node cache_oracle.js | tail -3
