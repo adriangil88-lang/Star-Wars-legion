@@ -4549,3 +4549,9 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 - `audit/oracle1013/name_cmp_oracle.js` (15 comprobaciones): Herbal Medicine («Ewok Trooper» = Trooper Bright Tree, incluye C-3PO), Bright Tree Village (retirar 1 Supresión menos, mismo criterio) y Pirate Captain WLO-5 (afiliación Pyke Syndicate, no regex de nombre).
 - Bug 225 corregido: los tres filtros usaban listas/regex de nombre (state.js Herbal Medicine y Pirate Captain; cardfx.js bfNoSupp). Total bugs reales: 225.
 - Límite documentado: el filtro de Bright Tree Village se infiere por analogía con la convención Ewok Trooper; el texto del PDF de Battle Forces salió garbled en la extracción.
+
+## Oráculo 1014 (327th Star Corps)
+- `audit/oracle1014/starcorps_oracle.js` (4 comprobaciones): la ficha de Observación va una sola vez por unidad defensora (antes una por pool, p. ej. varios pools al mismo objetivo), no al atacante, y solo en acciones de ataque (`!a.free`; los ataques gratuitos de cartas van por freeRes y no pasan por ese bloque).
+- Corrección de fidelidad (no cuenta como bug nuevo; total sigue en 225): deduplicación de objetivos en 327th Star Corps.
+- Revisado por lectura: Hacked Comms Unit (cardfx.js afterIssued) coincide con el texto (enemigo a Range 1, tras ser emitida su Orden, fase de Mando). Sin caso dinámico aún.
+- Barrido nombre/afiliación: regex restantes (army.js Bright Tree construcción, Mandalorian Warriors/Initiates → Creedless, nombres propios en attack.js) son reglas por nombre en el texto de la carta; sin cambios.
