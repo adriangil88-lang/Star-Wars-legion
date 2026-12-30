@@ -4615,3 +4615,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1028 (mejoras que modifican el Coraje)
 - `audit/oracle1028/courage_oracle.js` (30 comprobaciones: 14 mejoras de +1 Coraje, 1 de Coraje «-» —Cassian Andor (Black Ops)—): cbonus=1 / courDash al equiparlas y nada sin ellas. Mutaciones (+2, regex, courDash) detectadas.
 - Pendiente de ampliar: efecto de cbonus en la comprobación de «suprimida» (attack.js usa c+(cbonus||0)) con ataque real, y mejoras que cambian Velocidad. Sin cambios en js (sw legion-v869). Bugs reales: 225.
+
+## Oráculo 1029 (mejoras que quitan kw o afiliación)
+- `audit/oracle1029/loses_oracle.js` (14 comprobaciones: 7 «This unit loses X» —Lok Durd, T-Series Tactical Droid (Pilot), Asajj Ventress, General Grievous, Kraken, Shaak Ti—, 2 de afiliación —Pyke Syndicate Crew, Black Sun Crew—): `At.ukw` ya no contiene la kw (parcial en AI listas, total en «loses AI») y u.aff pasa a la nueva afiliación. Mutaciones (kwLost, afiliación) detectadas.
+- B1 Security Droid («loses AI: Attack until the end of its Activation») es temporal: queda fuera (su efecto dinámico lo cubren oráculos de cartas). Sin cambios en js (sw legion-v869). Bugs reales: 225.
