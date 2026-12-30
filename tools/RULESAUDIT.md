@@ -4721,3 +4721,6 @@ Rally + Suprimida + Pánico en activación real (`apply activate`, 632 comprobac
 
 ## Oráculo 1055
 Droid Troopers y Suprimida (756 comprobaciones; B1 Battle Droids, Droidekas —Heavy Droid Trooper—, IG-11, Imperial Probe Droid, Super Tactical Command Droid, control Rebel Troopers): los Droid Troopers (también los Heavy, que son ambos) no hacen 1 acción menos por estar Suprimidos al inicio de Make Actions, pero sí entran en Pánico (0 acciones). Mutaciones detectadas (sin excepción Droid, excepción solo para «Droid» al inicio del tipo, Pánico de Droid anulado). Sin bugs nuevos (225). No cubierto: Scrambled (Coraje 1 del Droid), Dauntless/Compel con Droid, Imperial Dark Troopers (Coraje nulo, ya cubierto como courDash).
+
+## Oráculo 1056
+Fin de activación en Pánico (240 comprobaciones, `activate` + `endActivation` reales; 5 unidades × cbonus 0/1 × Supresión 0..8 × 3 semillas): una unidad en Pánico quita al terminar tantas fichas de Supresión como su Coraje (+cbonus), mínimo 0; sin Pánico no quita ninguna. Mutaciones detectadas (−1 extra, sin cbonus, sin quitar). Sin bugs nuevos (225). Poison al terminar la activación ya lo cubre el oráculo 10. Nota de método: con una sola unidad por bando el fin de activación dispara la Fase Final (el oráculo da al rival una unidad con Orden boca arriba).
