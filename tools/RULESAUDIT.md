@@ -4568,3 +4568,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1017 (Never Tell Me The Odds, Into the Breach)
 - `audit/oracle1017/cmd_batch6_oracle.js` (11 comprobaciones, dinámico con `CC.onAct` / `CC.onMoveEnd` y POI simulado): NTO (2 Aim + Marksman al inicio, 2 Dodge y oferta de quitar toda la Supresión al final, solo con Objetivo) e Into the Breach (1 Aim + 1 Dodge al terminar un Move disputando un POI, solo Obi-Wan). 4 mutaciones del motor detectadas.
 - Sin cambios en js (sw sigue en legion-v869). Bugs reales: 225. Pendiente: Comms Technician (Rebel/Imperial: +1 icono Comms y obligación de equipar 1 Comms; Clone: Fire Support) sin oráculo dinámico; límite: «Objective tokens» se modela como POI.
+
+## Oráculo 1018 (Comms Technician)
+- `audit/oracle1018/comms_oracle.js` (4 comprobaciones): Rebel/Imperial Comms Technician sin Comms → error «debe equipar al menos 1 mejora Comms»; con 1 Comms genérica el ejército acepta la ranura extra. Mutación de army.js (regex de «must equip») detectada.
+- Clone Comms Technician (Fire Support) y DC-15 (Critical 1) siguen sin caso dinámico. Sin cambios en js (sw legion-v869). Bugs reales: 225.
