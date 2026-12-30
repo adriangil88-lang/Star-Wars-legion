@@ -4736,3 +4736,6 @@ Keywords de Rally (679 comprobaciones, activaciones reales): Indomitable tira da
 
 ## Oráculo 1060
 Inconspicuous, objetivos de ataque (24 comprobaciones, ataque real `apply attack`): una unidad con Inconspicuous y ≥1 Supresión no puede ser atacada si hay otra unidad enemiga atacable; sin fichas, sin la keyword o siendo el único objetivo sí. Mutaciones detectadas (umbral >1, sin exigir Supresión). Mutación equivalente: quitar `id!==pl.target` (el pool actual ya está en `pools`). Sin bugs nuevos (225). No cubierto: «si puede» con LOS/alcance parciales y reservas de ataque múltiples.
+
+## Oráculo 1061
+Tranquility (Ahsoka Tano, Coraje 3; activaciones reales): se ofrece tras el Rally de otra unidad aliada a Range 2 con Supresión; no a Range 4, lejos, sin Supresión en ninguna ni con la carta agotada; al agotar tira 3 dados blancos (media de éxitos ≈ 1), al gastar rojos (≈ 2); anfitrión y aliada quitan las mismas fichas (mínimo 0); la carta queda usada. Mutaciones detectadas (dados, aliada −1, número de dados, alcance). Sin bugs nuevos (225). Estadístico: 80 semillas, tolerancia ±0.35. No cubierto: Annul sobre Tranquility, Coraje con courDash/cbonus.

@@ -1062,3 +1062,4 @@ cd ../oracle1057 && node dauntless_oracle.js | tail -3
 cd ../oracle1058 && node compel_oracle.js | tail -3
 cd ../oracle1059 && node rallykw_oracle.js | tail -3
 cd ../oracle1060 && node inconsp_oracle.js | tail -3
+cd ../oracle1061 && node tranq_oracle.js | tail -3
