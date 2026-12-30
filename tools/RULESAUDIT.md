@@ -4564,3 +4564,7 @@ Límites abiertos (siguiente ciclo): Despliegue con Infiltrate («leader and rem
 ## Oráculo 1016 (Developing Sympathies)
 - `audit/oracle1016/kallus_oracle.js` (4 comprobaciones): Agent Kallus gana 4 Supresión solo si la carta se jugó esa Ronda y atacó; el resultado observable es 3 porque la Fase Final (última activación) retira 1. Mutaciones (quitar didAtk, quitar la Ronda, 3 fichas) detectadas.
 - Revisado por lectura, sin cambio: OOM-Series Battle Droid (Coordinate a Range 2), Hacked Comms Unit, Personal Combat Shield. Sin cambios en js: sw sigue en legion-v869. Bugs reales: 225.
+
+## Oráculo 1017 (Never Tell Me The Odds, Into the Breach)
+- `audit/oracle1017/cmd_batch6_oracle.js` (11 comprobaciones, dinámico con `CC.onAct` / `CC.onMoveEnd` y POI simulado): NTO (2 Aim + Marksman al inicio, 2 Dodge y oferta de quitar toda la Supresión al final, solo con Objetivo) e Into the Breach (1 Aim + 1 Dodge al terminar un Move disputando un POI, solo Obi-Wan). 4 mutaciones del motor detectadas.
+- Sin cambios en js (sw sigue en legion-v869). Bugs reales: 225. Pendiente: Comms Technician (Rebel/Imperial: +1 icono Comms y obligación de equipar 1 Comms; Clone: Fire Support) sin oráculo dinámico; límite: «Objective tokens» se modela como POI.
