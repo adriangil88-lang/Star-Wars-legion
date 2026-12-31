@@ -4863,3 +4863,6 @@ Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `a
 
 ## Oráculo 1094 (coherencia referencial de Tours of Duty)
 `audit/oracle1094/toursdata_oracle.js` (103 comprobaciones; MUT=a detecta): tablas de dado negro con las 4 caras una vez; nombres únicos; cada arco ↔ Turning Point ↔ agendas (≥3) coherentes; requisitos de High Commendations son Commendations existentes (o «X only»); cartas Paragon son unidades. SIN VIOLACIONES. LÍMITE: el texto de cada efecto ya se verifica en tours/toursarcs tests.
+
+## Oráculo 1095 (nombres de Battle Forces)
+`audit/oracle1095/bfdata_oracle.js` (~660 comprobaciones; MUT=a detecta): cada unidad de `units_en` existe en los datos (nombre y título), cada mejora única de la BF existe, rangos válidos y rangos [min,max] coherentes (`cmd_min` es un campo aparte, total Comandante+Operativo). SIN VIOLACIONES. LÍMITE: nombres FR/EN oficiales ya traducidos en `*_en`.
