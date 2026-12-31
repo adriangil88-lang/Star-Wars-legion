@@ -1089,3 +1089,4 @@ cd ../oracle1083 && node zone_oracle.js | tail -3
 cd ../oracle1084 && node tokens_oracle.js | tail -3
 cd ../oracle1085 && node treat_oracle.js | tail -3
 cd ../oracle1086 && node cassian_oracle.js | tail -3
+cd ../oracle1087 && node es_oracle.js | tail -3
