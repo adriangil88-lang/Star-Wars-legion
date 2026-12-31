@@ -4921,3 +4921,6 @@ Recuento: 169 de 191 unidades, 419 de 477 mejoras y 219 de 237 cartas de Mando n
 
 ## Ciclo 1113
 - main_audit semilla 7007 (2 partidas): ninguna; semilla 7008: 2 partidas superaron mi límite de 80 s (posible partida lenta, aviso de rendimiento), 1 partida = 18 s y ninguna violación; fuzztp 6: fallos 0, pasos 1370. Sin cambios en js/data.
+
+## Ciclo 1114
+- Semilla 7008 con 2 partidas: 87 s en total, VIOLACIONES: ninguna (la 2.ª partida tarda ≈70 s en la máquina de auditoría; el aviso del ciclo 1113 era solo lentitud, no un fallo). Sin cambios en js/data.
