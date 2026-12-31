@@ -4893,3 +4893,6 @@ Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `a
 
 ## Oráculo 1104 (referencias de cartas de Mando) + revisión de restr sin encabezado «Only»
 `audit/oracle1104/cmdrefs_oracle.js` (699 comprobaciones; MUT=a detecta): todo `cmds` de unidad existe como carta de Mando (sin distinguir mayúsculas) y de facción compatible; las cartas de personaje están en el `cmds` de su unidad; pips 0-4. SIN VIOLACIONES. Además se revisaron a mano las 16 mejoras con `restr` sin encabezado «Only»: coherentes (Counterpart, Force slot, Transport/Door Gunners en army.js:51, override B1 Battle Droids). LÍMITE: no se juzga el texto de cada carta (cubierto por cardcmd/oráculos 3xx).
+
+## Ciclo 1105 (requisitos `req` de cartas de Mando)
+Revisado: el oráculo 506 (`audit/oracle506/req_oracle.js`) ya compara el `req` impreso de cada carta de Mando con `Engine.cmdReqOk` (unidades nombradas, Battle Force, rango Mercenario); sin hallazgos nuevos. Partidas IA vs IA con semillas 9101 y 9102 → «VIOLACIONES: ninguna».
