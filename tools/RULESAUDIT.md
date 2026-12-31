@@ -4848,3 +4848,6 @@ Compel por tipo/Afiliación (glosario «COMPEL: RANK/UNIT TYPE»), 72 comprobaci
 
 ## Oráculo 1089 (estadísticas de unidad)
 `audit/oracle1089/unitstats_oracle.js` (2286 comprobaciones; MUT=a detecta): rango, tamaño (incl. medium/long/snail/laat/epic de vehículos), velocidad 0-3, defensa white/red, puntos, miniaturas y heridas ≥1 (salvo cartas «upgrade-only»), ncmd ≥ cartas de Mando nombradas, armas con alcance (melee, melee-N, N, N-M, N-inf) y dados válidos. SIN VIOLACIONES. LÍMITE: no compara con la imagen (ya hecho por OCR en ciclos previos).
+
+## Oráculo 1090 (capacidad de ranuras en validate)
+`audit/oracle1090/slotcap_oracle.js` (3521 comprobaciones; MUT=a detecta): para cada unidad y cada tipo de mejora, equipar ranuras+1 mejoras distintas de ese tipo produce error «ranuras»; la misma mejora dos veces produce «repetida». SIN VIOLACIONES. LÍMITE: se excluyen mejoras que añaden ranuras y las unidades de facciones mercenarias/Mandalorianas (sin batalla/fuerza fijada).
