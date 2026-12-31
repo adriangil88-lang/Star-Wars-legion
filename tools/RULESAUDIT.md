@@ -4884,3 +4884,6 @@ Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `a
 
 ## Ciclo 1101 (fuzz Tours/Special Operations)
 `fuzztp.test.js 11` (11 partidas, 2530 pasos, ejércitos y misiones Tours of Duty/Special Operations) → fallos 0.
+
+## Ciclo 1102 (regresión Mandalorianos/Mercenarios)
+`mando`, `bane`, `mcarn`, `bfrules`, `specops`, `tpmission` tests → ok; `rules.test.js` → 0 FALLO. Sin hallazgos nuevos.
