@@ -4912,3 +4912,6 @@ Recuento: 169 de 191 unidades, 419 de 477 mejoras y 219 de 237 cartas de Mando n
 
 ## Ciclo 1110
 - Barrido de semillas 7001 y 7002 de main_audit (2 partidas cada una): VIOLACIONES: ninguna. Sin cambios en js/data.
+
+## Ciclo 1111
+- main_audit semillas 7003 y 7004 (2 partidas): VIOLACIONES: ninguna; specops_selfplay: ninguna. Sin cambios en js/data.
