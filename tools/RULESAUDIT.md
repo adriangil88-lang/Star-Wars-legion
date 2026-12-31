@@ -4909,3 +4909,6 @@ Recuento: 169 de 191 unidades, 419 de 477 mejoras y 219 de 237 cartas de Mando n
 ## Ciclo 1109
 - OCR/imagen de las 18 órdenes no-AMG: #6 «Push» = carta genérica (2 pips, 2 unidades, sin texto de reglas; la imagen solo tiene arte) ✔; #54 «Evasive Action» coincide con la imagen (los iconos explican las palabras que el OCR no ve) ✔; 118, 123, 127, 148, 164, 183, 189 cobertura ≥0,91 ✔.
 - #200 «Not Out of it Yet» tenía `fx:false` y nota «no automatizado», pero cardcmd.js ya lo automatiza (con test): corregido `fx:true` (así la IA ya puede jugarla). Sin imagen: texto de Tabletop Admiral, límite documentado.
+
+## Ciclo 1110
+- Barrido de semillas 7001 y 7002 de main_audit (2 partidas cada una): VIOLACIONES: ninguna. Sin cambios en js/data.
