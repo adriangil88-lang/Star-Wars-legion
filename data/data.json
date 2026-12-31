@@ -33306,11 +33306,11 @@
    "txt": "Han Solo and Luke Skywalker may each make a Speed-1 Move. This Round, when Luke Skywalker begins his Activation while within Range 2 of Han Solo, he gains 1 Aim token and 1 Dodge token. Additionally, when Han Solo begins his Activation while within Range 2 of Luke Skywalker this Round, he gains 1 Aim token and 1 Dodge token.",
    "req": "HAN SOLO & LUKE SKYWALKER",
    "weapons": null,
-   "note": "Carta añadida de Tabletop Admiral (auditoría 2026-12-09); sin imagen; efecto aún no automatizado",
+   "note": "Carta añadida de Tabletop Admiral (auditoría 2026-12-09); sin imagen; efecto automatizado en cardcmd.js («Not Out of it Yet», test en cardcmd.test.js)",
    "img": null,
    "retired": false,
    "official": true,
-   "fx": false,
+   "fx": true,
    "amg": false,
    "txt_es": "Han Solo y Luke Skywalker pueden hacer cada uno un Movimiento de Velocidad 1. Esta Ronda, cuando Luke Skywalker comience su Activación a Range 2 de Han Solo, gana 1 ficha de Apuntar y 1 de Esquivar. Además, cuando Han Solo comience su Activación a Range 2 de Luke Skywalker esta Ronda, gana 1 ficha de Apuntar y 1 de Esquivar."
   },

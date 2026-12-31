@@ -4905,3 +4905,7 @@ Revisado con script: en 237 cartas de Mando, `pip` coincide con el número de un
 
 ## Ciclo 1108 (cobertura de verificación contra el PDF oficial AMG)
 Recuento: 169 de 191 unidades, 419 de 477 mejoras y 219 de 237 cartas de Mando no retiradas están cotejadas con las hojas oficiales de AMG (campo `amg`). Sin AMG: 22 unidades (viejas 1.x retiradas, High Command/Jedi Council/Savage Opress sin hoja AMG, variantes Special Issue y Wookiee Warriors), 58 mejoras y 18 cartas de Mando, todas leídas sobre la imagen en ciclos previos (um0–um23 y OCR de 257 cartas). LÍMITE (inamovible sin la fuente): no existe PDF oficial para esas cartas en el proyecto; su exactitud depende de la lectura de la imagen.
+
+## Ciclo 1109
+- OCR/imagen de las 18 órdenes no-AMG: #6 «Push» = carta genérica (2 pips, 2 unidades, sin texto de reglas; la imagen solo tiene arte) ✔; #54 «Evasive Action» coincide con la imagen (los iconos explican las palabras que el OCR no ve) ✔; 118, 123, 127, 148, 164, 183, 189 cobertura ≥0,91 ✔.
+- #200 «Not Out of it Yet» tenía `fx:false` y nota «no automatizado», pero cardcmd.js ya lo automatiza (con test): corregido `fx:true` (así la IA ya puede jugarla). Sin imagen: texto de Tabletop Admiral, límite documentado.
