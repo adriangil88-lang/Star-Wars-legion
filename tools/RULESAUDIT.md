@@ -4899,3 +4899,6 @@ Revisado: el oráculo 506 (`audit/oracle506/req_oracle.js`) ya compara el `req` 
 
 ## Ciclo 1106 (Counterpart, Mercenary N icons, Equip)
 Revisado con script: las 7 mejoras «Counterpart: X» tienen en `restr` exactamente las unidades citadas (Iden Versio, R2-D2, The Bad Batch, Din Djarin/IG-11); las palabras clave `Mercenary: N icons` de las 19 unidades tienen `facs` coherente (1 icon = solo su facción, 2 icons = 2 facciones, 4 icons = las 4); `Equip`/`Detachment`/`Heavy Weapon Team`/`Programmed`/`Flexible Response` (45 unidades) ya los cubren los oráculos 178, 364 y 1018. Sin hallazgos nuevos. LÍMITE: qué 2 facciones concretas son los «2 icons» de IG-11/Din Djarin (Empire+Rebel) y Black Sun/Bossk (Empire+Separatist) se verificó contra la imagen en ciclos previos, no hay texto que lo confirme.
+
+## Ciclo 1107 (pips ↔ nº de unidades nombradas)
+Revisado con script: en 237 cartas de Mando, `pip` coincide con el número de unidades de `units` salvo 9 excepciones impresas y coherentes con su texto (Unrelenting Fire, Standing Orders 4 pips, Orbital Strike/Air Support «1 Commander o 1 Heavy», Arboreal Assault, Combined Arms, We're Not Programmed, We Serve the Queen, Revenge Is Not the Jedi Way «cuenta como 2 pips», Battlefield Reconnaissance). Sin hallazgos.
