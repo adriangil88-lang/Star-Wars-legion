@@ -4875,3 +4875,6 @@ Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `a
 
 ## Ciclo 1098 (semilla 31337 en main_audit: 2 falsos positivos del árbitro, ajustado)
 `main_audit.js 2 31337` dio ACT1 y ALT, ambos investigados traza a traza (n=608/636 y 471/580): (1) ACT1: Han Solo con «See You In Hell» (PERMANENT: gana UNSTOPPABLE) activa dos veces; el árbitro sólo miraba las palabras clave base → ahora suma `kwAdd`. (2) ALT: el Heavy WLO-5 quedó sin activar porque sus dos fichas Heavy (una suya y la extra de Unstoppable de Imperial Dark Troopers, FAQ «ficha extra del Rango de la unidad») las gastó el jugador en las Dark Troopers (activación 1 y 2, legal: ficha de Rango, elige el jugador); sin ficha de Orden y con la Reserva vacía no hay forma de activarlo → el árbitro excluye esas unidades de «rival sin activar». Tras el ajuste: semillas 31337 y 555 → «VIOLACIONES: ninguna». LÍMITE: que el jugador pueda gastar ambas fichas Heavy en la misma unidad Unstoppable es lectura literal del FAQ; no hay texto que obligue a repartirlas.
+
+## Ciclo 1099 (barrido de semillas)
+`main_audit.js 1 <semilla>` con 2718, 1618, 8128, 4001, 4002, 4003, 4004 (misiones por defecto) → «VIOLACIONES: ninguna». (Un intento con `MISSIONS="a"` dio DEPLOY «misión null»: nombre de misión inexistente puesto por error, no un fallo del motor.)
