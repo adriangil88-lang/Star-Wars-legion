@@ -4845,3 +4845,6 @@ Compel por tipo/Afiliación (glosario «COMPEL: RANK/UNIT TYPE»), 72 comprobaci
 
 ## Oráculo 1088 (ranuras y armas de mejora)
 `audit/oracle1088/slots_oracle.js` (1382 comprobaciones; MUT=a detecta): toda ranura de unidad es un tipo de mejora existente; toda mejora restringida a unidades concretas tiene al menos una de ellas con esa ranura; armas de mejora con alcance (melee/N/N-M/N-inf) y dados (white/black/red) válidos. SIN VIOLACIONES. LÍMITE: no se contrasta qué ranuras debería tener cada unidad más allá de la carta.
+
+## Oráculo 1089 (estadísticas de unidad)
+`audit/oracle1089/unitstats_oracle.js` (2286 comprobaciones; MUT=a detecta): rango, tamaño (incl. medium/long/snail/laat/epic de vehículos), velocidad 0-3, defensa white/red, puntos, miniaturas y heridas ≥1 (salvo cartas «upgrade-only»), ncmd ≥ cartas de Mando nombradas, armas con alcance (melee, melee-N, N, N-M, N-inf) y dados válidos. SIN VIOLACIONES. LÍMITE: no compara con la imagen (ya hecho por OCR en ciclos previos).
