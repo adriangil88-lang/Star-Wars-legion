@@ -4866,3 +4866,6 @@ Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `a
 
 ## Oráculo 1095 (nombres de Battle Forces)
 `audit/oracle1095/bfdata_oracle.js` (~660 comprobaciones; MUT=a detecta): cada unidad de `units_en` existe en los datos (nombre y título), cada mejora única de la BF existe, rangos válidos y rangos [min,max] coherentes (`cmd_min` es un campo aparte, total Comandante+Operativo). SIN VIOLACIONES. LÍMITE: nombres FR/EN oficiales ya traducidos en `*_en`.
+
+## Oráculo 1096 (datos de Special Operations)
+`audit/oracle1096/specopsdata_oracle.js` (864 comprobaciones; MUT=a detecta): tablero 36×36, 4 rondas, alcance 6″; loadouts A/B de cada Squad existen como cartas de ese Squad; unidades del Squad existen; imágenes presentes; cartas de Mando con pips≥1; unidades con heridas/movimiento/defensa/dados válidos (Vehículo Inmovilizado «Stationary»: move 0 y sin defensa, por diseño); duplicados apuntan a unidad existente; tabla de clima completa. SIN VIOLACIONES. LÍMITE: textos de cartas por OCR ya revisados antes.
