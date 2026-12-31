@@ -4854,3 +4854,6 @@ Compel por tipo/Afiliación (glosario «COMPEL: RANK/UNIT TYPE»), 72 comprobaci
 
 ## Ciclo 1091 (partidas largas con semillas nuevas)
 Sin oráculo nuevo (rangos por formato ya cubiertos por los oráculos 44 y 243): `main_audit.js` con semillas 4242 y 90210 (3 partidas cada una) → «VIOLACIONES: ninguna».
+
+## Ciclo 1092 (fuzz de acciones ilegales y Special Operations)
+Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `audit/specops_selfplay.js` → sin violaciones por regla.
