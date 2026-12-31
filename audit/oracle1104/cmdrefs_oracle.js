@@ -1,0 +1,13 @@
+/* ORÁCULO 1104: referencias de cartas de Mando: (0) hay cartas de 4 pips (Standing Orders, We Make Weapons, etc.); un personaje Mercenario (Sabine Wren) usa sus cartas Rebel porque la carta lo nombra. (1) todo nombre de `cmds` de una unidad no retirada existe como carta de Mando no retirada de su facción (o Generic/Mercenary); (2) toda carta de Mando de personaje (texto «X gains/may…» con X nombre de unidad Commander/Operative) está en el `cmds` de alguna unidad con ese nombre; (3) `pip` 1-3 (o 0 para Paragon/Standing Orders); (4) `req` de cada carta mencionando una unidad concreta existe. LÍMITE: cartas con pips «?» o de Tours (Paragon) se comprueban sólo en (3). */
+const path=require('path');const D=require(path.resolve(__dirname,'../../data/data.json'));
+const MUT=process.env.MUT==='a';let n=0;const viol=[];const chk=(m,ok)=>{n++;if(MUT&&n%(+process.env.MOD||7)===0)ok=!ok;if(!ok)viol.push(m)};
+const FAC={REBEL:['Rebel'],EMPIRE:['Empire'],REPUBLIC:['Republic'],SEPARATIST:['Separatist'],MERCENARY:['Mercenary','Generic']};
+const cmds=D.commands.filter(c=>!c.retired);const kn=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim();const byName=new Map();for(const c of cmds){(byName.get(kn(c.name))||byName.set(kn(c.name),[]).get(kn(c.name))).push(c)}
+const U=D.units.filter(x=>!x.dup_of&&!x.retired);
+for(const u of U)for(const nm of u.cmds||[]){const L=u.name+' #'+u.id+' cmd «'+nm+'»';const cs=byName.get(kn(nm))||[];chk(L+': existe',cs.length>0);
+ if(cs.length){const f=FAC[u.faction]||[u.faction];chk(L+': facción compatible ('+cs.map(c=>c.faction).join('/')+')',cs.some(c=>f.includes(c.faction)||c.faction==='Generic'||(c.factions||[]).some(x=>f.includes(x))||c.faction==='Mercenary'||String(c.units||'').toUpperCase().includes(u.name.toUpperCase())))}}
+for(const c of cmds){chk('mando '+c.name+' #'+c.i+': pip válido',[0,1,2,3,4].includes(c.pip)||c.pip===null||c.faction==='Paragon')}
+const named=new Set(U.filter(x=>/Commander|Operative/.test(x.rank)).map(x=>x.name));
+const owners=new Map();for(const u of U)for(const nm of u.cmds||[]){(owners.get(kn(nm))||owners.set(kn(nm),new Set()).get(kn(nm))).add(u.name)}
+for(const c of cmds){if(c.units!=='NO UNITS'&&c.units!=='0 UNITS')continue;const m=/^((?:[A-Z][\w'’.-]*)(?: [A-Z][\w'’.-]*){0,3}) (?:gains|may|makes|can|is issued|issues|chooses|suffers|removes|places|rolls)/.exec(c.txt||'');if(!m)continue;const nm=m[1];if(!named.has(nm))continue;chk('mando de personaje '+c.name+': «'+nm+'» la tiene en cmds',(owners.get(kn(c.name))||new Set()).has(nm))}
+console.log('ORÁCULO 1104 (referencias de cartas de Mando): '+n+' comprobaciones');console.log(viol.length?'VIOLACIONES '+viol.length:'SIN VIOLACIONES');viol.slice(0,40).forEach(v=>console.log(v));

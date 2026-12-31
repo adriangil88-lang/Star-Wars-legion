@@ -1099,3 +1099,4 @@ cd ../oracle1095 && node bfdata_oracle.js | tail -3
 cd ../oracle1096 && node specopsdata_oracle.js | tail -3
 cd ../oracle1097 && node imgs_oracle.js | tail -3
 cd ../oracle1103 && node onlytext_oracle.js | tail -3
+cd ../oracle1104 && node cmdrefs_oracle.js | tail -3
