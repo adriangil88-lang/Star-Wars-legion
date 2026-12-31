@@ -4918,3 +4918,6 @@ Recuento: 169 de 191 unidades, 419 de 477 mejoras y 219 de 237 cartas de Mando n
 
 ## Ciclo 1112
 - main_audit semillas 7005 y 7006 (2 partidas): VIOLACIONES: ninguna; fuzztp 5 partidas: fallos 0, pasos 1152. Sin cambios en js/data.
+
+## Ciclo 1113
+- main_audit semilla 7007 (2 partidas): ninguna; semilla 7008: 2 partidas superaron mi límite de 80 s (posible partida lenta, aviso de rendimiento), 1 partida = 18 s y ninguna violación; fuzztp 6: fallos 0, pasos 1370. Sin cambios en js/data.
