@@ -1094,3 +1094,4 @@ cd ../oracle1088 && node slots_oracle.js | tail -3
 cd ../oracle1089 && node unitstats_oracle.js | tail -3
 cd ../oracle1090 && node slotcap_oracle.js | tail -3
 cd ../oracle1093 && node kwfaq_oracle.js | tail -3
+cd ../oracle1094 && node toursdata_oracle.js | tail -3

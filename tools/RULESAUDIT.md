@@ -4860,3 +4860,6 @@ Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `a
 
 ## Oráculo 1093 (cobertura de palabras clave ES y FAQ)
 `audit/oracle1093/kwfaq_oracle.js` (684 comprobaciones; MUT=a detecta): toda palabra clave de unidad no retirada (sin valor ni objetivo) tiene texto en `kw_es.json`; entradas no vacías; textos de `faq.kw`/`faq.errata` no vacíos; toda carta de `faq.cards` existe por nombre en los datos. SIN VIOLACIONES. LÍMITE: las acciones propias de una carta «(action)»/«(free action)» se explican en la propia carta, no en kw_es; no se juzga la exactitud de la FAQ.
+
+## Oráculo 1094 (coherencia referencial de Tours of Duty)
+`audit/oracle1094/toursdata_oracle.js` (103 comprobaciones; MUT=a detecta): tablas de dado negro con las 4 caras una vez; nombres únicos; cada arco ↔ Turning Point ↔ agendas (≥3) coherentes; requisitos de High Commendations son Commendations existentes (o «X only»); cartas Paragon son unidades. SIN VIOLACIONES. LÍMITE: el texto de cada efecto ya se verifica en tours/toursarcs tests.
