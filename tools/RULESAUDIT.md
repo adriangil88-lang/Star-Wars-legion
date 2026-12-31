@@ -4857,3 +4857,6 @@ Sin oráculo nuevo (rangos por formato ya cubiertos por los oráculos 44 y 243):
 
 ## Ciclo 1092 (fuzz de acciones ilegales y Special Operations)
 Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `audit/specops_selfplay.js` → sin violaciones por regla.
+
+## Oráculo 1093 (cobertura de palabras clave ES y FAQ)
+`audit/oracle1093/kwfaq_oracle.js` (684 comprobaciones; MUT=a detecta): toda palabra clave de unidad no retirada (sin valor ni objetivo) tiene texto en `kw_es.json`; entradas no vacías; textos de `faq.kw`/`faq.errata` no vacíos; toda carta de `faq.cards` existe por nombre en los datos. SIN VIOLACIONES. LÍMITE: las acciones propias de una carta «(action)»/«(free action)» se explican en la propia carta, no en kw_es; no se juzga la exactitud de la FAQ.
