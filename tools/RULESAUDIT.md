@@ -4842,3 +4842,6 @@ Compel por tipo/Afiliación (glosario «COMPEL: RANK/UNIT TYPE»), 72 comprobaci
 
 ## Oráculo 1087 (traducción ES frente al texto EN)
 `audit/oracle1087/es_oracle.js` (2142 comprobaciones; MUT=a detecta). Para cada mejora y carta de Mando no retirada compara `txt_es` con `txt`: mismos números distintos de 1 (ignorando «1 X token or 1 Y token» ↔ «1 ficha de X o de Y», notas [LEGACY], nombres como R2-D2), mismos valores de palabra clave sin traducir (Pierce N, Suppress N, Reliable N, Arsenal, Observe, Scout, Cache, Barrage, Guardian, Charge, Equip, Aid, Coordinate, Direct, Treat…) y mismas palabras clave. SIN VIOLACIONES: la traducción no cambia ninguna regla. LÍMITE: sólo se compara el texto de cartas (no el de reglamento/FAQ); los «1» se excluyen por ruido de artículos.
+
+## Oráculo 1088 (ranuras y armas de mejora)
+`audit/oracle1088/slots_oracle.js` (1382 comprobaciones; MUT=a detecta): toda ranura de unidad es un tipo de mejora existente; toda mejora restringida a unidades concretas tiene al menos una de ellas con esa ranura; armas de mejora con alcance (melee/N/N-M/N-inf) y dados (white/black/red) válidos. SIN VIOLACIONES. LÍMITE: no se contrasta qué ranuras debería tener cada unidad más allá de la carta.
