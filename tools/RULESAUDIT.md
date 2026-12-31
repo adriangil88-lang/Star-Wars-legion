@@ -4881,3 +4881,6 @@ Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `a
 
 ## Ciclo 1100 (IA «hard»)
 `LEVELS=hard,medium,hard main_audit.js 1 6001` → «VIOLACIONES: ninguna» (63 s, pico de decisión 3,2 s). `LEVELS=hard,hard,hard … 6002` → un aviso SLOW (partida >90 s de presupuesto, paso 515 ronda 4; es rendimiento de la IA «hard» contra «hard» en esta máquina, no una regla; sin violaciones de reglas hasta ese punto). LÍMITE de rendimiento: IA hard vs hard puede superar 90 s por partida; no se ha medido en el iPhone.
+
+## Ciclo 1101 (fuzz Tours/Special Operations)
+`fuzztp.test.js 11` (11 partidas, 2530 pasos, ejércitos y misiones Tours of Duty/Special Operations) → fallos 0.
