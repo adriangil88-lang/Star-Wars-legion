@@ -1097,3 +1097,4 @@ cd ../oracle1093 && node kwfaq_oracle.js | tail -3
 cd ../oracle1094 && node toursdata_oracle.js | tail -3
 cd ../oracle1095 && node bfdata_oracle.js | tail -3
 cd ../oracle1096 && node specopsdata_oracle.js | tail -3
+cd ../oracle1097 && node imgs_oracle.js | tail -3

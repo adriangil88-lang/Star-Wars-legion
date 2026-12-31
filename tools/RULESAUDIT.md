@@ -4869,3 +4869,6 @@ Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `a
 
 ## Oráculo 1096 (datos de Special Operations)
 `audit/oracle1096/specopsdata_oracle.js` (864 comprobaciones; MUT=a detecta): tablero 36×36, 4 rondas, alcance 6″; loadouts A/B de cada Squad existen como cartas de ese Squad; unidades del Squad existen; imágenes presentes; cartas de Mando con pips≥1; unidades con heridas/movimiento/defensa/dados válidos (Vehículo Inmovilizado «Stationary»: move 0 y sin defensa, por diseño); duplicados apuntan a unidad existente; tabla de clima completa. SIN VIOLACIONES. LÍMITE: textos de cartas por OCR ya revisados antes.
+
+## Oráculo 1097 (imágenes y zonas de despliegue)
+`audit/oracle1097/imgs_oracle.js` (1401 comprobaciones; MUT=a detecta): toda imagen referenciada por unidades, mejoras, mandos y cartas de batalla existe suelta o en `pack/idx2.json`; nombres de carta de batalla únicos por modo; zonas de despliegue 6×12 con celdas válidas. SIN VIOLACIONES. LÍMITE: no se examina el contenido visual (OCR previo).
