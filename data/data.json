@@ -17747,7 +17747,10 @@
       "Mandalorian Warriors",
       "Clan Wren Veterans"
      ]
-    }
+    },
+    "aff": [
+     "Clan Wren"
+    ]
    },
    "txt": "Clan Wren Only. Add 1 Sabine Wren miniature. [free action] If there are no allied Graffiti tokens on the battlefield, place 1 allied Graffiti token within Range 1 and in LOS of this unit, touching a piece of non-area terrain. Leader.",
    "weapons": [],
@@ -21790,7 +21793,10 @@
       "Mandalorian Warriors",
       "Super Commandos"
      ]
-    }
+    },
+    "aff": [
+     "Clan Saxon"
+    ]
    },
    "txt": "Clan Saxon Only. Add 1 Rook Kast miniature. This unit gains Retinue: Clan Saxon Commander. Leader.",
    "weapons": [],

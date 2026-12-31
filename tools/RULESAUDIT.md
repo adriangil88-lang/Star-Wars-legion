@@ -4887,3 +4887,6 @@ Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `a
 
 ## Ciclo 1102 (regresión Mandalorianos/Mercenarios)
 `mando`, `bane`, `mcarn`, `bfrules`, `specops`, `tpmission` tests → ok; `rules.test.js` → 0 FALLO. Sin hallazgos nuevos.
+
+## Oráculo 1103 (texto «… Only» frente a `restr`) — BUG #236 corregido
+`audit/oracle1103/onlytext_oracle.js` (805 comprobaciones; MUT=a detecta; contra los datos antiguos da 3 violaciones): cada término del encabezado «A, B or C Only» de una mejora está en su `restr` y cada unidad de `restr` aparece en el encabezado; los encabezados «Clan Wren/Saxon/Kryze Only» exigen `aff` con esa afiliación. **Bug #236:** Sabine Wren (#99, icono Clan Wren en la carta) y Rook Kast (Saxon) (#249, icono Clan Saxon, comprobado a ojo sobre la imagen) no tenían `aff`, por lo que entraban en cualquier ejército Mandaloriano de Initiates/Warriors/Super Commandos sin la afiliación; añadido `aff: ["Clan Wren"]` y `["Clan Saxon"]` (misma regla que Ursa/Gar/Bo-Katan, #234). LÍMITE: 9 mejoras con alias impreso o restricción por unidad listada quedan fuera del cotejo de términos (BX-Series Droid Commandos/«BX-Commando Droids», Clone Marksmen, Ewoks por afiliación, iconos de rango, Stormtroopers Trench Busters).
