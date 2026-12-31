@@ -4948,3 +4948,6 @@ Recuento: 169 de 191 unidades, 419 de 477 mejoras y 219 de 237 cartas de Mando n
 
 ## Ciclo 1122
 - main_audit semillas 7030, 7031 y 7032 (1 partida cada una): VIOLACIONES: ninguna; specops_selfplay: ninguna. Sin cambios en js/data.
+
+## Ciclo 1123
+- main_audit semillas 7033, 7034 y 7035 (1 partida cada una): VIOLACIONES: ninguna; fuzztp 13: fallos 0, pasos 3000. Sin cambios en js/data.
