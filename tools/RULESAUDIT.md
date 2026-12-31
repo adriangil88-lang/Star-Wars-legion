@@ -4902,3 +4902,6 @@ Revisado con script: las 7 mejoras «Counterpart: X» tienen en `restr` exactame
 
 ## Ciclo 1107 (pips ↔ nº de unidades nombradas)
 Revisado con script: en 237 cartas de Mando, `pip` coincide con el número de unidades de `units` salvo 9 excepciones impresas y coherentes con su texto (Unrelenting Fire, Standing Orders 4 pips, Orbital Strike/Air Support «1 Commander o 1 Heavy», Arboreal Assault, Combined Arms, We're Not Programmed, We Serve the Queen, Revenge Is Not the Jedi Way «cuenta como 2 pips», Battlefield Reconnaissance). Sin hallazgos.
+
+## Ciclo 1108 (cobertura de verificación contra el PDF oficial AMG)
+Recuento: 169 de 191 unidades, 419 de 477 mejoras y 219 de 237 cartas de Mando no retiradas están cotejadas con las hojas oficiales de AMG (campo `amg`). Sin AMG: 22 unidades (viejas 1.x retiradas, High Command/Jedi Council/Savage Opress sin hoja AMG, variantes Special Issue y Wookiee Warriors), 58 mejoras y 18 cartas de Mando, todas leídas sobre la imagen en ciclos previos (um0–um23 y OCR de 257 cartas). LÍMITE (inamovible sin la fuente): no existe PDF oficial para esas cartas en el proyecto; su exactitud depende de la lectura de la imagen.
