@@ -4851,3 +4851,6 @@ Compel por tipo/Afiliación (glosario «COMPEL: RANK/UNIT TYPE»), 72 comprobaci
 
 ## Oráculo 1090 (capacidad de ranuras en validate)
 `audit/oracle1090/slotcap_oracle.js` (3521 comprobaciones; MUT=a detecta): para cada unidad y cada tipo de mejora, equipar ranuras+1 mejoras distintas de ese tipo produce error «ranuras»; la misma mejora dos veces produce «repetida». SIN VIOLACIONES. LÍMITE: se excluyen mejoras que añaden ranuras y las unidades de facciones mercenarias/Mandalorianas (sin batalla/fuerza fijada).
+
+## Ciclo 1091 (partidas largas con semillas nuevas)
+Sin oráculo nuevo (rangos por formato ya cubiertos por los oráculos 44 y 243): `main_audit.js` con semillas 4242 y 90210 (3 partidas cada una) → «VIOLACIONES: ninguna».
