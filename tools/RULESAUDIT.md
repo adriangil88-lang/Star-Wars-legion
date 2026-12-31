@@ -4880,4 +4880,4 @@ Sin oráculo nuevo: `fuzztp.test.js 7` (7 partidas, 1619 pasos) → fallos 0; `a
 `main_audit.js 1 <semilla>` con 2718, 1618, 8128, 4001, 4002, 4003, 4004 (misiones por defecto) → «VIOLACIONES: ninguna». (Un intento con `MISSIONS="a"` dio DEPLOY «misión null»: nombre de misión inexistente puesto por error, no un fallo del motor.)
 
 ## Ciclo 1100 (IA «hard»)
-`LEVELS=hard,medium,hard main_audit.js 1 6001` y `LEVELS=hard,hard,hard … 6002` (partida completa, ~60 s cada una; con timeout de 55 s se cortan, no es un fallo) → «VIOLACIONES: ninguna»; pico de decisión 3,2 s en un movimiento (SLOW no se dispara).
+`LEVELS=hard,medium,hard main_audit.js 1 6001` → «VIOLACIONES: ninguna» (63 s, pico de decisión 3,2 s). `LEVELS=hard,hard,hard … 6002` → un aviso SLOW (partida >90 s de presupuesto, paso 515 ronda 4; es rendimiento de la IA «hard» contra «hard» en esta máquina, no una regla; sin violaciones de reglas hasta ese punto). LÍMITE de rendimiento: IA hard vs hard puede superar 90 s por partida; no se ha medido en el iPhone.
